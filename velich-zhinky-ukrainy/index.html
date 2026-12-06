@@ -279,6 +279,11 @@ textarea{min-height:120px;resize:vertical}
 .steps li{counter-increment:s;padding:0 0 18px 50px;position:relative}
 .steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600}
 .note{font-size:14px;color:var(--mute)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.5}
+.consent input{width:24px;height:24px;min-height:24px;flex:none;margin:2px 0 0;accent-color:var(--blue)}
+.mail{display:inline-block;margin-top:6px;font-weight:600;color:var(--blue);font-size:18px}
+.ok{padding:16px;border-radius:12px;background:#e9f6ee;color:#1d6b3c;font-weight:500}
+.err{color:#b3261e;font-size:14px}
 </style>
 <section class="band apply" id="apply">
   <div class="wrap two">
@@ -287,10 +292,10 @@ textarea{min-height:120px;resize:vertical}
       <p class="lead">Долучайтеся до спільноти лідерок та отримайте заслужене визнання. Кандидатуру можна подати на себе або на колегу.</p>
       <ol class="steps">
         <li>Заповніть форму: сфера, номінація, коротко про досягнення.</li>
-        <li>Натисніть «Сформувати заявку» і скопіюйте готовий текст.</li>
-        <li>Надішліть текст організаторам — «Посольству культурної дипломатії».</li>
+        <li>Підтвердьте згоду на публікацію даних і фото.</li>
+        <li>Натисніть «Надіслати заявку» — вона надійде організаторам на email.</li>
       </ol>
-      <p class="note">Форма нікуди не надсилає дані автоматично: вона лише готує текст заявки.</p>
+      <p class="note">Email організаторів для заявок і запитань:<br><a class="mail" href="mailto:grin_baron@ukr.net">grin_baron@ukr.net</a></p>
     </div>
     <form id="form" novalidate>
       <label>Ім’я та прізвище кандидатки<input id="f-name" required autocomplete="name"></label>
@@ -299,8 +304,12 @@ textarea{min-height:120px;resize:vertical}
       <label>Номінація<select id="f-nom"></select></label>
       <label>Головні досягнення<textarea id="f-about" placeholder="Посада, ключові здобутки, нагороди, публікації…"></textarea></label>
       <label>Телефон або email для зв’язку<input id="f-contact" autocomplete="email"></label>
-      <button class="btn gold" type="submit">Сформувати заявку</button>
+      <label class="consent"><input type="checkbox" id="f-consent">Я даю згоду ГО «Посольство культурної дипломатії» на обробку та публікацію моїх персональних даних, фотографій і відомостей про досягнення на сайті премії, у соціальних мережах організації та в Альманаху «Велич Жінки України». Згоду можна відкликати, письмово повідомивши організаторів.</label>
+      <span class="err" id="f-err" role="alert"></span>
+      <button class="btn gold" type="submit" id="send">Надіслати заявку</button>
+      <div class="ok" id="ok" hidden>Дякуємо! Заявку надіслано організаторам. Ми зв’яжемося з вами за вказаними контактами.</div>
       <div class="out" id="out">
+        <p class="note">Не вдалося надіслати автоматично. Скопіюйте текст заявки й надішліть його на <a href="mailto:grin_baron@ukr.net">grin_baron@ukr.net</a>.</p>
         <pre id="out-text"></pre>
         <button class="btn ghost" type="button" id="copy">Копіювати текст</button>
         <span class="note" id="copied" role="status"></span>
@@ -317,7 +326,7 @@ footer b{color:var(--blue);font:600 20px "Cormorant Garamond",serif;display:bloc
 </style>
 <footer>
   <div class="wrap">
-    <div><b>Міжнародна премія «Велич Жінки України»</b>Ініціатор — громадська організація «Посольство культурної дипломатії»</div>
+    <div><b>Міжнародна премія «Велич Жінки України»</b>Ініціатор — громадська організація «Посольство культурної дипломатії»<br>Email: <a href="mailto:grin_baron@ukr.net">grin_baron@ukr.net</a></div>
     <div class="tags">#ВеличЖінкиУкраїни #ПосольствоКультурноїДипломатії #ЖіночеЛідерство</div>
   </div>
 </footer>
@@ -377,14 +386,25 @@ function fillNoms(){
 }
 fc.addEventListener('change',fillNoms);fillNoms();
 const out=document.getElementById('out'),ot=document.getElementById('out-text'),cp=document.getElementById('copied');
-document.getElementById('form').addEventListener('submit',e=>{
+const err=document.getElementById('f-err'),ok=document.getElementById('ok'),send=document.getElementById('send'),form=document.getElementById('form');
+form.addEventListener('submit',async e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
-  const name=document.getElementById('f-name');
-  if(!v('f-name')){name.focus();name.setCustomValidity('Вкажіть ім’я');name.reportValidity();return}
-  name.setCustomValidity('');
-  ot.textContent=`ЗАЯВКА НА МІЖНАРОДНУ ПРЕМІЮ «ВЕЛИЧ ЖІНКИ УКРАЇНИ»\n\nКандидатка: ${v('f-name')}\nМісто, країна: ${v('f-city')||'—'}\nСфера: ${fc.options[fc.selectedIndex].text}\nНомінація: ${fn.value}\n\nДосягнення:\n${v('f-about')||'—'}\n\nКонтакт: ${v('f-contact')||'—'}`;
-  out.classList.add('show');cp.textContent='';
+  err.textContent='';
+  if(!v('f-name')){err.textContent='Вкажіть ім’я та прізвище кандидатки.';document.getElementById('f-name').focus();return}
+  if(!v('f-contact')){err.textContent='Вкажіть телефон або email для зв’язку.';document.getElementById('f-contact').focus();return}
+  if(!document.getElementById('f-consent').checked){err.textContent='Щоб надіслати заявку, підтвердьте згоду на публікацію даних і фото.';return}
+  const data={"_subject":"Заявка на премію «Велич Жінки України»: "+v('f-name'),"_template":"table","_captcha":"false",
+    "Кандидатка":v('f-name'),"Місто, країна":v('f-city')||'—',"Сфера":fc.options[fc.selectedIndex].text,"Номінація":fn.value,
+    "Досягнення":v('f-about')||'—',"Контакт":v('f-contact'),"Згода на публікацію даних і фото":"Так, надано "+new Date().toLocaleString('uk-UA')};
+  ot.textContent='ЗАЯВКА НА МІЖНАРОДНУ ПРЕМІЮ «ВЕЛИЧ ЖІНКИ УКРАЇНИ»\n\n'+Object.entries(data).filter(([k])=>!k.startsWith('_')).map(([k,x])=>k+': '+x).join('\n');
+  send.disabled=true;send.textContent='Надсилаємо…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/grin_baron@ukr.net',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    if(!r.ok)throw new Error(r.status);
+    ok.hidden=false;out.classList.remove('show');form.querySelectorAll('input:not([type=checkbox]),textarea').forEach(i=>i.value='');document.getElementById('f-consent').checked=false;
+  }catch(x){out.classList.add('show');cp.textContent=''}
+  send.disabled=false;send.textContent='Надіслати заявку';
 });
 document.getElementById('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(ot.textContent);cp.textContent=' Скопійовано'}
