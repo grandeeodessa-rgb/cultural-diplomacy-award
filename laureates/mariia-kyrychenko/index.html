@@ -46,9 +46,8 @@
   .hero-grid{position:relative;display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
   .portrait{width:280px;height:280px;border-radius:50%;padding:8px;background:conic-gradient(from 200deg,#f0dcae,#b8903f,#f6e7bf,#a37a30,#f0dcae);box-shadow:0 30px 60px rgba(0,0,0,.45);position:relative}
   .portrait-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#1b3352,#0d1b2e);display:grid;place-items:center}
-  .portrait img.photo{width:100%;height:100%;object-fit:cover}
-  .monogram{font-family:var(--serif);font-size:5.5rem;color:var(--gold-2);font-weight:600;letter-spacing:.04em}
-  .seal{position:absolute;right:-18px;bottom:-6px;width:110px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+  .portrait-inner{background:radial-gradient(circle at 50% 40%,#234670,#0d1b2e 75%)}
+  .portrait img.emblem{width:84%;height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
   .hero h1{font-size:clamp(2.4rem,5.5vw,4.2rem);margin:14px 0 6px}
   .latin{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--gold-2)}
   .flags{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;font-weight:600;letter-spacing:.06em}
@@ -120,7 +119,7 @@
     </a>
     <div class="right">
       <a class="back" href="../../" data-t="back">← На головну</a>
-      <div class="langs" id="langs"><button data-l="uk">УКР</button><button data-l="en">EN</button></div>
+      <div class="langs" id="langs"><button data-l="uk">УКР</button><button data-l="en">EN</button><button data-l="de">DE</button><button data-l="fr">FR</button></div>
     </div>
   </div>
 </header>
@@ -129,11 +128,8 @@
   <div class="container hero-grid">
     <div class="portrait">
       <div class="portrait-inner">
-        <!-- Щоб додати фото: покладіть файл photo.jpg у цю ж папку -->
-        <img class="photo" src="photo.jpg" alt="" onerror="this.remove();document.getElementById('mono').hidden=false">
-        <span class="monogram" id="mono" hidden>МК</span>
+        <img class="emblem" src="../../logo.png" alt="Емблема ГО «Посольство культурної дипломатії»">
       </div>
-      <img class="seal" src="../../logo.png" alt="">
     </div>
     <div>
       <div class="eyebrow" data-t="eyebrow">🌟 Лауреатка міжнародної премії</div>
@@ -238,6 +234,44 @@ const T = {
     mNo: "Decision", mDate: "Date", mCity: "City", date: "November 26, 2026", city: "Kyiv",
     share: "🔗 Share", print: "🖨️ Print", toAward: "🏛️ About the Award", copied: "Link copied",
     foot: "Public Organization “Embassy of Cultural Diplomacy”", back2: "International Award “Cultural Diplomacy” →"
+  },
+  de: {
+    title: "Mariia Kyrychenko — Preisträgerin des Internationalen Preises „Kulturdiplomatie“",
+    brand: "Kulturdiplomatie", brandSub: "Internationaler Preis", back: "← Startseite",
+    eyebrow: "🌟 Preisträgerin des Internationalen Preises", name: "Mariia Wolodymyriwna Kyrychenko", countries: "Ukraine — USA",
+    intro: "Auf Beschluss der gemeinnützigen Organisation <b>„Botschaft der Kulturdiplomatie“</b> wird der Internationale Preis <b>„Kulturdiplomatie“</b> verliehen 👑🎶",
+    profileEb: "💼 Berufliches Profil", profileH: "Tätigkeit", role1: "Chordirigentin", role2: "Dozentin",
+    reasonsEb: "🎯 Begründung", reasonsH: "Wofür der Preis verliehen wird",
+    reasons: [
+      "Für ihren bedeutenden persönlichen Beitrag zur Förderung der ukrainischen Chorkunst und Musikkultur auf internationaler Ebene;",
+      "Für ihre aktive aufklärende, pädagogische und künstlerische Tätigkeit in den Vereinigten Staaten von Amerika;",
+      "Für die Stärkung der kulturellen Beziehungen zwischen der Ukraine und den USA durch die Kunst des Chordirigierens und ihre pädagogische Arbeit;",
+      "Für die würdige Vertretung des ukrainischen musikalischen Erbes in der Welt durch Kulturdiplomatie. 🎵"
+    ],
+    dOrg: "Gemeinnützige Organisation „Botschaft der Kulturdiplomatie“", dTitle: "Internationaler Preis „Kulturdiplomatie“", dSub: "verliehen an",
+    dName: "Mariia Wolodymyriwna Kyrychenko", dRole: "Chordirigentin, Dozentin · Ukraine — USA",
+    mNo: "Beschluss", mDate: "Datum", mCity: "Ort", date: "26. November 2026", city: "Kyjiw",
+    share: "🔗 Teilen", print: "🖨️ Drucken", toAward: "🏛️ Über den Preis", copied: "Link kopiert",
+    foot: "Gemeinnützige Organisation „Botschaft der Kulturdiplomatie“", back2: "Internationaler Preis „Kulturdiplomatie“ →"
+  },
+  fr: {
+    title: "Mariia Kyrychenko — lauréate du Prix international « Diplomatie culturelle »",
+    brand: "Diplomatie culturelle", brandSub: "Prix international", back: "← Accueil",
+    eyebrow: "🌟 Lauréate du Prix international", name: "Mariia Volodymyrivna Kyrychenko", countries: "Ukraine — États-Unis",
+    intro: "Par décision de l'organisation publique <b>« Ambassade de la diplomatie culturelle »</b>, le Prix international <b>« Diplomatie culturelle »</b> est décerné 👑🎶",
+    profileEb: "💼 Profil professionnel", profileH: "Activités", role1: "Cheffe de chœur", role2: "Enseignante",
+    reasonsEb: "🎯 Motifs de l'attribution", reasonsH: "Pourquoi le Prix est décerné",
+    reasons: [
+      "Pour sa contribution personnelle importante à la promotion de l'art choral et de la culture musicale ukrainiens sur la scène internationale ;",
+      "Pour son activité éducative, pédagogique et créative active aux États-Unis d'Amérique ;",
+      "Pour le renforcement des liens culturels entre l'Ukraine et les États-Unis à travers l'art de la direction chorale et le travail pédagogique ;",
+      "Pour la digne représentation du patrimoine musical ukrainien dans le monde par la diplomatie culturelle. 🎵"
+    ],
+    dOrg: "Organisation publique « Ambassade de la diplomatie culturelle »", dTitle: "Prix international « Diplomatie culturelle »", dSub: "décerné à",
+    dName: "Mariia Volodymyrivna Kyrychenko", dRole: "cheffe de chœur, enseignante · Ukraine — États-Unis",
+    mNo: "Décision", mDate: "Date", mCity: "Ville", date: "26 novembre 2026", city: "Kyiv",
+    share: "🔗 Partager", print: "🖨️ Imprimer", toAward: "🏛️ À propos du Prix", copied: "Lien copié",
+    foot: "Organisation publique « Ambassade de la diplomatie culturelle »", back2: "Prix international « Diplomatie culturelle » →"
   }
 };
 let L;
@@ -249,7 +283,6 @@ function setLang(code){
   document.title = L.title;
   document.querySelectorAll("[data-t]").forEach(el => { if (L[el.dataset.t] != null) el.innerHTML = L[el.dataset.t]; });
   document.getElementById("reasons").innerHTML = L.reasons.map(r => `<li>${r}</li>`).join("");
-  document.getElementById("mono").textContent = code === "uk" ? "МК" : "MK";
   document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("active", b.dataset.l === code));
 }
 document.getElementById("langs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLang(b.dataset.l); });
@@ -261,7 +294,7 @@ document.getElementById("share").addEventListener("click", async () => {
 });
 let start = new URLSearchParams(location.search).get("lang");
 if (!T[start]) { try { start = localStorage.getItem("kd-lang"); } catch(e){} }
-if (start && !T[start]) start = "en"; // de / fr / ja → англійська версія
+if (start && !T[start]) start = "en"; // ja → англійська версія
 setLang(T[start] ? start : "uk");
 </script>
 </body>
