@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Міжнародна премія «Культурна дипломатія» — ГО «Посольство культурної дипломатії»</title>
+  <style>
+    :root {
+      --navy: #0B132B;
+      --navy-2: #162246;
+      --ivory: #FAF8F5;
+      --ivory-2: #F1ECE3;
+      --gold: #C5A059;
+      --gold-light: #DFC38A;
+      --ink: #161A26;
+      --muted: #525B73;
+      --border: rgba(11, 19, 43, 0.13);
+      --border-gold: rgba(197, 160, 89, 0.42);
+      --radius: 10px;
+      --shadow: 0 10px 28px rgba(11, 19, 43, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--ivory);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .messenger-banner {
+      display: none;
+      background: #1B2B5A;
+      color: var(--ivory);
+      border-bottom: 1px solid var(--gold);
+      padding: 10px 16px;
+      font-size: 13.5px;
+    }
+    .messenger-banner.show { display: block; }
+    .messenger-banner-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .messenger-banner-text { flex: 1 1 280px; }
+    .messenger-banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(11, 19, 43, 0.97);
+      color: var(--ivory);
+      border-bottom: 1px solid var(--border-gold);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 74px;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ivory);
+      min-width: 0;
+    }
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+    }
+    .brand-title {
+      font-size: 18px;
+      line-height: 1.15;
+      color: var(--ivory);
+    }
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-top: 2px;
+    }
+
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    nav.desktop-nav a {
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 13.5px;
+      white-space: nowrap;
+      opacity: 0.92;
+      transition: color 0.2s;
+    }
+    nav.desktop-nav a:hover { color: var(--gold-light); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-gold);
+      border-radius: 6px;
+      padding: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--ivory);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-outline-light {
+      background: transparent;
+      color: var(--ivory);
+      border-color: rgba(250, 248, 245, 0.35);
+    }
+    .btn-outline-light:hover { border-color: var(--gold-light); color: var(--gold-light); }
+    .btn-outline-navy {
+      background: transparent;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+    .btn-outline-navy:hover { background: var(--navy); color: var(--ivory); }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; }
+
+    .burger-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-gold);
+      color: var(--ivory);
+      border-radius: 6px;
+      padding: 7px 11px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--navy);
+      border-top: 1px solid var(--border-gold);
+      padding: 14px 20px 20px;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a {
+      display: block;
+      padding: 10px 0;
+      color: var(--ivory);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 15px;
+    }
+    .mobile-drawer-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hero {
+      background: radial-gradient(circle at 80% 20%, rgba(197, 160, 89, 0.16), transparent 45%),
+                  linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: var(--ivory);
+      padding: 64px 0 56px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      background: rgba(197, 160, 89, 0.1);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      color: var(--ivory);
+      margin-bottom: 16px;
+      max-width: 900px;
+    }
+    .hero-lead {
+      font-size: 18px;
+      color: rgba(250, 248, 245, 0.92);
+      max-width: 820px;
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: 15.5px;
+      color: rgba(250, 248, 245, 0.78);
+      max-width: 820px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    section { padding: 64px 0; }
+    section.alt-bg {
+      background: var(--ivory-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #9A7632;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: clamp(28px, 3.6vw, 40px);
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .section-desc {
+      color: var(--muted);
+      max-width: 780px;
+      margin-bottom: 32px;
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .stage-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .stage-card.stage-two {
+      border-top-color: var(--gold);
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFFFFF 100%);
+    }
+    .stage-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #8F6B28;
+      background: rgba(197, 160, 89, 0.16);
+      padding: 4px 10px;
+      border-radius: 5px;
+      margin-bottom: 12px;
+    }
+    .stage-card h3 { font-size: 24px; color: var(--navy); margin-bottom: 10px; }
+    .regulation-bar {
+      background: var(--navy);
+      color: var(--ivory);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid var(--border-gold);
+    }
+    .regulation-bar strong { color: var(--gold-light); display: block; font-size: 16px; }
+    .regulation-bar span { font-size: 14px; color: rgba(250, 248, 245, 0.85); }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(11, 19, 43, 0.05);
+    }
+    .card h3 { font-size: 22px; color: var(--navy); margin-bottom: 10px; }
+    .tasks-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+    }
+    .tasks-list li strong { color: var(--navy); }
+
+    .tourism-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-gold);
+      border-left: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .tourism-box h3 { font-size: 25px; color: var(--navy); margin-bottom: 12px; }
+    .tourism-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .profile-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .profile-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #9A7632;
+      letter-spacing: 0.06em;
+    }
+    .profile-card h3 { font-size: 20px; color: var(--navy); }
+    .profile-card p { font-size: 14px; color: var(--muted); }
+
+    .catalog-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: #FFFFFF;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--ivory);
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--ivory);
+      border-color: var(--navy);
+    }
+    .search-wrap {
+      display: flex;
+      flex: 1 1 240px;
+      gap: 8px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(11, 19, 43, 0.22);
+      font-size: 14px;
+      color: var(--ink);
+      background: #FFFFFF;
+    }
+    .catalog-group-title {
+      font-size: 24px;
+      color: var(--navy);
+      margin: 26px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 14px;
+    }
+    .nom-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nom-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .nom-poetic {
+      font-size: 13px;
+      font-style: italic;
+      color: #4A536B;
+      background: var(--ivory);
+      border-left: 3px solid var(--gold);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+    }
+    .nom-link {
+      align-self: flex-start;
+      background: transparent;
+      border: none;
+      color: #8F6B28;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+    }
+
+    .form-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(11, 19, 43, 0.24);
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #FFFFFF;
+    }
+    textarea.form-control { min-height: 110px; resize: vertical; }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .checkbox-row input { margin-top: 3px; flex: 0 0 auto; }
+
+    .receipt-box {
+      display: none;
+      margin-top: 22px;
+      background: var(--ivory);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .receipt-box.show { display: block; }
+    .receipt-pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+    .receipt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      background: var(--navy);
+      color: var(--ivory);
+      padding: 44px 0 32px;
+      border-top: 2px solid var(--gold);
+    }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hashtags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .hashtag {
+      font-size: 12.5px;
+      color: var(--gold-light);
+      background: rgba(197, 160, 89, 0.12);
+      border: 1px solid var(--border-gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: rgba(250, 248, 245, 0.72);
+    }
+    .footer-bottom a { color: var(--gold-light); text-decoration: none; }
+    .footer-bottom a:hover { text-decoration: underline; }
+
+    .status-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      background: var(--navy);
+      color: var(--ivory);
+      border: 1px solid var(--gold);
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s;
+    }
+    .status-toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      nav.desktop-nav, .header-right .btn { display: none; }
+      .burger-btn { display: inline-flex; }
+    }
+    @media (max-width: 540px) {
+      .hero { padding: 44px 0 40px; }
+      section { padding: 46px 0; }
+      .form-panel { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="messengerBanner" class="messenger-banner" role="region">
+    <div class="messenger-banner-inner">
+      <div id="bannerText" class="messenger-banner-text"></div>
+      <div class="messenger-banner-actions">
+        <button type="button" id="copyPageLinkBtn" class="btn btn-gold btn-sm"></button>
+        <button type="button" id="shareFileBtn" class="btn btn-outline-light btn-sm"></button>
+        <button type="button" id="dismissBannerBtn" class="btn btn-outline-light btn-sm">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" stroke="#C5A059" stroke-width="1.8" />
+          <polygon points="32,9 55,32 32,55 9,32" stroke="#DFC38A" stroke-width="1.4" fill="rgba(197,160,89,0.08)" />
+          <circle cx="32" cy="32" r="10" stroke="#C5A059" stroke-width="1.5" />
+          <path d="M32 14V50M14 32H50" stroke="#DFC38A" stroke-width="1.1" />
+        </svg>
+        <div>
+          <div id="brandTitle" class="brand-title serif"></div>
+          <div id="brandSub" class="brand-sub"></div>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#stages" id="navStages"></a>
+        <a href="#status" id="navStatus"></a>
+        <a href="#laureates" id="navLaureates"></a>
+        <a href="#nominations" id="navNominations"></a>
+        <a href="#apply" id="navApply"></a>
+      </nav>
+
+      <div class="header-right">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="uk">UA</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        </div>
+        <a href="#apply" id="headerCta" class="btn btn-gold btn-sm"></a>
+        <button type="button" id="burgerBtn" class="burger-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="#stages" class="mobile-link" id="mNavStages"></a>
+      <a href="#status" class="mobile-link" id="mNavStatus"></a>
+      <a href="#laureates" class="mobile-link" id="mNavLaureates"></a>
+      <a href="#nominations" class="mobile-link" id="mNavNominations"></a>
+      <a href="#apply" class="mobile-link" id="mNavApply"></a>
+      <div class="mobile-drawer-footer">
+        <button type="button" id="mShareBtn" class="btn btn-outline-light btn-sm"></button>
+        <a href="#apply" id="mCtaBtn" class="btn btn-gold btn-sm mobile-link"></a>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="container">
+      <div id="heroBadge" class="hero-badge"></div>
+      <h1 id="heroTitle"></h1>
+      <p id="heroLead" class="hero-lead"></p>
+      <p id="heroSub" class="hero-sub"></p>
+      <div class="hero-actions">
+        <a href="#apply" id="heroBtnApply" class="btn btn-gold"></a>
+        <a href="#nominations" id="heroBtnCats" class="btn btn-outline-light"></a>
+        <button type="button" id="heroBtnShare" class="btn btn-outline-light"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="stages" class="alt-bg">
+    <div class="container">
+      <div id="stagesKicker" class="section-kicker"></div>
+      <h2 id="stagesTitle" class="section-title"></h2>
+      <p id="stagesDesc" class="section-desc"></p>
+
+      <div class="stages-grid">
+        <article class="stage-card">
+          <div id="stage1Tag" class="stage-tag"></div>
+          <h3 id="stage1Title"></h3>
+          <p id="stage1Text"></p>
+        </article>
+
+        <article class="stage-card stage-two">
+          <div id="stage2Tag" class="stage-tag"></div>
+          <h3 id="stage2Title"></h3>
+          <p id="stage2Text"></p>
+        </article>
+      </div>
+
+      <div class="regulation-bar">
+        <div>
+          <strong id="regTitle"></strong>
+          <span id="regSub"></span>
+        </div>
+        <a href="https://www.facebook.com/share/p/1JbiqDugZW/" target="_blank" rel="noopener noreferrer" id="regLinkBtn" class="btn btn-gold"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="container">
+      <div id="statusKicker" class="section-kicker"></div>
+      <h2 id="statusTitle" class="section-title"></h2>
+      <p id="statusDesc" class="section-desc"></p>
+
+      <div class="pillars-grid">
+        <article class="card">
+          <h3 id="sec1Title"></h3>
+          <p id="sec1Text"></p>
+        </article>
+
+        <article class="card">
+          <h3 id="sec2Title"></h3>
+          <p id="sec2Text"></p>
+        </article>
+
+        <article class="card">
+          <h3 id="sec3Title"></h3>
+          <ul class="tasks-list" id="sec3List"></ul>
+        </article>
+      </div>
+
+      <div class="tourism-box">
+        <h3 id="tourismTitle"></h3>
+        <div class="tourism-cols">
+          <div>
+            <p id="tourismBridgeText"></p>
+          </div>
+          <div>
+            <p id="tourismBizText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="laureates" class="alt-bg">
+    <div class="container">
+      <div id="laureatesKicker" class="section-kicker"></div>
+      <h2 id="laureatesTitle" class="section-title"></h2>
+      <p id="laureatesDesc" class="section-desc"></p>
+      <div id="profilesGrid" class="profiles-grid"></div>
+    </div>
+  </section>
+
+  <section id="nominations">
+    <div class="container">
+      <div id="nomKicker" class="section-kicker"></div>
+      <h2 id="nomTitle" class="section-title"></h2>
+      <p id="nomDesc" class="section-desc"></p>
+
+      <div class="catalog-controls">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="all" id="tabAll"></button>
+          <button type="button" class="tab-btn" data-tab="main" id="tabMain"></button>
+          <button type="button" class="tab-btn" data-tab="special" id="tabSpecial"></button>
+        </div>
+
+        <div class="search-wrap">
+          <input type="search" id="nomSearch" class="search-input" />
+          <button type="button" id="toggleExpandBtn" class="btn btn-outline-navy btn-sm"></button>
+        </div>
+      </div>
+
+      <div id="catalogContainer"></div>
+    </div>
+  </section>
+
+  <section id="apply" class="alt-bg">
+    <div class="container">
+      <div id="formKicker" class="section-kicker"></div>
+      <h2 id="formTitle" class="section-title"></h2>
+      <p id="formDesc" class="section-desc"></p>
+
+      <form id="nominationForm" class="form-panel" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="awardTypeSelect" id="lblAwardType"></label>
+            <select id="awardTypeSelect" class="form-control">
+              <option value="main"></option>
+              <option value="special"></option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="nominationSelect" id="lblNomination"></label>
+            <select id="nominationSelect" class="form-control"></select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nomineeName" id="lblNomineeName"></label>
+            <input type="text" id="nomineeName" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label for="nomineeLocation" id="lblNomineeLocation"></label>
+            <input type="text" id="nomineeLocation" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label for="nomineeLink" id="lblNomineeLink"></label>
+            <input type="text" id="nomineeLink" class="form-control" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="applicantName" id="lblApplicantName"></label>
+            <input type="text" id="applicantName" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label for="applicantRole" id="lblApplicantRole"></label>
+            <input type="text" id="applicantRole" class="form-control" />
+          </div>
+
+          <div class="form-group">
+            <label for="applicantEmail" id="lblApplicantEmail"></label>
+            <input type="email" id="applicantEmail" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label for="applicantPhone" id="lblApplicantPhone"></label>
+            <input type="tel" id="applicantPhone" class="form-control" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contributionText" id="lblContribution"></label>
+          <textarea id="contributionText" class="form-control" maxlength="2000" required></textarea>
+          <small id="charCount" style="color: var(--muted); text-align: right;">0 / 2000</small>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="agreeRules" required />
+          <span id="lblAgree"></span>
+        </label>
+
+        <button type="submit" id="submitFormBtn" class="btn btn-gold"></button>
+
+        <div id="receiptBox" class="receipt-box" aria-live="polite">
+          <strong id="receiptHeading" style="color: var(--navy); font-size: 17px;"></strong>
+          <pre id="receiptText" class="receipt-pre"></pre>
+          <div class="receipt-actions">
+            <button type="button" id="copyReceiptBtn" class="btn btn-gold btn-sm"></button>
+            <a id="mailtoBtn" href="#" class="btn btn-outline-navy btn-sm"></a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div style="max-width: 640px;">
+          <div id="footerTitle" class="serif" style="font-size: 24px; color: var(--ivory);"></div>
+          <p id="footerAbout" style="font-size: 14px; color: rgba(250,248,245,0.82); margin-top: 6px;"></p>
+          <div class="hashtags">
+            <span class="hashtag">#КультурнаДипломатія</span>
+            <span class="hashtag">#CulturalDiplomacy</span>
+            <span class="hashtag">#МіжнароднаПремія</span>
+            <span class="hashtag">#ПосольствоКультурноїДипломатії</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start;">
+          <div class="lang-switch" role="group" aria-label="Footer language switcher">
+            <button type="button" class="lang-btn active" data-lang="uk">UA</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="es">ES</button>
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          </div>
+          <a href="https://www.facebook.com/share/p/1JbiqDugZW/" target="_blank" rel="noopener noreferrer" id="footerRegLink" class="btn btn-outline-light btn-sm"></a>
+          <button type="button" id="footerShareBtn" class="btn btn-gold btn-sm"></button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="footerCopy"></span>
+        <span>
+          <a href="#top" id="footerTopLink"></a> · <a href="#apply" id="footerApplyLink"></a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="status-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const POETIC_DESCRIPTIONS = {
+      fineArt: {
+        uk: "Романтично-технічний опис: Майстер, чий пензель структурує простір за законами золотого перетину, перетворюючи полотно на гармонійний біоенергетичний вулик кольору, світла та сенсів.",
+        en: "Romantic-technical note: A master whose brush structures space according to the golden ratio, transforming the canvas into a harmonious bio-energetic hive of color, light, and meaning.",
+        es: "Descripción romántico-técnica: Un maestro cuyo pincel estructura el espacio según la proporción áurea, transformando el lienzo en una colmena bioenergética armónica de color, luz y sentido.",
+        fr: "Note romantique et technique : Un maître dont le pinceau structure l'espace selon le nombre d'or, transformant la toile en une ruche bioénergétique harmonieuse de couleur, de lumière et de sens."
+      },
+      monumental: {
+        uk: "Романтично-технічний опис: Творець масштабних форм і глибоких візуальних когнітивних потоків, що закарбовують вічність у матеріалі.",
+        en: "Romantic-technical note: A creator of large-scale forms and deep visual cognitive flows that imprint eternity into matter.",
+        es: "Descripción romántico-técnica: Creador de formas monumentales y profundos flujos cognitivos visuales que graban la eternidad en la materia.",
+        fr: "Note romantique et technique : Créateur de formes monumentales et de flux cognitifs visuels profonds qui gravent l'éternité dans la matière."
+      },
+      gallery: {
+        uk: "Романтично-технічний опис: Архітектор естетичного простору, який резонує з найкращими світовими стандартами культурної дипломатії.",
+        en: "Romantic-technical note: An architect of aesthetic space resonating with the highest global standards of cultural diplomacy.",
+        es: "Descripción romántico-técnica: Arquitecto del espacio estético en resonancia con los más altos estándares globales de la diplomacia cultural.",
+        fr: "Note romantique et technique : Architecte de l'espace esthétique en résonance avec les plus hauts standards mondiaux de diplomatie culturelle."
+      },
+      graphics: {
+        uk: "Романтично-технічний опис: Віртуоз лінії та контуру, чиї роботи нагадують найтонші стільники духовної пам'яті та вивірені математичні структури Всесвіту.",
+        en: "Romantic-technical note: A virtuoso of line and contour whose works evoke delicate honeycombs of spiritual memory and calibrated mathematical structures of the Universe.",
+        es: "Descripción romántico-técnica: Virtuoso de la línea y el contorno cuyas obras evocan delicadas celdas de memoria espiritual y estructuras matemáticas calibradas del Universo.",
+        fr: "Note romantique et technique : Virtuose de la ligne et du trait dont les œuvres rappellent de fines alvéoles de mémoire spirituelle et des structures mathématiques de l'Univers."
+      }
+    };
+
+    const MAIN_NOMINATIONS = {
+      uk: [
+        "«Народна дипломатія»", "«Гуманітарна дипломатія»", "«Духовна дипломатія»",
+        "«Екологічна Дипломатія»", "«Міграційна дипломатія»", "«Громадська дипломатія»",
+        "«Діаспоральна дипломатія»", "«Публічна дипломатія»", "«Спортивна дипломатія»",
+        "«Юридична дипломатія»", "«Економічна дипломатія»", "«Інвестиційна дипломатія»",
+        "«Аграрна дипломатія»", "«Наукова дипломатія»", "«Кулінарна дипломатія»",
+        "«Медична дипломатія»", "«Туристична дипломатія»", "«Освітня дипломатія»",
+        "«Медіа дипломатія»"
+      ],
+      en: [
+        "Folk Diplomacy", "Humanitarian Diplomacy", "Spiritual Diplomacy",
+        "Ecological Diplomacy", "Migration Diplomacy", "Civic Diplomacy",
+        "Diaspora Diplomacy", "Public Diplomacy", "Sports Diplomacy",
+        "Legal Diplomacy", "Economic Diplomacy", "Investment Diplomacy",
+        "Agrarian Diplomacy", "Science Diplomacy", "Culinary Diplomacy",
+        "Medical Diplomacy", "Tourism Diplomacy", "Educational Diplomacy",
+        "Media Diplomacy"
+      ],
+      es: [
+        "Diplomacia Popular", "Diplomacia Humanitaria", "Diplomacia Espiritual",
+        "Diplomacia Ecológica", "Diplomacia Migratoria", "Diplomacia Cívica",
+        "Diplomacia de la Diáspora", "Diplomacia Pública", "Diplomacia Deportiva",
+        "Diplomacia Jurídica", "Diplomacia Económica", "Diplomacia de Inversiones",
+        "Diplomacia Agraria", "Diplomacia Científica", "Diplomacia Culinaria",
+        "Diplomacia Médica", "Diplomacia Turística", "Diplomacia Educativa",
+        "Diplomacia Mediática"
+      ],
+      fr: [
+        "Diplomatie Populaire", "Diplomatie Humanitaire", "Diplomatie Spirituelle",
+        "Diplomatie Écologique", "Diplomatie Migratoire", "Diplomatie Civique",
+        "Diplomatie de la Diaspora", "Diplomatie Publique", "Diplomatie Sportive",
+        "Diplomatie Juridique", "Diplomatie Économique", "Diplomatie d'Investissement",
+        "Diplomatie Agraire", "Diplomatie Scientifique", "Diplomatie Culinaire",
+        "Diplomatie Médicale", "Diplomatie Touristique", "Diplomatie Éducative",
+        "Diplomatie Médiatique"
+      ]
+    };
+
+    const SPECIAL_NOMINATIONS = [
+      { uk: "Посол української поезії", en: "Ambassador of Ukrainian Poetry", es: "Embajador de la Poesía Ucraniana", fr: "Ambassadeur de la Poésie Ukrainienne" },
+      { uk: "Посол українського письменства", en: "Ambassador of Ukrainian Literature", es: "Embajador de la Literatura Ucraniana", fr: "Ambassadeur de la Littérature Ukrainienne" },
+      { uk: "Посол української музики", en: "Ambassador of Ukrainian Music", es: "Embajador de la Música Ucraniana", fr: "Ambassadeur de la Musique Ukrainienne" },
+      { uk: "Посол українського театру та кіно", en: "Ambassador of Ukrainian Theatre and Cinema", es: "Embajador del Teatro y Cine Ucraniano", fr: "Ambassadeur du Théâtre et du Cinéma Ukrainien" },
+      { uk: "Посол українських народних ремесел", en: "Ambassador of Ukrainian Folk Crafts", es: "Embajador de la Artesanía Popular Ucraniana", fr: "Ambassadeur de l'Artisanat Populaire Ukrainien" },
+      { uk: "Посол української освіти та просвітництва", en: "Ambassador of Ukrainian Education and Enlightenment", es: "Embajador de la Educación e Ilustración Ucraniana", fr: "Ambassadeur de l'Éducation et de l'Éclaircissement Ukrainien" },
+      { uk: "Посол українського спорту та здоров'я", en: "Ambassador of Ukrainian Sport and Health", es: "Embajador del Deporte y la Salud Ucraniana", fr: "Ambassadeur du Sport et de la Santé Ukrainien" },
+      { uk: "Посол українського радіомовлення та ефірного простору", en: "Ambassador of Ukrainian Radio Broadcasting and Airspace", es: "Embajador de la Radiodifusión y el Espacio Aéreo Ucraniano", fr: "Ambassadeur de la Radiodiffusion et de l'Espace HERTZIEN Ukrainien" },
+      { uk: "Посол української медицини", en: "Ambassador of Ukrainian Medicine", es: "Embajador de la Medicina Ucraniana", fr: "Ambassadeur de la Médecine Ukrainienne" },
+      { uk: "Посол українських медіа, журналістики та інформаційного простору", en: "Ambassador of Ukrainian Media, Journalism and Information Space", es: "Embajador de los Medios, Periodismo y Espacio Informativo Ucraniano", fr: "Ambassadeur des Médias, du Journalisme et de l'Espace Informationnel Ukrainien" },
+      { uk: "Посол українського фольклору та етнографії", en: "Ambassador of Ukrainian Folklore and Ethnography", es: "Embajador del Folclore y la Etnografía Ucraniana", fr: "Ambassadeur du Folklore et de l'Ethnographie Ukrainienne" },
+      { uk: "Посол українського драматичного театру та акторської майстерності", en: "Ambassador of Ukrainian Dramatic Theatre and Acting Mastery", es: "Embajador del Teatro Dramático y Arte Actoral Ucraniano", fr: "Ambassadeur du Théâtre Dramatique et de l'Art de l'Acteur Ukrainien" },
+      { uk: "Посол українського циркового мистецтва", en: "Ambassador of Ukrainian Circus Art", es: "Embajador del Arte Circense Ucraniano", fr: "Ambassadeur de l'Art du Cirque Ukrainien" },
+      { uk: "Посол українського професійного спорту та тренерської майстерності", en: "Ambassador of Ukrainian Professional Sport and Coaching Mastery", es: "Embajador del Deporte Profesional y Entrenamiento Ucraniano", fr: "Ambassadeur du Sport Professionnel et du Coaching Ukrainien" },
+      { uk: "Посол українського кінематографа та режисерського бачення", en: "Ambassador of Ukrainian Cinema and Directorial Vision", es: "Embajador del Cine y la Visión Directorial Ucraniana", fr: "Ambassadeur du Cinéma et de la Vision de Réalisation Ukrainienne" },
+      { uk: "Посол українського балету та хореографічної пластики", en: "Ambassador of Ukrainian Ballet and Choreographic Plasticity", es: "Embajador del Ballet y la Plástica Coreográfica Ucraniana", fr: "Ambassadeur du Ballet et de la Plastique Chorégraphique Ukrainienne" },
+      { uk: "Посол українського театрального менеджменту та продюсування", en: "Ambassador of Ukrainian Theatre Management and Producing", es: "Embajador de la Gestión Teatral y Producción Ucraniana", fr: "Ambassadeur de la Gestion Théâtrale et de la Production Ukrainienne" },
+      { uk: "Посол українського стендапу та розмовного жанру", en: "Ambassador of Ukrainian Stand-up and Spoken Genre", es: "Embajador del Stand-up y Género Hablado Ucraniano", fr: "Ambassadeur du Stand-up et du Genre Parlé Ukrainien" },
+      { uk: "Посол українського оперного та вокального мистецтва", en: "Ambassador of Ukrainian Opera and Vocal Art", es: "Embajador del Arte Lírico y Vocal Ucraniano", fr: "Ambassadeur de l'Art Lyrique et Vocal Ukrainien" },
+      { uk: "Посол українського академічного театру та сценографії", en: "Ambassador of Ukrainian Academic Theatre and Scenography", es: "Embajador del Teatro Académico y Escenografía Ucraniana", fr: "Ambassadeur du Théâtre Académique et de la Scénographie Ukrainienne" },
+      { uk: "Посол українського лялькового театру та анімації", en: "Ambassador of Ukrainian Puppet Theatre and Animation", es: "Embajador del Teatro de Títeres y Animación Ucraniana", fr: "Ambassadeur du Théâtre de Marionnettes et de l'Animation Ukrainienne" },
+      { uk: "Посол українського перформансу та візуального театру", en: "Ambassador of Ukrainian Performance and Visual Theatre", es: "Embajador de la Performance y el Teatro Visual Ucraniano", fr: "Ambassadeur de la Performance et du Théâtre Visuel Ukrainien" },
+      { uk: "Посол українського книговидання та поліграфії", en: "Ambassador of Ukrainian Book Publishing and Printing", es: "Embajador de la Edición de Libros e Imprenta Ucraniana", fr: "Ambassadeur de l'Édition de Livres et de l'Imprimerie Ukrainienne" },
+      { uk: "Посол українського монументального та сакрального мистецтва", en: "Ambassador of Ukrainian Monumental and Sacred Art", es: "Embajador del Arte Monumental y Sacro Ucraniano", fr: "Ambassadeur de l'Art Monumental et Sacré Ukrainien" },
+      { uk: "Посол українського дизайнерського одягу та високої моди", en: "Ambassador of Ukrainian Designer Apparel and Haute Couture", es: "Embajador de la Moda de Autor y Alta Costura Ucraniana", fr: "Ambassadeur de la Mode de Créateur et de la Haute Couture Ukrainienne" },
+      { uk: "Посол української аудіовізуальної індустрії та звукорежисури", en: "Ambassador of Ukrainian Audiovisual Industry and Sound Engineering", es: "Embajador de la Industria Audiovisual y Sonido Ucraniano", fr: "Ambassadeur de l'Industrie Audiovisuelle et de l'Ingénierie du Son Ukrainienne" },
+      { uk: "Посол українського циркового та карнавального мистецтва", en: "Ambassador of Ukrainian Circus and Carnival Art", es: "Embajador del Arte Circense y Carnavalesco Ucraniano", fr: "Ambassadeur des Arts du Cirque et du Carnaval Ukrainien" },
+      { uk: "Посол українського гумору та сатири", en: "Ambassador of Ukrainian Humor and Satire", es: "Embajador del Humor y la Sátira Ucraniana", fr: "Ambassadeur de l'Humour et de la Satire Ukrainienne" },
+      { uk: "Посол українського цифрового мистецтва та IT-новацій", en: "Ambassador of Ukrainian Digital Art and IT Innovations", es: "Embajador del Arte Digital e Innovaciones IT Ucranianas", fr: "Ambassadeur de l'Art Numérique et des Innovations IT Ukrainiennes" },
+      { uk: "Посол української юриспруденції та правового захисту", en: "Ambassador of Ukrainian Jurisprudence and Legal Protection", es: "Embajador de la Jurisprudencia y Protección Legal Ucraniana", fr: "Ambassadeur de la Jurisprudence et de la Protection Juridique Ukrainienne" },
+      { uk: "Посол українського нотаріату та правової безпеки", en: "Ambassador of Ukrainian Notary Practice and Legal Security", es: "Embajador del Notariado y la Seguridad Jurídica Ucraniana", fr: "Ambassadeur du Notariat et de la Sécurité Juridique Ukrainienne" },
+      { uk: "Посол українського міжнародного права та дипломатії", en: "Ambassador of Ukrainian International Law and Diplomacy", es: "Embajador del Derecho Internacional y la Diplomacia Ucraniana", fr: "Ambassadeur du Droit International et de la Diplomatie Ukrainienne" },
+      { uk: "Посол української правової науки та законодавчих ініціатив", en: "Ambassador of Ukrainian Legal Science and Legislative Initiatives", es: "Embajador de la Ciencia Jurídica e Iniciativas Legislativas Ucranianas", fr: "Ambassadeur de la Science Juridique et des Initiatives Législatives Ukrainiennes" },
+      { uk: "Посол українського бізнес-партнерства та комерційної дипломатії", en: "Ambassador of Ukrainian Business Partnership and Commercial Diplomacy", es: "Embajador de la Alianza Empresarial y Diplomacia Comercial Ucraniana", fr: "Ambassadeur du Partenariat d'Affaires et de la Diplomatie Commerciale Ukrainienne" },
+      { uk: "Посол українського корпоративного права та бізнес-консалтингу", en: "Ambassador of Ukrainian Corporate Law and Business Consulting", es: "Embajador del Derecho Corporativo y Consultoría Empresarial Ucraniana", fr: "Ambassadeur du Droit des Sociétés et du Conseil aux Entreprises Ukrainien" },
+      { uk: "Посол української майстерності з виготовлення ляльок-мотанок та оберегів", en: "Ambassador of Ukrainian Motanka Doll and Talisman Craft", es: "Embajador del Arte de las Muñecas Motanka y Talismanes Ucranianos", fr: "Ambassadeur de l'Art des Poupées Motanka et Talismans Ukrainiens" },
+      { uk: "Посол української гончарності та керамічного мистецтва", en: "Ambassador of Ukrainian Pottery and Ceramic Art", es: "Embajador de la Alfarería y el Arte Cerámico Ucraniano", fr: "Ambassadeur de la Poterie et de l'Art Céramique Ukrainien" },
+      { uk: "Посол українського образотворчого мистецтва та живопису", en: "Ambassador of Ukrainian Fine Art and Painting", es: "Embajador de las Bellas Artes y la Pintura Ucraniana", fr: "Ambassadeur des Beaux-Arts et de la Peinture Ukrainienne", poeticKey: "fineArt" },
+      { uk: "Посол українського монументального та станкового живопису", en: "Ambassador of Ukrainian Monumental and Easel Painting", es: "Embajador de la Pintura Monumental y de Caballete Ucraniana", fr: "Ambassadeur de la Peinture Monumentale et de Chevalet Ukrainienne", poeticKey: "monumental" },
+      { uk: "Посол української галерейної справи та виставкової культури", en: "Ambassador of Ukrainian Gallery Management and Exhibition Culture", es: "Embajador de la Gestión de Galerías y Cultura Expositiva Ucraniana", fr: "Ambassadeur de la Gestion de Galeries et de la Culture d'Exposition Ukrainienne", poeticKey: "gallery" },
+      { uk: "Посол української графіки та ілюстративного мистецтва", en: "Ambassador of Ukrainian Graphics and Illustrative Art", es: "Embajador de la Gráfica y el Arte Ilustrativo Ucraniano", fr: "Ambassadeur de l'Art Graphique et de l'Illustration Ukrainienne", poeticKey: "graphics" },
+      { uk: "Посол українського пейзажного та пленерного живопису", en: "Ambassador of Ukrainian Landscape and Plein-Air Painting", es: "Embajador de la Pintura Paisajística y al Aire Libre Ucraniana", fr: "Ambassadeur de la Peinture de Paysage et de Plein Air Ukrainienne" }
+    ];
+
+    const I18N = {
+      uk: {
+        brandTitle: "Культурна дипломатія",
+        brandSub: "ГО «Посольство культурної дипломатії»",
+        navStages: "Відзнака та етапи",
+        navStatus: "Статус I–III",
+        navLaureates: "Хто стає лауреатом",
+        navNominations: "Номінації (19 + 42)",
+        navApply: "Подати заявку",
+        headerCta: "Номінувати",
+        mShare: "Поділитися",
+        bannerText: "Відкрито у месенджері? Для коректного відображення усіх функцій та завантаження зручніше відкрити файл у браузері (Safari / Chrome) або скопіювати опис для пересилання.",
+        copyLink: "Скопіювати текст запрошення",
+        shareFile: "Поділитися файлом",
+        heroBadge: "ГО «Посольство культурної дипломатії» · З 2022 року",
+        heroTitle: "Міжнародна премія «Культурна дипломатія»",
+        heroLead: "Вітаємо Вас, шановні здобувачі міжнародної премії «Культурна дипломатія»! Запрошуємо взяти участь у масштабному міжнародному проєкті, що відзначає видатні досягнення у сфері міжкультурного діалогу та взаєморозуміння.",
+        heroSub: "Починаючи з моменту заснування та доленосного 2022 року і упродовж усіх наступних років, Премія об'єднує митців, науковців, дипломатів, громадських діячів та лідерів змін з усього світу навколо спільних цінностей миру та відкритості.",
+        heroBtnApply: "Подати номінацію",
+        heroBtnCats: "Каталог номінацій (19 + 42)",
+        heroBtnShare: "Переслати у месенджер",
+        stagesKicker: "Двоетапна система нагородження",
+        stagesTitle: "Від Диплома лауреата до Почесної відзнаки «Культурний дипломат»",
+        stagesDesc: "Нагородження відбувається послідовно: спочатку здобувач отримує звання та Диплом лауреата Премії, а на другому етапі може бути удостоєний Почесної відзнаки «Культурний дипломат».",
+        stage1Tag: "Етап I",
+        stage1Title: "Диплом лауреата Міжнародної премії",
+        stage1Text: "Присуджується за видатний внесок у становлення та утвердження культурної дипломатії, зміцнення міжнародних відносин, взаєморозуміння та миру між народами через культуру, мистецтво, спорт, науку та громадські ініціативи.",
+        stage2Tag: "Етап II",
+        stage2Title: "Почесна відзнака «Культурний дипломат»",
+        stage2Text: "Лауреати Міжнародної премії «Культурна дипломатія», які отримали диплом лауреата, можуть у другому етапі нагородження отримати Почесну відзнаку «Культурний дипломат» відповідно до Положення про відзнаку.",
+        regTitle: "Офіційне Положення про відзнаку «Культурний дипломат»",
+        regSub: "Ознайомтеся з повним текстом положення на офіційній сторінці публікації.",
+        regLinkBtn: "Відкрити Положення",
+        statusKicker: "Офіційні положення Премії",
+        statusTitle: "Статус, Мета та Завдання Премії",
+        statusDesc: "Заснована та присуджується ГО «Посольство культурної дипломатії» для утвердження культури як дієвого інструменту міжнародного порозуміння.",
+        sec1Title: "I. Статус Премії",
+        sec1Text: "Міжнародна премія «Культурна дипломатія» (далі – Премія) є престижною міжнародною нагородою, яка присуджується за видатний внесок у становлення та утвердження культурної дипломатії, зміцнення міжнародних відносин, взаєморозуміння та миру між народами через культурний обмін, мистецтво, культуру, спорт, науку та громадські ініціативи. Заснована та присуджується ГО «Посольство культурної дипломатії» для просування відкритості та співпраці у світовому масштабі.",
+        sec2Title: "II. Мета Премії",
+        sec2Text: "Головною метою Премії є підвищення престижу та ролі культурної дипломатії як ефективного інструменту у формуванні позитивного міжнародного іміджу, розбудові довіри, взаєморозуміння та партнерства між країнами. Премія прагне надихати та відзначати тих, хто своїми зусиллями сприяє мирному співіснуванню та діалогу між культурами.",
+        sec3Title: "III. Завдання Премії",
+        sec3List: [
+          ["Виявлення та відзначення:", "виявляти та вшановувати видатних особистостей та організацій з різних країн, чия діяльність у сфері культурної дипломатії є прикладом."],
+          ["Інновації:", "заохочувати застосування інноваційних та креативних підходів у культурній дипломатії для вирішення глобальних викликів."],
+          ["Популяризація кращих практик:", "розповсюджувати успішний досвід та найкращі практики для їхнього впровадження та масштабування у світовій спільноті."],
+          ["Формування мережі:", "сприяти формуванню та посиленню міжнародної мережі фахівців, інституцій та партнерів навколо ідеї культури як інструменту миру."]
+        ],
+        tourismTitle: "Туризм як міст між культурологією та економікою",
+        tourismBridgeText: "Туризм є найдієвішим інструментом публічної та культурної дипломатії, адже кожна подорож руйнує стереотипи, стирає географічні кордони та формує прямі міжособистісні зв'язки між націями.",
+        tourismBizText: "Роль туристичного бізнесу: представники туристичних компаній виступають першими культурними амбасадорами та дипломатами на передовій міжнародного діалогу, презентуючи унікальну спадщину, традиції та цінності своєї країни світові.",
+        laureatesKicker: "15 профілів діячів",
+        laureatesTitle: "Хто стає лауреатом Премії",
+        laureatesDesc: "Видатні особистості та лідери з усього світу, чиї індивідуальні зусилля зміцнюють мир, взаємоповагу та дружбу між народами.",
+        profiles: [
+          ["01", "Артисти та актори", "Підкорюють сцени та екрани, несучи глядачам неперевершені емоції."],
+          ["02", "Художники та скульптори", "Чиї твори говорять універсальною мовою краси."],
+          ["03", "Співаки та музиканти", "Дарують світові гармонію та натхнення."],
+          ["04", "Спортсмени", "Своїми досягненнями та духом справедливої гри демонструють єдність."],
+          ["05", "Наукова дипломатія", "Діячі науки та освіти, що поширюють знання та сприяють інтелектуальному зростанню."],
+          ["06", "Культурологи та музеологи", "Зберігають та популяризують світову спадщину."],
+          ["07", "Громадські діячі та філантропи", "Ініціюють проєкти, спрямовані на мир та співпрацю."],
+          ["08", "Письменники та поети", "Збагачують літературний світ та сприяють міжкультурному обміну ідеями."],
+          ["09", "Режисери та кінематографісти", "Створюють шедеври, що відображають багатство людського досвіду."],
+          ["10", "Дипломати високого рангу", "Посли та консули, які активно використовують культурні інструменти для зміцнення міжнародних відносин."],
+          ["11", "Архітектори та дизайнери", "Формують естетику простору та відображають культурну самобутність."],
+          ["12", "Журналісти та представники медіа", "Висвітлюють культурні події та сприяють порозумінню."],
+          ["13", "Керівники культурних інституцій", "Директори організацій, будинків культури, бібліотек."],
+          ["14", "Представники міжнародних організацій", "Працюють над глобальними культурними програмами."],
+          ["15", "Державні діячі", "Своєю політикою підтримують та розвивають культурну дипломатію."]
+        ],
+        nomKicker: "Повний перелік",
+        nomTitle: "Номінації Міжнародної премії «Культурна дипломатія»",
+        nomDesc: "19 основних номінацій дипломатії та 42 спеціальні номінації «Посол українського...». Скористайтеся пошуком або оберіть номінацію для подання заявки.",
+        tabAll: "Усі (61)",
+        tabMain: "Основні дипломатії (19)",
+        tabSpecial: "Спеціальні «Посол...» (42)",
+        searchPlaceholder: "Пошук за назвою номінації...",
+        collapseBtn: "Згорнути",
+        expandBtn: "Розгорнути все",
+        mainGroupTitle: "19 основних номінацій дипломатії",
+        specialGroupTitle: "42 спеціальні номінації",
+        selectNomBtn: "Обрати для заявки →",
+        noMatches: "За вашим запитом номінацій не знайдено.",
+        formKicker: "Анкета здобувача",
+        formTitle: "Подання заявки на номінацію",
+        formDesc: "Заповніть форму, щоб сформувати офіційний протокол заявки та миттєво надіслати його в месенджер або на електронну пошту.",
+        lblAwardType: "Тип нагороди / категорії",
+        optMain: "Основна номінація дипломатії (19)",
+        optSpecial: "Спеціальна номінація «Посол...» (42)",
+        lblNomination: "Обрана номінація",
+        lblNomineeName: "Номінант (ПІБ або назва організації) *",
+        phNomineeName: "Наприклад: Олена Коваленко або Центр культури",
+        lblNomineeLocation: "Країна та місто *",
+        phNomineeLocation: "Наприклад: Україна, Київ",
+        lblNomineeLink: "Посилання на портфоліо, сайт чи проєкт",
+        phNomineeLink: "https://...",
+        lblApplicantName: "Заявник (ПІБ) *",
+        phApplicantName: "Ваше ім'я та прізвище",
+        lblApplicantRole: "Посада або організація",
+        phApplicantRole: "Наприклад: Куратор / ГО",
+        lblApplicantEmail: "Email для зворотного зв'язку *",
+        phApplicantEmail: "name@example.com",
+        lblApplicantPhone: "Телефон / месенджер",
+        phApplicantPhone: "+380...",
+        lblContribution: "Опис внеску у культурну дипломатію *",
+        phContribution: "Коротко опишіть реалізовані проєкти, міжнародну співпрацю та вплив...",
+        lblAgree: "Підтверджую достовірність наданих даних та ознайомлення з умовами участі у Міжнародній премії «Культурна дипломатія» (ГО «Посольство культурної дипломатії»).",
+        submitBtn: "Сформувати заявку",
+        copyReceipt: "Скопіювати текст для месенджера",
+        mailtoLabel: "Надіслати на Email",
+        receiptHeading: "Протокол заявки сформовано",
+        errRequired: "Будь ласка, заповніть усі обов'язкові поля та підтвердіть згоду.",
+        copiedToast: "Скопійовано у буфер обміну.",
+        shareUnsupported: "Скопійовано запрошення — вставте його у потрібний месенджер."
+      },
+      en: {
+        brandTitle: "Cultural Diplomacy",
+        brandSub: "NGO «Embassy of Cultural Diplomacy»",
+        navStages: "Stages & Distinction",
+        navStatus: "Status I–III",
+        navLaureates: "Laureate Profiles",
+        navNominations: "Nominations (19 + 42)",
+        navApply: "Submit Nomination",
+        headerCta: "Nominate",
+        mShare: "Share",
+        bannerText: "Opened inside a messenger viewer? For full convenience, open the HTML file in Safari/Chrome or copy the invitation text to forward.",
+        copyLink: "Copy invitation text",
+        shareFile: "Share file",
+        heroBadge: "NGO «Embassy of Cultural Diplomacy» · Since 2022",
+        heroTitle: "International Award «Cultural Diplomacy»",
+        heroLead: "Greetings to all nominees of the International Award «Cultural Diplomacy»! We invite you to take part in a global project honoring outstanding achievements in intercultural dialogue and mutual understanding.",
+        heroSub: "From its founding and the pivotal year of 2022 through today, the Award unites creators, scholars, diplomats, civic leaders, and changemakers worldwide around shared values of peace and openness.",
+        heroBtnApply: "Submit a Nomination",
+        heroBtnCats: "Nominations Catalog (19 + 42)",
+        heroBtnShare: "Forward via Messenger",
+        stagesKicker: "Two-Stage Award System",
+        stagesTitle: "From Laureate Diploma to Honorary Distinction «Cultural Diplomat»",
+        stagesDesc: "Recognition proceeds sequentially: candidates first receive the Laureate status and Diploma, and in the second stage may be awarded the Honorary Distinction «Cultural Diplomat».",
+        stage1Tag: "Stage I",
+        stage1Title: "Diploma of Laureate of the International Award",
+        stage1Text: "Conferred for outstanding contribution to establishing cultural diplomacy, strengthening international relations, mutual understanding, and peace among peoples through culture, art, sport, science, and civic initiatives.",
+        stage2Tag: "Stage II",
+        stage2Title: "Honorary Distinction «Cultural Diplomat»",
+        stage2Text: "Laureates of the International Award «Cultural Diplomacy» who have received the Laureate Diploma may, in the second stage, be awarded the Honorary Distinction «Cultural Diplomat» in accordance with the Regulation.",
+        regTitle: "Official Regulation on the Distinction «Cultural Diplomat»",
+        regSub: "Read the full regulation text on the official publication page.",
+        regLinkBtn: "Open Regulation",
+        statusKicker: "Official Award Provisions",
+        statusTitle: "Status, Purpose & Tasks of the Award",
+        statusDesc: "Founded and conferred by NGO «Embassy of Cultural Diplomacy» to advance culture as an effective instrument of international harmony.",
+        sec1Title: "I. Status of the Award",
+        sec1Text: "The International Award «Cultural Diplomacy» (hereinafter – the Award) is a prestigious international prize awarded for outstanding contribution to the development and affirmation of cultural diplomacy, strengthening international relations, mutual understanding, and peace among peoples through cultural exchange, art, culture, sport, science, and civic initiatives. Founded and awarded by NGO «Embassy of Cultural Diplomacy» to promote openness and cooperation globally.",
+        sec2Title: "II. Purpose of the Award",
+        sec2Text: "The primary purpose of the Award is to elevate the prestige and role of cultural diplomacy as an effective tool in shaping a positive international image, building trust, mutual understanding, and partnership among nations. The Award seeks to inspire and recognize those whose efforts foster peaceful coexistence and dialogue among cultures.",
+        sec3Title: "III. Tasks of the Award",
+        sec3List: [
+          ["Identification & Recognition:", "identify and honor outstanding individuals and organizations from different countries whose work in cultural diplomacy sets an example."],
+          ["Innovations:", "encourage innovative and creative approaches in cultural diplomacy to address global challenges more effectively."],
+          ["Best Practices:", "disseminate successful experience and best practices for adoption and scaling across the global community."],
+          ["Network Building:", "foster and strengthen an international network of specialists, institutions, and partners united around culture as a tool for peace."]
+        ],
+        tourismTitle: "Tourism as a Bridge Between Culturology and Economics",
+        tourismBridgeText: "Tourism is a most effective instrument of public and cultural diplomacy, as every journey breaks stereotypes, erases geographical borders, and builds direct interpersonal ties among nations.",
+        tourismBizText: "Role of the Tourism Business: tourism company representatives act as first cultural ambassadors and diplomats on the front line of international dialogue, presenting their country's unique heritage, traditions, and values to the world.",
+        laureatesKicker: "15 Laureate Profiles",
+        laureatesTitle: "Who Becomes a Laureate of the Award",
+        laureatesDesc: "Distinguished figures and leaders from around the world whose individual efforts strengthen peace, mutual respect, and friendship among nations.",
+        profiles: [
+          ["01", "Artists & Actors", "Captivating stages and screens and bringing unforgettable emotions to audiences."],
+          ["02", "Painters & Sculptors", "Whose works speak the universal language of beauty."],
+          ["03", "Singers & Musicians", "Bringing harmony and inspiration to the world."],
+          ["04", "Athletes", "Demonstrating unity through achievements and the spirit of fair play."],
+          ["05", "Science Diplomacy", "Figures of science and education spreading knowledge and fostering intellectual growth."],
+          ["06", "Culturologists & Museologists", "Preserving and popularizing world heritage."],
+          ["07", "Civic Leaders & Philanthropists", "Initiating projects aimed at peace and cooperation."],
+          ["08", "Writers & Poets", "Enriching the literary world and fostering intercultural exchange of ideas."],
+          ["09", "Directors & Filmmakers", "Creating works that reflect the richness of human experience."],
+          ["10", "High-Ranking Diplomats", "Ambassadors and consuls actively using cultural tools to strengthen international relations."],
+          ["11", "Architects & Designers", "Shaping the aesthetics of space and reflecting cultural identity."],
+          ["12", "Journalists & Media Representatives", "Covering cultural events and fostering mutual understanding."],
+          ["13", "Heads of Cultural Institutions", "Directors of organizations, cultural centers, and libraries."],
+          ["14", "International Organization Representatives", "Working on global cultural programs."],
+          ["15", "Statespersons", "Supporting and advancing cultural diplomacy through public policy."]
+        ],
+        nomKicker: "Complete Directory",
+        nomTitle: "Nominations of the International Award «Cultural Diplomacy»",
+        nomDesc: "19 core diplomacy nominations and 42 special «Ambassador of Ukrainian...» nominations. Search or choose a nomination to apply.",
+        tabAll: "All (61)",
+        tabMain: "Main Diplomacy (19)",
+        tabSpecial: "Special «Ambassador...» (42)",
+        searchPlaceholder: "Search nomination by title...",
+        collapseBtn: "Collapse",
+        expandBtn: "Expand all",
+        mainGroupTitle: "19 Main Diplomacy Nominations",
+        specialGroupTitle: "42 Special Nominations",
+        selectNomBtn: "Select for nomination →",
+        noMatches: "No nominations matched your search.",
+        formKicker: "Nominee Dossier",
+        formTitle: "Submit a Nomination Application",
+        formDesc: "Complete the form to generate an official application protocol and send it immediately via messenger or email.",
+        lblAwardType: "Award / Category Type",
+        optMain: "Main Diplomacy Nomination (19)",
+        optSpecial: "Special Nomination «Ambassador...» (42)",
+        lblNomination: "Selected Nomination",
+        lblNomineeName: "Nominee (Full Name or Organization) *",
+        phNomineeName: "e.g. Olena Kovalenko or Cultural Center",
+        lblNomineeLocation: "Country and City *",
+        phNomineeLocation: "e.g. Ukraine, Kyiv",
+        lblNomineeLink: "Link to portfolio, website, or project",
+        phNomineeLink: "https://...",
+        lblApplicantName: "Applicant (Full Name) *",
+        phApplicantName: "Your full name",
+        lblApplicantRole: "Title or Organization",
+        phApplicantRole: "e.g. Curator / NGO",
+        lblApplicantEmail: "Contact Email *",
+        phApplicantEmail: "name@example.com",
+        lblApplicantPhone: "Phone / Messenger",
+        phApplicantPhone: "+380...",
+        lblContribution: "Description of Contribution to Cultural Diplomacy *",
+        phContribution: "Briefly describe completed projects, international cooperation, and impact...",
+        lblAgree: "I confirm the accuracy of the provided information and acceptance of participation terms of the International Award «Cultural Diplomacy» (NGO «Embassy of Cultural Diplomacy»).",
+        submitBtn: "Generate Application",
+        copyReceipt: "Copy text for messenger",
+        mailtoLabel: "Send via Email",
+        receiptHeading: "Application Protocol Generated",
+        errRequired: "Please fill in all required fields and confirm agreement.",
+        copiedToast: "Copied to clipboard.",
+        shareUnsupported: "Invitation copied — paste it into your messenger."
+      },
+      es: {
+        brandTitle: "Diplomacia Cultural",
+        brandSub: "ONG «Embajada de Diplomacia Cultural»",
+        navStages: "Etapas y Distinción",
+        navStatus: "Estatus I–III",
+        navLaureates: "Perfiles de Laureados",
+        navNominations: "Nominaciones (19 + 42)",
+        navApply: "Presentar Candidatura",
+        headerCta: "Nominar",
+        mShare: "Compartir",
+        bannerText: "¿Abierto dentro de un visor de mensajería? Para mayor comodidad, abra el archivo HTML en Safari/Chrome o copie el texto de invitación para reenviar.",
+        copyLink: "Copiar texto de invitación",
+        shareFile: "Compartir archivo",
+        heroBadge: "ONG «Embajada de Diplomacia Cultural» · Desde 2022",
+        heroTitle: "Premio Internacional «Diplomacia Cultural»",
+        heroLead: "¡Saludos a todos los aspirantes del Premio Internacional «Diplomacia Cultural»! Le invitamos a participar en un proyecto global que reconoce logros destacados en el diálogo intercultural y el entendimiento mutuo.",
+        heroSub: "Desde su fundación y el año clave de 2022 hasta hoy, el Premio reúne a creadores, científicos, diplomáticos, líderes cívicos y agentes de cambio de todo el mundo en torno a valores comunes de paz y apertura.",
+        heroBtnApply: "Presentar Candidatura",
+        heroBtnCats: "Catálogo de Nominaciones (19 + 42)",
+        heroBtnShare: "Reenviar por Mensajería",
+        stagesKicker: "Sistema de Premiación en Dos Etapas",
+        stagesTitle: "Del Diploma de Laureado a la Distinción Honorífica «Diplomático Cultural»",
+        stagesDesc: "El reconocimiento se otorga en etapas: primero el aspirante recibe el título y Diploma de Laureado, y en la segunda etapa puede recibir la Distinción Honorífica «Diplomático Cultural».",
+        stage1Tag: "Etapa I",
+        stage1Title: "Diploma de Laureado del Premio Internacional",
+        stage1Text: "Se otorga por su destacada contribución a la consolidación de la diplomacia cultural, el fortalecimiento de las relaciones internacionales, el entendimiento mutuo y la paz entre los pueblos mediante la cultura, el arte, el deporte, la ciencia y las iniciativas cívicas.",
+        stage2Tag: "Etapa II",
+        stage2Title: "Distinción Honorífica «Diplomático Cultural»",
+        stage2Text: "Los laureados del Premio Internacional «Diplomacia Cultural» que hayan recibido el diploma de laureado pueden obtener en la segunda etapa la Distinción Honorífica «Diplomático Cultural» conforme al Reglamento.",
+        regTitle: "Reglamento Oficial sobre la Distinción «Diplomático Cultural»",
+        regSub: "Consulte el texto completo del reglamento en la publicación oficial.",
+        regLinkBtn: "Abrir Reglamento",
+        statusKicker: "Disposiciones Oficiales del Premio",
+        statusTitle: "Estatus, Objetivo y Tareas del Premio",
+        statusDesc: "Fundado y otorgado por la ONG «Embajada de Diplomacia Cultural» para promover la cultura como instrumento eficaz de armonía internacional.",
+        sec1Title: "I. Estatus del Premio",
+        sec1Text: "El Premio Internacional «Diplomacia Cultural» (en adelante, el Premio) es un prestigioso galardón internacional otorgado por su destacada contribución a la formación y consolidación de la diplomacia cultural, el fortalecimiento de las relaciones internacionales, el entendimiento mutuo y la paz entre los pueblos a través del intercambio cultural, el arte, la cultura, el deporte, la ciencia y las iniciativas cívicas. Fundado y otorgado por la ONG «Embajada de Diplomacia Cultural» para impulsar la apertura y cooperación a escala global.",
+        sec2Title: "II. Objetivo del Premio",
+        sec2Text: "El objetivo principal del Premio es elevar el prestigio y el papel de la diplomacia cultural como herramienta eficaz para construir una imagen internacional positiva, generar confianza, entendimiento mutuo y asociación entre países. Busca inspirar y reconocer a quienes promueven la convivencia pacífica y el diálogo entre culturas.",
+        sec3Title: "III. Tareas del Premio",
+        sec3List: [
+          ["Identificación y Reconocimiento:", "identificar y honrar a personalidades y organizaciones destacadas de distintos países cuya labor en diplomacia cultural sea ejemplar."],
+          ["Innovación:", "fomentar enfoques innovadores y creativos en la diplomacia cultural para resolver desafíos globales con mayor eficacia."],
+          ["Mejores Prácticas:", "difundir experiencias exitosas y buenas prácticas para su adopción y escalamiento en la comunidad global."],
+          ["Creación de Red:", "impulsar y fortalecer una red internacional de especialistas, instituciones y socios unidos en torno a la cultura como vía de paz."]
+        ],
+        tourismTitle: "El Turismo como Puente entre la Culturología y la Economía",
+        tourismBridgeText: "El turismo es un instrumento sumamente eficaz de diplomacia pública y cultural, ya que cada viaje derriba estereotipos, borra fronteras geográficas y crea vínculos interpersonales directos entre naciones.",
+        tourismBizText: "Rol del Sector Turístico: los representantes de empresas turísticas actúan como primeros embajadores culturales y diplomáticos en la primera línea del diálogo internacional, presentando al mundo el patrimonio, tradiciones y valores únicos de su país.",
+        laureatesKicker: "15 Perfiles de Laureados",
+        laureatesTitle: "Quiénes se Convierten en Laureados del Premio",
+        laureatesDesc: "Personalidades y líderes de todo el mundo cuyos esfuerzos individuales fortalecen la paz, el respeto mutuo y la amistad entre los pueblos.",
+        profiles: [
+          ["01", "Artistas y Actores", "Conquistan escenarios y pantallas llevando emociones inolvidables al público."],
+          ["02", "Pintores y Escultores", "Cuyas obras hablan el lenguaje universal de la belleza."],
+          ["03", "Cantantes y Músicos", "Brindan armonía e inspiración al mundo."],
+          ["04", "Deportistas", "Muestran unidad mediante sus logros y el espíritu de juego limpio."],
+          ["05", "Diplomacia Científica", "Figuras de la ciencia y la educación que difunden el conocimiento y el crecimiento intelectual."],
+          ["06", "Culturologos y Museólogos", "Conservan y difunden el patrimonio mundial."],
+          ["07", "Líderes Cívicos y Filántropos", "Impulsan proyectos orientados a la paz y la cooperación."],
+          ["08", "Escritores y Poetas", "Enriquecen el mundo literario y el intercambio intercultural de ideas."],
+          ["09", "Directores y Cineastas", "Crean obras que reflejan la riqueza de la experiencia humana."],
+          ["10", "Diplomáticos de Alto Rango", "Embajadores y cónsules que emplean herramientas culturales para fortalecer vínculos internacionales."],
+          ["11", "Arquitectos y Diseñadores", "Configuran la estética del espacio y reflejan la identidad cultural."],
+          ["12", "Periodistas y Medios", "Cubren eventos culturales y promueven el entendimiento mutuo."],
+          ["13", "Directores de Instituciones Culturales", "Dirigentes de organizaciones, casas de cultura y bibliotecas."],
+          ["14", "Representantes de Organizaciones Internacionales", "Trabajan en programas culturales globales."],
+          ["15", "Estadistas", "Apoyan y desarrollan la diplomacia cultural mediante políticas públicas."]
+        ],
+        nomKicker: "Directorio Completo",
+        nomTitle: "Nominaciones del Premio Internacional «Diplomacia Cultural»",
+        nomDesc: "19 nominaciones principales de diplomacia y 42 nominaciones especiales «Embajador Ucraniano...». Busque o elija una nominación para postular.",
+        tabAll: "Todas (61)",
+        tabMain: "Diplomacia Principal (19)",
+        tabSpecial: "Especiales «Embajador...» (42)",
+        searchPlaceholder: "Buscar nominación por título...",
+        collapseBtn: "Contraer",
+        expandBtn: "Expandir todo",
+        mainGroupTitle: "19 Nominaciones Principales de Diplomacia",
+        specialGroupTitle: "42 Nominaciones Especiales",
+        selectNomBtn: "Elegir para candidatura →",
+        noMatches: "No se encontraron nominaciones para su búsqueda.",
+        formKicker: "Ficha de Candidatura",
+        formTitle: "Presentar Solicitud de Nominación",
+        formDesc: "Complete el formulario para generar un protocolo oficial de solicitud y enviarlo al instante por mensajería o correo electrónico.",
+        lblAwardType: "Tipo de Premio / Categoría",
+        optMain: "Nominación Principal de Diplomacia (19)",
+        optSpecial: "Nominación Especial «Embajador...» (42)",
+        lblNomination: "Nominación Seleccionada",
+        lblNomineeName: "Candidato (Nombre completo u organización) *",
+        phNomineeName: "Ej.: Elena Kovalenko o Centro Cultural",
+        lblNomineeLocation: "País y ciudad *",
+        phNomineeLocation: "Ej.: Ucrania, Kiev",
+        lblNomineeLink: "Enlace a portafolio, web o proyecto",
+        phNomineeLink: "https://...",
+        lblApplicantName: "Solicitante (Nombre completo) *",
+        phApplicantName: "Su nombre y apellido",
+        lblApplicantRole: "Cargo u organización",
+        phApplicantRole: "Ej.: Curador / ONG",
+        lblApplicantEmail: "Correo electrónico de contacto *",
+        phApplicantEmail: "nombre@ejemplo.com",
+        lblApplicantPhone: "Teléfono / Mensajería",
+        phApplicantPhone: "+380...",
+        lblContribution: "Descripción del aporte a la diplomacia cultural *",
+        phContribution: "Describa brevemente los proyectos realizados, cooperación internacional e impacto...",
+        lblAgree: "Confirmo la veracidad de los datos proporcionados y la aceptación de las condiciones de participación del Premio Internacional «Diplomacia Cultural» (ONG «Embajada de Diplomacia Cultural»).",
+        submitBtn: "Generar Solicitud",
+        copyReceipt: "Copiar texto para mensajería",
+        mailtoLabel: "Enviar por Correo",
+        receiptHeading: "Protocolo de Solicitud Generado",
+        errRequired: "Complete todos los campos obligatorios y confirme su conformidad.",
+        copiedToast: "Copiado al portapapeles.",
+        shareUnsupported: "Invitación copiada; péguela en su mensajería."
+      },
+      fr: {
+        brandTitle: "Diplomatie Culturelle",
+        brandSub: "ONG «Ambassade de Diplomatie Culturelle»",
+        navStages: "Étapes & Distinction",
+        navStatus: "Statut I–III",
+        navLaureates: "Profils des Lauréats",
+        navNominations: "Nominations (19 + 42)",
+        navApply: "Soumettre une Candidature",
+        headerCta: "Nominer",
+        mShare: "Partager",
+        bannerText: "Ouvert dans une visionneuse de messagerie ? Pour plus de confort, ouvrez le fichier HTML dans Safari/Chrome ou copiez le texte d'invitation à transférer.",
+        copyLink: "Copier le texte d'invitation",
+        shareFile: "Partager le fichier",
+        heroBadge: "ONG «Ambassade de Diplomatie Culturelle» · Depuis 2022",
+        heroTitle: "Prix International «Diplomatie Culturelle»",
+        heroLead: "Bienvenue à tous les candidats du Prix International «Diplomatie Culturelle» ! Nous vous invitons à participer à un projet mondial distinguant les réalisations remarquables dans le dialogue interculturel et la compréhension mutuelle.",
+        heroSub: "Depuis sa fondation et l'année charnière de 2022 jusqu'à aujourd'hui, le Prix rassemble créateurs, chercheurs, diplomates, acteurs civiques et bâtisseurs du monde entier autour de valeurs partagées de paix et d'ouverture.",
+        heroBtnApply: "Soumettre une Candidature",
+        heroBtnCats: "Catalogue des Nominations (19 + 42)",
+        heroBtnShare: "Transférer par Messagerie",
+        stagesKicker: "Système de Distinction en Deux Étapes",
+        stagesTitle: "Du Diplôme de Lauréat à la Distinction Honorifique «Diplomate Culturel»",
+        stagesDesc: "La reconnaissance s'effectue en deux temps : le candidat reçoit d'abord le titre et le Diplôme de Lauréat, puis lors de la seconde étape peut se voir décerner la Distinction Honorifique «Diplomate Culturel».",
+        stage1Tag: "Étape I",
+        stage1Title: "Diplôme de Lauréat du Prix International",
+        stage1Text: "Décerné pour une contribution exceptionnelle à l'essor de la diplomatie culturelle, au renforcement des relations internationales, de la compréhension mutuelle et de la paix entre les peuples par la culture, l'art, le sport, la science et les initiatives citoyennes.",
+        stage2Tag: "Étape II",
+        stage2Title: "Distinction Honorifique «Diplomate Culturel»",
+        stage2Text: "Les lauréats du Prix International «Diplomatie Culturelle» ayant reçu le diplôme de lauréat peuvent, lors de la seconde étape, recevoir la Distinction Honorifique «Diplomate Culturel» conformément au Règlement.",
+        regTitle: "Règlement Officiel de la Distinction «Diplomate Culturel»",
+        regSub: "Consultez le texte complet du règlement sur la publication officielle.",
+        regLinkBtn: "Ouvrir le Règlement",
+        statusKicker: "Dispositions Officielles du Prix",
+        statusTitle: "Statut, Objectif et Missions du Prix",
+        statusDesc: "Fondé et décerné par l'ONG «Ambassade de Diplomatie Culturelle» pour affirmer la culture comme levier d'harmonie internationale.",
+        sec1Title: "I. Statut du Prix",
+        sec1Text: "Le Prix International «Diplomatie Culturelle» (ci-après – le Prix) est une distinction internationale prestigieuse décernée pour une contribution majeure à l'affirmation de la diplomatie culturelle, au renforcement des relations internationales, de la compréhension mutuelle et de la paix entre les peuples à travers les échanges culturels, l'art, la culture, le sport, la science et les initiatives citoyennes. Fondé et décerné par l'ONG «Ambassade de Diplomatie Culturelle» pour promouvoir l'ouverture et la coopération dans le monde.",
+        sec2Title: "II. Objectif du Prix",
+        sec2Text: "L'objectif principal du Prix est d'accroître le prestige et le rôle de la diplomatie culturelle en tant qu'outil efficace pour façonner une image internationale positive, bâtir la confiance, la compréhension mutuelle et le partenariat entre les pays. Le Prix vise à inspirer et distinguer ceux qui favorisent la coexistence pacifique et le dialogue entre les cultures.",
+        sec3Title: "III. Missions du Prix",
+        sec3List: [
+          ["Identification & Distinction :", "identifier et honorer des personnalités et organisations remarquables de divers pays dont l'action en diplomatie culturelle fait référence."],
+          ["Innovations :", "encourager des approches innovantes et créatives en diplomatie culturelle afin de mieux relever les défis mondiaux."],
+          ["Bonnes Pratiques :", "diffuser les expériences réussies et les meilleures pratiques pour leur adoption et déploiement à l'échelle mondiale."],
+          ["Création de Réseau :", "favoriser et renforcer un réseau international de spécialistes, d'institutions et de partenaires unis autour de la culture comme outil de paix."]
+        ],
+        tourismTitle: "Le Tourisme comme Pont entre Culturologie et Économie",
+        tourismBridgeText: "Le tourisme est un levier majeur de diplomatie publique et culturelle : chaque voyage fait reculer les stéréotypes, efface les frontières géographiques et tisse des liens humains directs entre les nations.",
+        tourismBizText: "Rôle des Entreprises Touristiques : les acteurs du tourisme agissent comme premiers ambassadeurs culturels et diplomates en première ligne du dialogue international, présentant au monde le patrimoine, les traditions et les valeurs de leur pays.",
+        laureatesKicker: "15 Profils de Lauréats",
+        laureatesTitle: "Qui Devient Lauréat du Prix",
+        laureatesDesc: "Personnalités et acteurs engagés du monde entier dont l'action individuelle renforce la paix, le respect mutuel et l'amitié entre les peuples.",
+        profiles: [
+          ["01", "Artistes & Acteurs", "Conquièrent scènes et écrans en offrant au public des émotions inoubliables."],
+          ["02", "Peintres & Sculpteurs", "Dont les œuvres parlent le langage universel de la beauté."],
+          ["03", "Chanteurs & Musiciens", "Offrent au monde harmonie et inspiration."],
+          ["04", "Sportifs", "Illustrent l'unité par leurs performances et l'esprit du fair-play."],
+          ["05", "Diplomatie Scientifique", "Acteurs de la science et de l'éducation diffusant le savoir et l'essor intellectuel."],
+          ["06", "Culturologues & Muséologues", "Préservent et font rayonner le patrimoine mondial."],
+          ["07", "Acteurs Civiques & Philanthropes", "Initient des projets dédiés à la paix et à la coopération."],
+          ["08", "Écrivains & Poètes", "Enrichissent l'univers littéraire et l'échange interculturel d'idées."],
+          ["09", "Réalisateurs & Cinéastes", "Créent des œuvres reflétant la richesse de l'expérience humaine."],
+          ["10", "Diplomates de Haut Rang", "Ambassadeurs et consuls mobilisant la culture pour renforcer les liens internationaux."],
+          ["11", "Architectes & Designers", "Façonnent l'esthétique de l'espace et expriment l'identité culturelle."],
+          ["12", "Journalistes & Médias", "Couvrent les événements culturels et favorisent l'entente mutuelle."],
+          ["13", "Directeurs d'Institutions Culturelles", "Dirigeants d'organisations, maisons de la culture et bibliothèques."],
+          ["14", "Représentants d'Organisations Internationales", "Œuvrant sur des programmes culturels mondiaux."],
+          ["15", "Femmes et Hommes d'État", "Soutenant et développant la diplomatie culturelle par les politiques publiques."]
+        ],
+        nomKicker: "Répertoire Complet",
+        nomTitle: "Nominations du Prix International «Diplomatie Culturelle»",
+        nomDesc: "19 nominations principales de diplomatie et 42 nominations spéciales «Ambassadeur Ukrainien...». Recherchez ou sélectionnez une nomination pour candidater.",
+        tabAll: "Toutes (61)",
+        tabMain: "Diplomatie Principale (19)",
+        tabSpecial: "Spéciales «Ambassadeur...» (42)",
+        searchPlaceholder: "Rechercher une nomination...",
+        collapseBtn: "Réduire",
+        expandBtn: "Tout développer",
+        mainGroupTitle: "19 Nominations Principales de Diplomatie",
+        specialGroupTitle: "42 Nominations Spéciales",
+        selectNomBtn: "Choisir pour candidature →",
+        noMatches: "Aucune nomination ne correspond à votre recherche.",
+        formKicker: "Dossier de Candidature",
+        formTitle: "Soumettre une Demande de Nomination",
+        formDesc: "Remplissez le formulaire pour générer un protocole officiel de candidature et l'envoyer aussitôt par messagerie ou courriel.",
+        lblAwardType: "Type de Prix / Catégorie",
+        optMain: "Nomination Principale de Diplomatie (19)",
+        optSpecial: "Nomination Spéciale «Ambassadeur...» (42)",
+        lblNomination: "Nomination Sélectionnée",
+        lblNomineeName: "Candidat (Nom complet ou organisation) *",
+        phNomineeName: "Ex. : Olena Kovalenko ou Centre Culturel",
+        lblNomineeLocation: "Pays et ville *",
+        phNomineeLocation: "Ex. : Ukraine, Kyiv",
+        lblNomineeLink: "Lien vers portfolio, site ou projet",
+        phNomineeLink: "https://...",
+        lblApplicantName: "Déposant (Nom complet) *",
+        phApplicantName: "Votre prénom et nom",
+        lblApplicantRole: "Fonction ou organisation",
+        phApplicantRole: "Ex. : Commissaire / ONG",
+        lblApplicantEmail: "Courriel de contact *",
+        phApplicantEmail: "nom@exemple.com",
+        lblApplicantPhone: "Téléphone / Messagerie",
+        phApplicantPhone: "+380...",
+        lblContribution: "Description de la contribution à la diplomatie culturelle *",
+        phContribution: "Décrivez brièvement les projets menés, la coopération internationale et l'impact...",
+        lblAgree: "Je confirme l'exactitude des informations fournies et l'acceptation des conditions de participation du Prix International «Diplomatie Culturelle» (ONG «Ambassade de Diplomatie Culturelle»).",
+        submitBtn: "Générer la Candidature",
+        copyReceipt: "Copier le texte pour messagerie",
+        mailtoLabel: "Envoyer par Courriel",
+        receiptHeading: "Protocole de Candidature Généré",
+        errRequired: "Veuillez remplir tous les champs obligatoires et confirmer votre accord.",
+        copiedToast: "Copié dans le presse-papiers.",
+        shareUnsupported: "Invitation copiée — collez-la dans votre messagerie."
+      }
+    };
+
+    let currentLang = "uk";
+    let currentTab = "all";
+    let isCollapsed = false;
+    let lastReceiptText = "";
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function getInvitationText() {
+      const t = I18N[currentLang];
+      const regUrl = "https://www.facebook.com/share/p/1JbiqDugZW/";
+      return `${t.heroTitle} (${t.brandSub})
+${t.heroLead}
+
+${t.stage1Tag}: ${t.stage1Title}
+${t.stage2Tag}: ${t.stage2Title}
+${t.regTitle}: ${regUrl}
+
+#КультурнаДипломатія #CulturalDiplomacy #МіжнароднаПремія #ПосольствоКультурноїДипломатії`;
+    }
+
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast(I18N[currentLang].copiedToast);
+          return true;
+        }
+      } catch (e) {}
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(I18N[currentLang].copiedToast);
+      } catch (e) {}
+      document.body.removeChild(ta);
+      return true;
+    }
+
+    async function sharePortal() {
+      const t = I18N[currentLang];
+      const text = getInvitationText();
+      if (navigator.share) {
+        try {
+          if (window.location.protocol.startsWith("http")) {
+            await navigator.share({ title: t.heroTitle, text, url: window.location.href });
+            return;
+          }
+          await navigator.share({ title: t.heroTitle, text });
+          return;
+        } catch (e) {
+          if (e && e.name === "AbortError") return;
+        }
+      }
+      await copyText(text);
+      showToast(t.shareUnsupported);
+    }
+
+    function detectMessengerView() {
+      const ua = navigator.userAgent || "";
+      const isInApp = /FBAN|FBAV|FB_IAB|Instagram|Telegram|Viber|Line|WhatsApp|Snapchat|Messenger/i.test(ua);
+      const isFileOnIOS = /iPhone|iPad|iPod/i.test(ua) && window.location.protocol === "file:";
+      if (isInApp || isFileOnIOS) {
+        document.getElementById("messengerBanner").classList.add("show");
+      }
+    }
+
+    function populateNominationSelect(preselectValue = null) {
+      const typeSelect = document.getElementById("awardTypeSelect");
+      const nomSelect = document.getElementById("nominationSelect");
+      const type = typeSelect.value;
+      nomSelect.innerHTML = "";
+
+      const items = type === "main"
+        ? MAIN_NOMINATIONS[currentLang]
+        : SPECIAL_NOMINATIONS.map(item => item[currentLang] || item.uk);
+
+      items.forEach((label) => {
+        const opt = document.createElement("option");
+        opt.value = label;
+        opt.textContent = label;
+        nomSelect.appendChild(opt);
+      });
+
+      if (preselectValue) {
+        const match = Array.from(nomSelect.options).find(o => o.value === preselectValue);
+        if (match) nomSelect.value = preselectValue;
+      }
+    }
+
+    function renderProfiles() {
+      const t = I18N[currentLang];
+      const grid = document.getElementById("profilesGrid");
+      grid.innerHTML = "";
+      t.profiles.forEach(([num, title, desc]) => {
+        const card = document.createElement("article");
+        card.className = "profile-card";
+        card.innerHTML = `
+          <div class="profile-num">#${num}</div>
+          <h3>${title}</h3>
+          <p>${desc}</p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderCatalog() {
+      const t = I18N[currentLang];
+      const query = document.getElementById("nomSearch").value.trim().toLowerCase();
+      const container = document.getElementById("catalogContainer");
+      container.innerHTML = "";
+
+      const mainList = MAIN_NOMINATIONS[currentLang].filter(name =>
+        !query || name.toLowerCase().includes(query)
+      );
+
+      const specialList = SPECIAL_NOMINATIONS
+        .map(item => ({
+          title: item[currentLang] || item.uk,
+          poetic: item.poeticKey && POETIC_DESCRIPTIONS[item.poeticKey]
+            ? POETIC_DESCRIPTIONS[item.poeticKey][currentLang]
+            : null
+        }))
+        .filter(item => !query || item.title.toLowerCase().includes(query) || (item.poetic && item.poetic.toLowerCase().includes(query)));
+
+      const showMain = currentTab === "all" || currentTab === "main";
+      const showSpecial = currentTab === "all" || currentTab === "special";
+
+      let renderedAny = false;
+
+      if (showMain && mainList.length > 0) {
+        renderedAny = true;
+        const h = document.createElement("div");
+        h.className = "catalog-group-title";
+        h.innerHTML = `<span>${t.mainGroupTitle}</span><span style="font-size:14px;color:var(--muted);">${mainList.length}</span>`;
+        container.appendChild(h);
+
+        if (!isCollapsed) {
+          const grid = document.createElement("div");
+          grid.className = "nom-grid";
+          mainList.forEach((title) => {
+            const card = document.createElement("div");
+            card.className = "nom-card";
+            card.innerHTML = `
+              <div class="nom-title">${title}</div>
+              <button type="button" class="nom-link" data-type="main" data-nom="${title.replace(/"/g, "&quot;")}">${t.selectNomBtn}</button>
+            `;
+            grid.appendChild(card);
+          });
+          container.appendChild(grid);
+        }
+      }
+
+      if (showSpecial && specialList.length > 0) {
+        renderedAny = true;
+        const h = document.createElement("div");
+        h.className = "catalog-group-title";
+        h.innerHTML = `<span>${t.specialGroupTitle}</span><span style="font-size:14px;color:var(--muted);">${specialList.length}</span>`;
+        container.appendChild(h);
+
+        if (!isCollapsed) {
+          const grid = document.createElement("div");
+          grid.className = "nom-grid";
+          specialList.forEach((item) => {
+            const card = document.createElement("div");
+            card.className = "nom-card";
+            const poeticHtml = item.poetic ? `<div class="nom-poetic">${item.poetic}</div>` : "";
+            card.innerHTML = `
+              <div>
+                <div class="nom-title">${item.title}</div>
+                ${poeticHtml}
+              </div>
+              <button type="button" class="nom-link" data-type="special" data-nom="${item.title.replace(/"/g, "&quot;")}">${t.selectNomBtn}</button>
+            `;
+            grid.appendChild(card);
+          });
+          container.appendChild(grid);
+        }
+      }
+
+      if (!renderedAny) {
+        const empty = document.createElement("p");
+        empty.style.color = "var(--muted)";
+        empty.style.padding = "20px 0";
+        empty.textContent = t.noMatches;
+        container.appendChild(empty);
+      }
+
+      container.querySelectorAll(".nom-link").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const type = btn.getAttribute("data-type");
+          const nom = btn.getAttribute("data-nom");
+          document.getElementById("awardTypeSelect").value = type;
+          populateNominationSelect(nom);
+          document.getElementById("apply").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "uk";
+      document.documentElement.lang = currentLang;
+      const t = I18N[currentLang];
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
+      });
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      const setPh = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.placeholder = val;
+      };
+
+      setText("bannerText", t.bannerText);
+      setText("copyLink", t.copyLink);
+      setText("shareFile", t.shareFile);
+
+      setText("brandTitle", t.brandTitle);
+      setText("brandSub", t.brandSub);
+
+      setText("navStages", t.navStages);
+      setText("navStatus", t.navStatus);
+      setText("navLaureates", t.navLaureates);
+      setText("navNominations", t.navNominations);
+      setText("navApply", t.navApply);
+      setText("headerCta", t.headerCta);
+
+      setText("mNavStages", t.navStages);
+      setText("mNavStatus", t.navStatus);
+      setText("mNavLaureates", t.navLaureates);
+      setText("mNavNominations", t.navNominations);
+      setText("mNavApply", t.navApply);
+      setText("mShareBtn", t.mShare);
+      setText("mCtaBtn", t.headerCta);
+
+      setText("heroBadge", t.heroBadge);
+      setText("heroTitle", t.heroTitle);
+      setText("heroLead", t.heroLead);
+      setText("heroSub", t.heroSub);
+      setText("heroBtnApply", t.heroBtnApply);
+      setText("heroBtnCats", t.heroBtnCats);
+      setText("heroBtnShare", t.heroBtnShare);
+
+      setText("stagesKicker", t.stagesKicker);
+      setText("stagesTitle", t.stagesTitle);
+      setText("stagesDesc", t.stagesDesc);
+      setText("stage1Tag", t.stage1Tag);
+      setText("stage1Title", t.stage1Title);
+      setText("stage1Text", t.stage1Text);
+      setText("stage2Tag", t.stage2Tag);
+      setText("stage2Title", t.stage2Title);
+      setText("stage2Text", t.stage2Text);
+      setText("regTitle", t.regTitle);
+      setText("regSub", t.regSub);
+      setText("regLinkBtn", t.regLinkBtn);
+
+      setText("statusKicker", t.statusKicker);
+      setText("statusTitle", t.statusTitle);
+      setText("statusDesc", t.statusDesc);
+      setText("sec1Title", t.sec1Title);
+      setText("sec1Text", t.sec1Text);
+      setText("sec2Title", t.sec2Title);
+      setText("sec2Text", t.sec2Text);
+      setText("sec3Title", t.sec3Title);
+
+      const listEl = document.getElementById("sec3List");
+      listEl.innerHTML = "";
+      t.sec3List.forEach(([boldPart, restPart]) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<strong>${boldPart}</strong> ${restPart}`;
+        listEl.appendChild(li);
+      });
+
+      setText("tourismTitle", t.tourismTitle);
+      setText("tourismBridgeText", t.tourismBridgeText);
+      setText("tourismBizText", t.tourismBizText);
+
+      setText("laureatesKicker", t.laureatesKicker);
+      setText("laureatesTitle", t.laureatesTitle);
+      setText("laureatesDesc", t.laureatesDesc);
+      renderProfiles();
+
+      setText("nomKicker", t.nomKicker);
+      setText("nomTitle", t.nomTitle);
+      setText("nomDesc", t.nomDesc);
+      setText("tabAll", t.tabAll);
+      setText("tabMain", t.tabMain);
+      setText("tabSpecial", t.tabSpecial);
+      setPh("nomSearch", t.searchPlaceholder);
+      setText("toggleExpandBtn", isCollapsed ? t.expandBtn : t.collapseBtn);
+      renderCatalog();
+
+      setText("formKicker", t.formKicker);
+      setText("formTitle", t.formTitle);
+      setText("formDesc", t.formDesc);
+      setText("lblAwardType", t.lblAwardType);
+
+      const typeSelect = document.getElementById("awardTypeSelect");
+      const currentTypeVal = typeSelect.value;
+      typeSelect.options[0].textContent = t.optMain;
+      typeSelect.options[1].textContent = t.optSpecial;
+      typeSelect.value = currentTypeVal;
+
+      setText("lblNomination", t.lblNomination);
+      populateNominationSelect();
+
+      setText("lblNomineeName", t.lblNomineeName);
+      setPh("nomineeName", t.phNomineeName);
+      setText("lblNomineeLocation", t.lblNomineeLocation);
+      setPh("nomineeLocation", t.phNomineeLocation);
+      setText("lblNomineeLink", t.lblNomineeLink);
+      setPh("nomineeLink", t.phNomineeLink);
+
+      setText("lblApplicantName", t.lblApplicantName);
+      setPh("applicantName", t.phApplicantName);
+      setText("lblApplicantRole", t.lblApplicantRole);
+      setPh("applicantRole", t.phApplicantRole);
+      setText("lblApplicantEmail", t.lblApplicantEmail);
+      setPh("applicantEmail", t.phApplicantEmail);
+      setText("lblApplicantPhone", t.lblApplicantPhone);
+      setPh("applicantPhone", t.phApplicantPhone);
+
+      setText("lblContribution", t.lblContribution);
+      setPh("contributionText", t.phContribution);
+      setText("lblAgree", t.lblAgree);
+      setText("submitBtn", t.submitBtn);
+      setText("copyReceipt", t.copyReceipt);
+      setText("mailtoLabel", t.mailtoLabel);
+      setText("receiptHeading", t.receiptHeading);
+
+      setText("footerTitle", t.heroTitle);
+      setText("footerAbout", `${t.brandSub} · ${t.sec1Text}`);
+      setText("footerRegLink", t.regTitle);
+      setText("footerShareBtn", t.heroBtnShare);
+      setText("footerCopy", `© ${t.brandSub} (${t.brandTitle})`);
+      setText("footerTopLink", t.navStages);
+      setText("footerApplyLink", t.navApply);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentTab = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderCatalog();
+      });
+    });
+
+    document.getElementById("nomSearch").addEventListener("input", renderCatalog);
+
+    document.getElementById("toggleExpandBtn").addEventListener("click", () => {
+      isCollapsed = !isCollapsed;
+      document.getElementById("toggleExpandBtn").textContent = isCollapsed
+        ? I18N[currentLang].expandBtn
+        : I18N[currentLang].collapseBtn;
+      renderCatalog();
+    });
+
+    document.getElementById("awardTypeSelect").addEventListener("change", () => {
+      populateNominationSelect();
+    });
+
+    document.getElementById("contributionText").addEventListener("input", (e) => {
+      document.getElementById("charCount").textContent = `${e.target.value.length} / 2000`;
+    });
+
+    document.getElementById("nominationForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const t = I18N[currentLang];
+      const nomName = document.getElementById("nomineeName").value.trim();
+      const nomLoc = document.getElementById("nomineeLocation").value.trim();
+      const appName = document.getElementById("applicantName").value.trim();
+      const appEmail = document.getElementById("applicantEmail").value.trim();
+      const contrib = document.getElementById("contributionText").value.trim();
+      const agreed = document.getElementById("agreeRules").checked;
+
+      if (!nomName || !nomLoc || !appName || !appEmail || !contrib || !agreed) {
+        showToast(t.errRequired);
+        return;
+      }
+
+      const code = "ICD-" + Math.floor(100000 + Math.random() * 900000);
+      const awardTypeLabel = document.getElementById("awardTypeSelect").options[
+        document.getElementById("awardTypeSelect").selectedIndex
+      ].text;
+      const nominationLabel = document.getElementById("nominationSelect").value;
+      const nomLink = document.getElementById("nomineeLink").value.trim() || "—";
+      const appRole = document.getElementById("applicantRole").value.trim() || "—";
+      const appPhone = document.getElementById("applicantPhone").value.trim() || "—";
+
+      const receipt = [
+        `${t.heroTitle} (${t.brandSub})`,
+        `ID: ${code} | LANG: ${currentLang.toUpperCase()}`,
+        `----------------------------------------`,
+        `${t.lblAwardType}: ${awardTypeLabel}`,
+        `${t.lblNomination}: ${nominationLabel}`,
+        `${t.lblNomineeName.replace(" *", "")}: ${nomName}`,
+        `${t.lblNomineeLocation.replace(" *", "")}: ${nomLoc}`,
+        `${t.lblNomineeLink}: ${nomLink}`,
+        `${t.lblApplicantName.replace(" *", "")}: ${appName}`,
+        `${t.lblApplicantRole}: ${appRole}`,
+        `${t.lblApplicantEmail.replace(" *", "")}: ${appEmail}`,
+        `${t.lblApplicantPhone}: ${appPhone}`,
+        ``,
+        `${t.lblContribution.replace(" *", "")}:`,
+        contrib
+      ].join("\n");
+
+      lastReceiptText = receipt;
+      document.getElementById("receiptText").textContent = receipt;
+      document.getElementById("receiptBox").classList.add("show");
+
+      const subject = encodeURIComponent(`${t.heroTitle} [${code}] — ${nominationLabel}`);
+      const body = encodeURIComponent(receipt);
+      document.getElementById("mailtoBtn").href = `mailto:?subject=${subject}&body=${body}`;
+      document.getElementById("receiptBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    document.getElementById("copyReceiptBtn").addEventListener("click", () => {
+      if (lastReceiptText) copyText(lastReceiptText);
+    });
+
+    const burgerBtn = document.getElementById("burgerBtn");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    burgerBtn.addEventListener("click", () => mobileDrawer.classList.toggle("open"));
+    document.querySelectorAll(".mobile-link").forEach((link) => {
+      link.addEventListener("click", () => mobileDrawer.classList.remove("open"));
+    });
+
+    document.getElementById("copyLink").addEventListener("click", () => copyText(getInvitationText()));
+    document.getElementById("shareFile").addEventListener("click", sharePortal);
+    document.getElementById("heroBtnShare").addEventListener("click", sharePortal);
+    document.getElementById("footerShareBtn").addEventListener("click", sharePortal);
+    document.getElementById("mShareBtn").addEventListener("click", sharePortal);
+    document.getElementById("dismissBannerBtn").addEventListener("click", () => {
+      document.getElementById("messengerBanner").classList.remove("show");
+    });
+
+    detectMessengerView();
+    applyLanguage("uk");
+  </script>
+</body>
+</html>
