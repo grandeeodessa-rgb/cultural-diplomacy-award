@@ -7,7 +7,7 @@
 <meta name="description" content="Марія Володимирівна Кириченко (Україна — США), хорова диригентка та викладачка, — лауреатка міжнародної премії «Культурна дипломатія». Рішення № 1041 від 26 листопада 2026 року.">
 <meta property="og:title" content="Марія Кириченко — лауреатка премії «Культурна дипломатія»">
 <meta property="og:description" content="Хорова диригентка та викладачка. Україна — США. Рішення № 1041 від 26.11.2026, Київ.">
-<meta property="og:image" content="../../logo.png">
+<meta property="og:image" content="diploma-web.jpg">
 <link rel="icon" href="../../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,6 +107,20 @@
   }
   @media (max-width:520px){.brand b,.brand small{display:none}}
   @media print{header,.actions,footer,.toast{display:none}.decision{background:#fff}.diploma{box-shadow:none}}
+  .dip-head{text-align:center;margin-bottom:34px}
+  .dip-head h2{font-size:clamp(1.8rem,4vw,2.6rem);color:#f1e9d6;margin-top:10px}
+  .dip-frame{display:block;position:relative;max-width:640px;margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);cursor:zoom-in;transition:transform .3s}
+  .dip-frame:hover{transform:translateY(-4px)}
+  .dip-frame img{display:block;width:100%;height:auto}
+  .zoom{position:absolute;right:14px;bottom:14px;background:rgba(13,27,46,.85);color:var(--gold-2);font-size:.8rem;font-weight:600;padding:8px 14px;border-radius:999px}
+  .dip-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 48px;margin:30px auto 0;max-width:640px;padding:20px;border:1px solid var(--line);border-radius:14px;text-align:center}
+  .dip-meta span{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .dip-meta b{font-family:var(--serif);font-size:1.4rem;color:#f1e9d6}
+  .lightbox{position:fixed;inset:0;z-index:50;background:rgba(5,10,18,.94);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .lb-close{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
+  @media print{.dip-frame{box-shadow:none;max-width:100%}.zoom,.lightbox{display:none}}
 </style>
 </head>
 <body>
@@ -161,18 +175,21 @@
 
 <section class="decision">
   <div class="container">
-    <div class="diploma">
-      <img src="../../logo.png" alt="">
-      <div class="org" data-t="dOrg">ГО «Посольство культурної дипломатії»</div>
-      <h2 data-t="dTitle">Міжнародна премія «Культурна дипломатія»</h2>
-      <div class="sub" data-t="dSub">присвоюється</div>
-      <div class="name" data-t="dName">Марії Володимирівні Кириченко</div>
-      <div class="sub" data-t="dRole">хоровій диригентці, викладачці · Україна — США</div>
-      <div class="meta">
-        <div><span data-t="mNo">Рішення</span><b>№ 1041</b></div>
-        <div><span data-t="mDate">Дата</span><b data-t="date">26 листопада 2026 року</b></div>
-        <div><span data-t="mCity">Місто</span><b data-t="city">Київ</b></div>
-      </div>
+    <div class="dip-head">
+      <div class="eyebrow" data-t="dipEb">📜 Диплом лауреатки</div>
+      <h2 data-t="dipH">Диплом міжнародної премії «Культурна дипломатія»</h2>
+    </div>
+    <a class="dip-frame" href="diploma.jpg" id="dipOpen">
+      <img src="diploma-web.jpg" width="1400" height="1980" loading="lazy" data-t-alt="dipAlt" alt="Диплом лауреатки Марії Кириченко">
+      <span class="zoom" data-t="zoom">🔍 Збільшити</span>
+    </a>
+    <div class="dip-meta">
+      <div><span data-t="mNo">Рішення</span><b>№ 1041</b></div>
+      <div><span data-t="mDate">Дата</span><b data-t="date">26 листопада 2026 року</b></div>
+      <div><span data-t="mCity">Місто</span><b data-t="city">Київ</b></div>
+    </div>
+    <div class="actions" style="margin-top:22px">
+      <a class="btn btn-gold" href="diploma.jpg" download="Diploma-Mariia-Kyrychenko.jpg" data-t="download">⬇️ Завантажити диплом</a>
     </div>
 
     <div class="tags">
@@ -194,10 +211,12 @@
   </div>
 </footer>
 <div class="toast" id="toast"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true"><button class="lb-close" aria-label="Close">✕</button><img alt=""></div>
 
 <script>
 const T = {
   uk: {
+    dipEb: "📜 Диплом лауреатки", dipH: "Диплом міжнародної премії «Культурна дипломатія»", zoom: "🔍 Збільшити", download: "⬇️ Завантажити диплом", dipAlt: "Диплом лауреатки Марії Кириченко",
     title: "Марія Кириченко — лауреатка міжнародної премії «Культурна дипломатія»",
     brand: "Культурна дипломатія", brandSub: "Міжнародна премія", back: "← На головну",
     eyebrow: "🌟 Лауреатка міжнародної премії", name: "Марія Володимирівна Кириченко", countries: "Україна — США",
@@ -217,6 +236,7 @@ const T = {
     foot: "ГО «Посольство культурної дипломатії»", back2: "Міжнародна премія «Культурна дипломатія» →"
   },
   en: {
+    dipEb: "📜 Laureate diploma", dipH: "Diploma of the International Award “Cultural Diplomacy”", zoom: "🔍 Enlarge", download: "⬇️ Download diploma", dipAlt: "Laureate diploma of Mariia Kyrychenko",
     title: "Mariia Kyrychenko — Laureate of the International Award “Cultural Diplomacy”",
     brand: "Cultural Diplomacy", brandSub: "International Award", back: "← Home",
     eyebrow: "🌟 Laureate of the International Award", name: "Mariia Volodymyrivna Kyrychenko", countries: "Ukraine — USA",
@@ -236,6 +256,7 @@ const T = {
     foot: "Public Organization “Embassy of Cultural Diplomacy”", back2: "International Award “Cultural Diplomacy” →"
   },
   de: {
+    dipEb: "📜 Preisträgerdiplom", dipH: "Diplom des Internationalen Preises „Kulturdiplomatie“", zoom: "🔍 Vergrößern", download: "⬇️ Diplom herunterladen", dipAlt: "Preisträgerdiplom von Mariia Kyrychenko",
     title: "Mariia Kyrychenko — Preisträgerin des Internationalen Preises „Kulturdiplomatie“",
     brand: "Kulturdiplomatie", brandSub: "Internationaler Preis", back: "← Startseite",
     eyebrow: "🌟 Preisträgerin des Internationalen Preises", name: "Mariia Wolodymyriwna Kyrychenko", countries: "Ukraine — USA",
@@ -255,6 +276,7 @@ const T = {
     foot: "Gemeinnützige Organisation „Botschaft der Kulturdiplomatie“", back2: "Internationaler Preis „Kulturdiplomatie“ →"
   },
   fr: {
+    dipEb: "📜 Diplôme de lauréate", dipH: "Diplôme du Prix international « Diplomatie culturelle »", zoom: "🔍 Agrandir", download: "⬇️ Télécharger le diplôme", dipAlt: "Diplôme de lauréate de Mariia Kyrychenko",
     title: "Mariia Kyrychenko — lauréate du Prix international « Diplomatie culturelle »",
     brand: "Diplomatie culturelle", brandSub: "Prix international", back: "← Accueil",
     eyebrow: "🌟 Lauréate du Prix international", name: "Mariia Volodymyrivna Kyrychenko", countries: "Ukraine — États-Unis",
@@ -282,6 +304,7 @@ function setLang(code){
   document.documentElement.lang = code;
   document.title = L.title;
   document.querySelectorAll("[data-t]").forEach(el => { if (L[el.dataset.t] != null) el.innerHTML = L[el.dataset.t]; });
+  document.querySelectorAll("[data-t-alt]").forEach(el => el.alt = L[el.dataset.tAlt]);
   document.getElementById("reasons").innerHTML = L.reasons.map(r => `<li>${r}</li>`).join("");
   document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("active", b.dataset.l === code));
 }
@@ -292,6 +315,10 @@ document.getElementById("share").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(url); } catch(e){}
   const t = document.getElementById("toast"); t.textContent = L.copied; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200);
 });
+const lb = document.getElementById("lightbox");
+document.getElementById("dipOpen").addEventListener("click", e => { e.preventDefault(); lb.querySelector("img").src = "diploma.jpg"; lb.querySelector("img").alt = L.dipAlt; lb.classList.add("open"); });
+lb.addEventListener("click", () => lb.classList.remove("open"));
+addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
 let start = new URLSearchParams(location.search).get("lang");
 if (!T[start]) { try { start = localStorage.getItem("kd-lang"); } catch(e){} }
 if (start && !T[start]) start = "en"; // ja → англійська версія
