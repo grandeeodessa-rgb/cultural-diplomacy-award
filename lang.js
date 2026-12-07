@@ -3,7 +3,7 @@ window.I18N = {
 
 /* ======================= УКРАЇНСЬКА ======================= */
 uk: {
-  "lw.eyebrow": "🏅 Наші лауреати", "lw.h": "Лауреати премії", "lw.p": "Особистості, яким присвоєно міжнародну премію «Культурна дипломатія».", "lw.k.name": "Марія Кириченко", "lw.k.role": "Хорова диригентка, викладачка · 🇺🇦 Україна — США 🇺🇸", "lw.more": "Рішення № 1041 · детальніше →", "lw.a.name": "Ганна Андрющенко", "lw.a.role": "Артистка балету, хореографиня, викладачка · 🇺🇦 Україна — Велика Британія 🇬🇧", "lw.a.more": "Рішення № 1040 · детальніше →",
+  "lw.eyebrow": "🏅 Наші лауреати", "lw.h": "Лауреати премії", "lw.p": "Особистості, яким присвоєно міжнародну премію «Культурна дипломатія».", "lw.k.name": "Марія Кириченко", "lw.k.role": "Хорова диригентка, викладачка · 🇺🇦 Україна — США 🇺🇸", "lw.more": "Рішення № 1041 · детальніше →", "lw.a.name": "Ганна Андрющенко", "lw.a.role": "Артистка балету, хореографиня, викладачка · 🇺🇦 Україна — Велика Британія 🇬🇧", "lw.a.more": "Рішення № 1040 · детальніше →", "lw.oh.name": "Сергій Остапов і Володимир Гавриленко", "lw.oh.role": "Письменницький творчий дует · 🇺🇦 Україна — Німеччина 🇩🇪", "lw.oh.more": "Орден Золотої Зірки «Кредо» · № 276 · детальніше →",
   label: "УКР",
   "meta.title": "Міжнародна премія «Культурна дипломатія»",
   "meta.desc": "Міжнародна премія «Культурна дипломатія» — відзнака за видатний внесок у міжкультурний діалог, мир і взаєморозуміння між народами. Засновник — ГО «Посольство культурної дипломатії».",
@@ -112,7 +112,7 @@ uk: {
 
 /* ======================= ENGLISH ======================= */
 en: {
-  "lw.eyebrow": "🏅 Our laureates", "lw.h": "Award laureates", "lw.p": "People who have received the International Award “Cultural Diplomacy”.", "lw.k.name": "Mariia Kyrychenko", "lw.k.role": "Choral conductor, educator · 🇺🇦 Ukraine — USA 🇺🇸", "lw.more": "Decision No. 1041 · read more →", "lw.a.name": "Ganna Andriushchenko", "lw.a.role": "Ballet dancer, choreographer, educator · 🇺🇦 Ukraine — United Kingdom 🇬🇧", "lw.a.more": "Decision No. 1040 · read more →",
+  "lw.eyebrow": "🏅 Our laureates", "lw.h": "Award laureates", "lw.p": "People who have received the International Award “Cultural Diplomacy”.", "lw.k.name": "Mariia Kyrychenko", "lw.k.role": "Choral conductor, educator · 🇺🇦 Ukraine — USA 🇺🇸", "lw.more": "Decision No. 1041 · read more →", "lw.a.name": "Ganna Andriushchenko", "lw.a.role": "Ballet dancer, choreographer, educator · 🇺🇦 Ukraine — United Kingdom 🇬🇧", "lw.a.more": "Decision No. 1040 · read more →", "lw.oh.name": "Serhii Ostapov & Volodymyr Havrylenko", "lw.oh.role": "Writer creative duo · 🇺🇦 Ukraine — Germany 🇩🇪", "lw.oh.more": "Order of the Golden Star “Credo” · No. 276 · read more →",
   label: "EN",
   "meta.title": "International Award “Cultural Diplomacy”",
   "meta.desc": "The International Award “Cultural Diplomacy” honours outstanding contributions to intercultural dialogue, peace and mutual understanding between nations. Founded by the NGO “Embassy of Cultural Diplomacy”.",
@@ -221,7 +221,7 @@ en: {
 
 /* ======================= DEUTSCH ======================= */
 de: {
-  "lw.eyebrow": "🏅 Unsere Preisträger", "lw.h": "Preisträger", "lw.p": "Persönlichkeiten, denen der Internationale Preis „Kulturdiplomatie“ verliehen wurde.", "lw.k.name": "Mariia Kyrychenko", "lw.k.role": "Chordirigentin, Dozentin · 🇺🇦 Ukraine — USA 🇺🇸", "lw.more": "Beschluss Nr. 1041 · mehr →", "lw.a.name": "Ganna Andriushchenko", "lw.a.role": "Balletttänzerin, Choreografin, Dozentin · 🇺🇦 Ukraine — Vereinigtes Königreich 🇬🇧", "lw.a.more": "Beschluss Nr. 1040 · mehr →",
+  "lw.eyebrow": "🏅 Unsere Preisträger", "lw.h": "Preisträger", "lw.p": "Persönlichkeiten, denen der Internationale Preis „Kulturdiplomatie“ verliehen wurde.", "lw.k.name": "Mariia Kyrychenko", "lw.k.role": "Chordirigentin, Dozentin · 🇺🇦 Ukraine — USA 🇺🇸", "lw.more": "Beschluss Nr. 1041 · mehr →", "lw.a.name": "Ganna Andriushchenko", "lw.a.role": "Balletttänzerin, Choreografin, Dozentin · 🇺🇦 Ukraine — Vereinigtes Königreich 🇬🇧", "lw.a.more": "Beschluss Nr. 1040 · mehr →", "lw.oh.name": "Serhii Ostapov & Volodymyr Havrylenko", "lw.oh.role": "Schriftstellerisches Duo · 🇺🇦 Ukraine — Deutschland 🇩🇪", "lw.oh.more": "Orden des Goldenen Sterns „Credo“ · Nr. 276 · mehr →",
   label: "DE",
   "meta.title": "Internationaler Preis „Kulturdiplomatie“",
   "meta.desc": "Der Internationale Preis „Kulturdiplomatie“ würdigt herausragende Beiträge zum interkulturellen Dialog, zu Frieden und Völkerverständigung. Gründer: NGO „Botschaft der Kulturdiplomatie“.",
@@ -330,7 +330,7 @@ de: {
 
 /* ======================= FRANÇAIS ======================= */
 fr: {
-  "lw.eyebrow": "🏅 Nos lauréats", "lw.h": "Lauréats du Prix", "lw.p": "Les personnalités distinguées par le Prix international « Diplomatie culturelle ».", "lw.k.name": "Mariia Kyrychenko", "lw.k.role": "Cheffe de chœur, enseignante · 🇺🇦 Ukraine — États-Unis 🇺🇸", "lw.more": "Décision n° 1041 · en savoir plus →", "lw.a.name": "Ganna Andriushchenko", "lw.a.role": "Danseuse de ballet, chorégraphe, enseignante · 🇺🇦 Ukraine — Royaume-Uni 🇬🇧", "lw.a.more": "Décision n° 1040 · en savoir plus →",
+  "lw.eyebrow": "🏅 Nos lauréats", "lw.h": "Lauréats du Prix", "lw.p": "Les personnalités distinguées par le Prix international « Diplomatie culturelle ».", "lw.k.name": "Mariia Kyrychenko", "lw.k.role": "Cheffe de chœur, enseignante · 🇺🇦 Ukraine — États-Unis 🇺🇸", "lw.more": "Décision n° 1041 · en savoir plus →", "lw.a.name": "Ganna Andriushchenko", "lw.a.role": "Danseuse de ballet, chorégraphe, enseignante · 🇺🇦 Ukraine — Royaume-Uni 🇬🇧", "lw.a.more": "Décision n° 1040 · en savoir plus →", "lw.oh.name": "Serhii Ostapov & Volodymyr Havrylenko", "lw.oh.role": "Duo d’écrivains · 🇺🇦 Ukraine — Allemagne 🇩🇪", "lw.oh.more": "Ordre de l’Étoile d’or « Credo » · n° 276 · en savoir plus →",
   label: "FR",
   "meta.title": "Prix international « Diplomatie culturelle »",
   "meta.desc": "Le Prix international « Diplomatie culturelle » récompense une contribution remarquable au dialogue interculturel, à la paix et à la compréhension entre les peuples. Fondé par l'ONG « Ambassade de la diplomatie culturelle ».",
@@ -439,7 +439,7 @@ fr: {
 
 /* ======================= 日本語 ======================= */
 ja: {
-  "lw.eyebrow": "🏅 受賞者", "lw.h": "受賞者紹介", "lw.p": "国際賞「文化外交」を受賞した方々をご紹介します。", "lw.k.name": "マリア・キリチェンコ", "lw.k.role": "合唱指揮者・教育者 · 🇺🇦 ウクライナ — アメリカ 🇺🇸", "lw.more": "決定第1041号 · 詳しく見る →", "lw.a.name": "ガンナ・アンドリュシチェンコ", "lw.a.role": "バレエダンサー・振付家・教育者 · 🇺🇦 ウクライナ — イギリス 🇬🇧", "lw.a.more": "決定第1040号 · 詳しく見る →",
+  "lw.eyebrow": "🏅 受賞者", "lw.h": "受賞者紹介", "lw.p": "国際賞「文化外交」を受賞した方々をご紹介します。", "lw.k.name": "マリア・キリチェンコ", "lw.k.role": "合唱指揮者・教育者 · 🇺🇦 ウクライナ — アメリカ 🇺🇸", "lw.more": "決定第1041号 · 詳しく見る →", "lw.a.name": "ガンナ・アンドリュシチェンコ", "lw.a.role": "バレエダンサー・振付家・教育者 · 🇺🇦 ウクライナ — イギリス 🇬🇧", "lw.a.more": "決定第1040号 · 詳しく見る →", "lw.oh.name": "セルヒー・オスタポフ & ヴォロディミル・ハウリレンコ", "lw.oh.role": "作家デュオ · 🇺🇦 ウクライナ — ドイツ 🇩🇪", "lw.oh.more": "黄金の星「クレド」世界勲章 · 第276号 · 詳しく見る →",
   label: "日本語",
   "meta.title": "国際賞「文化外交」",
   "meta.desc": "国際賞「文化外交」は、異文化間の対話、平和、諸国民の相互理解への卓越した貢献を称える賞です。主催：NGO「文化外交大使館」。",
