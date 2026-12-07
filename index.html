@@ -228,6 +228,10 @@
   html[lang="ja"]{--serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;--sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
   html[lang="ja"] h1,html[lang="ja"] h2{line-height:1.35}
   html[lang="ja"] .eyebrow{letter-spacing:.08em}
+  .ln{display:block;white-space:nowrap}
+  .nw{display:inline-block;white-space:nowrap;max-width:none;text-indent:0}
+  .hero-grid>*,.about-grid>*,.honor>*,.form-wrap>*,[class*="grid"]>*{min-width:0}
+  @media (max-width:520px){.hero .eyebrow{letter-spacing:.03em}}
   @media (max-width:1020px){.nav-right{gap:10px}.langs button{padding:6px 7px}}
   @media (max-width:640px){.brand-text{display:none}}
   /* WINNERS */
@@ -571,7 +575,47 @@ function setLang(code){
   document.querySelectorAll("[data-i18n-alt]").forEach(el => el.alt = L[el.dataset.i18nAlt]);
   document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("active", b.dataset.lang === code));
   renderLists();
+  keepWhole();
 }
+
+/* назви цілими: кожна назва в лапках — без переносу; якщо не влазить — зменшуємо шрифт */
+const NAME_RE = /((?:ГО|NGO|ONG)\s)?(«[^«»]{1,60}»|“[^“”]{1,60}”|„[^„“”]{1,60}[“”]|「[^「」]{1,30}」)/g;
+function wrapNames(root){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n =>
+    (!n.parentElement || n.parentElement.closest("script,style,option,select,textarea,.nw,.ln,head,title")) ? NodeFilter.FILTER_REJECT :
+    (NAME_RE.lastIndex = 0, NAME_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)});
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n => {
+    const frag = document.createDocumentFragment(); let last = 0, t = n.nodeValue, m;
+    NAME_RE.lastIndex = 0;
+    while ((m = NAME_RE.exec(t))) {
+      if (m[0].length > 70) continue;
+      frag.append(t.slice(last, m.index));
+      const sp = document.createElement("span"); sp.className = "nw"; sp.textContent = m[0]; frag.append(sp);
+      last = m.index + m[0].length;
+    }
+    frag.append(t.slice(last)); n.replaceWith(frag);
+  });
+}
+function boxWidth(el){
+  let a = el.parentElement;
+  while (a && getComputedStyle(a).display.startsWith("inline")) a = a.parentElement;
+  if (!a) return innerWidth;
+  const cs = getComputedStyle(a);
+  return a.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+}
+function fitAll(){
+  document.querySelectorAll(".ln,.nw").forEach(el => {
+    el.style.fontSize = "";
+    if (!el.offsetParent) return;
+    let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
+    const tooWide = () => el.classList.contains("ln") ? el.scrollWidth > el.clientWidth + 1 : el.offsetWidth > boxWidth(el) + 1;
+    while (tooWide() && fs > 10 && n++ < 80) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+  });
+}
+function keepWhole(){ wrapNames(document.body); fitAll(); }
+addEventListener("resize", fitAll);
+if (document.fonts) document.fonts.ready.then(fitAll);
 
 function renderLists(){
   $("#laureatesGrid").innerHTML = L.laureates.map(([t,d],i) =>
@@ -583,7 +627,7 @@ function renderLists(){
   $("#chips").innerHTML = Object.entries(L.cats).map(([k,v]) =>
     `<button class="chip${k===activeCat?" active":""}" data-cat="${k}">${v}</button>`).join("");
   $("#formList").innerHTML = L["form.list"].map(x => `<li>${esc(x)}</li>`).join("");
-  $("#faqList").innerHTML = L.faq.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  $("#faqList").innerHTML = L.faq.map(([q,a]) => `<details><summary><span style="min-width:0">${esc(q)}</span></summary><p>${esc(a)}</p></details>`).join("");
   const sel = $("#f-nom"), prev = sel.selectedIndex;
   sel.innerHTML = `<option value="">${esc(L["f.nomPh"])}</option>`;
   const og1 = document.createElement("optgroup"); og1.label = L["f.og1"];
@@ -602,6 +646,7 @@ function renderSpecials(){
     `<div class="special${x.d?" featured":""}"><span class="e">${x.e}</span><div><h4>${esc(x.t)}</h4>${x.d?`<p>${esc(x.d)}</p>`:""}</div></div>`).join("");
   $("#specEmpty").style.display = list.length ? "none" : "block";
   $("#specInfo").textContent = L["spec.shown"].replace("{n}", list.length).replace("{t}", L.specials.length);
+  if (typeof keepWhole === "function" && $("#specGrid")) { wrapNames($("#specGrid")); fitAll(); }
 }
 
 /* перемикач мов */
