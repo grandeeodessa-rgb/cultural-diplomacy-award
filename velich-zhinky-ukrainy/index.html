@@ -62,7 +62,7 @@ p{margin:0 0 14px}a{color:inherit}
   <div class="wrap">
     <a class="brand" href="#top"><img src="medal.jpg" alt="">Велич Жінки України</a>
     <nav class="nav" aria-label="Розділи">
-      <a href="#about">Про премію</a><a href="#award">Відзнака</a><a href="#nominations">Номінації</a><a href="#special">Спеціальні</a><a href="#goals">Цілі</a><a href="#ode">Гімн-Ода</a><a href="#apply">Подати кандидатуру</a>
+      <a href="#about">Про премію</a><a href="#award">Відзнака</a><a href="#laureates">Лауреатки</a><a href="#nominations">Номінації</a><a href="#special">Спеціальні</a><a href="#goals">Цілі</a><a href="#ode">Гімн-Ода</a><a href="#apply">Подати кандидатуру</a>
     </nav>
   </div>
 </header>
@@ -157,6 +157,30 @@ p{margin:0 0 14px}a{color:inherit}
         <h3>Сторінки в Альманаху</h3>
         <p>Презентацію життєвого шляху та досягнень урочисто розміщують на двох сторінках ексклюзивного Альманаху «Велич Жінки України».</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.laur{background:var(--sky)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px;margin-top:26px}
+.lcard{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center;padding:16px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.lcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(28,44,124,.12)}
+.lcard .th{width:92px;height:130px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.lcard .th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.lcard b{display:block;font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.1;color:var(--blue)}
+.lcard small{display:block;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.4}
+.lcard .no{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--gold)}
+</style>
+<section class="band laur" id="laureates">
+  <div class="wrap">
+    <h2>Лауреатки премії</h2>
+    <p class="lead">Натисніть на картку, щоб відкрити сторінку лауреатки з грамотою та підставами нагородження.</p>
+    <div class="lgrid">
+      <a class="lcard" href="../laureates/oksana-yudenko/">
+        <span class="th"><img src="../laureates/oksana-yudenko/diploma-web.jpg" alt="" loading="lazy"></span>
+        <span><b>Оксана Вадимівна Юденко</b><small>Віцепрезидентка Федерації петанку України, очільниця Адаптивного клубу «Нестримні» · Україна</small><span class="no">Рішення № 180 · 10.11.2026 →</span></span>
+      </a>
     </div>
   </div>
 </section>
