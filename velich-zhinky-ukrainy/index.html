@@ -10,15 +10,17 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:url" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/velich-zhinky-ukrainy/">
 <meta property="og:title" content="Міжнародна премія «Велич Жінки України»">
-<meta property="og:description" content="Відзнака ГО «Посольство культурної дипломатії» для українок, які гідно представляють Україну у світі. Номінації та подання кандидатур.">
-<meta property="og:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/velich-zhinky-ukrainy/og2.jpg">
+<meta property="og:description" content="Для українок, які гідно представляють Україну у світі. Номінації та подання кандидатур.">
+<meta property="og:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/velich-zhinky-ukrainy/og-v3.jpg">
+<meta property="og:image:secure_url" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/velich-zhinky-ukrainy/og-v3.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Міжнародна премія «Велич Жінки України»">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Міжнародна премія «Велич Жінки України»">
-<meta name="twitter:description" content="Відзнака ГО «Посольство культурної дипломатії» для українок, які гідно представляють Україну у світі. Номінації та подання кандидатур.">
-<meta name="twitter:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/velich-zhinky-ukrainy/og2.jpg">
+<meta name="twitter:description" content="Для українок, які гідно представляють Україну у світі. Номінації та подання кандидатур.">
+<meta name="twitter:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/velich-zhinky-ukrainy/og-v3.jpg">
 <link rel="icon" href="medal.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,8 +87,8 @@ p{margin:0 0 14px}a{color:inherit}
 <section class="hero band" id="top">
   <div class="wrap">
     <div>
-      <div class="kicker">Громадська організація «Посольство культурної дипломатії»</div>
-      <h1>Міжнародна премія <em>«Велич Жінки України»</em></h1>
+      <div class="kicker"><span class="ln">Громадська організація</span><span class="ln">«Посольство культурної дипломатії»</span></div>
+      <h1><span class="ln">Міжнародна премія</span><span class="ln"><em>«Велич Жінки України»</em></span></h1>
       <p>Сучасна історія України пишеться іменами тих, хто попри будь-які виклики торує шлях до майбутнього та веде за собою суспільство. Премія вшановує жінок, чий професійний авторитет беззаперечний.</p>
       <div class="cta">
         <a class="btn gold" href="#apply">Подати кандидатуру</a>
@@ -343,7 +345,7 @@ textarea{min-height:120px;resize:vertical}
       <label>Номінація<select id="f-nom"></select></label>
       <label>Головні досягнення<textarea id="f-about" placeholder="Посада, ключові здобутки, нагороди, публікації…"></textarea></label>
       <label>Телефон або email для зв’язку<input id="f-contact" autocomplete="email"></label>
-      <label class="consent"><input type="checkbox" id="f-consent">Я даю згоду ГО «Посольство культурної дипломатії» на обробку та публікацію моїх персональних даних, фотографій і відомостей про досягнення на сайті премії, у соціальних мережах організації та в Альманаху «Велич Жінки України». Згоду можна відкликати, письмово повідомивши організаторів.</label>
+      <label class="consent"><input type="checkbox" id="f-consent"><span style="min-width:0;flex:1">Я даю згоду ГО «Посольство культурної дипломатії» на обробку та публікацію моїх персональних даних, фотографій і відомостей про досягнення на сайті премії, у соціальних мережах організації та в Альманаху «Велич Жінки України». Згоду можна відкликати, письмово повідомивши організаторів.</span></label>
       <span class="err" id="f-err" role="alert"></span>
       <button class="btn gold" type="submit" id="send">Надіслати заявку</button>
       <div class="ok" id="ok" hidden>Дякуємо! Заявку надіслано організаторам. Ми зв’яжемося з вами за вказаними контактами.</div>
@@ -450,6 +452,48 @@ document.getElementById('copy').addEventListener('click',async()=>{
   catch(err){const r=document.createRange();r.selectNodeContents(ot);const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent=' Текст виділено — скопіюйте вручну'}
 });
 }
+</script>
+<style>
+.ln{display:block;white-space:nowrap}
+.nw{display:inline-block;white-space:nowrap;text-indent:0}
+#list li b{display:block;white-space:nowrap}
+.wrap>*,.two>*,[class*="grid"]>*,.hero .wrap>*{min-width:0}
+.hero .wrap>div:first-child{width:100%}
+.kicker .ln{line-height:1.45}
+</style>
+<script>
+/* назви цілими: без переносу; якщо не влазить — зменшуємо шрифт */
+(function(){
+const NAME_RE=/((?:ГО|NGO|ONG)\s)?(«[^«»]{1,60}»|“[^“”]{1,60}”|„[^„“”]{1,60}[“”])/g;
+function wrapNames(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    (!n.parentElement||n.parentElement.closest("script,style,option,select,textarea,.nw,.ln,head,title"))?NodeFilter.FILTER_REJECT:
+    (NAME_RE.lastIndex=0,NAME_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP)});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{const f=document.createDocumentFragment();let last=0,t=n.nodeValue,m;NAME_RE.lastIndex=0;
+    while((m=NAME_RE.exec(t))){f.append(t.slice(last,m.index));const sp=document.createElement("span");sp.className="nw";sp.textContent=m[0];f.append(sp);last=m.index+m[0].length;}
+    f.append(t.slice(last));n.replaceWith(f);});
+}
+function boxWidth(el){let a=el.parentElement;while(a&&getComputedStyle(a).display.startsWith("inline"))a=a.parentElement;if(!a)return innerWidth;const cs=getComputedStyle(a);return a.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);}
+function fitAll(){
+  document.querySelectorAll(".ln,.nw,#list li b").forEach(el=>{
+    el.style.fontSize="";if(!el.offsetParent)return;
+    let fs=parseFloat(getComputedStyle(el).fontSize),n=0;
+    const block=getComputedStyle(el).display==="block";
+    const tooWide=()=>block?el.scrollWidth>el.clientWidth+1:el.offsetWidth>boxWidth(el)+1;
+    const nom=el.matches("#list li b");if(nom)el.style.whiteSpace="";
+    const min=nom?12.5:10;
+    while(tooWide()&&fs>min&&n++<80){fs-=.5;el.style.fontSize=fs+"px";}
+    if(nom&&tooWide()){el.style.whiteSpace="normal";el.style.fontSize="";}
+  });
+}
+let busy=false;
+function keepWhole(){if(busy)return;busy=true;wrapNames(document.body);fitAll();busy=false;}
+keepWhole();
+let tm;new MutationObserver(()=>{if(busy)return;clearTimeout(tm);tm=setTimeout(keepWhole,60)}).observe(document.body,{childList:true,subtree:true});
+addEventListener("resize",fitAll);
+if(document.fonts)document.fonts.ready.then(fitAll);
+})();
 </script>
 </body>
 </html>
