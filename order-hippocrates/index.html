@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Всесвітній Орден Золотої Зірки Гіппократа «Гранд Доктор»</title>
+<meta name="description" content="Міжнародний проєкт ГО «Посольство культурної дипломатії»: Всесвітній Орден Золотої Зірки Гіппократа «Гранд Доктор» для медиків, науковців і діячів охорони здоров’я. Primum non nocere.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ГО «Посольство культурної дипломатії»">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-hippocrates/">
+<meta property="og:title" content="Орден Золотої Зірки Гіппократа «Гранд Доктор»">
+<meta property="og:description" content="Primum non nocere — «Передусім не зашкодь». Місія, структура ордена, подання кандидатур.">
+<meta property="og:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-hippocrates/og.jpg">
+<meta property="og:image:secure_url" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-hippocrates/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Всесвітній Орден Золотої Зірки Гіппократа «Гранд Доктор»">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Орден Золотої Зірки Гіппократа «Гранд Доктор»">
+<meta name="twitter:description" content="Primum non nocere — «Передусім не зашкодь». Місія, структура ордена, подання кандидатур.">
+<meta name="twitter:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-hippocrates/og.jpg">
+<link rel="icon" href="order-square.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* IDEA: сторінка як сам орден — біла емаль, рубіновий обідок, золоті промені.
+   VOICE: урочисто, класично, по-лікарськи стримано. */
+:root{--ivory:#fbf8f2;--paper:#fff;--ink:#2b201c;--mute:#6f625b;--crimson:#8c162c;--crimson2:#b0223d;--gold:#b0842f;--gold2:#d9b25e;--line:#eadfca;--velvet:#5a0b19;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:Montserrat,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{background:var(--ivory);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip}
+a{color:inherit}
+.container{width:min(1160px,92%);margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12}
+h2{font-size:clamp(2rem,4.4vw,3rem);color:var(--crimson)}
+.eyebrow{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.lead{color:var(--mute);font-size:1.08rem;max-width:64ch}
+.ln{display:block;white-space:nowrap}
+.bl{display:block}
+.nw{display:inline-block;white-space:nowrap;text-indent:0}
+.container>*,[class*="grid"]>*{min-width:0}
+section{padding:clamp(56px,8vw,104px) 0;position:relative}
+.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.velvet{background:radial-gradient(ellipse at 50% 0,#8a1a2e 0,#5a0b19 55%,#3d0711 100%);color:#f6ece0}
+.velvet h2{color:#fff}.velvet .eyebrow{color:var(--gold2)}.velvet .lead{color:#e6cfc4}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;cursor:pointer;border:1px solid transparent}
+.btn-gold{background:linear-gradient(180deg,#f3d995,#c99a3e);color:#2a1d07}
+.btn-crimson{background:var(--crimson);color:#fff}
+.btn-ghost{border-color:var(--crimson);color:var(--crimson);background:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.ornament{display:flex;align-items:center;gap:14px;color:var(--gold);margin:14px 0 0}
+.ornament::before,.ornament::after{content:"";height:1px;flex:1;max-width:120px;background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament::after{background:linear-gradient(90deg,var(--gold),transparent)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px var(--gold2)}
+.brand b{font:600 1.2rem var(--serif);color:var(--crimson);white-space:nowrap}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{padding:8px 10px;font-size:.85rem;text-decoration:none;border-radius:8px;white-space:nowrap}
+.nav a:hover{color:var(--crimson)}
+.langs{margin-left:8px;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;flex:none;background:#fff}
+.langs button{background:none;border:0;color:var(--ink);font:600 .78rem var(--sans);padding:7px 11px;border-radius:999px;cursor:pointer}
+.langs button.active{background:var(--crimson);color:#fff}
+@media(max-width:1020px){.nav{display:none}.langs{margin-left:auto}}
+@media(max-width:520px){.brand b{display:none}}
+
+/* hero */
+.hero{padding-top:clamp(36px,6vw,72px);overflow:hidden;background:radial-gradient(ellipse at 78% 40%,#fff 0,#f7efe2 45%,#efe3cf 100%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,var(--crimson),var(--gold2),var(--crimson))}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero-grid>div:first-child{width:100%}
+.kicker{color:var(--gold);font-weight:600;font-size:.98rem;margin-bottom:16px}
+.hero h1{font-size:clamp(2.3rem,5.2vw,4.1rem);color:var(--ink)}
+.hero h1 em{color:var(--crimson);font-style:italic;font-weight:600}
+.motto{margin-top:18px;font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);font-style:italic;color:var(--crimson2)}
+.motto small{display:block;font:500 .95rem var(--sans);font-style:normal;color:var(--mute);margin-top:2px}
+.hero .lead{margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.medal{position:relative;max-width:520px;width:100%;margin:0 auto}
+.medal::before{content:"";position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,rgba(217,178,94,.45) 0,rgba(217,178,94,0) 65%);animation:glow 7s ease-in-out infinite}
+.medal img{position:relative;display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 30px 70px rgba(90,11,25,.35),0 0 0 1px rgba(176,132,47,.5),0 0 0 10px rgba(255,255,255,.7)}
+@keyframes glow{50%{transform:scale(1.05);opacity:.7}}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.medal{order:-1;max-width:400px}}
+
+/* oath band */
+.oath{text-align:center}
+.oath .latin{font-family:var(--serif);font-size:clamp(2.2rem,6vw,4.2rem);font-style:italic;color:#fff;line-height:1.1}
+.oath .tr{margin-top:10px;font-size:1.1rem;color:var(--gold2);font-weight:600}
+.oath p{max-width:760px;margin:22px auto 0;color:#ecd9cf}
+
+/* two */
+.two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px)}
+.two p{margin-bottom:14px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* cards */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px 24px;box-shadow:0 10px 30px rgba(90,11,25,.06)}
+.card .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(180deg,#fff,#f6ead3);border:1px solid var(--gold2);margin-bottom:14px}
+.card h3{font-size:1.5rem;color:var(--crimson);margin-bottom:8px}
+.card p{color:var(--mute);font-size:.96rem}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.grid4{grid-template-columns:minmax(0,1fr)}}
+.grid4.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.grid4.g2{grid-template-columns:minmax(0,1fr)}}
+
+/* goals */
+.goals{list-style:none;counter-reset:g;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:34px}
+.goals li{counter-increment:g;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--crimson);border-radius:16px;padding:22px 20px}
+.goals li::before{content:"0" counter(g);display:block;font:600 2rem var(--serif);color:var(--gold);line-height:1}
+.goals b{display:block;font:600 1.3rem var(--serif);color:var(--ink);margin:10px 0 6px}
+.goals span{color:var(--mute);font-size:.93rem}
+@media(max-width:1100px){.goals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.goals{grid-template-columns:minmax(0,1fr)}}
+
+/* structure */
+.tier{position:relative;overflow:hidden}
+.tier .lvl{position:absolute;top:18px;right:20px;font:600 3.2rem var(--serif);color:rgba(176,132,47,.18);line-height:1}
+.tier.top{border:1px solid var(--gold2);background:linear-gradient(180deg,#fffaf0,#fff)}
+
+/* who */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips span{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:500;white-space:nowrap}
+
+/* steps */
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.steps li{counter-increment:s;position:relative;padding:62px 22px 22px;border:1px solid rgba(217,178,94,.35);border-radius:18px;background:rgba(255,255,255,.06)}
+.steps li::before{content:counter(s);position:absolute;top:18px;left:22px;width:32px;height:32px;border-radius:50%;background:var(--gold2);color:#2a1d07;font-weight:700;display:grid;place-items:center}
+.steps b{display:block;color:#fff;font:600 1.35rem var(--serif);margin-bottom:6px}
+.steps span{color:#e6cfc4;font-size:.95rem}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* form */
+form{display:grid;gap:14px}
+form label{display:grid;gap:6px;font-weight:600;font-size:.92rem;color:var(--crimson)}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:15px var(--sans)}
+textarea{min-height:120px;resize:vertical}
+.consent{display:flex!important;gap:12px;align-items:flex-start;font-weight:400!important;color:var(--mute)!important;font-size:.88rem!important;line-height:1.55}
+.consent input{width:22px;height:22px;min-height:22px;flex:none;margin-top:3px;accent-color:var(--crimson)}
+.consent span{min-width:0;flex:1}
+.err{color:#b3261e;font-size:.9rem}
+.ok{padding:16px;border-radius:12px;background:#e9f6ee;color:#1d6b3c;font-weight:500}
+.out{display:none}.out.show{display:block}
+.out pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.55 var(--sans);margin:8px 0 12px}
+.formcard{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);box-shadow:0 20px 50px rgba(90,11,25,.08)}
+
+footer{background:#2a0610;color:#d9c3b8;padding:40px 0;font-size:.9rem}
+footer .container{display:flex;flex-wrap:wrap;gap:14px 36px;justify-content:space-between;align-items:center}
+footer b{display:block;color:#fff;font:600 1.3rem var(--serif)}
+footer a{color:var(--gold2)}
+.tags{color:var(--gold2);word-spacing:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container bar">
+    <a class="brand" href="#top"><img src="order-square.jpg" alt=""><b data-t="brand"></b></a>
+    <nav class="nav"><a href="#idea" data-t="nIdea"></a><a href="#symbol" data-t="nSym"></a><a href="#goals" data-t="nGoals"></a><a href="#structure" data-t="nStr"></a><a href="#apply" data-t="nApply"></a></nav>
+    <div class="langs" id="langs"><button data-l="uk">УКР</button><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="fr">FR</button></div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <div class="kicker" data-t="kicker"></div>
+      <h1 data-t="h1"></h1>
+      <div class="motto" data-t="motto"></div>
+      <p class="lead" data-t="lead"></p>
+      <div class="cta">
+        <a class="btn btn-crimson" href="#apply" data-t="ctaApply"></a>
+        <a class="btn btn-ghost" href="#idea" data-t="ctaMore"></a>
+      </div>
+    </div>
+    <div class="medal"><img src="order.jpg" width="900" height="800" data-t-alt="medalAlt" alt=""></div>
+  </div>
+</section>
+
+<section id="idea">
+  <div class="container two">
+    <div>
+      <div class="eyebrow" data-t="ideaEb"></div>
+      <h2 data-t="ideaH" style="margin-top:10px"></h2>
+      <div class="ornament">✦</div>
+    </div>
+    <div>
+      <p data-t="ideaP1"></p>
+      <p data-t="ideaP2"></p>
+      <p data-t="ideaP3"></p>
+    </div>
+  </div>
+</section>
+
+<section class="velvet oath">
+  <div class="container">
+    <div class="eyebrow" data-t="oathEb"></div>
+    <div class="latin" style="margin-top:14px"><span class="ln">Primum non nocere</span></div>
+    <div class="tr" data-t="oathTr"></div>
+    <p data-t="oathP"></p>
+  </div>
+</section>
+
+<section class="alt" id="symbol">
+  <div class="container">
+    <div class="eyebrow" data-t="symEb"></div>
+    <h2 data-t="symH" style="margin-top:10px"></h2>
+    <div class="grid4" id="symGrid"></div>
+  </div>
+</section>
+
+<section id="goals">
+  <div class="container">
+    <div class="eyebrow" data-t="goalEb"></div>
+    <h2 data-t="goalH" style="margin-top:10px"></h2>
+    <p class="lead" data-t="goalP" style="margin-top:12px"></p>
+    <ol class="goals" id="goalList"></ol>
+  </div>
+</section>
+
+<section class="alt" id="structure">
+  <div class="container">
+    <div class="eyebrow" data-t="strEb"></div>
+    <h2 data-t="strH" style="margin-top:10px"></h2>
+    <p class="lead" data-t="strP" style="margin-top:12px"></p>
+    <div class="grid3" id="tiers"></div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="container two">
+    <div>
+      <div class="eyebrow" data-t="whoEb"></div>
+      <h2 data-t="whoH" style="margin-top:10px"></h2>
+      <p class="lead" data-t="whoP" style="margin-top:12px"></p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div>
+      <div class="eyebrow" data-t="getEb"></div>
+      <h2 data-t="getH" style="margin-top:10px"></h2>
+      <div class="grid4 g2" id="gets"></div>
+    </div>
+  </div>
+</section>
+
+<section class="velvet" id="how">
+  <div class="container">
+    <div class="eyebrow" data-t="howEb"></div>
+    <h2 data-t="howH" style="margin-top:10px"></h2>
+    <p class="lead" data-t="howP" style="margin-top:12px"></p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section id="apply">
+  <div class="container two">
+    <div>
+      <div class="eyebrow" data-t="apEb"></div>
+      <h2 data-t="apH" style="margin-top:10px"></h2>
+      <p class="lead" data-t="apP" style="margin-top:12px"></p>
+      <p class="lead" style="margin-top:12px">Email: <a href="mailto:grin_baron@ukr.net">grin_baron@ukr.net</a></p>
+      <div class="ornament">✦</div>
+    </div>
+    <div class="formcard">
+      <form id="form" novalidate>
+        <label><span data-t="fRole"></span><select id="f-role"></select></label>
+        <label><span data-t="fName"></span><input id="f-name" required autocomplete="name"></label>
+        <label><span data-t="fPos"></span><input id="f-pos"></label>
+        <label><span data-t="fCity"></span><input id="f-city"></label>
+        <label><span data-t="fAbout"></span><textarea id="f-about"></textarea></label>
+        <label><span data-t="fContact"></span><input id="f-contact" autocomplete="email"></label>
+        <label class="consent"><input type="checkbox" id="f-consent"><span data-t="fConsent"></span></label>
+        <span class="err" id="f-err" role="alert"></span>
+        <button class="btn btn-crimson" type="submit" id="send" data-t="fSend"></button>
+        <div class="ok" id="ok" hidden data-t="fOk"></div>
+        <div class="out" id="out">
+          <p class="lead" data-t="fFail"></p>
+          <pre id="out-text"></pre>
+          <button class="btn btn-ghost" type="button" id="copy" data-t="fCopy"></button>
+          <span id="copied" role="status"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div><b data-t="footT"></b><span data-t="footS"></span></div>
+    <div class="tags">#MagnusDoctor #PrimumNonNocere #ОрденГіппократа #ПосольствоКультурноїДипломатії</div>
+    <div><a href="../order-credo/" data-t="footCredo"></a><br><a href="../" data-t="footHome"></a></div>
+  </div>
+</footer>
+
+<script>
+const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}</span>`;
+const T = {
+  uk: {
+    title: "Всесвітній Орден Золотої Зірки Гіппократа «Гранд Доктор»",
+    brand: "Орден «Гранд Доктор»", nIdea: "Ідея", nSym: "Символіка", nGoals: "Місія", nStr: "Структура", nApply: "Подати кандидатуру",
+    kicker: `${bl("Міжнародний проєкт")}${ln("ГО «Посольство культурної дипломатії»")}`,
+    h1: `${ln("Всесвітній Орден")}${ln("Золотої Зірки Гіппократа")}${ln("<em>«Гранд Доктор»</em>")}`,
+    motto: `${ln("Magnus Doctor · Primum non nocere")}<small>${ln("«Великий лікар» · «Передусім не зашкодь»")}</small>`,
+    lead: "Міжнародна ініціатива, що об’єднує медиків, науковців і діячів охорони здоров’я з усього світу навколо найдавнішої лікарської заповіді — етики, гуманності та турботи про людину.",
+    ctaApply: "Подати кандидатуру", ctaMore: "Про орден",
+    medalAlt: "Всесвітній Орден Золотої Зірки Гіппократа «Гранд Доктор»: золота восьмипроменева зірка, у центрі — Гіппократ на білій емалі, рубіновий обідок з написами MAGNUS DOCTOR і PRIMUM NON NOCERE",
+    ideaEb: "✦ Ідея ордена", ideaH: `${bl("Шановні учасники")}${bl("міжнародного проєкту!")}`,
+    ideaP1: "Всесвітній Орден Золотої Зірки Гіппократа «Гранд Доктор» — міжнародна ініціатива, покликана об’єднати медичних працівників, науковців і активістів у сфері охорони здоров’я з усього світу.",
+    ideaP2: "Мета проєкту — утвердження медичної етики, підтримка інноваційних практик і рівний доступ до якісної медичної допомоги для кожної людини, незалежно від її статусу чи місця проживання.",
+    ideaP3: "Орден вшановує тих, хто щодня втілює заповідь Гіппократа: лікує з гідністю, навчає з совістю та відкриває нові шляхи до здоров’я людства.",
+    oathEb: "Девіз ордена", oathTr: "«Передусім не зашкодь»",
+    oathP: "Принцип, що понад дві тисячі років лежить в основі лікарської справи. Він стає основою всіх дій кавалерів і членів ордена.",
+    symEb: "✦ Символіка", symH: "Що означає орден",
+    sym: [
+      ["🏛️","Гіппократ","У центрі — образ Гіппократа, батька медицини: етичні засади лікарської справи, мудрість і відповідальність."],
+      ["✒️","Magnus Doctor","«Великий лікар» — визнання найвищого професіоналізму та служіння людям, на якому тримається медицина."],
+      ["⚕️","Primum non nocere","«Передусім не зашкодь» — заповідь, що веде лікаря в кожному рішенні та кожній дії."],
+      ["⭐","Золота зірка","Вісім золотих променів із кристалами — світло знання, що сягає всіх країн; рубінова емаль — життя і серце, біла — чистота служіння."]
+    ],
+    goalEb: "✦ Місія", goalH: "Основні цілі ордена",
+    goalP: "П’ять напрямів, у яких орден об’єднує зусилля фахівців різних країн:",
+    goals: [
+      ["Медична етика","Утвердження етичних норм у медичній практиці, навчання принципам гуманності та співчуття."],
+      ["Міжнародна співпраця","Мережа фахівців охорони здоров’я для обміну досвідом, знаннями й найкращими практиками."],
+      ["Дослідження та інновації","Підтримка наукових досліджень, нових методів лікування та медичних технологій."],
+      ["Доступ до допомоги","Рівний доступ до медичної допомоги для всіх верств населення, особливо там, де ресурсів бракує."],
+      ["Освіта та підготовка","Навчальні програми для медичних працівників, студентів-медиків і волонтерів."]
+    ],
+    strEb: "✦ Структура", strH: "Рівні ордена",
+    strP: "Орден складається з трьох рівнів — від провідних фахівців до організацій, що підтримують його місію.",
+    tiers: [
+      ["👑","Гранд-майстри","I","Визнані фахівці в галузі медицини та охорони здоров’я, які очолюють проєкт і координують діяльність ордена."],
+      ["⚕️","Члени ордена","II","Медичні працівники, директори клінік, науковці та викладачі, які прагнуть дотримуватися принципів ордена."],
+      ["🤝","Партнери","III","Організації, фонди та установи, які підтримують місію ордена."]
+    ],
+    whoEb: "✦ Кого відзначає орден", whoH: "Для кого орден",
+    whoP: "Орденом відзначаються ті, хто служить здоров’ю людей:",
+    who: ["👩‍⚕️ Лікарі","🩺 Медичні працівники","🏥 Директори клінік","🔬 Науковці","🎓 Викладачі","🧑‍🎓 Студенти-медики","❤️ Волонтери","🌍 Активісти охорони здоров’я"],
+    getEb: "✦ Відзнака", getH: "Що отримує кавалер",
+    gets: [["⭐","Орден","Золота Зірка Гіппократа з девізом PRIMUM NON NOCERE."],["📜","Диплом","Іменний диплом з номером і датою рішення."],["🌐","Сторінка кавалера","Персональна сторінка чотирма мовами з дипломом і заслугами."],["🤝","Спільнота","Участь у міжнародній мережі фахівців ордена."]],
+    howEb: "✦ Запрошення", howH: "Як стати кавалером ордена",
+    howP: "ГО «Посольство культурної дипломатії» запрошує до участі в міжнародному проєкті. Кандидатуру може подати сам фахівець, колеги, клініка, університет чи громадська організація.",
+    steps: [["Подання","Заповніть форму на цій сторінці або надішліть відомості на email організації."],["Розгляд","Організатори вивчають професійний шлях кандидата та формулюють заслуги."],["Рішення","Ухвалюється рішення про нагородження з номером і датою."],["Вручення","Урочисте вручення ордена й диплома; публікація сторінки кавалера."]],
+    apEb: "✉️ Заявка", apH: "Подати кандидатуру",
+    apP: "Розкажіть про кандидата: спеціальність, місце роботи, ключові досягнення в лікуванні, науці чи освіті.",
+    fRole: "Рівень участі", roles: ["Член ордена","Гранд-майстер","Партнер (організація)"],
+    fName: "Ім’я та прізвище кандидата або назва організації", fPos: "Спеціальність, посада, заклад", fCity: "Місто, країна", fAbout: "Головні досягнення", fContact: "Телефон або email для зв’язку",
+    fConsent: "Я даю згоду ГО «Посольство культурної дипломатії» на обробку та публікацію персональних даних, фотографій і відомостей про досягнення на сайті ордена та в соціальних мережах організації. Згоду можна відкликати, письмово повідомивши організаторів.",
+    fSend: "Надіслати заявку", fSending: "Надсилаємо…", fOk: "Дякуємо! Заявку надіслано організаторам. Ми зв’яжемося з вами за вказаними контактами.",
+    fFail: "Не вдалося надіслати автоматично. Скопіюйте текст заявки й надішліть його на grin_baron@ukr.net.", fCopy: "Копіювати текст", fCopied: " Скопійовано",
+    eName: "Вкажіть ім’я та прізвище кандидата або назву організації.", eContact: "Вкажіть телефон або email для зв’язку.", eConsent: "Щоб надіслати заявку, підтвердьте згоду на обробку та публікацію даних.",
+    mailHead: "ЗАЯВКА НА ВСЕСВІТНІЙ ОРДЕН ЗОЛОТОЇ ЗІРКИ ГІППОКРАТА «ГРАНД ДОКТОР»", mailSubj: "Заявка на орден «Гранд Доктор»: ",
+    footT: `${ln("Орден Золотої Зірки Гіппократа")}${ln("«Гранд Доктор»")}`, footS: `${bl("Ініціатор —")}${ln("ГО «Посольство культурної дипломатії»")}`,
+    footCredo: "Всесвітній Орден Золотої Зірки «Кредо» →", footHome: "← На головну сайту"
+  },
+  de: {
+    title: "Weltorden des Goldenen Sterns des Hippokrates „Grand Doctor“",
+    brand: "Orden „Grand Doctor“", nIdea: "Idee", nSym: "Symbolik", nGoals: "Mission", nStr: "Struktur", nApply: "Kandidatur",
+    kicker: `${bl("Internationales Projekt der")}${ln("„Botschaft der Kulturdiplomatie“")}`,
+    h1: `${ln("Weltorden des")}${ln("Goldenen Sterns des Hippokrates")}${ln("<em>„Grand Doctor“</em>")}`,
+    motto: `${ln("Magnus Doctor · Primum non nocere")}<small>${ln("„Großer Arzt“ · „Zuerst nicht schaden“")}</small>`,
+    lead: "Eine internationale Initiative, die Mediziner, Wissenschaftler und Engagierte im Gesundheitswesen aus aller Welt um das älteste ärztliche Gebot vereint — Ethik, Menschlichkeit und Fürsorge für den Menschen.",
+    ctaApply: "Kandidatur einreichen", ctaMore: "Über den Orden",
+    medalAlt: "Weltorden des Goldenen Sterns des Hippokrates „Grand Doctor“: goldener achtstrahliger Stern, in der Mitte Hippokrates auf weißer Emaille, rubinroter Ring mit MAGNUS DOCTOR und PRIMUM NON NOCERE",
+    ideaEb: "✦ Idee des Ordens", ideaH: `${bl("Liebe Teilnehmende")}${bl("des internationalen Projekts!")}`,
+    ideaP1: "Der Weltorden des Goldenen Sterns des Hippokrates „Grand Doctor“ ist eine internationale Initiative, die medizinisches Fachpersonal, Wissenschaftler und Engagierte im Gesundheitswesen aus aller Welt zusammenführt.",
+    ideaP2: "Ziel des Projekts ist es, die medizinische Ethik zu stärken, innovative Praktiken zu unterstützen und jedem Menschen gleichen Zugang zu hochwertiger medizinischer Versorgung zu ermöglichen — unabhängig von Status oder Wohnort.",
+    ideaP3: "Der Orden ehrt jene, die das Gebot des Hippokrates täglich leben: mit Würde heilen, mit Gewissen lehren und neue Wege zur Gesundheit der Menschheit öffnen.",
+    oathEb: "Devise des Ordens", oathTr: "„Zuerst nicht schaden“",
+    oathP: "Ein Grundsatz, der seit über zweitausend Jahren die ärztliche Kunst trägt. Er wird zur Grundlage allen Handelns der Ordensträger und Mitglieder.",
+    symEb: "✦ Symbolik", symH: "Was der Orden bedeutet",
+    sym: [
+      ["🏛️","Hippokrates","In der Mitte das Bild des Hippokrates, des Vaters der Medizin: ethische Grundlagen, Weisheit und Verantwortung."],
+      ["✒️","Magnus Doctor","„Großer Arzt“ — Anerkennung höchster Professionalität und des Dienstes am Menschen."],
+      ["⚕️","Primum non nocere","„Zuerst nicht schaden“ — das Gebot, das den Arzt bei jeder Entscheidung leitet."],
+      ["⭐","Goldener Stern","Acht goldene Strahlen mit Kristallen — Licht des Wissens für alle Länder; rubinrote Emaille steht für Leben und Herz, weiße für die Reinheit des Dienstes."]
+    ],
+    goalEb: "✦ Mission", goalH: "Hauptziele des Ordens",
+    goalP: "Fünf Richtungen, in denen der Orden Fachleute verschiedener Länder vereint:",
+    goals: [
+      ["Medizinische Ethik","Ethische Normen in der Praxis stärken, Menschlichkeit und Mitgefühl vermitteln."],
+      ["Internationale Zusammenarbeit","Ein Netzwerk von Fachleuten für den Austausch von Erfahrung, Wissen und bewährten Praktiken."],
+      ["Forschung und Innovation","Förderung der Forschung, neuer Behandlungsmethoden und Medizintechnik."],
+      ["Zugang zur Versorgung","Gleicher Zugang zur Versorgung für alle, besonders in Regionen mit knappen Ressourcen."],
+      ["Bildung und Ausbildung","Lernprogramme für medizinisches Personal, Medizinstudierende und Freiwillige."]
+    ],
+    strEb: "✦ Struktur", strH: "Stufen des Ordens",
+    strP: "Der Orden besteht aus drei Stufen — von führenden Fachleuten bis zu Organisationen, die seine Mission unterstützen.",
+    tiers: [
+      ["👑","Großmeister","I","Anerkannte Fachleute der Medizin und des Gesundheitswesens, die das Projekt leiten und die Tätigkeit koordinieren."],
+      ["⚕️","Mitglieder des Ordens","II","Medizinisches Personal, Klinikleiter, Wissenschaftler und Lehrende, die den Grundsätzen des Ordens folgen."],
+      ["🤝","Partner","III","Organisationen, Stiftungen und Einrichtungen, die die Mission des Ordens unterstützen."]
+    ],
+    whoEb: "✦ Wen der Orden ehrt", whoH: "Für wen der Orden ist",
+    whoP: "Ausgezeichnet werden Menschen, die der Gesundheit dienen:",
+    who: ["👩‍⚕️ Ärztinnen und Ärzte","🩺 Medizinisches Personal","🏥 Klinikleiter","🔬 Wissenschaftler","🎓 Lehrende","🧑‍🎓 Medizinstudierende","❤️ Freiwillige","🌍 Engagierte im Gesundheitswesen"],
+    getEb: "✦ Auszeichnung", getH: "Was der Ordensträger erhält",
+    gets: [["⭐","Orden","Der Goldene Stern des Hippokrates mit der Devise PRIMUM NON NOCERE."],["📜","Urkunde","Namensurkunde mit Nummer und Datum des Beschlusses."],["🌐","Persönliche Seite","Eigene Seite in vier Sprachen mit Urkunde und Verdiensten."],["🤝","Gemeinschaft","Teilnahme am internationalen Netzwerk des Ordens."]],
+    howEb: "✦ Einladung", howH: "Wie man Ordensträger wird",
+    howP: "Die gemeinnützige Organisation „Botschaft der Kulturdiplomatie“ lädt zur Teilnahme am internationalen Projekt ein. Eine Kandidatur können die Fachperson selbst, Kollegen, eine Klinik, eine Universität oder eine Organisation einreichen.",
+    steps: [["Einreichung","Füllen Sie das Formular aus oder senden Sie die Angaben per E-Mail."],["Prüfung","Die Organisatoren prüfen den beruflichen Weg und formulieren die Verdienste."],["Beschluss","Der Verleihungsbeschluss wird mit Nummer und Datum gefasst."],["Verleihung","Feierliche Übergabe von Orden und Urkunde; Veröffentlichung der persönlichen Seite."]],
+    apEb: "✉️ Antrag", apH: "Kandidatur einreichen",
+    apP: "Erzählen Sie von der Person: Fachgebiet, Arbeitsort, wichtigste Leistungen in Behandlung, Forschung oder Lehre.",
+    fRole: "Stufe der Teilnahme", roles: ["Mitglied des Ordens","Großmeister","Partner (Organisation)"],
+    fName: "Name der Person oder der Organisation", fPos: "Fachgebiet, Position, Einrichtung", fCity: "Stadt, Land", fAbout: "Wichtigste Leistungen", fContact: "Telefon oder E-Mail",
+    fConsent: "Ich willige ein, dass die gemeinnützige Organisation „Botschaft der Kulturdiplomatie“ personenbezogene Daten, Fotos und Angaben zu Leistungen verarbeitet und auf der Website des Ordens sowie in ihren sozialen Netzwerken veröffentlicht. Die Einwilligung kann schriftlich widerrufen werden.",
+    fSend: "Antrag senden", fSending: "Wird gesendet…", fOk: "Vielen Dank! Der Antrag wurde an die Organisatoren gesendet. Wir melden uns über die angegebenen Kontakte.",
+    fFail: "Automatisches Senden fehlgeschlagen. Kopieren Sie den Text und senden Sie ihn an grin_baron@ukr.net.", fCopy: "Text kopieren", fCopied: " Kopiert",
+    eName: "Bitte Namen der Person oder Organisation angeben.", eContact: "Bitte Telefon oder E-Mail angeben.", eConsent: "Bitte bestätigen Sie die Einwilligung zur Datenverarbeitung und Veröffentlichung.",
+    mailHead: "ANTRAG AUF DEN WELTORDEN DES GOLDENEN STERNS DES HIPPOKRATES „GRAND DOCTOR“", mailSubj: "Antrag Orden „Grand Doctor“: ",
+    footT: `${ln("Orden des Goldenen Sterns des Hippokrates")}${ln("„Grand Doctor“")}`, footS: `${bl("Initiator —")}${ln("„Botschaft der Kulturdiplomatie“")}`,
+    footCredo: "Weltorden des Goldenen Sterns „Credo“ →", footHome: "← Zur Startseite"
+  },
+  en: {
+    title: "World Order of the Golden Star of Hippocrates “Grand Doctor”",
+    brand: "Order “Grand Doctor”", nIdea: "Idea", nSym: "Symbolism", nGoals: "Mission", nStr: "Structure", nApply: "Nominate",
+    kicker: `${bl("An international project of the")}${ln("“Embassy of Cultural Diplomacy”")}`,
+    h1: `${ln("World Order of the")}${ln("Golden Star of Hippocrates")}${ln("<em>“Grand Doctor”</em>")}`,
+    motto: `${ln("Magnus Doctor · Primum non nocere")}<small>${ln("“Great Physician” · “First, do no harm”")}</small>`,
+    lead: "An international initiative uniting physicians, scientists and healthcare advocates from around the world around the oldest precept of medicine — ethics, humanity and care for every person.",
+    ctaApply: "Submit a nomination", ctaMore: "About the Order",
+    medalAlt: "World Order of the Golden Star of Hippocrates “Grand Doctor”: golden eight-pointed star, Hippocrates on white enamel at the center, ruby ring inscribed MAGNUS DOCTOR and PRIMUM NON NOCERE",
+    ideaEb: "✦ The idea", ideaH: `${bl("Dear participants")}${bl("of the international project!")}`,
+    ideaP1: "The World Order of the Golden Star of Hippocrates “Grand Doctor” is an international initiative bringing together healthcare professionals, scientists and advocates from around the world.",
+    ideaP2: "The project aims to strengthen medical ethics, support innovative practice and ensure equal access to quality medical care for every person, regardless of status or place of residence.",
+    ideaP3: "The Order honors those who live the precept of Hippocrates every day: who heal with dignity, teach with conscience and open new paths to the health of humankind.",
+    oathEb: "Motto of the Order", oathTr: "“First, do no harm”",
+    oathP: "A principle that has underpinned medicine for more than two thousand years. It becomes the foundation of every action of the Order’s holders and members.",
+    symEb: "✦ Symbolism", symH: "What the Order means",
+    sym: [
+      ["🏛️","Hippocrates","At the center is Hippocrates, the father of medicine: the ethical foundations of the profession, wisdom and responsibility."],
+      ["✒️","Magnus Doctor","“Great Physician” — recognition of the highest professionalism and service to people."],
+      ["⚕️","Primum non nocere","“First, do no harm” — the precept that guides a physician in every decision."],
+      ["⭐","Golden star","Eight golden rays set with crystals — the light of knowledge reaching every country; ruby enamel for life and the heart, white for the purity of service."]
+    ],
+    goalEb: "✦ Mission", goalH: "Main goals of the Order",
+    goalP: "Five directions in which the Order unites the efforts of professionals from different countries:",
+    goals: [
+      ["Medical ethics","Upholding ethical standards in practice and teaching humanity and compassion."],
+      ["International cooperation","A network of healthcare professionals sharing experience, knowledge and best practice."],
+      ["Research and innovation","Supporting research, new treatment methods and medical technologies."],
+      ["Access to care","Equal access to medical care for all, especially where resources are scarce."],
+      ["Education and training","Learning programs for healthcare workers, medical students and volunteers."]
+    ],
+    strEb: "✦ Structure", strH: "Levels of the Order",
+    strP: "The Order has three levels — from leading professionals to organizations that support its mission.",
+    tiers: [
+      ["👑","Grand Masters","I","Recognized experts in medicine and healthcare who lead the project and coordinate its work."],
+      ["⚕️","Members of the Order","II","Healthcare workers, clinic directors, scientists and teachers committed to the Order’s principles."],
+      ["🤝","Partners","III","Organizations, foundations and institutions that support the Order’s mission."]
+    ],
+    whoEb: "✦ Whom the Order honors", whoH: "Who the Order is for",
+    whoP: "The Order honors those who serve people’s health:",
+    who: ["👩‍⚕️ Physicians","🩺 Healthcare workers","🏥 Clinic directors","🔬 Scientists","🎓 Teachers","🧑‍🎓 Medical students","❤️ Volunteers","🌍 Health advocates"],
+    getEb: "✦ The honor", getH: "What a holder receives",
+    gets: [["⭐","The Order","The Golden Star of Hippocrates bearing the motto PRIMUM NON NOCERE."],["📜","Diploma","A personal diploma with the number and date of the decision."],["🌐","Personal page","A page in four languages with the diploma and citation."],["🤝","Community","A place in the Order’s international network of professionals."]],
+    howEb: "✦ Invitation", howH: "How to become a holder",
+    howP: "The public organization “Embassy of Cultural Diplomacy” invites you to take part in this international project. A nomination may come from the professional, colleagues, a clinic, a university or an organization.",
+    steps: [["Nomination","Fill in the form on this page or email the details to the organization."],["Review","The organizers study the candidate’s professional path and draft the citation."],["Decision","A numbered and dated decision on the award is adopted."],["Ceremony","Presentation of the Order and diploma; publication of the holder’s page."]],
+    apEb: "✉️ Application", apH: "Submit a nomination",
+    apP: "Tell us about the candidate: specialty, workplace and key achievements in treatment, research or teaching.",
+    fRole: "Level of participation", roles: ["Member of the Order","Grand Master","Partner (organization)"],
+    fName: "Candidate’s full name or organization", fPos: "Specialty, position, institution", fCity: "City, country", fAbout: "Key achievements", fContact: "Phone or email",
+    fConsent: "I consent to the public organization “Embassy of Cultural Diplomacy” processing and publishing personal data, photos and information about achievements on the Order’s website and the organization’s social media. Consent may be withdrawn by written notice to the organizers.",
+    fSend: "Send application", fSending: "Sending…", fOk: "Thank you! The application has been sent to the organizers. We will contact you using the details provided.",
+    fFail: "Automatic sending failed. Copy the text and send it to grin_baron@ukr.net.", fCopy: "Copy text", fCopied: " Copied",
+    eName: "Please enter the candidate’s name or organization.", eContact: "Please enter a phone or email.", eConsent: "Please confirm consent to data processing and publication.",
+    mailHead: "APPLICATION FOR THE WORLD ORDER OF THE GOLDEN STAR OF HIPPOCRATES “GRAND DOCTOR”", mailSubj: "Order “Grand Doctor” application: ",
+    footT: `${ln("Order of the Golden Star of Hippocrates")}${ln("“Grand Doctor”")}`, footS: `${bl("Initiated by")}${ln("“Embassy of Cultural Diplomacy”")}`,
+    footCredo: "World Order of the Golden Star “Credo” →", footHome: "← Main site"
+  },
+  fr: {
+    title: "Ordre mondial de l’Étoile d’or d’Hippocrate « Grand Docteur »",
+    brand: "Ordre « Grand Docteur »", nIdea: "Idée", nSym: "Symbolique", nGoals: "Mission", nStr: "Structure", nApply: "Candidature",
+    kicker: `${bl("Projet international de")}${ln("« Ambassade de la diplomatie culturelle »")}`,
+    h1: `${ln("Ordre mondial de")}${ln("l’Étoile d’or d’Hippocrate")}${ln("<em>« Grand Docteur »</em>")}`,
+    motto: `${ln("Magnus Doctor · Primum non nocere")}<small>${ln("« Grand médecin » · « D’abord, ne pas nuire »")}</small>`,
+    lead: "Une initiative internationale qui rassemble médecins, chercheurs et acteurs de la santé du monde entier autour du plus ancien précepte médical — l’éthique, l’humanité et le soin de chaque personne.",
+    ctaApply: "Proposer une candidature", ctaMore: "À propos de l’Ordre",
+    medalAlt: "Ordre mondial de l’Étoile d’or d’Hippocrate « Grand Docteur » : étoile d’or à huit branches, Hippocrate sur émail blanc au centre, anneau rubis portant MAGNUS DOCTOR et PRIMUM NON NOCERE",
+    ideaEb: "✦ L’idée de l’Ordre", ideaH: `${bl("Chers participants")}${bl("du projet international !")}`,
+    ideaP1: "L’Ordre mondial de l’Étoile d’or d’Hippocrate « Grand Docteur » est une initiative internationale qui réunit professionnels de santé, chercheurs et militants de la santé du monde entier.",
+    ideaP2: "Le projet vise à affermir l’éthique médicale, à soutenir les pratiques innovantes et à garantir à chacun un accès égal à des soins de qualité, quels que soient son statut ou son lieu de vie.",
+    ideaP3: "L’Ordre honore celles et ceux qui vivent chaque jour le précepte d’Hippocrate : soigner avec dignité, enseigner avec conscience et ouvrir de nouveaux chemins vers la santé de l’humanité.",
+    oathEb: "Devise de l’Ordre", oathTr: "« D’abord, ne pas nuire »",
+    oathP: "Un principe qui fonde l’art médical depuis plus de deux mille ans. Il devient la base de toute action des titulaires et des membres de l’Ordre.",
+    symEb: "✦ Symbolique", symH: "Ce que signifie l’Ordre",
+    sym: [
+      ["🏛️","Hippocrate","Au centre, Hippocrate, père de la médecine : les fondements éthiques du métier, la sagesse et la responsabilité."],
+      ["✒️","Magnus Doctor","« Grand médecin » — la reconnaissance du plus haut professionnalisme et du service rendu aux autres."],
+      ["⚕️","Primum non nocere","« D’abord, ne pas nuire » — le précepte qui guide le médecin dans chaque décision."],
+      ["⭐","Étoile d’or","Huit rayons d’or sertis de cristaux — la lumière du savoir pour tous les pays ; l’émail rubis pour la vie et le cœur, le blanc pour la pureté du service."]
+    ],
+    goalEb: "✦ Mission", goalH: "Objectifs de l’Ordre",
+    goalP: "Cinq axes dans lesquels l’Ordre unit les efforts de professionnels de différents pays :",
+    goals: [
+      ["Éthique médicale","Affermir les normes éthiques et enseigner l’humanité et la compassion."],
+      ["Coopération internationale","Un réseau de professionnels pour partager expérience, savoirs et bonnes pratiques."],
+      ["Recherche et innovation","Soutenir la recherche, les nouvelles méthodes de traitement et les technologies médicales."],
+      ["Accès aux soins","Un accès égal aux soins pour tous, en particulier là où les ressources manquent."],
+      ["Formation","Des programmes pour les soignants, les étudiants en médecine et les bénévoles."]
+    ],
+    strEb: "✦ Structure", strH: "Les niveaux de l’Ordre",
+    strP: "L’Ordre compte trois niveaux — des professionnels de premier plan aux organisations qui soutiennent sa mission.",
+    tiers: [
+      ["👑","Grands Maîtres","I","Experts reconnus de la médecine et de la santé qui dirigent le projet et coordonnent ses activités."],
+      ["⚕️","Membres de l’Ordre","II","Soignants, directeurs de cliniques, chercheurs et enseignants attachés aux principes de l’Ordre."],
+      ["🤝","Partenaires","III","Organisations, fondations et institutions qui soutiennent la mission de l’Ordre."]
+    ],
+    whoEb: "✦ Qui l’Ordre distingue", whoH: "À qui s’adresse l’Ordre",
+    whoP: "L’Ordre distingue celles et ceux qui servent la santé :",
+    who: ["👩‍⚕️ Médecins","🩺 Soignants","🏥 Directeurs de cliniques","🔬 Chercheurs","🎓 Enseignants","🧑‍🎓 Étudiants en médecine","❤️ Bénévoles","🌍 Militants de la santé"],
+    getEb: "✦ La distinction", getH: "Ce que reçoit le titulaire",
+    gets: [["⭐","L’Ordre","L’Étoile d’or d’Hippocrate portant la devise PRIMUM NON NOCERE."],["📜","Diplôme","Un diplôme nominatif avec le numéro et la date de la décision."],["🌐","Page personnelle","Une page en quatre langues avec le diplôme et les mérites."],["🤝","Communauté","Une place dans le réseau international de l’Ordre."]],
+    howEb: "✦ Invitation", howH: "Comment devenir titulaire",
+    howP: "L’organisation publique « Ambassade de la diplomatie culturelle » vous invite à rejoindre ce projet international. La candidature peut venir du professionnel lui-même, de collègues, d’une clinique, d’une université ou d’une organisation.",
+    steps: [["Candidature","Remplissez le formulaire de cette page ou envoyez les informations par e-mail."],["Examen","Les organisateurs étudient le parcours du candidat et rédigent la citation."],["Décision","Une décision d’attribution numérotée et datée est adoptée."],["Remise","Remise solennelle de l’Ordre et du diplôme ; publication de la page du titulaire."]],
+    apEb: "✉️ Demande", apH: "Proposer une candidature",
+    apP: "Présentez la personne : spécialité, lieu d’exercice, principales réalisations en soins, recherche ou enseignement.",
+    fRole: "Niveau de participation", roles: ["Membre de l’Ordre","Grand Maître","Partenaire (organisation)"],
+    fName: "Nom de la personne ou de l’organisation", fPos: "Spécialité, fonction, établissement", fCity: "Ville, pays", fAbout: "Principales réalisations", fContact: "Téléphone ou e-mail",
+    fConsent: "J’autorise l’organisation publique « Ambassade de la diplomatie culturelle » à traiter et publier des données personnelles, des photos et des informations sur les réalisations sur le site de l’Ordre et ses réseaux sociaux. Ce consentement peut être retiré par écrit.",
+    fSend: "Envoyer la demande", fSending: "Envoi…", fOk: "Merci ! La demande a été envoyée aux organisateurs. Nous vous contacterons aux coordonnées indiquées.",
+    fFail: "L’envoi automatique a échoué. Copiez le texte et envoyez-le à grin_baron@ukr.net.", fCopy: "Copier le texte", fCopied: " Copié",
+    eName: "Veuillez indiquer le nom de la personne ou de l’organisation.", eContact: "Veuillez indiquer un téléphone ou un e-mail.", eConsent: "Veuillez confirmer le consentement au traitement et à la publication des données.",
+    mailHead: "DEMANDE POUR L’ORDRE MONDIAL DE L’ÉTOILE D’OR D’HIPPOCRATE « GRAND DOCTEUR »", mailSubj: "Demande Ordre « Grand Docteur » : ",
+    footT: `${ln("Ordre de l’Étoile d’or d’Hippocrate")}${ln("« Grand Docteur »")}`, footS: `${bl("À l’initiative de")}${ln("« Ambassade de la diplomatie culturelle »")}`,
+    footCredo: "Ordre mondial de l’Étoile d’or « Credo » →", footHome: "← Site principal"
+  }
+};
+
+let L;
+const $ = s => document.querySelector(s);
+function setLang(code){
+  if (!T[code]) code = "uk";
+  L = T[code];
+  document.documentElement.lang = code;
+  document.title = L.title;
+  document.querySelectorAll("[data-t]").forEach(el => { const v = L[el.dataset.t]; if (v != null) el.innerHTML = v; });
+  document.querySelectorAll("[data-t-alt]").forEach(el => el.alt = L[el.dataset.tAlt] || "");
+  $("#symGrid").innerHTML = L.sym.map(([i,h,p]) => `<div class="card"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
+  $("#goalList").innerHTML = L.goals.map(([h,p]) => `<li><b>${h}</b><span>${p}</span></li>`).join("");
+  $("#tiers").innerHTML = L.tiers.map(([i,h,n,p],k) => `<div class="card tier${k===0?" top":""}"><span class="lvl">${n}</span><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
+  $("#chips").innerHTML = L.who.map(n => `<span>${n}</span>`).join("");
+  $("#gets").innerHTML = L.gets.map(([i,h,p]) => `<div class="card"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
+  $("#steps").innerHTML = L.steps.map(([h,p]) => `<li><b>${h}</b><span>${p}</span></li>`).join("");
+  const sel = $("#f-role"), cur = sel.selectedIndex;
+  sel.innerHTML = L.roles.map(n => `<option>${n}</option>`).join("");
+  if (cur > 0) sel.selectedIndex = cur;
+  document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("active", b.dataset.l === code));
+  try { localStorage.setItem("hippoLang", code); } catch (e) {}
+  const u = new URL(location.href); u.searchParams.set("lang", code); history.replaceState(null, "", u);
+  keepWhole();
+}
+
+/* назви цілими: без переносу; якщо не влазить — зменшуємо шрифт */
+const NAME_RE = /((?:ГО|NGO|ONG)\s)?(«[^«»]{1,60}»|“[^“”]{1,60}”|„[^„“”]{1,60}[“”])/g;
+function wrapNames(root){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n =>
+    (!n.parentElement || n.parentElement.closest("script,style,option,select,textarea,pre,.nw,.ln,title")) ? NodeFilter.FILTER_REJECT :
+    (NAME_RE.lastIndex = 0, NAME_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)});
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n => {
+    const f = document.createDocumentFragment(); let last = 0, t = n.nodeValue, m; NAME_RE.lastIndex = 0;
+    while ((m = NAME_RE.exec(t))) { f.append(t.slice(last, m.index)); const sp = document.createElement("span"); sp.className = "nw"; sp.textContent = m[0]; f.append(sp); last = m.index + m[0].length; }
+    f.append(t.slice(last)); n.replaceWith(f);
+  });
+}
+function boxWidth(el){ let a = el.parentElement; while (a && getComputedStyle(a).display.startsWith("inline")) a = a.parentElement; if (!a) return innerWidth; const cs = getComputedStyle(a); return a.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); }
+function fitAll(){
+  document.querySelectorAll(".ln,.nw,.chips span").forEach(el => {
+    el.style.fontSize = ""; if (!el.offsetParent) return;
+    let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
+    const block = getComputedStyle(el).display === "block";
+    const tooWide = () => block ? el.scrollWidth > el.clientWidth + 1 : el.offsetWidth > boxWidth(el) + 1;
+    while (tooWide() && fs > 10 && n++ < 80) { fs -= .5; el.style.fontSize = fs + "px"; }
+  });
+}
+function keepWhole(){ wrapNames(document.body); fitAll(); }
+addEventListener("resize", fitAll);
+if (document.fonts) document.fonts.ready.then(fitAll);
+
+$("#langs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLang(b.dataset.l); });
+function pickLang(){
+  const q = new URLSearchParams(location.search).get("lang"); if (q && T[q]) return q;
+  try { const s = localStorage.getItem("hippoLang"); if (s && T[s]) return s; } catch (e) {}
+  const n = (navigator.language || "uk").slice(0,2); return T[n] ? n : "uk";
+}
+setLang(pickLang());
+
+/* форма */
+const form = $("#form"), err = $("#f-err"), ok = $("#ok"), send = $("#send"), out = $("#out"), ot = $("#out-text"), cp = $("#copied");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  err.textContent = "";
+  if (!v("f-name")) { err.textContent = L.eName; $("#f-name").focus(); return; }
+  if (!v("f-contact")) { err.textContent = L.eContact; $("#f-contact").focus(); return; }
+  if (!$("#f-consent").checked) { err.textContent = L.eConsent; return; }
+  const data = {"_subject": L.mailSubj + v("f-name"), "_template": "table", "_captcha": "false",
+    "Рівень участі": $("#f-role").value, "Кандидат / організація": v("f-name"), "Спеціальність, посада, заклад": v("f-pos") || "—",
+    "Місто, країна": v("f-city") || "—", "Досягнення": v("f-about") || "—", "Контакт": v("f-contact"), "Мова сторінки": document.documentElement.lang,
+    "Згода на обробку та публікацію даних": "Так, " + new Date().toLocaleString("uk-UA")};
+  ot.textContent = L.mailHead + "\n\n" + Object.entries(data).filter(([k]) => !k.startsWith("_")).map(([k,x]) => k + ": " + x).join("\n");
+  send.disabled = true; send.textContent = L.fSending;
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/grin_baron@ukr.net", {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"}, body: JSON.stringify(data)});
+    if (!r.ok) throw new Error(r.status);
+    ok.hidden = false; out.classList.remove("show");
+    form.querySelectorAll("input:not([type=checkbox]),textarea").forEach(i => i.value = ""); $("#f-consent").checked = false;
+  } catch (x) { out.classList.add("show"); cp.textContent = ""; }
+  send.disabled = false; send.textContent = L.fSend;
+});
+$("#copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(ot.textContent); cp.textContent = L.fCopied; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(ot); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+});
+</script>
+</body>
+</html>
