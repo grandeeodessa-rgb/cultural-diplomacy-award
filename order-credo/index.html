@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Всесвітній Орден Золотої Зірки «Кредо» — Ad Astra</title>
+<meta name="description" content="Всесвітній Орден Золотої Зірки «Кредо» — відзнака ГО «Посольство культурної дипломатії» за видатні досягнення, що єднають народи. Девіз: «Ad Astra — До зірок!»">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ГО «Посольство культурної дипломатії»">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-credo/">
+<meta property="og:title" content="Всесвітній Орден Золотої Зірки «Кредо»">
+<meta property="og:description" content="Ad Astra — До зірок! Кавалери, номінації, подання кандидатур.">
+<meta property="og:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-credo/og.jpg">
+<meta property="og:image:secure_url" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-credo/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Всесвітній Орден Золотої Зірки «Кредо»">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Всесвітній Орден Золотої Зірки «Кредо»">
+<meta name="twitter:description" content="Ad Astra — До зірок! Кавалери, номінації, подання кандидатур.">
+<meta name="twitter:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-credo/og.jpg">
+<link rel="icon" href="star.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* IDEA: сторінка — як нічне небо навколо золотої зірки ордена.
+   COLOUR: глибокий космічний синій, золото, рубін (Альфа Центавра на ордені). */
+:root{--night:#070b1a;--deep:#0d1530;--panel:#111b3a;--gold:#d4af5f;--gold2:#f0d696;--ruby:#c2185b;--ink:#e9e6dc;--mute:#a9b2c6;--line:rgba(212,175,95,.28);
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:Montserrat,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--night);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip}
+a{color:inherit}
+.container{width:min(1160px,92%);margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12}
+h2{font-size:clamp(2rem,4.4vw,3rem);color:#fff}
+.eyebrow{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.lead{color:var(--mute);font-size:1.08rem;max-width:62ch}
+.ln{display:block;white-space:nowrap}
+.bl{display:block}
+.nw{display:inline-block;white-space:nowrap;text-indent:0}
+.container>*,[class*="grid"]>*{min-width:0}
+section{padding:clamp(56px,8vw,104px) 0;position:relative}
+.sky{background:radial-gradient(ellipse at 50% 0,#1b2a5e 0,#0d1530 45%,var(--night) 100%)}
+.sky::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 33% 72%,#f0d696 50%,transparent 51%),radial-gradient(1px 1px at 88% 64%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 52% 38%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 6% 86%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 64% 90%,#f0d696 50%,transparent 51%),radial-gradient(1px 1px at 92% 30%,#fff 50%,transparent 51%);background-size:420px 420px}
+.sky>.container{position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;cursor:pointer;border:1px solid transparent}
+.btn-gold{background:linear-gradient(180deg,#f3d995,#c99a3e);color:#1a1405}
+.btn-ghost{border-color:var(--gold);color:var(--gold2);background:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(7,11,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.brand b{font:600 1.15rem var(--serif);color:#fff;white-space:nowrap}
+.langs{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.langs button{background:none;border:0;color:var(--ink);font:600 .78rem var(--sans);padding:7px 11px;border-radius:999px;cursor:pointer}
+.langs button.active{background:var(--gold);color:#1a1405}
+@media(max-width:520px){.brand b{display:none}}
+
+/* hero */
+.hero{padding-top:clamp(40px,6vw,80px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero-grid>div:first-child{width:100%}
+.hero .kicker{color:var(--gold);font-weight:500;font-size:1rem;margin-bottom:16px}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.4rem);color:#fff}
+.hero h1 em{color:var(--gold2);font-style:italic;font-weight:500}
+.motto{margin:20px 0 6px;font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--gold2);font-style:italic}
+.hero .lead{margin-top:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.star{position:relative;max-width:460px;width:100%;margin:0 auto}
+.star::before{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,rgba(240,214,150,.35) 0,rgba(240,214,150,0) 65%);animation:glow 6s ease-in-out infinite}
+.star img{position:relative;display:block;width:100%;height:auto;border-radius:50%;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(212,175,95,.5)}
+@keyframes glow{50%{transform:scale(1.06);opacity:.7}}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.star{order:-1;max-width:320px}}
+
+/* idea */
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
+.two p{color:var(--ink);margin-bottom:14px}
+.quote{margin-top:22px;padding:20px 24px;border-left:3px solid var(--gold);background:rgba(255,255,255,.04);border-radius:0 14px 14px 0;font-family:var(--serif);font-size:1.35rem;font-style:italic;color:var(--gold2)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* symbols */
+.sym-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;padding:24px 22px}
+.card .ic{font-size:1.9rem;display:block;margin-bottom:10px}
+.card h3{font-size:1.45rem;color:#fff;margin-bottom:8px}
+.card p{color:var(--mute);font-size:.95rem}
+@media(max-width:980px){.sym-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sym-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* nominations */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chips span{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-weight:500;white-space:nowrap}
+
+/* holders */
+.h-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.h-grid .card h3{display:flex;gap:10px;align-items:center}
+.h-grid ul{list-style:none;margin-top:6px}
+.h-grid li{padding:9px 0;border-top:1px solid rgba(212,175,95,.14)}
+.h-grid li:first-child{border-top:0}
+.h-grid li b{display:block;color:#fff;font-weight:600;white-space:nowrap}
+.h-grid li small{display:block;color:var(--mute);font-size:.86rem;line-height:1.5}
+.h-note{margin-top:18px;color:var(--mute);font-style:italic}
+@media(max-width:980px){.h-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.h-grid{grid-template-columns:minmax(0,1fr)}}
+.recent{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center;margin-top:26px;padding:20px;border:1px solid var(--gold);border-radius:18px;background:rgba(212,175,95,.07);text-decoration:none}
+.recent img{width:120px;height:120px;border-radius:50%;object-fit:cover}
+.recent b{display:block;font:600 1.5rem var(--serif);color:#fff}
+.recent span{color:var(--mute)}
+.recent em{display:block;margin-top:6px;color:var(--gold2);font-style:normal;font-weight:600}
+@media(max-width:520px){.recent{grid-template-columns:minmax(0,1fr);text-align:center}.recent img{margin:0 auto}}
+
+/* what & how */
+.gets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+@media(max-width:980px){.gets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gets{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.steps li{counter-increment:s;position:relative;padding:58px 22px 22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03)}
+.steps li::before{content:counter(s);position:absolute;top:16px;left:22px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#1a1405;font-weight:700;display:grid;place-items:center}
+.steps b{display:block;color:#fff;font:600 1.3rem var(--serif);margin-bottom:6px}
+.steps span{color:var(--mute);font-size:.95rem}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* form */
+.apply{background:linear-gradient(180deg,var(--deep),var(--night))}
+form{display:grid;gap:14px;margin-top:10px}
+form label{display:grid;gap:6px;font-weight:600;font-size:.92rem;color:var(--gold2)}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0b1430;color:var(--ink);font:15px var(--sans)}
+textarea{min-height:120px;resize:vertical}
+.consent{display:flex!important;gap:12px;align-items:flex-start;font-weight:400!important;color:var(--mute)!important;font-size:.88rem!important;line-height:1.55}
+.consent input{width:22px;height:22px;min-height:22px;flex:none;margin-top:3px;accent-color:var(--gold)}
+.consent span{min-width:0;flex:1}
+.err{color:#ff8a80;font-size:.9rem}
+.ok{padding:16px;border-radius:12px;background:rgba(76,175,80,.15);color:#a5d6a7;font-weight:500}
+.out{display:none}.out.show{display:block}
+.out pre{white-space:pre-wrap;background:#0b1430;border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.55 var(--sans);margin:8px 0 12px}
+
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:.9rem}
+footer .container{display:flex;flex-wrap:wrap;gap:14px 36px;justify-content:space-between;align-items:center}
+footer b{display:block;color:#fff;font:600 1.25rem var(--serif)}
+.tags{color:var(--gold);word-spacing:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container bar">
+    <a class="brand" href="#top"><img src="star.jpg" alt=""><b data-t="brand"></b></a>
+    <div class="langs" id="langs"><button data-l="uk">УКР</button><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="fr">FR</button></div>
+  </div>
+</header>
+
+<section class="hero sky" id="top">
+  <div class="container hero-grid">
+    <div>
+      <div class="kicker" data-t="kicker"></div>
+      <h1 data-t="h1"></h1>
+      <div class="motto" data-t="motto"></div>
+      <p class="lead" data-t="lead"></p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#apply" data-t="ctaApply"></a>
+        <a class="btn btn-ghost" href="#holders" data-t="ctaHolders"></a>
+      </div>
+    </div>
+    <div class="star"><img src="star.jpg" width="944" height="966" data-t-alt="starAlt" alt=""></div>
+  </div>
+</section>
+
+<section id="idea">
+  <div class="container two">
+    <div>
+      <div class="eyebrow" data-t="ideaEb"></div>
+      <h2 data-t="ideaH" style="margin-top:10px"></h2>
+    </div>
+    <div>
+      <p data-t="ideaP1"></p>
+      <p data-t="ideaP2"></p>
+      <div class="quote" data-t="ideaQ"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sky" id="symbol">
+  <div class="container">
+    <div class="eyebrow" data-t="symEb"></div>
+    <h2 data-t="symH" style="margin-top:10px"></h2>
+    <div class="sym-grid" id="symGrid"></div>
+  </div>
+</section>
+
+<section id="nominations">
+  <div class="container">
+    <div class="eyebrow" data-t="nomEb"></div>
+    <h2 data-t="nomH" style="margin-top:10px"></h2>
+    <p class="lead" data-t="nomP" style="margin-top:12px"></p>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<section class="sky" id="holders">
+  <div class="container">
+    <div class="eyebrow" data-t="holEb"></div>
+    <h2 data-t="holH" style="margin-top:10px"></h2>
+    <p class="lead" data-t="holP" style="margin-top:12px"></p>
+    <a class="recent" href="../laureates/serhii-ostapov-volodymyr-havrylenko/">
+      <img src="star.jpg" alt="">
+      <div><div class="eyebrow" data-t="recEb"></div><b data-t="recName"></b><span data-t="recRole"></span><em data-t="recMore"></em></div>
+    </a>
+    <div class="h-grid" id="hGrid"></div>
+    <p class="h-note" data-t="holNote"></p>
+  </div>
+</section>
+
+<section id="gets">
+  <div class="container">
+    <div class="eyebrow" data-t="getEb"></div>
+    <h2 data-t="getH" style="margin-top:10px"></h2>
+    <div class="gets" id="getsGrid"></div>
+  </div>
+</section>
+
+<section class="sky" id="how">
+  <div class="container">
+    <div class="eyebrow" data-t="howEb"></div>
+    <h2 data-t="howH" style="margin-top:10px"></h2>
+    <p class="lead" data-t="howP" style="margin-top:12px"></p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="apply" id="apply">
+  <div class="container two">
+    <div>
+      <div class="eyebrow" data-t="apEb"></div>
+      <h2 data-t="apH" style="margin-top:10px"></h2>
+      <p class="lead" data-t="apP" style="margin-top:12px"></p>
+      <p class="lead" style="margin-top:12px">Email: <a href="mailto:grin_baron@ukr.net">grin_baron@ukr.net</a></p>
+    </div>
+    <form id="form" novalidate>
+      <label><span data-t="fName"></span><input id="f-name" required autocomplete="name"></label>
+      <label><span data-t="fCity"></span><input id="f-city"></label>
+      <label><span data-t="fNom"></span><select id="f-nom"></select></label>
+      <label><span data-t="fAbout"></span><textarea id="f-about"></textarea></label>
+      <label><span data-t="fContact"></span><input id="f-contact" autocomplete="email"></label>
+      <label class="consent"><input type="checkbox" id="f-consent"><span data-t="fConsent"></span></label>
+      <span class="err" id="f-err" role="alert"></span>
+      <button class="btn btn-gold" type="submit" id="send" data-t="fSend"></button>
+      <div class="ok" id="ok" hidden data-t="fOk"></div>
+      <div class="out" id="out">
+        <p class="lead" data-t="fFail"></p>
+        <pre id="out-text"></pre>
+        <button class="btn btn-ghost" type="button" id="copy" data-t="fCopy"></button>
+        <span id="copied" role="status"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div><b data-t="footT"></b><span data-t="footS"></span></div>
+    <div class="tags">#OrdoCredo #AdAstra #ОрденКредо #ПосольствоКультурноїДипломатії</div>
+    <a href="../" data-t="footHome"></a>
+  </div>
+</footer>
+
+<script>
+const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}</span>`;
+const T = {
+  uk: {
+    title: "Всесвітній Орден Золотої Зірки «Кредо» — Ad Astra",
+    brand: "Орден «Кредо»",
+    kicker: `${ln("Громадська організація")}${ln("«Посольство культурної дипломатії»")}`,
+    h1: `${ln("Всесвітній Орден")}${ln("<em>Золотої Зірки «Кредо»</em>")}`,
+    motto: `${ln("Ad Astra — «До зірок!»")}`,
+    lead: "Відзнака за видатні досягнення людства — у науці, мистецтві, державній і громадській справі, меценатстві. Орден вшановує тих, чиє світло веде інших і єднає народи.",
+    ctaApply: "Подати кандидатуру", ctaHolders: "Кавалери ордена",
+    starAlt: "Всесвітній Орден Золотої Зірки «Кредо»: золота зірка, глобус із сузір’ям Центавра, рубін Альфи Центавра, девіз CREDO · AD ASTRA",
+    ideaEb: "✨ Ідея ордена", ideaH: `${bl("Credo —")}${ln("«вірую»")}`,
+    ideaP1: "Латинське «Credo» означає «вірую». Це віра в людину: у її талант, працю і здатність робити світ світлішим. Орден відзначає тих, чиї діла стали орієнтиром для інших — так, як зоря веде мандрівника вночі.",
+    ideaP2: "Зірка — образ вічності, світла й високих устремлінь. Множина зірок на небі нагадує про безліч народів і культур, а сузір’я — про лад і єднання. Тому орден звернений до всього світу: він поєднує людей різних країн, професій і поколінь.",
+    ideaQ: "«Ad Astra — до зірок!» — шлях кожного, хто прагне вищих ідеалів.",
+    symEb: "🌟 Символіка", symH: "Що означає орден",
+    sym: [
+      ["⭐","Золота зірка","Промені сягають усіх сторін світу: світло, що не знає кордонів, і висока мета, до якої прагне людина."],
+      ["🌍","Глобус","Паралелі й меридіани — єдність народів і культур, співпраця, мир і діалог між країнами."],
+      ["✨","Сузір’я Центавра","На глобусі — сузір’я Центавра. Рубін позначає Альфу Центавра: найближчу до Сонця зоряну систему й третю за яскравістю зорю нічного неба."],
+      ["🏛️","Девіз CREDO · AD ASTRA","«Вірую» і «До зірок!» — віра в людину та рух до вищих ідеалів. Золото й чорна емаль — світло зірок на тлі космосу."]
+    ],
+    nomEb: "🏅 Номінації", nomH: "Кого відзначає орден",
+    nomP: "Орденом нагороджуються особистості за видатні досягнення у таких сферах:",
+    noms: ["🚀 Космічна діяльність","🏛️ Державна діяльність","🤝 Громадська діяльність","🔬 Наука","⚕️ Медицина","📚 Освіта","🎭 Культура","🎨 Мистецтво","🏅 Спорт","📰 Журналістика","💎 Меценатство","❤️ Благодійність","💼 Бізнес","⚖️ Юриспруденція"],
+    holEb: "🏆 Кавалери ордена", holH: "Серед нагороджених",
+    holP: "За 17 років орденом відзначено вчених, космонавта, державних діячів, артистів, музикантів, медиків, художників, дипломатів і громадських діячів.",
+    recEb: "Нові кавалери · 2026", recName: `${ln("Сергій Остапов")}${ln("та Володимир Гавриленко")}`, recRole: "Письменницький творчий дует · Україна — Німеччина", recMore: "Рішення № 276 від 09.11.2026 · сторінка кавалерів →",
+    groups: [
+      ["🇺🇦","Герої України",[["Борис Патон","Президент НАН України, президент Міжнародної асоціації академій наук, перший Герой України, почесний член Римського клубу"],["Семен Поташник","Герой України, промисловий діяч, голова правління ВАТ «Укргідроенерго»"],["Леонід Каденюк","Герой України, перший космонавт незалежної України, генерал-майор ВПС України"],["Богдан Ступка","Герой України, актор театру і кіно"]]],
+      ["🎭","Народні артисти",[["Лариса Кадочникова","актриса театру і кіно"],["Євгенія Басалаєва","піаністка, педагогиня"],["Ламара Чконія","оперна співачка"],["Олександр Злотник","композитор"],["Олексій Кужельний","режисер, громадський діяч"],["Армен Джигарханян","актор"],["Лія Ахеджакова","актриса"]]],
+      ["🎨","Народні художники",[["Олег Пінчук","скульптор"],["Андрій Чебикін","художник"],["Ігор Бєляков","художник"],["Максим Жалдак","художник"]]],
+      ["🌟","Визначні особистості",[["Михайло Поживанов","громадський діяч, політик"],["Тетяна Фаберже","почесна голова меморіального фонду Фаберже"]]],
+      ["🌍","Міжнародне визнання",[["Шимон Перес","Президент Ізраїлю (2010)"],["Андранік Оганісян","президент Всесвітньої вірменської діаспори"],["Монсеррат Кабальє","оперна співачка"],["П’єр Рішар","актор"],["Томас Андерс","співак"],["Міхаела Роуз","співачка, гурт «Arabesque»"],["Гарі Мур","музикант"]]]
+    ],
+    holNote: "…та багато інших видатних особистостей.",
+    getEb: "🎖️ Відзнака", getH: "Що отримує кавалер",
+    gets: [["🌟","Орден","Золота Зірка «Кредо» з девізом CREDO · AD ASTRA."],["📜","Диплом","Іменний диплом з номером і датою рішення."],["📕","Посвідчення","Посвідчення кавалера ордена в червоній палітурці."],["🌐","Сторінка кавалера","Персональна сторінка чотирма мовами з дипломом і заслугами."]],
+    howEb: "🤝 Запрошення", howH: "Як стати кавалером ордена",
+    howP: "ГО «Посольство культурної дипломатії» запрошує до участі в проєкті «Всесвітній Орден Золотої Зірки «Кредо»». Кандидатуру може подати сам кандидат, колеги, організація чи громада.",
+    steps: [["Подання","Заповніть форму нижче або надішліть відомості на email організації."],["Розгляд","Організатори вивчають досягнення кандидата та формулюють заслуги."],["Рішення","Ухвалюється рішення про нагородження з номером і датою."],["Вручення","Урочисте вручення ордена, диплома і посвідчення; публікація сторінки кавалера."]],
+    apEb: "✉️ Заявка", apH: "Подати кандидатуру",
+    apP: "Розкажіть про кандидата: хто він, у якій сфері працює та чим його досягнення важливі для людей і для світу.",
+    fName: "Ім’я та прізвище кандидата", fCity: "Місто, країна", fNom: "Номінація", fAbout: "Головні досягнення", fContact: "Телефон або email для зв’язку",
+    fConsent: "Я даю згоду ГО «Посольство культурної дипломатії» на обробку та публікацію персональних даних, фотографій і відомостей про досягнення на сайті ордена та в соціальних мережах організації. Згоду можна відкликати, письмово повідомивши організаторів.",
+    fSend: "Надіслати заявку", fSending: "Надсилаємо…", fOk: "Дякуємо! Заявку надіслано організаторам. Ми зв’яжемося з вами за вказаними контактами.",
+    fFail: "Не вдалося надіслати автоматично. Скопіюйте текст заявки й надішліть його на grin_baron@ukr.net.", fCopy: "Копіювати текст", fCopied: " Скопійовано",
+    eName: "Вкажіть ім’я та прізвище кандидата.", eContact: "Вкажіть телефон або email для зв’язку.", eConsent: "Щоб надіслати заявку, підтвердьте згоду на обробку та публікацію даних.",
+    mailHead: "ЗАЯВКА НА ВСЕСВІТНІЙ ОРДЕН ЗОЛОТОЇ ЗІРКИ «КРЕДО»", mailSubj: "Заявка на орден «Кредо»: ",
+    footT: `${ln("Всесвітній Орден Золотої Зірки «Кредо»")}`, footS: `${bl("Ініціатор —")}${ln("ГО «Посольство культурної дипломатії»")}`, footHome: "← На головну сайту"
+  },
+  de: {
+    title: "Weltorden des Goldenen Sterns „Credo“ — Ad Astra",
+    brand: "Orden „Credo“",
+    kicker: `${ln("Gemeinnützige Organisation")}${ln("„Botschaft der Kulturdiplomatie“")}`,
+    h1: `${ln("Weltorden des")}${ln("<em>Goldenen Sterns „Credo“</em>")}`,
+    motto: `${ln("Ad Astra — „Zu den Sternen!“")}`,
+    lead: "Eine Auszeichnung für herausragende Leistungen der Menschheit — in Wissenschaft, Kunst, Staats- und Gemeinwesen, Mäzenatentum. Der Orden ehrt jene, deren Licht anderen den Weg zeigt und Völker verbindet.",
+    ctaApply: "Kandidatur einreichen", ctaHolders: "Ordensträger",
+    starAlt: "Weltorden des Goldenen Sterns „Credo“: goldener Stern, Globus mit dem Sternbild Zentaur, Rubin für Alpha Centauri, Devise CREDO · AD ASTRA",
+    ideaEb: "✨ Idee des Ordens", ideaH: `${bl("Credo —")}${ln("„ich glaube“")}`,
+    ideaP1: "Das lateinische „Credo“ bedeutet „ich glaube“. Es ist der Glaube an den Menschen: an sein Talent, seine Arbeit und seine Kraft, die Welt heller zu machen. Der Orden ehrt jene, deren Taten anderen Orientierung geben — so wie ein Stern den Wanderer in der Nacht führt.",
+    ideaP2: "Der Stern ist ein Bild der Ewigkeit, des Lichts und hoher Ziele. Die Vielzahl der Sterne erinnert an die Vielfalt der Völker und Kulturen, das Sternbild an Ordnung und Einheit. Deshalb richtet sich der Orden an die ganze Welt: Er verbindet Menschen verschiedener Länder, Berufe und Generationen.",
+    ideaQ: "„Ad Astra — zu den Sternen!“ — der Weg aller, die nach höheren Idealen streben.",
+    symEb: "🌟 Symbolik", symH: "Was der Orden bedeutet",
+    sym: [
+      ["⭐","Goldener Stern","Seine Strahlen reichen in alle Himmelsrichtungen: Licht ohne Grenzen und ein hohes Ziel, nach dem der Mensch strebt."],
+      ["🌍","Globus","Breiten- und Längengrade — die Einheit der Völker und Kulturen, Zusammenarbeit, Frieden und Dialog."],
+      ["✨","Sternbild Zentaur","Auf dem Globus das Sternbild Zentaur. Der Rubin markiert Alpha Centauri: das der Sonne nächste Sternsystem und den dritthellsten Stern des Nachthimmels."],
+      ["🏛️","Devise CREDO · AD ASTRA","„Ich glaube“ und „Zu den Sternen!“ — Glaube an den Menschen und Streben nach höheren Idealen. Gold und schwarze Emaille — Sternenlicht vor dem Kosmos."]
+    ],
+    nomEb: "🏅 Kategorien", nomH: "Wen der Orden ehrt",
+    nomP: "Mit dem Orden werden Persönlichkeiten für herausragende Leistungen in folgenden Bereichen ausgezeichnet:",
+    noms: ["🚀 Raumfahrt","🏛️ Staatsdienst","🤝 Gesellschaftliches Engagement","🔬 Wissenschaft","⚕️ Medizin","📚 Bildung","🎭 Kultur","🎨 Kunst","🏅 Sport","📰 Journalismus","💎 Mäzenatentum","❤️ Wohltätigkeit","💼 Wirtschaft","⚖️ Rechtswesen"],
+    holEb: "🏆 Ordensträger", holH: "Unter den Ausgezeichneten",
+    holP: "In 17 Jahren wurden mit dem Orden Wissenschaftler, ein Kosmonaut, Staatsmänner, Künstler, Musiker, Mediziner, Maler, Diplomaten und Persönlichkeiten des öffentlichen Lebens geehrt.",
+    recEb: "Neue Ordensträger · 2026", recName: `${ln("Serhii Ostapov")}${ln("und Volodymyr Havrylenko")}`, recRole: "Schriftstellerisches Duo · Ukraine — Deutschland", recMore: "Beschluss Nr. 276 vom 09.11.2026 · zur Seite →",
+    groups: [
+      ["🇺🇦","Helden der Ukraine",[["Borys Paton","Präsident der Nationalen Akademie der Wissenschaften der Ukraine, Präsident der Internationalen Assoziation der Akademien der Wissenschaften, erster Held der Ukraine, Ehrenmitglied des Club of Rome"],["Semen Potashnyk","Held der Ukraine, Industrieller, Vorstandsvorsitzender von „Ukrhydroenergo“"],["Leonid Kadeniuk","Held der Ukraine, erster Kosmonaut der unabhängigen Ukraine, Generalmajor der Luftstreitkräfte"],["Bohdan Stupka","Held der Ukraine, Theater- und Filmschauspieler"]]],
+      ["🎭","Volkskünstler",[["Larysa Kadochnikova","Theater- und Filmschauspielerin"],["Yevheniia Basalaieva","Pianistin, Pädagogin"],["Lamara Chkonia","Opernsängerin"],["Oleksandr Zlotnyk","Komponist"],["Oleksii Kuzhelnyi","Regisseur, Persönlichkeit des öffentlichen Lebens"],["Armen Dschigarchanjan","Schauspieler"],["Lija Achedschakowa","Schauspielerin"]]],
+      ["🎨","Volksmaler",[["Oleh Pinchuk","Bildhauer"],["Andrii Chebykin","Maler"],["Ihor Bieliakov","Maler"],["Maksym Zhaldak","Maler"]]],
+      ["🌟","Herausragende Persönlichkeiten",[["Mykhailo Pozhyvanov","Persönlichkeit des öffentlichen Lebens, Politiker"],["Tatiana Fabergé","Ehrenvorsitzende der Fabergé-Gedenkstiftung"]]],
+      ["🌍","Internationale Anerkennung",[["Schimon Peres","Präsident Israels (2010)"],["Andranik Hovhannisyan","Präsident der Weltweiten Armenischen Diaspora"],["Montserrat Caballé","Opernsängerin"],["Pierre Richard","Schauspieler"],["Thomas Anders","Sänger"],["Michaela Rose","Sängerin, Gruppe „Arabesque“"],["Gary Moore","Musiker"]]]
+    ],
+    holNote: "…und viele weitere herausragende Persönlichkeiten.",
+    getEb: "🎖️ Auszeichnung", getH: "Was der Ordensträger erhält",
+    gets: [["🌟","Orden","Der Goldene Stern „Credo“ mit der Devise CREDO · AD ASTRA."],["📜","Urkunde","Namensurkunde mit Nummer und Datum des Beschlusses."],["📕","Ordensausweis","Ausweis des Ordensträgers im roten Einband."],["🌐","Persönliche Seite","Eigene Seite in vier Sprachen mit Urkunde und Verdiensten."]],
+    howEb: "🤝 Einladung", howH: "Wie man Ordensträger wird",
+    howP: "Die gemeinnützige Organisation „Botschaft der Kulturdiplomatie“ lädt zur Teilnahme am Projekt „Weltorden des Goldenen Sterns ‚Credo‘“ ein. Eine Kandidatur können der Kandidat selbst, Kollegen, eine Organisation oder eine Gemeinschaft einreichen.",
+    steps: [["Einreichung","Füllen Sie das Formular unten aus oder senden Sie die Angaben per E-Mail an die Organisation."],["Prüfung","Die Organisatoren prüfen die Leistungen und formulieren die Verdienste."],["Beschluss","Der Verleihungsbeschluss wird mit Nummer und Datum gefasst."],["Verleihung","Feierliche Übergabe von Orden, Urkunde und Ausweis; Veröffentlichung der persönlichen Seite."]],
+    apEb: "✉️ Antrag", apH: "Kandidatur einreichen",
+    apP: "Erzählen Sie von der Person: wer sie ist, in welchem Bereich sie wirkt und warum ihre Leistungen für die Menschen und die Welt wichtig sind.",
+    fName: "Vor- und Nachname", fCity: "Stadt, Land", fNom: "Kategorie", fAbout: "Wichtigste Leistungen", fContact: "Telefon oder E-Mail",
+    fConsent: "Ich willige ein, dass die gemeinnützige Organisation „Botschaft der Kulturdiplomatie“ personenbezogene Daten, Fotos und Angaben zu Leistungen verarbeitet und auf der Website des Ordens sowie in ihren sozialen Netzwerken veröffentlicht. Die Einwilligung kann schriftlich widerrufen werden.",
+    fSend: "Antrag senden", fSending: "Wird gesendet…", fOk: "Vielen Dank! Der Antrag wurde an die Organisatoren gesendet. Wir melden uns über die angegebenen Kontakte.",
+    fFail: "Automatisches Senden fehlgeschlagen. Kopieren Sie den Text und senden Sie ihn an grin_baron@ukr.net.", fCopy: "Text kopieren", fCopied: " Kopiert",
+    eName: "Bitte Vor- und Nachnamen angeben.", eContact: "Bitte Telefon oder E-Mail angeben.", eConsent: "Bitte bestätigen Sie die Einwilligung zur Datenverarbeitung und Veröffentlichung.",
+    mailHead: "ANTRAG AUF DEN WELTORDEN DES GOLDENEN STERNS „CREDO“", mailSubj: "Antrag Orden „Credo“: ",
+    footT: `${ln("Weltorden des Goldenen Sterns „Credo“")}`, footS: `${bl("Initiator —")}${ln("„Botschaft der Kulturdiplomatie“")}`, footHome: "← Zur Startseite"
+  },
+  en: {
+    title: "World Order of the Golden Star “Credo” — Ad Astra",
+    brand: "Order “Credo”",
+    kicker: `${ln("Public organization")}${ln("“Embassy of Cultural Diplomacy”")}`,
+    h1: `${ln("World Order of the")}${ln("<em>Golden Star “Credo”</em>")}`,
+    motto: `${ln("Ad Astra — “To the stars!”")}`,
+    lead: "An honor for outstanding achievements of humankind — in science, the arts, public service, civic life and patronage. The Order celebrates those whose light guides others and unites nations.",
+    ctaApply: "Submit a nomination", ctaHolders: "Holders of the Order",
+    starAlt: "World Order of the Golden Star “Credo”: golden star, globe with the Centaurus constellation, ruby for Alpha Centauri, motto CREDO · AD ASTRA",
+    ideaEb: "✨ The idea", ideaH: `${bl("Credo —")}${ln("“I believe”")}`,
+    ideaP1: "The Latin “Credo” means “I believe”. It is faith in people: in their talent, their work and their power to make the world brighter. The Order honors those whose deeds have become a guide for others — as a star guides a traveler at night.",
+    ideaP2: "The star is an image of eternity, light and lofty aspirations. The multitude of stars recalls the many nations and cultures, and the constellation speaks of order and unity. That is why the Order addresses the whole world: it brings together people of different countries, professions and generations.",
+    ideaQ: "“Ad Astra — to the stars!” — the path of everyone who strives for higher ideals.",
+    symEb: "🌟 Symbolism", symH: "What the Order means",
+    sym: [
+      ["⭐","Golden star","Its rays reach every corner of the world: light without borders and a high goal that people strive for."],
+      ["🌍","Globe","Parallels and meridians — the unity of nations and cultures, cooperation, peace and dialogue."],
+      ["✨","Centaurus constellation","The globe bears the Centaurus constellation. The ruby marks Alpha Centauri: the star system nearest to the Sun and the third-brightest star of the night sky."],
+      ["🏛️","Motto CREDO · AD ASTRA","“I believe” and “To the stars!” — faith in people and the pursuit of higher ideals. Gold and black enamel — starlight against the cosmos."]
+    ],
+    nomEb: "🏅 Categories", nomH: "Whom the Order honors",
+    nomP: "The Order is awarded to individuals for outstanding achievements in the following fields:",
+    noms: ["🚀 Space activities","🏛️ Public service","🤝 Civic activity","🔬 Science","⚕️ Medicine","📚 Education","🎭 Culture","🎨 Arts","🏅 Sport","📰 Journalism","💎 Patronage","❤️ Charity","💼 Business","⚖️ Law"],
+    holEb: "🏆 Holders of the Order", holH: "Among the recipients",
+    holP: "Over 17 years the Order has honored scientists, a cosmonaut, statesmen, actors, musicians, physicians, painters, diplomats and public figures.",
+    recEb: "New holders · 2026", recName: `${ln("Serhii Ostapov")}${ln("and Volodymyr Havrylenko")}`, recRole: "Writer creative duo · Ukraine — Germany", recMore: "Decision No. 276 of 09.11.2026 · view page →",
+    groups: [
+      ["🇺🇦","Heroes of Ukraine",[["Borys Paton","President of the National Academy of Sciences of Ukraine, President of the International Association of Academies of Sciences, the first Hero of Ukraine, honorary member of the Club of Rome"],["Semen Potashnyk","Hero of Ukraine, industrialist, Chairman of the Board of “Ukrhydroenergo”"],["Leonid Kadeniuk","Hero of Ukraine, the first cosmonaut of independent Ukraine, Major General of the Air Force"],["Bohdan Stupka","Hero of Ukraine, stage and film actor"]]],
+      ["🎭","People’s Artists",[["Larysa Kadochnikova","stage and film actress"],["Yevheniia Basalaieva","pianist, teacher"],["Lamara Chkonia","opera singer"],["Oleksandr Zlotnyk","composer"],["Oleksii Kuzhelnyi","director, public figure"],["Armen Dzhigarkhanyan","actor"],["Liya Akhedzhakova","actress"]]],
+      ["🎨","People’s Painters",[["Oleh Pinchuk","sculptor"],["Andrii Chebykin","painter"],["Ihor Bieliakov","painter"],["Maksym Zhaldak","painter"]]],
+      ["🌟","Distinguished figures",[["Mykhailo Pozhyvanov","public figure, politician"],["Tatiana Fabergé","honorary chair of the Fabergé Memorial Foundation"]]],
+      ["🌍","International recognition",[["Shimon Peres","President of Israel (2010)"],["Andranik Hovhannisyan","President of the World Armenian Diaspora"],["Montserrat Caballé","opera singer"],["Pierre Richard","actor"],["Thomas Anders","singer"],["Michaela Rose","singer, “Arabesque”"],["Gary Moore","musician"]]]
+    ],
+    holNote: "…and many other distinguished individuals.",
+    getEb: "🎖️ The honor", getH: "What a holder receives",
+    gets: [["🌟","The Order","The Golden Star “Credo” bearing the motto CREDO · AD ASTRA."],["📜","Diploma","A personal diploma with the number and date of the decision."],["📕","Certificate","The holder’s certificate in a red cover."],["🌐","Personal page","A page in four languages with the diploma and citation."]],
+    howEb: "🤝 Invitation", howH: "How to become a holder",
+    howP: "The public organization “Embassy of Cultural Diplomacy” invites you to take part in the “World Order of the Golden Star ‘Credo’” project. A nomination may come from the candidate, colleagues, an organization or a community.",
+    steps: [["Nomination","Fill in the form below or send the details to the organization’s email."],["Review","The organizers study the achievements and draft the citation."],["Decision","A numbered and dated decision on the award is adopted."],["Ceremony","Presentation of the Order, diploma and certificate; publication of the holder’s page."]],
+    apEb: "✉️ Application", apH: "Submit a nomination",
+    apP: "Tell us about the candidate: who they are, their field and why their achievements matter to people and to the world.",
+    fName: "Candidate’s full name", fCity: "City, country", fNom: "Category", fAbout: "Key achievements", fContact: "Phone or email",
+    fConsent: "I consent to the public organization “Embassy of Cultural Diplomacy” processing and publishing personal data, photos and information about achievements on the Order’s website and the organization’s social media. Consent may be withdrawn by written notice to the organizers.",
+    fSend: "Send application", fSending: "Sending…", fOk: "Thank you! The application has been sent to the organizers. We will contact you using the details provided.",
+    fFail: "Automatic sending failed. Copy the text and send it to grin_baron@ukr.net.", fCopy: "Copy text", fCopied: " Copied",
+    eName: "Please enter the candidate’s full name.", eContact: "Please enter a phone or email.", eConsent: "Please confirm consent to data processing and publication.",
+    mailHead: "APPLICATION FOR THE WORLD ORDER OF THE GOLDEN STAR “CREDO”", mailSubj: "Order “Credo” application: ",
+    footT: `${ln("World Order of the Golden Star “Credo”")}`, footS: `${bl("Initiated by")}${ln("“Embassy of Cultural Diplomacy”")}`, footHome: "← Main site"
+  },
+  fr: {
+    title: "Ordre mondial de l’Étoile d’or « Credo » — Ad Astra",
+    brand: "Ordre « Credo »",
+    kicker: `${ln("Organisation publique")}${ln("« Ambassade de la diplomatie culturelle »")}`,
+    h1: `${ln("Ordre mondial de")}${ln("<em>l’Étoile d’or « Credo »</em>")}`,
+    motto: `${ln("Ad Astra — « Vers les étoiles ! »")}`,
+    lead: "Une distinction pour les réalisations remarquables de l’humanité — en science, en art, au service de l’État et de la société, dans le mécénat. L’Ordre honore celles et ceux dont la lumière guide les autres et unit les peuples.",
+    ctaApply: "Proposer une candidature", ctaHolders: "Titulaires de l’Ordre",
+    starAlt: "Ordre mondial de l’Étoile d’or « Credo » : étoile d’or, globe portant la constellation du Centaure, rubis d’Alpha du Centaure, devise CREDO · AD ASTRA",
+    ideaEb: "✨ L’idée de l’Ordre", ideaH: `${bl("Credo —")}${ln("« je crois »")}`,
+    ideaP1: "Le latin « Credo » signifie « je crois ». C’est la foi en l’être humain : en son talent, son travail et sa capacité à rendre le monde plus lumineux. L’Ordre distingue celles et ceux dont les actes sont devenus un repère pour les autres — comme l’étoile guide le voyageur dans la nuit.",
+    ideaP2: "L’étoile est l’image de l’éternité, de la lumière et des aspirations élevées. La multitude des étoiles rappelle la diversité des peuples et des cultures, la constellation — l’ordre et l’unité. C’est pourquoi l’Ordre s’adresse au monde entier : il rassemble des personnes de pays, de métiers et de générations différents.",
+    ideaQ: "« Ad Astra — vers les étoiles ! » — le chemin de tous ceux qui aspirent à des idéaux plus hauts.",
+    symEb: "🌟 Symbolique", symH: "Ce que signifie l’Ordre",
+    sym: [
+      ["⭐","Étoile d’or","Ses rayons atteignent tous les horizons : une lumière sans frontières et un but élevé vers lequel tend l’être humain."],
+      ["🌍","Globe","Parallèles et méridiens — l’unité des peuples et des cultures, la coopération, la paix et le dialogue."],
+      ["✨","Constellation du Centaure","Sur le globe, la constellation du Centaure. Le rubis marque Alpha du Centaure : le système stellaire le plus proche du Soleil et la troisième étoile la plus brillante du ciel nocturne."],
+      ["🏛️","Devise CREDO · AD ASTRA","« Je crois » et « Vers les étoiles ! » — la foi en l’être humain et l’élan vers des idéaux plus hauts. L’or et l’émail noir — la lumière des étoiles sur le fond du cosmos."]
+    ],
+    nomEb: "🏅 Catégories", nomH: "Qui l’Ordre distingue",
+    nomP: "L’Ordre est décerné à des personnalités pour des réalisations remarquables dans les domaines suivants :",
+    noms: ["🚀 Activités spatiales","🏛️ Service de l’État","🤝 Engagement civique","🔬 Science","⚕️ Médecine","📚 Éducation","🎭 Culture","🎨 Arts","🏅 Sport","📰 Journalisme","💎 Mécénat","❤️ Bienfaisance","💼 Entreprise","⚖️ Droit"],
+    holEb: "🏆 Titulaires de l’Ordre", holH: "Parmi les lauréats",
+    holP: "En 17 ans, l’Ordre a distingué des scientifiques, un cosmonaute, des hommes d’État, des artistes, des musiciens, des médecins, des peintres, des diplomates et des personnalités publiques.",
+    recEb: "Nouveaux titulaires · 2026", recName: `${ln("Serhii Ostapov")}${ln("et Volodymyr Havrylenko")}`, recRole: "Duo d’écrivains · Ukraine — Allemagne", recMore: "Décision n° 276 du 09.11.2026 · voir la page →",
+    groups: [
+      ["🇺🇦","Héros de l’Ukraine",[["Borys Paton","président de l’Académie nationale des sciences d’Ukraine, président de l’Association internationale des académies des sciences, premier Héros de l’Ukraine, membre d’honneur du Club de Rome"],["Semen Potashnyk","Héros de l’Ukraine, industriel, président du conseil d’« Ukrhydroenergo »"],["Leonid Kadeniuk","Héros de l’Ukraine, premier cosmonaute de l’Ukraine indépendante, général de division de l’armée de l’air"],["Bohdan Stupka","Héros de l’Ukraine, acteur de théâtre et de cinéma"]]],
+      ["🎭","Artistes du peuple",[["Larysa Kadochnikova","actrice de théâtre et de cinéma"],["Yevheniia Basalaieva","pianiste, pédagogue"],["Lamara Chkonia","chanteuse d’opéra"],["Oleksandr Zlotnyk","compositeur"],["Oleksii Kuzhelnyi","metteur en scène, personnalité publique"],["Armen Djigarkhanian","acteur"],["Lia Akhedjakova","actrice"]]],
+      ["🎨","Peintres du peuple",[["Oleh Pinchuk","sculpteur"],["Andrii Chebykin","peintre"],["Ihor Bieliakov","peintre"],["Maksym Zhaldak","peintre"]]],
+      ["🌟","Personnalités éminentes",[["Mykhailo Pozhyvanov","personnalité publique, homme politique"],["Tatiana Fabergé","présidente d’honneur de la Fondation mémorielle Fabergé"]]],
+      ["🌍","Reconnaissance internationale",[["Shimon Peres","président d’Israël (2010)"],["Andranik Hovhannisyan","président de la Diaspora arménienne mondiale"],["Montserrat Caballé","chanteuse d’opéra"],["Pierre Richard","acteur"],["Thomas Anders","chanteur"],["Michaela Rose","chanteuse, groupe « Arabesque »"],["Gary Moore","musicien"]]]
+    ],
+    holNote: "…et bien d’autres personnalités remarquables.",
+    getEb: "🎖️ La distinction", getH: "Ce que reçoit le titulaire",
+    gets: [["🌟","L’Ordre","L’Étoile d’or « Credo » portant la devise CREDO · AD ASTRA."],["📜","Diplôme","Un diplôme nominatif avec le numéro et la date de la décision."],["📕","Certificat","Le certificat du titulaire sous couverture rouge."],["🌐","Page personnelle","Une page en quatre langues avec le diplôme et les mérites."]],
+    howEb: "🤝 Invitation", howH: "Comment devenir titulaire",
+    howP: "L’organisation publique « Ambassade de la diplomatie culturelle » vous invite à participer au projet « Ordre mondial de l’Étoile d’or ‹ Credo › ». La candidature peut être proposée par la personne elle-même, des collègues, une organisation ou une communauté.",
+    steps: [["Candidature","Remplissez le formulaire ci-dessous ou envoyez les informations par e-mail à l’organisation."],["Examen","Les organisateurs étudient les réalisations et rédigent la citation."],["Décision","Une décision d’attribution numérotée et datée est adoptée."],["Remise","Remise solennelle de l’Ordre, du diplôme et du certificat ; publication de la page du titulaire."]],
+    apEb: "✉️ Demande", apH: "Proposer une candidature",
+    apP: "Présentez la personne : qui elle est, son domaine et pourquoi ses réalisations comptent pour les gens et pour le monde.",
+    fName: "Nom et prénom", fCity: "Ville, pays", fNom: "Catégorie", fAbout: "Principales réalisations", fContact: "Téléphone ou e-mail",
+    fConsent: "J’autorise l’organisation publique « Ambassade de la diplomatie culturelle » à traiter et publier des données personnelles, des photos et des informations sur les réalisations sur le site de l’Ordre et ses réseaux sociaux. Ce consentement peut être retiré par écrit.",
+    fSend: "Envoyer la demande", fSending: "Envoi…", fOk: "Merci ! La demande a été envoyée aux organisateurs. Nous vous contacterons aux coordonnées indiquées.",
+    fFail: "L’envoi automatique a échoué. Copiez le texte et envoyez-le à grin_baron@ukr.net.", fCopy: "Copier le texte", fCopied: " Copié",
+    eName: "Veuillez indiquer le nom et le prénom.", eContact: "Veuillez indiquer un téléphone ou un e-mail.", eConsent: "Veuillez confirmer le consentement au traitement et à la publication des données.",
+    mailHead: "DEMANDE POUR L’ORDRE MONDIAL DE L’ÉTOILE D’OR « CREDO »", mailSubj: "Demande Ordre « Credo » : ",
+    footT: `${ln("Ordre mondial de l’Étoile d’or « Credo »")}`, footS: `${bl("À l’initiative de")}${ln("« Ambassade de la diplomatie culturelle »")}`, footHome: "← Site principal"
+  }
+};
+
+let L;
+const $ = s => document.querySelector(s);
+function setLang(code){
+  if (!T[code]) code = "uk";
+  L = T[code];
+  document.documentElement.lang = code;
+  document.title = L.title;
+  document.querySelectorAll("[data-t]").forEach(el => { const v = L[el.dataset.t]; if (v != null) el.innerHTML = v; });
+  document.querySelectorAll("[data-t-alt]").forEach(el => el.alt = L[el.dataset.tAlt] || "");
+  $("#symGrid").innerHTML = L.sym.map(([i,h,p]) => `<div class="card"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
+  $("#chips").innerHTML = L.noms.map(n => `<span>${n}</span>`).join("");
+  $("#hGrid").innerHTML = L.groups.map(([i,h,list]) => `<div class="card"><h3><span>${i}</span><span>${h}</span></h3><ul>${list.map(([n,d]) => `<li><b>${n}</b><small>${d}</small></li>`).join("")}</ul></div>`).join("");
+  $("#getsGrid").innerHTML = L.gets.map(([i,h,p]) => `<div class="card"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
+  $("#steps").innerHTML = L.steps.map(([h,p]) => `<li><b>${h}</b><span>${p}</span></li>`).join("");
+  const sel = $("#f-nom"), cur = sel.selectedIndex;
+  sel.innerHTML = L.noms.map(n => `<option>${n.replace(/^\S+\s/, "")}</option>`).join("");
+  if (cur > 0) sel.selectedIndex = cur;
+  document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("active", b.dataset.l === code));
+  try { localStorage.setItem("credoLang", code); } catch (e) {}
+  const u = new URL(location.href); u.searchParams.set("lang", code); history.replaceState(null, "", u);
+  keepWhole();
+}
+
+/* назви цілими: без переносу; якщо не влазить — зменшуємо шрифт */
+const NAME_RE = /((?:ГО|NGO|ONG)\s)?(«[^«»]{1,60}»|“[^“”]{1,60}”|„[^„“”]{1,60}[“”])/g;
+function wrapNames(root){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n =>
+    (!n.parentElement || n.parentElement.closest("script,style,option,select,textarea,pre,.nw,.ln,title")) ? NodeFilter.FILTER_REJECT :
+    (NAME_RE.lastIndex = 0, NAME_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)});
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n => {
+    const f = document.createDocumentFragment(); let last = 0, t = n.nodeValue, m; NAME_RE.lastIndex = 0;
+    while ((m = NAME_RE.exec(t))) { f.append(t.slice(last, m.index)); const sp = document.createElement("span"); sp.className = "nw"; sp.textContent = m[0]; f.append(sp); last = m.index + m[0].length; }
+    f.append(t.slice(last)); n.replaceWith(f);
+  });
+}
+function boxWidth(el){ let a = el.parentElement; while (a && getComputedStyle(a).display.startsWith("inline")) a = a.parentElement; if (!a) return innerWidth; const cs = getComputedStyle(a); return a.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); }
+function fitAll(){
+  document.querySelectorAll(".ln,.nw,.h-grid li b,.chips span").forEach(el => {
+    el.style.fontSize = ""; if (!el.offsetParent) return;
+    let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
+    const block = getComputedStyle(el).display === "block";
+    const tooWide = () => block ? el.scrollWidth > el.clientWidth + 1 : el.offsetWidth > boxWidth(el) + 1;
+    while (tooWide() && fs > 10 && n++ < 80) { fs -= .5; el.style.fontSize = fs + "px"; }
+  });
+}
+function keepWhole(){ wrapNames(document.body); fitAll(); }
+addEventListener("resize", fitAll);
+if (document.fonts) document.fonts.ready.then(fitAll);
+
+$("#langs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLang(b.dataset.l); });
+function pickLang(){
+  const q = new URLSearchParams(location.search).get("lang"); if (q && T[q]) return q;
+  try { const s = localStorage.getItem("credoLang"); if (s && T[s]) return s; } catch (e) {}
+  const n = (navigator.language || "uk").slice(0,2); return T[n] ? n : (n === "ru" ? "uk" : "uk");
+}
+setLang(pickLang());
+
+/* форма */
+const form = $("#form"), err = $("#f-err"), ok = $("#ok"), send = $("#send"), out = $("#out"), ot = $("#out-text"), cp = $("#copied");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  err.textContent = "";
+  if (!v("f-name")) { err.textContent = L.eName; $("#f-name").focus(); return; }
+  if (!v("f-contact")) { err.textContent = L.eContact; $("#f-contact").focus(); return; }
+  if (!$("#f-consent").checked) { err.textContent = L.eConsent; return; }
+  const data = {"_subject": L.mailSubj + v("f-name"), "_template": "table", "_captcha": "false",
+    "Кандидат": v("f-name"), "Місто, країна": v("f-city") || "—", "Номінація": $("#f-nom").value,
+    "Досягнення": v("f-about") || "—", "Контакт": v("f-contact"), "Мова сторінки": document.documentElement.lang,
+    "Згода на обробку та публікацію даних": "Так, " + new Date().toLocaleString("uk-UA")};
+  ot.textContent = L.mailHead + "\n\n" + Object.entries(data).filter(([k]) => !k.startsWith("_")).map(([k,x]) => k + ": " + x).join("\n");
+  send.disabled = true; send.textContent = L.fSending;
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/grin_baron@ukr.net", {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"}, body: JSON.stringify(data)});
+    if (!r.ok) throw new Error(r.status);
+    ok.hidden = false; out.classList.remove("show");
+    form.querySelectorAll("input:not([type=checkbox]),textarea").forEach(i => i.value = ""); $("#f-consent").checked = false;
+  } catch (x) { out.classList.add("show"); cp.textContent = ""; }
+  send.disabled = false; send.textContent = L.fSend;
+});
+$("#copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(ot.textContent); cp.textContent = L.fCopied; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(ot); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+});
+</script>
+</body>
+</html>
