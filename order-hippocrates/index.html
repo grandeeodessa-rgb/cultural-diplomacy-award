@@ -11,8 +11,8 @@
 <meta property="og:url" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-hippocrates/">
 <meta property="og:title" content="Орден Золотої Зірки Гіппократа «Гранд Доктор»">
 <meta property="og:description" content="Primum non nocere — «Передусім не зашкодь». Місія, структура ордена, подання кандидатур.">
-<meta property="og:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-hippocrates/og.jpg">
-<meta property="og:image:secure_url" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-hippocrates/og.jpg">
+<meta property="og:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-hippocrates/og-v2.jpg">
+<meta property="og:image:secure_url" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-hippocrates/og-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Орден Золотої Зірки Гіппократа «Гранд Доктор»">
 <meta name="twitter:description" content="Primum non nocere — «Передусім не зашкодь». Місія, структура ордена, подання кандидатур.">
-<meta name="twitter:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-hippocrates/og.jpg">
+<meta name="twitter:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-hippocrates/og-v2.jpg">
 <link rel="icon" href="order-square.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,7 +78,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.9);backdrop
 .hero-grid>div:first-child{width:100%}
 .kicker{color:var(--gold);font-weight:600;font-size:.98rem;margin-bottom:16px}
 .hero h1{font-size:clamp(2.3rem,5.2vw,4.1rem);color:var(--ink)}
-.hero h1 em{color:var(--crimson);font-style:italic;font-weight:600}
+.hero h1 .ln:first-child{font-size:.62em;letter-spacing:.01em}
+.hero h1 em{color:var(--crimson);font-style:italic;font-weight:700;font-size:1.32em;line-height:1.05}
+.hero h1 .gd{font-size:.72em;font-weight:600;color:var(--gold)}
 .motto{margin-top:18px;font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);font-style:italic;color:var(--crimson2)}
 .motto small{display:block;font:500 .95rem var(--sans);font-style:normal;color:var(--mute);margin-top:2px}
 .hero .lead{margin-top:16px}
@@ -310,7 +312,7 @@ const T = {
     title: "Всесвітній Орден Золотої Зірки Гіппократа «Гранд Доктор»",
     brand: "Орден «Гранд Доктор»", nIdea: "Ідея", nSym: "Символіка", nGoals: "Місія", nStr: "Структура", nApply: "Подати кандидатуру",
     kicker: `${bl("Міжнародний проєкт")}${ln("ГО «Посольство культурної дипломатії»")}`,
-    h1: `${ln("Всесвітній Орден")}${ln("Золотої Зірки Гіппократа")}${ln("<em>«Гранд Доктор»</em>")}`,
+    h1: `${ln("Всесвітній Орден Золотої Зірки")}${ln("<em>Гіппократа</em>")}${ln("<span class=\"gd\">«Гранд Доктор»</span>")}`,
     motto: `${ln("Magnus Doctor · Primum non nocere")}<small>${ln("«Великий лікар» · «Передусім не зашкодь»")}</small>`,
     lead: "Міжнародна ініціатива, що об’єднує медиків, науковців і діячів охорони здоров’я з усього світу навколо найдавнішої лікарської заповіді — етики, гуманності та турботи про людину.",
     ctaApply: "Подати кандидатуру", ctaMore: "Про орден",
@@ -368,7 +370,7 @@ const T = {
     title: "Weltorden des Goldenen Sterns des Hippokrates „Grand Doctor“",
     brand: "Orden „Grand Doctor“", nIdea: "Idee", nSym: "Symbolik", nGoals: "Mission", nStr: "Struktur", nApply: "Kandidatur",
     kicker: `${bl("Internationales Projekt der")}${ln("„Botschaft der Kulturdiplomatie“")}`,
-    h1: `${ln("Weltorden des")}${ln("Goldenen Sterns des Hippokrates")}${ln("<em>„Grand Doctor“</em>")}`,
+    h1: `${ln("Weltorden des Goldenen Sterns des")}${ln("<em>Hippokrates</em>")}${ln("<span class=\"gd\">„Grand Doctor“</span>")}`,
     motto: `${ln("Magnus Doctor · Primum non nocere")}<small>${ln("„Großer Arzt“ · „Zuerst nicht schaden“")}</small>`,
     lead: "Eine internationale Initiative, die Mediziner, Wissenschaftler und Engagierte im Gesundheitswesen aus aller Welt um das älteste ärztliche Gebot vereint — Ethik, Menschlichkeit und Fürsorge für den Menschen.",
     ctaApply: "Kandidatur einreichen", ctaMore: "Über den Orden",
@@ -426,7 +428,7 @@ const T = {
     title: "World Order of the Golden Star of Hippocrates “Grand Doctor”",
     brand: "Order “Grand Doctor”", nIdea: "Idea", nSym: "Symbolism", nGoals: "Mission", nStr: "Structure", nApply: "Nominate",
     kicker: `${bl("An international project of the")}${ln("“Embassy of Cultural Diplomacy”")}`,
-    h1: `${ln("World Order of the")}${ln("Golden Star of Hippocrates")}${ln("<em>“Grand Doctor”</em>")}`,
+    h1: `${ln("World Order of the Golden Star of")}${ln("<em>Hippocrates</em>")}${ln("<span class=\"gd\">“Grand Doctor”</span>")}`,
     motto: `${ln("Magnus Doctor · Primum non nocere")}<small>${ln("“Great Physician” · “First, do no harm”")}</small>`,
     lead: "An international initiative uniting physicians, scientists and healthcare advocates from around the world around the oldest precept of medicine — ethics, humanity and care for every person.",
     ctaApply: "Submit a nomination", ctaMore: "About the Order",
@@ -484,7 +486,7 @@ const T = {
     title: "Ordre mondial de l’Étoile d’or d’Hippocrate « Grand Docteur »",
     brand: "Ordre « Grand Docteur »", nIdea: "Idée", nSym: "Symbolique", nGoals: "Mission", nStr: "Structure", nApply: "Candidature",
     kicker: `${bl("Projet international de")}${ln("« Ambassade de la diplomatie culturelle »")}`,
-    h1: `${ln("Ordre mondial de")}${ln("l’Étoile d’or d’Hippocrate")}${ln("<em>« Grand Docteur »</em>")}`,
+    h1: `${ln("Ordre mondial de l’Étoile d’or")}${ln("<em>d’Hippocrate</em>")}${ln("<span class=\"gd\">« Grand Docteur »</span>")}`,
     motto: `${ln("Magnus Doctor · Primum non nocere")}<small>${ln("« Grand médecin » · « D’abord, ne pas nuire »")}</small>`,
     lead: "Une initiative internationale qui rassemble médecins, chercheurs et acteurs de la santé du monde entier autour du plus ancien précepte médical — l’éthique, l’humanité et le soin de chaque personne.",
     ctaApply: "Proposer une candidature", ctaMore: "À propos de l’Ordre",
