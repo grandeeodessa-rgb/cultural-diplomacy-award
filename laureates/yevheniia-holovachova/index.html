@@ -344,6 +344,17 @@
   .doc small{display:block;padding:0 12px 12px;color:#5b6676;font-size:.82rem}
   .set{display:block;margin-top:26px;border-radius:16px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 0 3px rgba(201,164,92,.6)}
   .set img{display:block;width:100%;height:auto}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:22px;align-items:center;margin-top:28px;padding:22px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(201,164,92,.4)}
+  .pair .aw{display:block;text-align:center;text-decoration:none}
+  .pair .aw img{display:block;width:100%;max-width:300px;aspect-ratio:1;object-fit:cover;border-radius:50%;margin:0 auto;box-shadow:0 0 0 4px #c9a45c,0 24px 50px rgba(0,0,0,.55)}
+  .pair .aw.cd img{object-fit:contain;background:radial-gradient(circle,#1c3358,#0d1b2e);padding:18px}
+  .pair .cap{margin-top:14px;color:#f0d696;font-family:var(--serif);font-size:1.25rem;font-weight:600;min-width:0}
+  .pair .cap small{display:block;font-family:Montserrat,sans-serif;font-size:.85rem;color:#c9d0da;font-weight:600;margin-top:4px}
+  .pair .certs{display:grid;gap:14px;min-width:0}
+  .pair .certs a{display:block;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 3px rgba(201,164,92,.55)}
+  .pair .certs img{display:block;width:100%;height:auto}
+  .pair .certs.two{grid-template-columns:2fr 1.4fr;align-items:center}
+  @media(max-width:760px){.pair{grid-template-columns:1fr}.pair .certs.two{grid-template-columns:1fr}}
 </style>
 <section class="cred" id="documents">
   <div class="container">
@@ -351,7 +362,15 @@
     <h2 data-t="dcH"></h2>
     <p class="lead" data-t="dcLead"></p>
     <a class="set" href="award-set.jpg" target="_blank" rel="noopener"><img src="award-set.jpg" width="1600" height="1200" loading="lazy" alt=""></a>
-    <div class="docs"><a class="doc" href="diploma.jpg" target="_blank" rel="noopener"><img src="diploma.jpg" loading="lazy" alt=""><span class="n">1</span><span class="dt" data-t="d1"></span><small data-t="d1m"></small></a><a class="doc" href="../oleh-pinchuk/order.jpg" target="_blank" rel="noopener"><img style="object-position:center" src="../oleh-pinchuk/order.jpg" loading="lazy" alt=""><span class="n">2</span><span class="dt" data-t="d2"></span><small data-t="d2m"></small></a><a class="doc" href="order-cert.jpg" target="_blank" rel="noopener"><img src="order-cert.jpg" loading="lazy" alt=""><span class="n">3</span><span class="dt" data-t="d3"></span><small data-t="d3m"></small></a><a class="doc" href="../../media/cultural-diplomat-badge.png" target="_blank" rel="noopener"><img style="object-position:center;object-fit:contain;background:#0d1b2e;padding:14px" src="../../media/cultural-diplomat-badge.png" loading="lazy" alt=""><span class="n">4</span><span class="dt" data-t="d4"></span><small data-t="d4m"></small></a><a class="doc" href="badge-cert.jpg" target="_blank" rel="noopener"><img src="badge-cert.jpg" loading="lazy" alt=""><span class="n">5</span><span class="dt" data-t="d5"></span><small data-t="d5m"></small></a><a class="doc" href="mandate.jpg" target="_blank" rel="noopener"><img src="mandate.jpg" loading="lazy" alt=""><span class="n">6</span><span class="dt" data-t="d6"></span><small data-t="d6m"></small></a><a class="doc" href="credence-uk.jpg" target="_blank" rel="noopener"><img src="credence-uk.jpg" loading="lazy" alt=""><span class="n">7</span><span class="dt" data-t="d7"></span><small data-t="d7m"></small></a><a class="doc" href="credence-en.jpg" target="_blank" rel="noopener"><img src="credence-en.jpg" loading="lazy" alt=""><span class="n">8</span><span class="dt" data-t="d8"></span><small data-t="d8m"></small></a></div>
+    <div class="pair">
+      <a class="aw" href="../oleh-pinchuk/order.jpg" target="_blank" rel="noopener"><img src="../oleh-pinchuk/order.jpg" alt="" loading="lazy"><div class="cap" data-t="pr1"></div></a>
+      <div class="certs"><a href="order-cert.jpg" target="_blank" rel="noopener"><img src="order-cert.jpg" width="1430" height="1022" loading="lazy" alt=""></a></div>
+    </div>
+    <div class="pair">
+      <a class="aw cd" href="../../cultural-diplomat/" ><img src="../../media/cultural-diplomat-badge.png" alt="" loading="lazy"><div class="cap" data-t="pr2"></div></a>
+      <div class="certs two"><a href="badge-cert.jpg" target="_blank" rel="noopener"><img src="badge-cert.jpg" width="1430" height="1022" loading="lazy" alt=""></a><a href="badge-cert-cover.jpg" target="_blank" rel="noopener"><img src="badge-cert-cover.jpg" width="1432" height="1032" loading="lazy" alt=""></a></div>
+    </div>
+    <div class="docs"><a class="doc" href="diploma.jpg" target="_blank" rel="noopener"><img src="diploma.jpg" loading="lazy" alt=""><span class="n">1</span><span class="dt" data-t="d1"></span><small data-t="d1m"></small></a><a class="doc" href="../oleh-pinchuk/order.jpg" target="_blank" rel="noopener"><img style="object-position:center" src="../oleh-pinchuk/order.jpg" loading="lazy" alt=""><span class="n">2</span><span class="dt" data-t="d2"></span><small data-t="d2m"></small></a><a class="doc" href="order-cert.jpg" target="_blank" rel="noopener"><img style="object-position:center" src="order-cert.jpg" loading="lazy" alt=""><span class="n">3</span><span class="dt" data-t="d3"></span><small data-t="d3m"></small></a><a class="doc" href="../../media/cultural-diplomat-badge.png" target="_blank" rel="noopener"><img style="object-position:center;object-fit:contain;background:#0d1b2e;padding:14px" src="../../media/cultural-diplomat-badge.png" loading="lazy" alt=""><span class="n">4</span><span class="dt" data-t="d4"></span><small data-t="d4m"></small></a><a class="doc" href="badge-cert.jpg" target="_blank" rel="noopener"><img style="object-position:center" src="badge-cert.jpg" loading="lazy" alt=""><span class="n">5</span><span class="dt" data-t="d5"></span><small data-t="d5m"></small></a><a class="doc" href="mandate.jpg" target="_blank" rel="noopener"><img src="mandate.jpg" loading="lazy" alt=""><span class="n">6</span><span class="dt" data-t="d6"></span><small data-t="d6m"></small></a><a class="doc" href="credence-uk.jpg" target="_blank" rel="noopener"><img src="credence-uk.jpg" loading="lazy" alt=""><span class="n">7</span><span class="dt" data-t="d7"></span><small data-t="d7m"></small></a><a class="doc" href="credence-en.jpg" target="_blank" rel="noopener"><img src="credence-en.jpg" loading="lazy" alt=""><span class="n">8</span><span class="dt" data-t="d8"></span><small data-t="d8m"></small></a></div>
   </div>
 </section>
 <section class="cred" id="credence" style="border-top:1px solid rgba(201,164,92,.25)">
@@ -455,6 +474,8 @@ const T = {
     d7m: "№ 098 від 01.12.2026, дійсна до 01.12.2027",
     d8: "<span class=\"ln\">Letter of Credence</span><span class=\"bl\">(англійською)</span>",
     d8m: "No. 098 від 01.12.2026, дійсна до 01.12.2027",
+    pr1: "<span class=\"ln\">Всесвітній орден Золотої Зірки</span><span class=\"ln\">культурної дипломатії</span><small>Посвідчення № 502 від 01.12.2026</small>",
+    pr2: "<span class=\"ln\">Почесний знак</span><span class=\"ln\">«Культурний дипломат»</span><small>Посвідчення № 098 від 01.12.2026</small>",
   },
   de: {
     brand: "Kulturdiplomatie",
@@ -528,6 +549,8 @@ const T = {
     d7m: "Nr. 098 vom 01.12.2026, gültig bis 01.12.2027",
     d8: "<span class=\"ln\">Letter of Credence</span><span class=\"bl\">(Englisch)</span>",
     d8m: "Nr. 098 vom 01.12.2026, gültig bis 01.12.2027",
+    pr1: "<span class=\"ln\">Weltorden des Goldenen Sterns</span><span class=\"ln\">der Kulturdiplomatie</span><small>Urkunde Nr. 502 vom 01.12.2026</small>",
+    pr2: "<span class=\"ln\">Ehrenzeichen</span><span class=\"ln\">„Kulturdiplomat“</span><small>Urkunde Nr. 098 vom 01.12.2026</small>",
   },
   en: {
     brand: "Cultural Diplomacy",
@@ -601,6 +624,8 @@ const T = {
     d7m: "No. 098 of 01.12.2026, valid until 01.12.2027",
     d8: "<span class=\"ln\">Letter of Credence</span><span class=\"bl\">(English)</span>",
     d8m: "No. 098 of 01.12.2026, valid until 01.12.2027",
+    pr1: "<span class=\"ln\">World Order of the Golden Star</span><span class=\"ln\">of Cultural Diplomacy</span><small>Certificate No. 502 of 01.12.2026</small>",
+    pr2: "<span class=\"ln\">Badge of Honour</span><span class=\"ln\">“Cultural Diplomat”</span><small>Certificate No. 098 of 01.12.2026</small>",
   },
   fr: {
     brand: "Diplomatie culturelle",
@@ -674,6 +699,8 @@ const T = {
     d7m: "n° 098 du 01.12.2026, valable jusqu’au 01.12.2027",
     d8: "<span class=\"ln\">Letter of Credence</span><span class=\"bl\">(anglais)</span>",
     d8m: "n° 098 du 01.12.2026, valable jusqu’au 01.12.2027",
+    pr1: "<span class=\"ln\">Ordre mondial de l’Étoile d’or</span><span class=\"ln\">de la diplomatie culturelle</span><small>Certificat n° 502 du 01.12.2026</small>",
+    pr2: "<span class=\"ln\">Insigne d’honneur</span><span class=\"ln\">« Diplomate culturel »</span><small>Certificat n° 098 du 01.12.2026</small>",
   },
 };
 
