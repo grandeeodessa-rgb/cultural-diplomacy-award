@@ -107,9 +107,9 @@
   sec.className = "snv-sec"; sec.id = "our-sites";
   var strips = [];
   function stripHTML(lg, t) {
-    return '<div class="w"><div class="hd">🌐 ' + t.btn + '</div><div class="snv-row">' + SITES.map(function (s, i) {
+    return '<div class="w"><div class="hd">🌐 ' + t.btn + '</div><div class="snv-row">' + '<a class="snv-chip fbc" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="snv-l">📘 ' + FBT[lg][0] + '</span><span class="snv-l s">' + FBN[0] + '</span></span></a>' + SITES.map(function (s, i) {
       return '<a class="snv-chip' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + '"><img src="' + ROOT + s.img + '" alt="" loading="lazy"><span class="nm">' + names(s, lg) + "</span></a>";
-    }).join("") + '<a class="snv-chip fbc" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="snv-l">📘 ' + FBT[lg][0] + '</span><span class="snv-l s">' + FBN[0] + '</span></span></a></div><div class="snv-hint">' + t.sw + "</div></div>";
+    }).join("") + '</div><div class="snv-hint">' + t.sw + "</div></div>";
   }
   function fbNames() { return '<span class="snv-l">' + FBN[0] + '</span><span class="snv-l s">' + FBN[1] + "</span>"; }
   function render() {
