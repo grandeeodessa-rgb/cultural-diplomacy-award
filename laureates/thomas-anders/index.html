@@ -213,18 +213,25 @@
   .quote{margin-top:18px;padding:16px 20px;border-left:3px solid #c9a45c;background:#fff;border-radius:0 12px 12px 0;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:#34404f;line-height:1.5}
   .src{margin-top:26px;font-size:.82rem;color:#5b6676}
   .src a{color:inherit}
+  .credo-btn{display:flex;align-items:center;gap:14px;max-width:440px;margin:14px auto 0;padding:10px 20px 10px 12px;border-radius:999px;text-decoration:none;background:rgba(13,27,46,.55);color:#f0d696;border:1.5px solid #c9a45c;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .2s}
+  .credo-btn:hover{transform:translateY(-2px)}
+  .credo-btn img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #c9a45c}
+  .credo-btn small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#cdb98a}
+  .credo-btn b{display:block;font:700 1.3rem var(--serif);white-space:nowrap;color:#fff}
+  .credo-btn .arr{margin-left:auto;font-size:1.4rem;font-weight:700}
+  @media(min-width:861px){.credo-btn{margin-left:0}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="container bar">
-    <a class="brand" href="../../">
+    <a class="brand" href="../../order-credo/">
       <img src="../../logo.png" alt="">
       <span><b data-t="brand"></b><small data-t="brandSub"></small></span>
     </a>
     <div class="right">
-      <a class="back" href="../../" data-t="back"></a>
+      <a class="back" href="../../order-credo/" data-t="back"></a>
       <div class="langs" id="langs"><button data-l="uk">УКР</button><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="fr">FR</button></div>
     </div>
   </div>
@@ -244,6 +251,7 @@
       <div class="flags"><span>🇩🇪</span><b data-t="countries"></b><span>🇩🇪</span></div>
       <p class="award-line" data-t="intro"></p>
       <a class="site-btn" href="https://www.thomas-anders.com" target="_blank" rel="noopener"><span class="globe">🌐</span><span><small data-t="siteLbl"></small><b>thomas-anders.com</b></span><span class="arr">→</span></a>
+      <a class="credo-btn" href="../../order-credo/"><img src="../oleh-pinchuk/credo-star.jpg" alt=""><span><small data-t="credoLbl"></small><b data-t="credoName"></b></span><span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -312,7 +320,7 @@
 <footer>
   <div class="container">
     <span>© 2026 <span data-t="foot"></span></span>
-    <a href="../../" data-t="back2"></a>
+    <a href="../../order-credo/" data-t="back2"></a>
   </div>
 </footer>
 <div class="toast" id="toast"></div>
@@ -321,10 +329,11 @@ const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}
 const S = {"wp": "https://en.wikipedia.org/wiki/Thomas_Anders", "hr": "https://www.highresaudio.com/en/artist/view/28cede2a-9db3-4925-9076-56d32506c7d6/Thomas+Anders", "ta": "https://www.thomas-anders.com/en/biography/", "pdf": "https://www.thomas-anders.com/downloads/thomas-anders-biography.pdf"};
 const T = {
   uk: {
+    credoLbl: "Офіційний сайт ордена", credoName: "Орден «Кредо»",
     title: "Томас Андерс — кавалер Всесвітнього Ордена Золотої Зірки «Кредо»",
     brand: "Орден «Кредо»",
     brandSub: "Всесвітній орден",
-    back: "← На головну",
+    back: "← Орден «Кредо»",
     siteLbl: "Офіційний сайт",
     eyebrow: `${ln("🌟 Кавалер")}${ln("Всесвітнього Ордена")}${ln("Золотої Зірки «Кредо»")}`,
     intro: `${bl("За рішенням громадської організації")}${ln("<b>«Посольство культурної дипломатії»</b>")}${bl("вручено")}${ln("<b>Всесвітній Орден</b>")}${ln("<b>Золотої Зірки «Кредо» № 06</b>")}${bl("співаку, автору пісень і продюсеру")}${ln("<b>Томасу Андерсу</b> 🎤🌟")}`,
@@ -361,10 +370,11 @@ const T = {
     works: [["«You’re My Heart, You’re My Soul»", "1984 · Modern Talking", "Дебютний хіт дуету, що очолив чарти у десятках країн світу.", "hr"], ["Повернення Modern Talking", "1998", "Одне з найуспішніших повернень в історії поп-музики: нові альбоми й аншлагові тури.", "ta"], ["«Thomas Anders sings Modern Talking»", "2025 · 40 років Modern Talking", "Ювілейний проєкт із продюсером Крістіаном Геллером.", "wp"]],
   },
   de: {
+    credoLbl: "Offizielle Website des Ordens", credoName: "Orden „Credo“",
     title: "Thomas Anders — Träger des Weltordens des Goldenen Sterns „Credo“",
     brand: "Orden „Credo“",
     brandSub: "Weltorden",
-    back: "← Startseite",
+    back: "← Orden „Credo“",
     siteLbl: "Offizielle Website",
     eyebrow: `${ln("🌟 Träger des")}${ln("Weltordens des")}${ln("Goldenen Sterns „Credo“")}`,
     intro: `${bl("Auf Beschluss der gemeinnützigen Organisation")}${ln("<b>„Botschaft der Kulturdiplomatie“</b>")}${bl("wurde der")}${ln("<b>Weltorden des Goldenen</b>")}${ln("<b>Sterns „Credo“ Nr. 06</b>")}${bl("verliehen an den Sänger, Songwriter und Produzenten")}${ln("<b>Thomas Anders</b> 🎤🌟")}`,
@@ -401,10 +411,11 @@ const T = {
     works: [["„You’re My Heart, You’re My Soul“", "1984 · Modern Talking", "Der Debüthit des Duos stand in Dutzenden Ländern an der Spitze der Charts.", "hr"], ["Comeback von Modern Talking", "1998", "Eines der erfolgreichsten Comebacks der Popgeschichte: neue Alben und ausverkaufte Tourneen.", "ta"], ["„Thomas Anders sings Modern Talking“", "2025 · 40 Jahre Modern Talking", "Jubiläumsprojekt mit dem Produzenten Christian Geller.", "wp"]],
   },
   en: {
+    credoLbl: "Official website of the Order", credoName: "Order “Credo”",
     title: "Thomas Anders — Holder of the World Order of the Golden Star “Credo”",
     brand: "Order “Credo”",
     brandSub: "World Order",
-    back: "← Home",
+    back: "← Order “Credo”",
     siteLbl: "Official website",
     eyebrow: `${ln("🌟 Holder of the")}${ln("World Order of the")}${ln("Golden Star “Credo”")}`,
     intro: `${bl("By the decision of the public organization")}${ln("<b>“Embassy of Cultural Diplomacy”</b>")}${bl("the")}${ln("<b>World Order of the Golden</b>")}${ln("<b>Star “Credo” No. 06</b>")}${bl("was presented to the singer, songwriter and producer")}${ln("<b>Thomas Anders</b> 🎤🌟")}`,
@@ -441,10 +452,11 @@ const T = {
     works: [["“You’re My Heart, You’re My Soul”", "1984 · Modern Talking", "The duo’s debut hit topped the charts in dozens of countries.", "hr"], ["Modern Talking comeback", "1998", "One of the most successful comebacks in pop history: new albums and sold-out tours.", "ta"], ["“Thomas Anders sings Modern Talking”", "2025 · 40 years of Modern Talking", "An anniversary project with producer Christian Geller.", "wp"]],
   },
   fr: {
+    credoLbl: "Site officiel de l’Ordre", credoName: "Ordre « Credo »",
     title: "Thomas Anders — titulaire de l’Ordre mondial de l’Étoile d’or « Credo »",
     brand: "Ordre « Credo »",
     brandSub: "Ordre mondial",
-    back: "← Accueil",
+    back: "← Ordre « Credo »",
     siteLbl: "Site officiel",
     eyebrow: `${ln("🌟 Titulaire de")}${ln("l’Ordre mondial de")}${ln("l’Étoile d’or « Credo »")}`,
     intro: `${bl("Par décision de l’organisation publique")}${ln("<b>« Ambassade de la diplomatie culturelle »</b>")}${bl("a été remis")}${ln("<b>l’Ordre mondial de l’Étoile</b>")}${ln("<b>d’or « Credo » n° 06</b>")}${bl("au chanteur, auteur-compositeur et producteur")}${ln("<b>Thomas Anders</b> 🎤🌟")}`,

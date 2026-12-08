@@ -213,18 +213,25 @@
   .quote{margin-top:18px;padding:16px 20px;border-left:3px solid #c9a45c;background:#fff;border-radius:0 12px 12px 0;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:#34404f;line-height:1.5}
   .src{margin-top:26px;font-size:.82rem;color:#5b6676}
   .src a{color:inherit}
+  .credo-btn{display:flex;align-items:center;gap:14px;max-width:440px;margin:14px auto 0;padding:10px 20px 10px 12px;border-radius:999px;text-decoration:none;background:rgba(13,27,46,.55);color:#f0d696;border:1.5px solid #c9a45c;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .2s}
+  .credo-btn:hover{transform:translateY(-2px)}
+  .credo-btn img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #c9a45c}
+  .credo-btn small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#cdb98a}
+  .credo-btn b{display:block;font:700 1.3rem var(--serif);white-space:nowrap;color:#fff}
+  .credo-btn .arr{margin-left:auto;font-size:1.4rem;font-weight:700}
+  @media(min-width:861px){.credo-btn{margin-left:0}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="container bar">
-    <a class="brand" href="../../">
+    <a class="brand" href="../../order-credo/">
       <img src="../../logo.png" alt="">
       <span><b data-t="brand"></b><small data-t="brandSub"></small></span>
     </a>
     <div class="right">
-      <a class="back" href="../../" data-t="back"></a>
+      <a class="back" href="../../order-credo/" data-t="back"></a>
       <div class="langs" id="langs"><button data-l="uk">УКР</button><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="fr">FR</button></div>
     </div>
   </div>
@@ -244,6 +251,7 @@
       <div class="flags"><span>🇺🇦</span><b data-t="countries"></b><span>🇺🇦</span></div>
       <p class="award-line" data-t="intro"></p>
       <a class="site-btn" href="https://paton.kiev.ua" target="_blank" rel="noopener"><span class="globe">🌐</span><span><small data-t="siteLbl"></small><b>paton.kiev.ua</b></span><span class="arr">→</span></a>
+      <a class="credo-btn" href="../../order-credo/"><img src="../oleh-pinchuk/credo-star.jpg" alt=""><span><small data-t="credoLbl"></small><b data-t="credoName"></b></span><span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -312,7 +320,7 @@
 <footer>
   <div class="container">
     <span>© 2026 <span data-t="foot"></span></span>
-    <a href="../../" data-t="back2"></a>
+    <a href="../../order-credo/" data-t="back2"></a>
   </div>
 </footer>
 <div class="toast" id="toast"></div>
@@ -321,8 +329,9 @@ const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}
 const S = {esu:"https://www.esu.com.ua/pdf/file/878439.pdf", lb:"https://lb.ua/file/person/2857_paton_boris_ievgenovich.html", fk:"https://fakty.com.ua/ua/ukraine/20191127-5-vynahodiv-patona-yaki-zminyly-svit/", fb:"https://fakty.com.ua/ua/ukraine/20200819-pershyj-geroj-ukrayiny-i-dvygun-nauky-biografiya-borysa-patona/amp/", ob:"https://www.obozrevatel.com/ukr/person/boris-paton.htm", uk:"https://www.ukrinform.ua/rubric-culture/2589134-boris-paton-radki-unikalnoi-biografii.html"};
 const T = {
   uk: {
+    credoLbl: "Офіційний сайт ордена", credoName: "Орден «Кредо»",
     title: "Академік Борис Патон — кавалер Всесвітнього Ордена Золотої Зірки «Кредо» № 1",
-    brand: "Орден «Кредо»", brandSub: "Всесвітній орден", back: "← На головну", siteLbl: "Інститут електрозварювання",
+    brand: "Орден «Кредо»", brandSub: "Всесвітній орден", back: "← Орден «Кредо»", siteLbl: "Інститут електрозварювання",
     eyebrow: `${ln("🌟 Перший кавалер")}${ln("Всесвітнього Ордена")}${ln("Золотої Зірки «Кредо»")}`,
     name: `${ln("Академік")}${ln("Борис Патон")}`, countries: "Україна",
     intro: `${bl("За рішенням громадської організації")}${ln("<b>«Посольство культурної дипломатії»</b>")}${bl("вручено")}${ln("<b>Всесвітній Орден</b>")}${ln("<b>Золотої Зірки «Кредо» № 1</b>")}${bl("президентові Національної академії наук України, першому Герою України")}${ln("<b>Борису Євгеновичу Патону</b> 🔬🌟")}`,
@@ -356,8 +365,9 @@ const T = {
     foot: `${bl("ГО")}${ln("«Посольство культурної дипломатії»")}`, back2: "Всесвітній Орден Золотої Зірки «Кредо» →"
   },
   de: {
+    credoLbl: "Offizielle Website des Ordens", credoName: "Orden „Credo“",
     title: "Akademiemitglied Borys Paton — Träger des Weltordens des Goldenen Sterns „Credo“ Nr. 1",
-    brand: "Orden „Credo“", brandSub: "Weltorden", back: "← Startseite", siteLbl: "Institut für Elektroschweißen",
+    brand: "Orden „Credo“", brandSub: "Weltorden", back: "← Orden „Credo“", siteLbl: "Institut für Elektroschweißen",
     eyebrow: `${ln("🌟 Erster Träger des")}${ln("Weltordens des")}${ln("Goldenen Sterns „Credo“")}`,
     name: `${ln("Akademiemitglied")}${ln("Borys Paton")}`, countries: "Ukraine",
     intro: `${bl("Auf Beschluss der gemeinnützigen Organisation")}${ln("<b>„Botschaft der Kulturdiplomatie“</b>")}${bl("wurde der")}${ln("<b>Weltorden des Goldenen</b>")}${ln("<b>Sterns „Credo“ Nr. 1</b>")}${bl("verliehen an den Präsidenten der Nationalen Akademie der Wissenschaften der Ukraine, den ersten Helden der Ukraine")}${ln("<b>Borys Paton</b> 🔬🌟")}`,
@@ -391,8 +401,9 @@ const T = {
     foot: `${bl("Gemeinnützige Organisation")}${ln("„Botschaft der Kulturdiplomatie“")}`, back2: "Weltorden des Goldenen Sterns „Credo“ →"
   },
   en: {
+    credoLbl: "Official website of the Order", credoName: "Order “Credo”",
     title: "Academician Borys Paton — Holder of the World Order of the Golden Star “Credo” No. 1",
-    brand: "Order “Credo”", brandSub: "World Order", back: "← Home", siteLbl: "Paton Electric Welding Institute",
+    brand: "Order “Credo”", brandSub: "World Order", back: "← Order “Credo”", siteLbl: "Paton Electric Welding Institute",
     eyebrow: `${ln("🌟 First holder of the")}${ln("World Order of the")}${ln("Golden Star “Credo”")}`,
     name: `${ln("Academician")}${ln("Borys Paton")}`, countries: "Ukraine",
     intro: `${bl("By the decision of the public organization")}${ln("<b>“Embassy of Cultural Diplomacy”</b>")}${bl("the")}${ln("<b>World Order of the Golden</b>")}${ln("<b>Star “Credo” No. 1</b>")}${bl("was presented to the President of the National Academy of Sciences of Ukraine, the first Hero of Ukraine")}${ln("<b>Borys Paton</b> 🔬🌟")}`,
@@ -426,8 +437,9 @@ const T = {
     foot: `${bl("Public organization")}${ln("“Embassy of Cultural Diplomacy”")}`, back2: "World Order of the Golden Star “Credo” →"
   },
   fr: {
+    credoLbl: "Site officiel de l’Ordre", credoName: "Ordre « Credo »",
     title: "L’académicien Borys Paton — titulaire de l’Ordre mondial de l’Étoile d’or « Credo » n° 1",
-    brand: "Ordre « Credo »", brandSub: "Ordre mondial", back: "← Accueil", siteLbl: "Institut de soudage électrique",
+    brand: "Ordre « Credo »", brandSub: "Ordre mondial", back: "← Ordre « Credo »", siteLbl: "Institut de soudage électrique",
     eyebrow: `${ln("🌟 Premier titulaire de")}${ln("l’Ordre mondial de")}${ln("l’Étoile d’or « Credo »")}`,
     name: `${ln("Académicien")}${ln("Borys Paton")}`, countries: "Ukraine",
     intro: `${bl("Par décision de l’organisation publique")}${ln("<b>« Ambassade de la diplomatie culturelle »</b>")}${bl("a été remis")}${ln("<b>l’Ordre mondial de l’Étoile</b>")}${ln("<b>d’or « Credo » n° 1</b>")}${bl("au président de l’Académie nationale des sciences d’Ukraine, premier Héros de l’Ukraine")}${ln("<b>Borys Paton</b> 🔬🌟")}`,

@@ -213,18 +213,25 @@
   .quote{margin-top:18px;padding:16px 20px;border-left:3px solid #c9a45c;background:#fff;border-radius:0 12px 12px 0;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:#34404f;line-height:1.5}
   .src{margin-top:26px;font-size:.82rem;color:#5b6676}
   .src a{color:inherit}
+  .credo-btn{display:flex;align-items:center;gap:14px;max-width:440px;margin:14px auto 0;padding:10px 20px 10px 12px;border-radius:999px;text-decoration:none;background:rgba(13,27,46,.55);color:#f0d696;border:1.5px solid #c9a45c;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .2s}
+  .credo-btn:hover{transform:translateY(-2px)}
+  .credo-btn img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #c9a45c}
+  .credo-btn small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#cdb98a}
+  .credo-btn b{display:block;font:700 1.3rem var(--serif);white-space:nowrap;color:#fff}
+  .credo-btn .arr{margin-left:auto;font-size:1.4rem;font-weight:700}
+  @media(min-width:861px){.credo-btn{margin-left:0}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="container bar">
-    <a class="brand" href="../../">
+    <a class="brand" href="../../order-credo/">
       <img src="../../logo.png" alt="">
       <span><b data-t="brand"></b><small data-t="brandSub"></small></span>
     </a>
     <div class="right">
-      <a class="back" href="../../" data-t="back"></a>
+      <a class="back" href="../../order-credo/" data-t="back"></a>
       <div class="langs" id="langs"><button data-l="uk">УКР</button><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="fr">FR</button></div>
     </div>
   </div>
@@ -244,6 +251,7 @@
       <div class="flags"><span>🇫🇷</span><b data-t="countries"></b><span>🇫🇷</span></div>
       <p class="award-line" data-t="intro"></p>
       <a class="site-btn" href="https://pierre-richard.fr" target="_blank" rel="noopener"><span class="globe">🌐</span><span><small data-t="siteLbl"></small><b>pierre-richard.fr</b></span><span class="arr">→</span></a>
+      <a class="credo-btn" href="../../order-credo/"><img src="../oleh-pinchuk/credo-star.jpg" alt=""><span><small data-t="credoLbl"></small><b data-t="credoName"></b></span><span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -312,7 +320,7 @@
 <footer>
   <div class="container">
     <span>© 2026 <span data-t="foot"></span></span>
-    <a href="../../" data-t="back2"></a>
+    <a href="../../order-credo/" data-t="back2"></a>
   </div>
 </footer>
 <div class="toast" id="toast"></div>
@@ -321,10 +329,11 @@ const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}
 const S = {"wp": "https://en.wikipedia.org/wiki/Pierre_Richard", "ac": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000164112.html", "pp": "https://www.purepeople.com/people/pierre-richard_p1670", "lb": "https://www.lalibre.be/dernieres-depeches/2025/05/22/cannes-rend-hommage-a-pierre-richard-clown-sensible-du-cinema-francais-J3NFIXY5ZFG4THLCXJEYLEERZ4/"};
 const T = {
   uk: {
+    credoLbl: "Офіційний сайт ордена", credoName: "Орден «Кредо»",
     title: "П’єр Рішар — кавалер Всесвітнього Ордена Золотої Зірки «Кредо»",
     brand: "Орден «Кредо»",
     brandSub: "Всесвітній орден",
-    back: "← На головну",
+    back: "← Орден «Кредо»",
     siteLbl: "Офіційний сайт",
     eyebrow: `${ln("🌟 Кавалер")}${ln("Всесвітнього Ордена")}${ln("Золотої Зірки «Кредо»")}`,
     intro: `${bl("За рішенням громадської організації")}${ln("<b>«Посольство культурної дипломатії»</b>")}${bl("вручено")}${ln("<b>Всесвітній Орден</b>")}${ln("<b>Золотої Зірки «Кредо» № 04</b>")}${bl("актору, режисерові та сценаристу")}${ln("<b>П’єру Рішару</b> 🎬🌟")}`,
@@ -361,10 +370,11 @@ const T = {
     works: [["«Високий блондин у чорному черевику»", "1972 · Ів Робер", "Роль, що принесла міжнародну славу; фільм згодом переосмислили в Голлівуді.", "wp"], ["Дует із Жераром Депардьє", "«Невдахи» · «Татусі» · «Втікачі»", "Комедії Франсіса Вебера 1980-х, що зібрали мільйони глядачів.", "ac"], ["Почесний «Сезар»", "2006", "Найвища кінонагорода Франції — за внесок у кіно протягом усієї кар’єри.", "lb"]],
   },
   de: {
+    credoLbl: "Offizielle Website des Ordens", credoName: "Orden „Credo“",
     title: "Pierre Richard — Träger des Weltordens des Goldenen Sterns „Credo“",
     brand: "Orden „Credo“",
     brandSub: "Weltorden",
-    back: "← Startseite",
+    back: "← Orden „Credo“",
     siteLbl: "Offizielle Website",
     eyebrow: `${ln("🌟 Träger des")}${ln("Weltordens des")}${ln("Goldenen Sterns „Credo“")}`,
     intro: `${bl("Auf Beschluss der gemeinnützigen Organisation")}${ln("<b>„Botschaft der Kulturdiplomatie“</b>")}${bl("wurde der")}${ln("<b>Weltorden des Goldenen</b>")}${ln("<b>Sterns „Credo“ Nr. 04</b>")}${bl("verliehen an den Schauspieler, Regisseur und Drehbuchautor")}${ln("<b>Pierre Richard</b> 🎬🌟")}`,
@@ -401,10 +411,11 @@ const T = {
     works: [["„Der große Blonde mit dem schwarzen Schuh“", "1972 · Yves Robert", "Die Rolle brachte ihm internationalen Ruhm; Hollywood drehte später eine Neuverfilmung.", "wp"], ["Duo mit Gérard Depardieu", "„La Chèvre“ · „Les Compères“ · „Les Fugitifs“", "Komödien von Francis Veber aus den 1980er-Jahren mit Millionen Zuschauern.", "ac"], ["Ehren-César", "2006", "Frankreichs höchste Filmauszeichnung für das Lebenswerk.", "lb"]],
   },
   en: {
+    credoLbl: "Official website of the Order", credoName: "Order “Credo”",
     title: "Pierre Richard — Holder of the World Order of the Golden Star “Credo”",
     brand: "Order “Credo”",
     brandSub: "World Order",
-    back: "← Home",
+    back: "← Order “Credo”",
     siteLbl: "Official website",
     eyebrow: `${ln("🌟 Holder of the")}${ln("World Order of the")}${ln("Golden Star “Credo”")}`,
     intro: `${bl("By the decision of the public organization")}${ln("<b>“Embassy of Cultural Diplomacy”</b>")}${bl("the")}${ln("<b>World Order of the Golden</b>")}${ln("<b>Star “Credo” No. 04</b>")}${bl("was presented to the actor, director and screenwriter")}${ln("<b>Pierre Richard</b> 🎬🌟")}`,
@@ -441,10 +452,11 @@ const T = {
     works: [["“The Tall Blond Man with One Black Shoe”", "1972 · Yves Robert", "The role that brought him international fame; Hollywood later remade the film.", "wp"], ["Duo with Gérard Depardieu", "“La Chèvre” · “Les Compères” · “Les Fugitifs”", "Francis Veber’s comedies of the 1980s, seen by millions.", "ac"], ["Honorary César", "2006", "France’s highest film honour, for his whole career.", "lb"]],
   },
   fr: {
+    credoLbl: "Site officiel de l’Ordre", credoName: "Ordre « Credo »",
     title: "Pierre Richard — titulaire de l’Ordre mondial de l’Étoile d’or « Credo »",
     brand: "Ordre « Credo »",
     brandSub: "Ordre mondial",
-    back: "← Accueil",
+    back: "← Ordre « Credo »",
     siteLbl: "Site officiel",
     eyebrow: `${ln("🌟 Titulaire de")}${ln("l’Ordre mondial de")}${ln("l’Étoile d’or « Credo »")}`,
     intro: `${bl("Par décision de l’organisation publique")}${ln("<b>« Ambassade de la diplomatie culturelle »</b>")}${bl("a été remis")}${ln("<b>l’Ordre mondial de l’Étoile</b>")}${ln("<b>d’or « Credo » n° 04</b>")}${bl("à l’acteur, réalisateur et scénariste")}${ln("<b>Pierre Richard</b> 🎬🌟")}`,

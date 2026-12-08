@@ -173,18 +173,25 @@
   @media (max-width:520px){.flags{gap:8px;padding:8px 14px;letter-spacing:0;font-size:.92rem;max-width:100%}.flags span{font-size:1.15rem}}
   .hero .eyebrow .ln{line-height:1.6}
   @media (max-width:520px){.eyebrow{letter-spacing:.1em}}
+  .credo-btn{display:flex;align-items:center;gap:14px;max-width:440px;margin:14px auto 0;padding:10px 20px 10px 12px;border-radius:999px;text-decoration:none;background:rgba(13,27,46,.55);color:#f0d696;border:1.5px solid #c9a45c;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .2s}
+  .credo-btn:hover{transform:translateY(-2px)}
+  .credo-btn img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #c9a45c}
+  .credo-btn small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#cdb98a}
+  .credo-btn b{display:block;font:700 1.3rem var(--serif);white-space:nowrap;color:#fff}
+  .credo-btn .arr{margin-left:auto;font-size:1.4rem;font-weight:700}
+  @media(min-width:861px){.credo-btn{margin-left:0}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="container bar">
-    <a class="brand" href="../../">
+    <a class="brand" href="../../order-credo/">
       <img src="../../logo.png" alt="">
       <span><b data-t="brand"></b><small data-t="brandSub"></small></span>
     </a>
     <div class="right">
-      <a class="back" href="../../" data-t="back"></a>
+      <a class="back" href="../../order-credo/" data-t="back"></a>
       <div class="langs" id="langs"><button data-l="uk">УКР</button><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="fr">FR</button></div>
     </div>
   </div>
@@ -203,6 +210,7 @@
       <div class="latin"><span class="ln">Serhii Ostapov &amp;</span><span class="ln">Volodymyr Havrylenko</span></div>
       <div class="flags"><span>🇺🇦</span><b data-t="countries"></b><span>🇩🇪</span></div>
       <p class="award-line" data-t="intro"></p>
+      <a class="credo-btn" href="../../order-credo/"><img src="order.jpg" alt=""><span><small data-t="credoLbl"></small><b data-t="credoName"></b></span><span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -342,6 +350,7 @@
 const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}</span>`;
 const T = {
   uk: {
+    credoLbl: "Офіційний сайт ордена", credoName: "Орден «Кредо»",
     ordMore: "🌟 Про орден «Кредо» →",
     bkEb: "📚 Творчість дуету", bkH: `${bl("Книги")}${ln("Сергія Остапова та")}${ln("Володимира Гавриленка")}`,
     bkP: "Серія романів, що вийшла російською та німецькою мовами · Україна — Німеччина.",
@@ -352,7 +361,7 @@ const T = {
     certAlt: "Посвідчення до Всесвітнього Ордена Золотої Зірки «Кредо»",
     ordName: "Всесвітній Орден Золотої Зірки «Кредо»",
     title: "Сергій Остапов і Володимир Гавриленко — кавалери Всесвітнього Ордена Золотої Зірки «Кредо»",
-    brand: "Посольство культурної дипломатії", brandSub: "Громадська організація", back: "← На головну",
+    brand: "Посольство культурної дипломатії", brandSub: "Громадська організація", back: "← Орден «Кредо»",
     eyebrow: `${ln("🌟 Кавалери")}${ln("Всесвітнього Ордена Золотої Зірки «Кредо»")}`,
     name: `${ln("Сергій Остапов <span class=\"amp\">&amp;</span>")}${ln("Володимир Гавриленко")}`, countries: "Україна — Німеччина",
     intro: `${bl("За рішенням громадської організації")}${ln("<b>«Посольство культурної дипломатії»</b>")}${bl("вручається")}${ln("<b>Всесвітній Орден Золотої Зірки «Кредо»</b>")}${bl("Нагороджується письменницький творчий дует у складі:")}${ln("<b>Сергій Остапов</b>")}${ln("<b>Володимир Гавриленко</b> ✍️🌟")}`,
@@ -377,6 +386,7 @@ const T = {
     foot: `${bl("ГО")}${ln("«Посольство культурної дипломатії»")}`, back2: "ГО «Посольство культурної дипломатії» →"
   },
   de: {
+    credoLbl: "Offizielle Website des Ordens", credoName: "Orden „Credo“",
     ordMore: "🌟 Über den Orden „Credo“ →",
     bkEb: "📚 Werk des Duos", bkH: `${bl("Bücher von")}${ln("Serhii Ostapov und")}${ln("Volodymyr Havrylenko")}`,
     bkP: "Eine Romanreihe in russischer und deutscher Sprache · Ukraine — Deutschland.",
@@ -387,7 +397,7 @@ const T = {
     certAlt: "Ordensausweis zum Weltorden des Goldenen Sterns „Credo“",
     ordName: "Weltorden des Goldenen Sterns „Credo“",
     title: "Serhii Ostapov und Volodymyr Havrylenko — Träger des Weltordens des Goldenen Sterns „Credo“",
-    brand: "Botschaft der Kulturdiplomatie", brandSub: "Gemeinnützige Organisation", back: "← Zur Startseite",
+    brand: "Botschaft der Kulturdiplomatie", brandSub: "Gemeinnützige Organisation", back: "← Orden „Credo“",
     eyebrow: `${ln("🌟 Träger des")}${ln("Weltordens des Goldenen Sterns „Credo“")}`,
     name: `${ln("Serhii Ostapov <span class=\"amp\">&amp;</span>")}${ln("Volodymyr Havrylenko")}`, countries: "Ukraine — Deutschland",
     intro: `${bl("Auf Beschluss der gemeinnützigen Organisation")}${ln("<b>„Botschaft der Kulturdiplomatie“</b>")}${bl("wird verliehen:")}${ln("<b>Weltorden des Goldenen Sterns „Credo“</b>")}${bl("Ausgezeichnet wird das schriftstellerische Duo:")}${ln("<b>Serhii Ostapov</b>")}${ln("<b>Volodymyr Havrylenko</b> ✍️🌟")}`,
@@ -412,6 +422,7 @@ const T = {
     foot: `${bl("Gemeinnützige Organisation")}${ln("„Botschaft der Kulturdiplomatie“")}`, back2: "Botschaft der Kulturdiplomatie →"
   },
   en: {
+    credoLbl: "Official website of the Order", credoName: "Order “Credo”",
     ordMore: "🌟 About the Order “Credo” →",
     bkEb: "📚 The duo’s work", bkH: `${bl("Books by")}${ln("Serhii Ostapov and")}${ln("Volodymyr Havrylenko")}`,
     bkP: "A series of novels published in Russian and German · Ukraine — Germany.",
@@ -422,7 +433,7 @@ const T = {
     certAlt: "Certificate of the World Order of the Golden Star “Credo”",
     ordName: "World Order of the Golden Star “Credo”",
     title: "Serhii Ostapov and Volodymyr Havrylenko — Holders of the World Order of the Golden Star “Credo”",
-    brand: "Embassy of Cultural Diplomacy", brandSub: "Public organization", back: "← Home",
+    brand: "Embassy of Cultural Diplomacy", brandSub: "Public organization", back: "← Order “Credo”",
     eyebrow: `${ln("🌟 Holders of the")}${ln("World Order of the Golden Star “Credo”")}`,
     name: `${ln("Serhii Ostapov <span class=\"amp\">&amp;</span>")}${ln("Volodymyr Havrylenko")}`, countries: "Ukraine — Germany",
     intro: `${bl("By the decision of the public organization")}${ln("<b>“Embassy of Cultural Diplomacy”</b>")}${bl("the following award is presented:")}${ln("<b>World Order of the Golden Star “Credo”</b>")}${bl("Awarded to the writer creative duo comprising:")}${ln("<b>Serhii Ostapov</b>")}${ln("<b>Volodymyr Havrylenko</b> ✍️🌟")}`,
@@ -447,6 +458,7 @@ const T = {
     foot: `${bl("Public Organization")}${ln("“Embassy of Cultural Diplomacy”")}`, back2: "Embassy of Cultural Diplomacy →"
   },
   fr: {
+    credoLbl: "Site officiel de l’Ordre", credoName: "Ordre « Credo »",
     ordMore: "🌟 À propos de l’Ordre « Credo » →",
     bkEb: "📚 L’œuvre du duo", bkH: `${bl("Livres de")}${ln("Serhii Ostapov et")}${ln("Volodymyr Havrylenko")}`,
     bkP: "Une série de romans parus en russe et en allemand · Ukraine — Allemagne.",
@@ -457,7 +469,7 @@ const T = {
     certAlt: "Certificat de l’Ordre mondial de l’Étoile d’or « Credo »",
     ordName: "Ordre mondial de l’Étoile d’or « Credo »",
     title: "Serhii Ostapov et Volodymyr Havrylenko — titulaires de l’Ordre mondial de l’Étoile d’or « Credo »",
-    brand: "Ambassade de la diplomatie culturelle", brandSub: "Organisation publique", back: "← Accueil",
+    brand: "Ambassade de la diplomatie culturelle", brandSub: "Organisation publique", back: "← Ordre « Credo »",
     eyebrow: `${ln("🌟 Titulaires de")}${ln("l’Ordre mondial de l’Étoile d’or « Credo »")}`,
     name: `${ln("Serhii Ostapov <span class=\"amp\">&amp;</span>")}${ln("Volodymyr Havrylenko")}`, countries: "Ukraine — Allemagne",
     intro: `${bl("Par décision de l’organisation publique")}${ln("<b>« Ambassade de la diplomatie culturelle »</b>")}${bl("est remis")}${ln("<b>l’Ordre mondial de l’Étoile d’or « Credo »</b>")}${bl("au duo d’écrivains composé de :")}${ln("<b>Serhii Ostapov</b>")}${ln("<b>Volodymyr Havrylenko</b> ✍️🌟")}`,

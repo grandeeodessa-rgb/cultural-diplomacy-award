@@ -213,6 +213,13 @@
   .quote{margin-top:18px;padding:16px 20px;border-left:3px solid #c9a45c;background:#fff;border-radius:0 12px 12px 0;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:#34404f;line-height:1.5}
   .src{margin-top:26px;font-size:.82rem;color:#5b6676}
   .src a{color:inherit}
+  .credo-btn{display:flex;align-items:center;gap:14px;max-width:440px;margin:14px auto 0;padding:10px 20px 10px 12px;border-radius:999px;text-decoration:none;background:rgba(13,27,46,.55);color:#f0d696;border:1.5px solid #c9a45c;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .2s}
+  .credo-btn:hover{transform:translateY(-2px)}
+  .credo-btn img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #c9a45c}
+  .credo-btn small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#cdb98a}
+  .credo-btn b{display:block;font:700 1.3rem var(--serif);white-space:nowrap;color:#fff}
+  .credo-btn .arr{margin-left:auto;font-size:1.4rem;font-weight:700}
+  @media(min-width:861px){.credo-btn{margin-left:0}}
 </style>
 </head>
 <body>
@@ -244,6 +251,7 @@
       <div class="flags"><span>🇺🇦</span><b data-t="countries"></b><span>🇺🇦</span></div>
       <p class="award-line" data-t="intro"></p>
       <a class="site-btn" href="https://olegpinchuk.pro" target="_blank" rel="noopener"><span class="globe">🌐</span><span><small data-t="siteLbl"></small><b>olegpinchuk.pro</b></span><span class="arr">→</span></a>
+      <a class="credo-btn" href="../../order-credo/"><img src="credo-star.jpg" alt=""><span><small data-t="credoLbl"></small><b data-t="credoName"></b></span><span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -344,6 +352,7 @@ const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}
 const S = {fl:"https://www.radiosvoboda.org/a/news-shevchenko-pamiatnyk-italia/31141806.html", fair:"https://www.fair.org.ua/oleh-pinchuk-maister-bronzovoi-skulptury-z-ironiieiu/", lb:"https://lb.ua/file/person/3942_pinchuk_oleg_stepanovich.html", kp:"https://www.kyivpost.com/multimedia/video/russians-want-to-instill-culture-of-barbarity-in-ukraine-sculptor-oleh-pinchuk", esu:"https://www.esu.com.ua/pdf/file/884041.pdf"};
 const T = {
   uk: {
+    credoLbl: "Офіційний сайт ордена", credoName: "Орден «Кредо»",
     crPage: "📄 Окрема сторінка кавалера «Кредо» →",
     crEb: "🌟 Всесвітній орден", crH: `${ln("Всесвітній Орден")}${ln("Золотої Зірки «Кредо»")}`, crName: "Всесвітній Орден Золотої Зірки «Кредо»",
     crP: `${bl("Рішення про нагородження")}${ln("Всесвітнім Орденом Золотої Зірки «Кредо»")}${bl("№ 02 від 22 лютого 2010 року, місто Київ.")}`,
@@ -385,6 +394,7 @@ const T = {
     foot: `${bl("ГО")}${ln("«Посольство культурної дипломатії»")}`, back2: "Міжнародна премія «Культурна дипломатія» →"
   },
   de: {
+    credoLbl: "Offizielle Website des Ordens", credoName: "Orden „Credo“",
     crPage: "📄 Eigene Seite „Credo“ →",
     crEb: "🌟 Weltorden", crH: `${ln("Weltorden des")}${ln("Goldenen Sterns „Credo“")}`, crName: "Weltorden des Goldenen Sterns „Credo“",
     crP: `${bl("Beschluss über die Verleihung des")}${ln("Weltordens des Goldenen Sterns „Credo“")}${bl("Nr. 02 vom 22. Februar 2010, Kyjiw.")}`,
@@ -426,6 +436,7 @@ const T = {
     foot: `${bl("Gemeinnützige Organisation")}${ln("„Botschaft der Kulturdiplomatie“")}`, back2: "Internationaler Preis „Kulturdiplomatie“ →"
   },
   en: {
+    credoLbl: "Official website of the Order", credoName: "Order “Credo”",
     crPage: "📄 Separate “Credo” page →",
     crEb: "🌟 World Order", crH: `${ln("World Order of the")}${ln("Golden Star “Credo”")}`, crName: "World Order of the Golden Star “Credo”",
     crP: `${bl("Decision on awarding the")}${ln("World Order of the Golden Star “Credo”")}${bl("No. 02 dated February 22, 2010, Kyiv.")}`,
@@ -467,6 +478,7 @@ const T = {
     foot: `${bl("Public organization")}${ln("“Embassy of Cultural Diplomacy”")}`, back2: "International Award “Cultural Diplomacy” →"
   },
   fr: {
+    credoLbl: "Site officiel de l’Ordre", credoName: "Ordre « Credo »",
     crPage: "📄 Page « Credo » →",
     crEb: "🌟 Ordre mondial", crH: `${ln("Ordre mondial de")}${ln("l’Étoile d’or « Credo »")}`, crName: "Ordre mondial de l’Étoile d’or « Credo »",
     crP: `${bl("Décision d’attribution de")}${ln("l’Ordre mondial de l’Étoile d’or « Credo »")}${bl("n° 02 du 22 février 2010, Kyiv.")}`,
