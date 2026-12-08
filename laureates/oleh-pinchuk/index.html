@@ -202,6 +202,13 @@
   .order .tags span{color:#2c3e5a;background:#fff;border-color:rgba(201,164,92,.5);opacity:1}
   .order .actions{justify-content:flex-start;margin-top:18px}
   .order .btn-ghost{color:#0d1b2e;border-color:#0d1b2e}
+  .site-btn{display:flex;align-items:center;gap:14px;max-width:440px;margin:26px auto 0;padding:12px 20px 12px 14px;border-radius:999px;text-decoration:none;background:linear-gradient(180deg,#f3d995,#c99a3e);color:#1a1405;box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.25) inset;transition:transform .2s}
+  .site-btn:hover{transform:translateY(-2px)}
+  .site-btn .globe{width:44px;height:44px;border-radius:50%;background:#0d1b2e;display:grid;place-items:center;font-size:1.3rem;flex:none}
+  .site-btn small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.75}
+  .site-btn b{display:block;font:700 1.35rem var(--serif);white-space:nowrap}
+  .site-btn .arr{margin-left:auto;font-size:1.4rem;font-weight:700}
+  @media(min-width:861px){.site-btn{margin-left:0}}
   .src{margin-top:26px;font-size:.82rem;color:#5b6676}
   .src a{color:inherit}
 </style>
@@ -234,6 +241,7 @@
       <div class="latin"><span class="ln">Oleh Pinchuk</span></div>
       <div class="flags"><span>🇺🇦</span><b data-t="countries"></b><span>🇺🇦</span></div>
       <p class="award-line" data-t="intro"></p>
+      <a class="site-btn" href="https://olegpinchuk.pro" target="_blank" rel="noopener"><span class="globe">🌐</span><span><small data-t="siteLbl"></small><b>olegpinchuk.pro</b></span><span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -294,6 +302,8 @@
         <p class="src" data-t="src"></p>
       </div>
     </div>
+    <a class="cert-shot" href="cover.jpg" target="_blank" rel="noopener"><img src="cover-web.jpg" width="1400" height="1027" loading="lazy" data-t-alt="coverAlt" alt=""><span data-t="coverCap"></span></a>
+    <a class="cert-shot" href="certificate.jpg" target="_blank" rel="noopener"><img src="certificate-web.jpg" width="1400" height="1027" loading="lazy" data-t-alt="certAlt" alt=""><span data-t="certCap"></span></a>
   </div>
 </section>
 
@@ -309,6 +319,7 @@ const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}
 const S = {fl:"https://www.radiosvoboda.org/a/news-shevchenko-pamiatnyk-italia/31141806.html", fair:"https://www.fair.org.ua/oleh-pinchuk-maister-bronzovoi-skulptury-z-ironiieiu/", lb:"https://lb.ua/file/person/3942_pinchuk_oleg_stepanovich.html", kp:"https://www.kyivpost.com/multimedia/video/russians-want-to-instill-culture-of-barbarity-in-ukraine-sculptor-oleh-pinchuk", esu:"https://www.esu.com.ua/pdf/file/884041.pdf"};
 const T = {
   uk: {
+    siteLbl: "Офіційний сайт митця", certCap: `${bl("Посвідчення до")}${ln("Всесвітнього ордена Золотої Зірки")}${ln("культурної дипломатії")}`, coverCap: `${bl("Обкладинка посвідчення")}`, certAlt: "Посвідчення кавалера ордена — Олег Пінчук, № 02 від 22.02.2022", coverAlt: "Червона обкладинка посвідчення з орденом",
     title: "Олег Пінчук — лауреат міжнародної премії «Культурна дипломатія»",
     brand: "Культурна дипломатія", brandSub: "Міжнародна премія", back: "← На головну",
     eyebrow: `${ln("🏆 Лауреат")}${ln("міжнародної премії")}${ln("«Культурна дипломатія»")}`,
@@ -344,6 +355,7 @@ const T = {
     foot: `${bl("ГО")}${ln("«Посольство культурної дипломатії»")}`, back2: "Міжнародна премія «Культурна дипломатія» →"
   },
   de: {
+    siteLbl: "Offizielle Website des Künstlers", certCap: `${bl("Ordensausweis zum")}${ln("Weltorden des Goldenen Sterns")}${ln("der Kulturdiplomatie")}`, coverCap: `${bl("Einband des Ordensausweises")}`, certAlt: "Ordensausweis — Oleh Pinchuk, Nr. 02 vom 22.02.2022", coverAlt: "Roter Einband des Ordensausweises",
     title: "Oleh Pinchuk — Preisträger des Internationalen Preises „Kulturdiplomatie“",
     brand: "Kulturdiplomatie", brandSub: "Internationaler Preis", back: "← Startseite",
     eyebrow: `${ln("🏆 Preisträger des")}${ln("Internationalen Preises")}${ln("„Kulturdiplomatie“")}`,
@@ -379,6 +391,7 @@ const T = {
     foot: `${bl("Gemeinnützige Organisation")}${ln("„Botschaft der Kulturdiplomatie“")}`, back2: "Internationaler Preis „Kulturdiplomatie“ →"
   },
   en: {
+    siteLbl: "Artist’s official website", certCap: `${bl("Certificate of the")}${ln("World Order of the Golden Star")}${ln("of Cultural Diplomacy")}`, coverCap: `${bl("Certificate cover")}`, certAlt: "Order certificate — Oleh Pinchuk, No. 02 of 22.02.2022", coverAlt: "Red cover of the order certificate",
     title: "Oleh Pinchuk — Laureate of the International Cultural Diplomacy Award",
     brand: "Cultural Diplomacy", brandSub: "International Award", back: "← Home",
     eyebrow: `${ln("🏆 Laureate of the")}${ln("International Award")}${ln("“Cultural Diplomacy”")}`,
@@ -414,6 +427,7 @@ const T = {
     foot: `${bl("Public organization")}${ln("“Embassy of Cultural Diplomacy”")}`, back2: "International Award “Cultural Diplomacy” →"
   },
   fr: {
+    siteLbl: "Site officiel de l’artiste", certCap: `${bl("Certificat de")}${ln("l’Ordre mondial de l’Étoile d’or")}${ln("de la diplomatie culturelle")}`, coverCap: `${bl("Couverture du certificat")}`, certAlt: "Certificat de l’Ordre — Oleh Pinchuk, n° 02 du 22.02.2022", coverAlt: "Couverture rouge du certificat",
     title: "Oleh Pinchuk — lauréat du Prix international « Diplomatie culturelle »",
     brand: "Diplomatie culturelle", brandSub: "Prix international", back: "← Accueil",
     eyebrow: `${ln("🏆 Lauréat du")}${ln("Prix international")}${ln("« Diplomatie culturelle »")}`,
