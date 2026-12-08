@@ -339,7 +339,8 @@
     <div class="eyebrow" data-t="crEb"></div>
     <h2 data-t="crH"></h2>
     <p class="lead" data-t="crLead"></p>
-    <div class="cred-grid">
+    <div class="cred-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+      <a href="honor-badge.jpg" target="_blank" rel="noopener"><img src="honor-badge.jpg" width="896" height="1195" loading="lazy" alt="Почесна відзнака «Культурна дипломатія» Україна – Канада"><span data-t="hbCap"></span></a>
       <a href="credence-uk.jpg" target="_blank" rel="noopener"><img src="credence-uk-web.jpg" width="900" height="1272" loading="lazy" alt="Вірча грамота № 012 — Ігор Миронович Соколик"><span>🇺🇦 Вірча грамота</span></a>
       <a href="credence-en.jpg" target="_blank" rel="noopener"><img src="credence-en-web.jpg" width="900" height="1272" loading="lazy" alt="Letter of Credence No. 012 — Ihor Sokolyk"><span>🇬🇧 Letter of Credence</span></a>
     </div>
@@ -368,6 +369,7 @@ const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}
 const S = {};
 const T = {
   uk: {
+    hbCap: "🏅 Почесна відзнака «Культурна дипломатія» Україна – Канада",
     crEb: "📜 Повноваження",
     crH: "<span class=\"ln\">Вірча грамота</span><span class=\"ln\">Посла культурної дipломатії</span>",
     crLead: "Громадська організація «Посольство культурної дипломатії» надала Ігорю Мироновичу Соколику Вірчу грамоту культурного дипломата. Грамота видана українською та англійською мовами.",
@@ -420,6 +422,7 @@ const T = {
     o2P: `${bl("Разом з премією вручено")}${ln("Всесвітній орден Золотої Зірки")}${ln("культурної дипломатії")}`,
   },
   de: {
+    hbCap: "🏅 Ehrenauszeichnung „Kulturdiplomatie“ Ukraine – Kanada",
     crEb: "📜 Befugnisse",
     crH: "<span class=\"ln\">Beglaubigungsschreiben</span><span class=\"ln\">Botschafter der Kulturdiplomatie</span>",
     crLead: "Die gemeinnützige Organisation „Botschaft der Kulturdiplomatie“ hat Ihor Sokolyk ein Beglaubigungsschreiben als Kulturdiplomat ausgestellt — auf Ukrainisch und Englisch.",
@@ -472,6 +475,7 @@ const T = {
     o2P: `${bl("Zusammen mit dem Preis verliehen:")}${ln("Weltorden des Goldenen Sterns")}${ln("der Kulturdiplomatie")}`,
   },
   en: {
+    hbCap: "🏅 Honorary Distinction “Cultural Diplomacy” Ukraine – Canada",
     crEb: "📜 Powers",
     crH: "<span class=\"ln\">Letter of Credence</span><span class=\"ln\">Ambassador of Cultural Diplomacy</span>",
     crLead: "The public organization “Embassy of Cultural Diplomacy” has granted Ihor Sokolyk a Letter of Credence as a cultural diplomat. The letter was issued in Ukrainian and English.",
@@ -524,6 +528,7 @@ const T = {
     o2P: `${bl("Presented together with the Award:")}${ln("World Order of the Golden Star")}${ln("of Cultural Diplomacy")}`,
   },
   fr: {
+    hbCap: "🏅 Distinction d’honneur « Diplomatie culturelle » Ukraine – Canada",
     crEb: "📜 Pouvoirs",
     crH: "<span class=\"ln\">Lettre de créance</span><span class=\"ln\">Ambassadeur de la diplomatie culturelle</span>",
     crLead: "L’organisation publique « Ambassade de la diplomatie culturelle » a remis à Ihor Sokolyk une lettre de créance de diplomate culturel, établie en ukrainien et en anglais.",
