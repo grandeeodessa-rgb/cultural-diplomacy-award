@@ -230,6 +230,8 @@ input,select,textarea,.out pre{background:rgba(11,20,48,.85)}
     <div class="eyebrow" data-t="cvEb"></div>
     <h2 data-t="cvH"></h2>
     <video controls playsinline preload="metadata" poster="../media/awards-announcement.jpg" style="display:block;width:100%;max-width:900px;aspect-ratio:16/9;margin:24px auto 0;border-radius:18px;background:#000;box-shadow:0 26px 60px rgba(0,0,0,.35),0 0 0 3px rgba(201,164,92,.6)"><source src="../media/awards-announcement.mp4" type="video/mp4"></video>
+    <h3 data-t="cvAnn" style="text-align:center;margin-top:40px"></h3>
+    <video controls playsinline preload="metadata" poster="../media/award-anniversary.jpg" style="display:block;width:100%;max-width:900px;aspect-ratio:848/480;margin:18px auto 0;border-radius:18px;background:#000;box-shadow:0 26px 60px rgba(0,0,0,.35),0 0 0 3px rgba(201,164,92,.6)"><source src="../media/award-anniversary.mp4" type="video/mp4"></video>
   </div>
 </section>
 
@@ -359,6 +361,7 @@ input,select,textarea,.out pre{background:rgba(11,20,48,.85)}
 const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}</span>`;
 const T = {
   uk: {
+  cvAnn: "🎬 Вручення нагороди на ювілейному вечорі",
   fdGroup: "🏅 Лауреати та кавалери на урочистій церемонії",
   fdSalon: "🕯️ Світський салон · Лауреатський прийом",
     fdEb: "🏛️ Засновник", fdH: "<span class=\"ln\">Роман Володимирович</span><span class=\"ln\">Каширін</span>", fdP: "<span class=\"bl\">Голова громадської організації</span><span class=\"ln\">«Посольство культурної дипломатії»</span><span class=\"bl\">засновник міжнародної премії</span><span class=\"ln\">«Культурна дипломатія»</span>", fdV: "🎙️ Інтерв’ю на Davidzon Radio 620 AM", fdG: "📸 Фотохроніка",
@@ -420,6 +423,7 @@ const T = {
     footT: `${ln("Всесвітній Орден Золотої Зірки «Кредо»")}`, footS: `${bl("Ініціатор —")}${ln("ГО «Посольство культурної дипломатії»")}`, footHome: "← На головну сайту"
   },
   de: {
+  cvAnn: "🎬 Preisverleihung bei einer Jubiläumsgala",
   fdGroup: "🏅 Preisträger und Ordensträger bei der Feier",
   fdSalon: "🕯️ Gesellschaftssalon · Empfang der Preisträger",
     fdEb: "🏛️ Gründer", fdH: "<span class=\"ln\">Roman Kaschyrin</span>", fdP: "<span class=\"bl\">Vorsitzender der gemeinnützigen Organisation</span><span class=\"ln\">„Botschaft der Kulturdiplomatie“</span><span class=\"bl\">Gründer des Internationalen Preises</span><span class=\"ln\">„Kulturdiplomatie“</span>", fdV: "🎙️ Interview bei Davidzon Radio 620 AM", fdG: "📸 Fotochronik",
@@ -481,6 +485,7 @@ const T = {
     footT: `${ln("Weltorden des Goldenen Sterns „Credo“")}`, footS: `${bl("Initiator —")}${ln("„Botschaft der Kulturdiplomatie“")}`, footHome: "← Zur Startseite"
   },
   en: {
+  cvAnn: "🎬 Award presentation at an anniversary gala",
   fdGroup: "🏅 Laureates and holders at the gala ceremony",
   fdSalon: "🕯️ Society Salon · Laureates’ Reception",
     fdEb: "🏛️ Founder", fdH: "<span class=\"ln\">Roman Kashyrin</span>", fdP: "<span class=\"bl\">Head of the public organization</span><span class=\"ln\">“Embassy of Cultural Diplomacy”</span><span class=\"bl\">founder of the International Award</span><span class=\"ln\">“Cultural Diplomacy”</span>", fdV: "🎙️ Interview on Davidzon Radio 620 AM", fdG: "📸 Photo chronicle",
@@ -542,6 +547,7 @@ const T = {
     footT: `${ln("World Order of the Golden Star “Credo”")}`, footS: `${bl("Initiated by")}${ln("“Embassy of Cultural Diplomacy”")}`, footHome: "← Main site"
   },
   fr: {
+  cvAnn: "🎬 Remise de distinction lors d’une soirée anniversaire",
   fdGroup: "🏅 Lauréats et titulaires lors de la cérémonie",
   fdSalon: "🕯️ Salon mondain · Réception des lauréats",
     fdEb: "🏛️ Fondateur", fdH: "<span class=\"ln\">Roman Kachyrine</span>", fdP: "<span class=\"bl\">Président de l’organisation publique</span><span class=\"ln\">« Ambassade de la diplomatie culturelle »</span><span class=\"bl\">fondateur du Prix international</span><span class=\"ln\">« Diplomatie culturelle »</span>", fdV: "🎙️ Interview sur Davidzon Radio 620 AM", fdG: "📸 Chronique en images",
