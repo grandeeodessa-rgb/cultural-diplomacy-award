@@ -21,11 +21,11 @@
       de: ["Ehrenzeichen", "„Kulturdiplomat“"], fr: ["Insigne d’honneur", "« Diplomate culturel »"], ja: ["名誉章", "「文化外交官」"] } }
   ];
   var TX = {
-    uk: { btn: "Наші нагороди", eb: "🌐 Наші сайти", h: ["Нагороди", "«Посольства культурної дипломатії»"], here: "Ви тут", go: "Перейти →" },
-    en: { btn: "Our awards", eb: "🌐 Our websites", h: ["Awards of the", "“Embassy of Cultural Diplomacy”"], here: "You are here", go: "Open →" },
-    de: { btn: "Unsere Auszeichnungen", eb: "🌐 Unsere Websites", h: ["Auszeichnungen der", "„Botschaft der Kulturdiplomatie“"], here: "Sie sind hier", go: "Öffnen →" },
-    fr: { btn: "Nos distinctions", eb: "🌐 Nos sites", h: ["Distinctions de l’", "« Ambassade de la diplomatie culturelle »"], here: "Vous êtes ici", go: "Ouvrir →" },
-    ja: { btn: "私たちの賞", eb: "🌐 公式サイト", h: ["「文化外交大使館」", "の賞"], here: "現在のページ", go: "開く →" }
+    uk: { btn: "Наші нагороди", sw: "Гортайте вбік →", eb: "🌐 Наші сайти", h: ["Нагороди", "«Посольства культурної дипломатії»"], here: "Ви тут", go: "Перейти →" },
+    en: { btn: "Our awards", sw: "Swipe sideways →", eb: "🌐 Our websites", h: ["Awards of the", "“Embassy of Cultural Diplomacy”"], here: "You are here", go: "Open →" },
+    de: { btn: "Unsere Auszeichnungen", sw: "Zur Seite wischen →", eb: "🌐 Unsere Websites", h: ["Auszeichnungen der", "„Botschaft der Kulturdiplomatie“"], here: "Sie sind hier", go: "Öffnen →" },
+    fr: { btn: "Nos distinctions", sw: "Faites défiler →", eb: "🌐 Nos sites", h: ["Distinctions de l’", "« Ambassade de la diplomatie culturelle »"], here: "Vous êtes ici", go: "Ouvrir →" },
+    ja: { btn: "私たちの賞", sw: "横にスワイプ →", eb: "🌐 公式サイト", h: ["「文化外交大使館」", "の賞"], here: "現在のページ", go: "開く →" }
   };
   var path = location.pathname;
   var cur = -1;
@@ -64,6 +64,17 @@
     ".snv-card .nm{width:100%;min-width:0}" +
     ".snv-card .snv-l{font-size:14px}.snv-card .snv-l.s{font-size:15px;font-weight:700;color:#f0d696}" +
     ".snv-l.h{font:inherit;color:inherit;letter-spacing:inherit}" +
+    ".snv-strip{position:relative;z-index:2;padding:22px 0;background:linear-gradient(90deg,rgba(7,11,26,.96),rgba(19,30,66,.96),rgba(7,11,26,.96));border-top:1px solid rgba(212,175,95,.45);border-bottom:1px solid rgba(212,175,95,.45);color:#fff}" +
+    ".snv-strip .w{width:min(1180px,94%);margin:0 auto}" +
+    ".snv-strip .hd{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;font:700 13px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d4af5f;text-align:center}" +
+    ".snv-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin}" +
+    ".snv-chip{scroll-snap-align:start;min-width:0;display:flex;align-items:center;gap:10px;padding:9px 12px 9px 9px;border-radius:999px;text-decoration:none;color:#fff;background:rgba(17,27,58,.85);border:1px solid rgba(212,175,95,.4)}" +
+    ".snv-chip:hover{border-color:#d4af5f;background:rgba(212,175,95,.12)}" +
+    ".snv-chip.cur{border-color:#d4af5f;background:rgba(212,175,95,.18)}" +
+    ".snv-chip img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #d4af5f}" +
+    ".snv-chip .nm{min-width:0;flex:1}.snv-chip .snv-l{font-size:12.5px}.snv-chip .snv-l.s{font-size:13px;font-weight:700;color:#f0d696}" +
+    ".snv-hint{display:none;text-align:center;margin-top:4px;font:500 11px/1 Montserrat,Arial,sans-serif;color:#97a1ae}" +
+    "@media(max-width:700px){.snv-hint{display:block}}" +
     ".snv-card em{font:600 12px/1 Montserrat,Arial,sans-serif;font-style:normal;color:#c9d0da}";
   document.head.appendChild(css);
 
@@ -80,6 +91,12 @@
   btn.className = "snv-btn"; btn.type = "button"; btn.setAttribute("aria-expanded", "false");
   pop.className = "snv-pop"; pop.setAttribute("role", "dialog");
   sec.className = "snv-sec"; sec.id = "our-sites";
+  var strips = [];
+  function stripHTML(lg, t) {
+    return '<div class="w"><div class="hd">🌐 ' + t.btn + '</div><div class="snv-row">' + SITES.map(function (s, i) {
+      return '<a class="snv-chip' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + '"><img src="' + ROOT + s.img + '" alt="" loading="lazy"><span class="nm">' + names(s, lg) + "</span></a>";
+    }).join("") + '</div><div class="snv-hint">' + t.sw + "</div></div>";
+  }
   function render() {
     var lg = lang(), t = TX[lg];
     btn.innerHTML = '<img src="' + ROOT + SITES[cur < 0 ? 0 : cur].img + '" alt=""><span>' + t.btn + "</span>";
@@ -91,6 +108,7 @@
       return '<a class="snv-card' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + '"><img src="' + ROOT + s.img + '" alt="" loading="lazy"><span class="nm">' + names(s, lg) +
         "</span><em>" + (i === cur ? "✓ " + t.here : t.go) + "</em></a>";
     }).join("") + "</div></div>";
+    strips.forEach(function (st) { st.innerHTML = stripHTML(lg, t); fit(st); });
     fit(sec); if (pop.classList.contains("open")) fit(pop);
   }
   btn.addEventListener("click", function (e) {
@@ -102,9 +120,16 @@
     var f = document.querySelector("footer");
     if (f && f.parentNode) f.parentNode.insertBefore(sec, f); else document.body.appendChild(sec);
     document.body.appendChild(pop); document.body.appendChild(btn);
+    var secs = [].filter.call(document.querySelectorAll("body > section, body > main > section"), function (x) { return x !== sec && x.offsetHeight > 0; });
+    var at = [];
+    if (secs.length) at.push(secs[0]);
+    if (secs.length >= 5) at.push(secs[Math.floor(secs.length / 2)]);
+    at.forEach(function (x) {
+      var st = document.createElement("section"); st.className = "snv-strip"; x.parentNode.insertBefore(st, x.nextSibling); strips.push(st);
+    });
     render();
     new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    addEventListener("resize", function () { fit(sec); });
+    addEventListener("resize", function () { fit(sec); strips.forEach(fit); });
     if (document.fonts) document.fonts.ready.then(function () { fit(sec); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
