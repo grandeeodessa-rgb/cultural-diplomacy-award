@@ -110,8 +110,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,11,26,.88);backdrop-fi
 .h-note{margin-top:18px;color:var(--mute);font-style:italic}
 @media(max-width:980px){.h-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.h-grid{grid-template-columns:minmax(0,1fr)}}
-.recents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
-.recents .recent{margin-top:0}
+.recents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:26px}
+.recents .recent{margin-top:0;grid-template-columns:minmax(0,1fr);text-align:center;align-content:start}
+.recents .recent img{margin:0 auto;width:104px;height:104px}
+.recents .eyebrow{white-space:nowrap;letter-spacing:.12em}
 @media(max-width:860px){.recents{grid-template-columns:minmax(0,1fr)}}
 .recent{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center;margin-top:26px;padding:20px;border:1px solid var(--gold);border-radius:18px;background:rgba(212,175,95,.07);text-decoration:none}
 .recent img{width:120px;height:120px;border-radius:50%;object-fit:cover}
@@ -223,6 +225,10 @@ footer b{display:block;color:#fff;font:600 1.25rem var(--serif)}
       <img src="../laureates/oleh-pinchuk/credo-star.jpg" alt="">
       <div><div class="eyebrow" data-t="rec2Eb"></div><b data-t="rec2Name"></b><span data-t="rec2Role"></span><em data-t="rec2More"></em></div>
     </a>
+    <a class="recent" href="../laureates/borys-paton/">
+      <img src="../laureates/oleh-pinchuk/credo-star.jpg" alt="">
+      <div><div class="eyebrow" data-t="rec3Eb"></div><b data-t="rec3Name"></b><span data-t="rec3Role"></span><em data-t="rec3More"></em></div>
+    </a>
     </div>
     <div class="h-grid" id="hGrid"></div>
     <p class="h-note" data-t="holNote"></p>
@@ -286,6 +292,7 @@ footer b{display:block;color:#fff;font:600 1.25rem var(--serif)}
 const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}</span>`;
 const T = {
   uk: {
+    rec3Eb: "Кавалер ордена № 1 · 2011", rec3Name: `${ln("Борис Патон")}`, rec3Role: "Академік, президент НАН України, перший Герой України", rec3More: "Рішення № 1 від 18.11.2011 · сторінка кавалера →",
     rec2Eb: "Кавалер ордена · 2010", rec2Name: `${ln("Олег Пінчук")}`, rec2Role: "Скульптор, народний художник України", rec2More: "Рішення № 02 від 22.02.2010 · сторінка кавалера →",
     title: "Всесвітній Орден Золотої Зірки «Кредо» — Ad Astra",
     brand: "Орден «Кредо»",
@@ -336,6 +343,7 @@ const T = {
     footT: `${ln("Всесвітній Орден Золотої Зірки «Кредо»")}`, footS: `${bl("Ініціатор —")}${ln("ГО «Посольство культурної дипломатії»")}`, footHome: "← На головну сайту"
   },
   de: {
+    rec3Eb: "Ordensträger Nr. 1 · 2011", rec3Name: `${ln("Borys Paton")}`, rec3Role: "Akademiemitglied, Präsident der Akademie der Wissenschaften der Ukraine", rec3More: "Beschluss Nr. 1 vom 18.11.2011 · zur Seite →",
     rec2Eb: "Ordensträger · 2010", rec2Name: `${ln("Oleh Pinchuk")}`, rec2Role: "Bildhauer, Volkskünstler der Ukraine", rec2More: "Beschluss Nr. 02 vom 22.02.2010 · zur Seite →",
     title: "Weltorden des Goldenen Sterns „Credo“ — Ad Astra",
     brand: "Orden „Credo“",
@@ -386,6 +394,7 @@ const T = {
     footT: `${ln("Weltorden des Goldenen Sterns „Credo“")}`, footS: `${bl("Initiator —")}${ln("„Botschaft der Kulturdiplomatie“")}`, footHome: "← Zur Startseite"
   },
   en: {
+    rec3Eb: "Holder No. 1 · 2011", rec3Name: `${ln("Borys Paton")}`, rec3Role: "Academician, President of the National Academy of Sciences of Ukraine", rec3More: "Decision No. 1 of 18.11.2011 · view page →",
     rec2Eb: "Holder of the Order · 2010", rec2Name: `${ln("Oleh Pinchuk")}`, rec2Role: "Sculptor, People’s Artist of Ukraine", rec2More: "Decision No. 02 of 22.02.2010 · view page →",
     title: "World Order of the Golden Star “Credo” — Ad Astra",
     brand: "Order “Credo”",
@@ -436,6 +445,7 @@ const T = {
     footT: `${ln("World Order of the Golden Star “Credo”")}`, footS: `${bl("Initiated by")}${ln("“Embassy of Cultural Diplomacy”")}`, footHome: "← Main site"
   },
   fr: {
+    rec3Eb: "Titulaire n° 1 · 2011", rec3Name: `${ln("Borys Paton")}`, rec3Role: "Académicien, président de l’Académie nationale des sciences d’Ukraine", rec3More: "Décision n° 1 du 18.11.2011 · voir la page →",
     rec2Eb: "Titulaire de l’Ordre · 2010", rec2Name: `${ln("Oleh Pinchuk")}`, rec2Role: "Sculpteur, Artiste du peuple d’Ukraine", rec2More: "Décision n° 02 du 22.02.2010 · voir la page →",
     title: "Ordre mondial de l’Étoile d’or « Credo » — Ad Astra",
     brand: "Ordre « Credo »",
@@ -498,7 +508,7 @@ function setLang(code){
   document.querySelectorAll("[data-t-alt]").forEach(el => el.alt = L[el.dataset.tAlt] || "");
   $("#symGrid").innerHTML = L.sym.map(([i,h,p]) => `<div class="card"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
   $("#chips").innerHTML = L.noms.map(n => `<span>${n}</span>`).join("");
-  $("#hGrid").innerHTML = L.groups.map(([i,h,list]) => `<div class="card"><h3><span>${i}</span><span>${h}</span></h3><ul>${list.map(([n,d]) => `<li><b>${/Пінчук|Pinchuk/.test(n) ? `<a href="../laureates/oleh-pinchuk-credo/" style="color:var(--gold2)">${n} →</a>` : n}</b><small>${d}</small></li>`).join("")}</ul></div>`).join("");
+  $("#hGrid").innerHTML = L.groups.map(([i,h,list]) => `<div class="card"><h3><span>${i}</span><span>${h}</span></h3><ul>${list.map(([n,d]) => `<li><b>${(u => u ? `<a href="../laureates/${u}/" style="color:var(--gold2)">${n} →</a>` : n)(/Пінчук|Pinchuk/.test(n) ? "oleh-pinchuk-credo" : /Патон|Paton/.test(n) ? "borys-paton" : "")}</b><small>${d}</small></li>`).join("")}</ul></div>`).join("");
   $("#getsGrid").innerHTML = L.gets.map(([i,h,p]) => `<div class="card"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
   $("#steps").innerHTML = L.steps.map(([h,p]) => `<li><b>${h}</b><span>${p}</span></li>`).join("");
   const sel = $("#f-nom"), cur = sel.selectedIndex;
