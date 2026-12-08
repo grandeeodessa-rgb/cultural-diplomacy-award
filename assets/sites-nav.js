@@ -1,0 +1,111 @@
+/* Перехід між сайтами нагород ГО «Посольство культурної дипломатії»:
+   кнопка «Наші нагороди» (завжди видна) + блок-карусель сайтів перед підвалом. */
+(function () {
+  var me = document.currentScript;
+  var ROOT = me.src.replace(/assets\/sites-nav\.js.*$/, "");
+  var SITES = [
+    { p: "", img: "laureates/ivan-marchuk/emblem.jpg", n: {
+      uk: ["Міжнародна премія", "«Культурна дипломатія»"], en: ["International Award", "“Cultural Diplomacy”"],
+      de: ["Internationaler Preis", "„Kulturdiplomatie“"], fr: ["Prix international", "« Diplomatie culturelle »"], ja: ["国際賞", "「文化外交」"] } },
+    { p: "order-credo/", img: "order-credo/star.jpg", n: {
+      uk: ["Всесвітній орден Золотої Зірки", "«Кредо»"], en: ["World Order of the Golden Star", "“Credo”"],
+      de: ["Weltorden des Goldenen Sterns", "„Credo“"], fr: ["Ordre mondial de l’Étoile d’or", "« Credo »"], ja: ["黄金の星世界勲章", "「クレド」"] } },
+    { p: "velich-zhinky-ukrainy/", img: "velich-zhinky-ukrainy/medal.jpg", n: {
+      uk: ["Міжнародна премія", "«Велич жінки України»"], en: ["International Award", "“Greatness of the Woman of Ukraine”"],
+      de: ["Internationaler Preis", "„Größe der Frau der Ukraine“"], fr: ["Prix international", "« Grandeur de la femme d’Ukraine »"], ja: ["国際賞", "「ウクライナ女性の偉大さ」"] } },
+    { p: "order-hippocrates/", img: "order-hippocrates/order-square.jpg", n: {
+      uk: ["Всесвітній орден Гіппократа", "«Гранд Доктор»"], en: ["World Order of Hippocrates", "“Grand Doctor”"],
+      de: ["Weltorden des Hippokrates", "„Grand Doctor“"], fr: ["Ordre mondial d’Hippocrate", "« Grand Doctor »"], ja: ["ヒポクラテス世界勲章", "「グランドドクター」"] } },
+    { p: "cultural-diplomat/", img: "cultural-diplomat/medal.png", n: {
+      uk: ["Почесний знак", "«Культурний дипломат»"], en: ["Badge of Honour", "“Cultural Diplomat”"],
+      de: ["Ehrenzeichen", "„Kulturdiplomat“"], fr: ["Insigne d’honneur", "« Diplomate culturel »"], ja: ["名誉章", "「文化外交官」"] } }
+  ];
+  var TX = {
+    uk: { btn: "Наші нагороди", eb: "🌐 Наші сайти", h: ["Нагороди", "«Посольства культурної дипломатії»"], here: "Ви тут", go: "Перейти →" },
+    en: { btn: "Our awards", eb: "🌐 Our websites", h: ["Awards of the", "“Embassy of Cultural Diplomacy”"], here: "You are here", go: "Open →" },
+    de: { btn: "Unsere Auszeichnungen", eb: "🌐 Unsere Websites", h: ["Auszeichnungen der", "„Botschaft der Kulturdiplomatie“"], here: "Sie sind hier", go: "Öffnen →" },
+    fr: { btn: "Nos distinctions", eb: "🌐 Nos sites", h: ["Distinctions de l’", "« Ambassade de la diplomatie culturelle »"], here: "Vous êtes ici", go: "Ouvrir →" },
+    ja: { btn: "私たちの賞", eb: "🌐 公式サイト", h: ["「文化外交大使館」", "の賞"], here: "現在のページ", go: "開く →" }
+  };
+  var path = location.pathname;
+  var cur = -1;
+  if (!/\/laureates\//.test(path)) {
+    for (var i = 1; i < SITES.length; i++) if (path.indexOf("/" + SITES[i].p) > -1) cur = i;
+    if (cur < 0) cur = 0;
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".snv-btn{position:fixed;left:14px;bottom:14px;z-index:9990;display:flex;align-items:center;gap:8px;padding:11px 18px 11px 12px;border-radius:999px;border:0;cursor:pointer;" +
+    "background:linear-gradient(180deg,#f3d995,#c99a3e);color:#1a1405;font:700 14px/1 Montserrat,'Segoe UI',Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35) inset}" +
+    ".snv-btn img{width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #7a5a1f}" +
+    ".snv-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}" +
+    ".snv-pop{position:fixed;left:12px;bottom:72px;z-index:9991;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 100px);overflow:auto;padding:12px;border-radius:18px;" +
+    "background:rgba(7,11,26,.97);border:1px solid rgba(212,175,95,.5);box-shadow:0 24px 70px rgba(0,0,0,.6);display:none}" +
+    ".snv-pop.open{display:block}" +
+    ".snv-pop .t{font:700 11px/1.3 Montserrat,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#d4af5f;padding:6px 8px 10px}" +
+    ".snv-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;text-decoration:none;color:#fff;border:1px solid transparent}" +
+    ".snv-item:hover{background:rgba(212,175,95,.12);border-color:rgba(212,175,95,.4)}" +
+    ".snv-item.cur{background:rgba(212,175,95,.16);border-color:#d4af5f}" +
+    ".snv-item img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #d4af5f}" +
+    ".snv-item .nm{min-width:0;flex:1}" +
+    ".snv-l{display:block;white-space:nowrap;font:600 15px/1.25 Montserrat,Arial,sans-serif}" +
+    ".snv-l.s{font-weight:500;font-size:12.5px;color:#c9d0da}" +
+    ".snv-item small{display:block;margin-top:3px;font:600 11px/1 Montserrat,Arial,sans-serif;color:#f0d696}" +
+    ".snv-sec{position:relative;z-index:2;padding:clamp(44px,7vw,80px) 0;background:linear-gradient(180deg,rgba(7,11,26,.92),rgba(13,21,48,.96));border-top:1px solid rgba(212,175,95,.35);color:#fff;text-align:center}" +
+    ".snv-sec .w{width:min(1180px,92%);margin:0 auto}" +
+    ".snv-sec .eb{font:700 12px/1.3 Montserrat,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d4af5f}" +
+    ".snv-sec h2{margin:10px 0 26px;font:600 clamp(1.5rem,3.4vw,2.4rem)/1.2 'Cormorant Garamond',Georgia,serif;color:#fff}" +
+    ".snv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}" +
+    ".snv-card{min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 12px;border-radius:18px;text-decoration:none;color:#fff;" +
+    "background:rgba(17,27,58,.75);border:1px solid rgba(212,175,95,.35);transition:transform .2s,border-color .2s}" +
+    ".snv-card:hover{transform:translateY(-4px);border-color:#d4af5f}" +
+    ".snv-card.cur{border-color:#d4af5f;background:rgba(212,175,95,.12)}" +
+    ".snv-card img{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #d4af5f,0 12px 30px rgba(0,0,0,.5)}" +
+    ".snv-card .nm{width:100%;min-width:0}" +
+    ".snv-card .snv-l{font-size:14px}.snv-card .snv-l.s{font-size:15px;font-weight:700;color:#f0d696}" +
+    ".snv-l.h{font:inherit;color:inherit;letter-spacing:inherit}" +
+    ".snv-card em{font:600 12px/1 Montserrat,Arial,sans-serif;font-style:normal;color:#c9d0da}";
+  document.head.appendChild(css);
+
+  function lang() { var l = (document.documentElement.lang || "uk").slice(0, 2); return TX[l] ? l : (l === "ru" ? "uk" : "en"); }
+  function names(s, lg) { var n = s.n[lg] || s.n.uk; return '<span class="snv-l">' + n[0] + '</span><span class="snv-l s">' + n[1] + "</span>"; }
+  function fit(root) {
+    root.querySelectorAll(".snv-l").forEach(function (el) {
+      el.style.fontSize = ""; if (!el.offsetParent) return;
+      var fs = parseFloat(getComputedStyle(el).fontSize), k = 0;
+      while (el.scrollWidth > el.clientWidth + 1 && fs > 8 && k++ < 60) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+    });
+  }
+  var btn = document.createElement("button"), pop = document.createElement("div"), sec = document.createElement("section");
+  btn.className = "snv-btn"; btn.type = "button"; btn.setAttribute("aria-expanded", "false");
+  pop.className = "snv-pop"; pop.setAttribute("role", "dialog");
+  sec.className = "snv-sec"; sec.id = "our-sites";
+  function render() {
+    var lg = lang(), t = TX[lg];
+    btn.innerHTML = '<img src="' + ROOT + SITES[cur < 0 ? 0 : cur].img + '" alt=""><span>' + t.btn + "</span>";
+    pop.innerHTML = '<div class="t"><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + "</span></div>" + SITES.map(function (s, i) {
+      return '<a class="snv-item' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + '"><img src="' + ROOT + s.img + '" alt=""><span class="nm">' + names(s, lg) +
+        "<small>" + (i === cur ? "✓ " + t.here : t.go) + "</small></span></a>";
+    }).join("");
+    sec.innerHTML = '<div class="w"><div class="eb">' + t.eb + '</div><h2><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + '</span></h2><div class="snv-grid">' + SITES.map(function (s, i) {
+      return '<a class="snv-card' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + '"><img src="' + ROOT + s.img + '" alt="" loading="lazy"><span class="nm">' + names(s, lg) +
+        "</span><em>" + (i === cur ? "✓ " + t.here : t.go) + "</em></a>";
+    }).join("") + "</div></div>";
+    fit(sec); if (pop.classList.contains("open")) fit(pop);
+  }
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation(); var o = pop.classList.toggle("open"); btn.setAttribute("aria-expanded", o ? "true" : "false"); if (o) fit(pop);
+  });
+  document.addEventListener("click", function (e) { if (!pop.contains(e.target)) { pop.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") pop.classList.remove("open"); });
+  function mount() {
+    var f = document.querySelector("footer");
+    if (f && f.parentNode) f.parentNode.insertBefore(sec, f); else document.body.appendChild(sec);
+    document.body.appendChild(pop); document.body.appendChild(btn);
+    render();
+    new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    addEventListener("resize", function () { fit(sec); });
+    if (document.fonts) document.fonts.ready.then(function () { fit(sec); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
+})();
