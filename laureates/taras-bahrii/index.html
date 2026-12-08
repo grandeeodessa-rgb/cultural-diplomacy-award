@@ -235,7 +235,7 @@
   <div class="container hero-grid">
     <div class="portrait">
       <div class="portrait-inner">
-        <img class="medal" src="../oleh-pinchuk/order.jpg" alt="" data-t-alt="ordName">
+        <img class="medal" src="order.jpg" alt="" data-t-alt="ordName">
       </div>
     </div>
     <div>
@@ -289,6 +289,8 @@
       <div>
         <p data-t="ordP" style="color:#34404f"></p>
         <div class="order-meta">
+          <div><span data-t="mNo"></span><b>№ 1029</b></div>
+          <div><span data-t="mDate"></span><b>16.08.2026</b></div>
           <div><span data-t="mCity"></span><b data-t="city"></b></div>
         </div>
         <div class="tags"><span>#ТарасБагрій</span><span>#КультурнаДипломатія</span><span>#ОрденКультурноїДипломатії</span><span>#КонґресУкраїнцівКанади</span><span>#УкраїнськаДіаспора</span><span>#ПосольствоКультурноїДипломатії</span><span>#TarasBahriy</span><span>#CulturalDiplomacy</span></div>
@@ -307,10 +309,10 @@
     <div class="eyebrow" data-t="o2Eb"></div>
     <h2 data-t="o2H"></h2>
     <div class="order-grid">
-      <a class="order-badge velvet-frame" href="../oleh-pinchuk/order.jpg" target="_blank" rel="noopener"><img src="../oleh-pinchuk/order.jpg" width="1080" height="1080" loading="lazy" data-t-alt="o2Name" alt=""></a>
+      <a class="order-badge velvet-frame" href="order.jpg" target="_blank" rel="noopener"><img src="order.jpg" width="1080" height="1080" loading="lazy" data-t-alt="o2Name" alt=""></a>
       <div>
         <p data-t="o2P" style="color:#34404f"></p>
-        <div class="order-meta"><div><span data-t="mCity"></span><b data-t="city"></b></div></div>
+        <div class="order-meta"><div><span data-t="mNo"></span><b>№ 500</b></div><div><span data-t="mDate"></span><b>16.08.2026</b></div><div><span data-t="mCity"></span><b data-t="city"></b></div></div>
       </div>
     </div>
   </div>
@@ -320,6 +322,7 @@
   <div class="container" style="text-align:center">
     <div class="eyebrow" data-t="phEb"></div>
     <h2 data-t="phH" style="color:#fff"></h2>
+    <a href="award-set.jpg" target="_blank" rel="noopener" style="display:block;max-width:960px;margin:26px auto 0;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 0 3px rgba(201,164,92,.6)"><img src="award-set.jpg" width="1400" height="1050" loading="lazy" alt="Diploma and World Order of Cultural Diplomacy — Taras Bahriy" style="display:block;width:100%;height:auto"></a>
     <a href="ceremony.jpg" target="_blank" rel="noopener" style="display:block;max-width:460px;margin:26px auto 0;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 0 3px rgba(201,164,92,.6)"><img src="ceremony.jpg" width="1152" height="2048" loading="lazy" alt="" data-t-alt="phH" style="display:block;width:100%;height:auto"></a>
   </div>
 </section>
@@ -336,7 +339,7 @@ const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}
 const S = {"uk": "https://www.ukrinform.net/rubric-society/3340063-head-of-ucc-in-ontario-gets-state-award-from-president-of-ukraine.html", "cg": "https://congress.ucc.ca/speakers/taras-bahriy", "hm": "https://homin.ca/news.php/news/25753/group/19"};
 const T = {
   uk: {
-    phEb: "📸 Вручення", phH: "Вручення премії та ордена",
+    phEb: "📸 Вручення", phH: "Диплом, орден і вручення",
     brand: "Культурна дипломатія",
     brandSub: "Міжнародна премія",
     back: "← На головну",
@@ -379,6 +382,8 @@ const T = {
     o2H: `${ln("Всесвітній орден Золотої Зірки")}${ln("культурної дипломатії")}`,
     o2Name: "Всесвітній орден Золотої Зірки культурної дипломатії на червоному оксамиті",
     o2P: `${bl("Разом з премією вручено")}${ln("Всесвітній орден Золотої Зірки")}${ln("культурної дипломатії")}`,
+    ordP: `<span class="bl">Рішення про присвоєння Міжнародної премії</span><span class="ln">«Культурна дипломатія»</span><span class="bl">№ 1029 від 16.08.2026 року, місто Київ.</span>`,
+    o2P: `<span class="bl">Разом з премією вручено</span><span class="ln">Всесвітній орден Золотої Зірки</span><span class="ln">культурної дипломатії</span><span class="bl">Посвідчення № 500 від 16.08.2026.</span>`,
   },
   de: {
     phEb: "📸 Verleihung", phH: "Verleihung von Preis und Orden",
@@ -424,6 +429,8 @@ const T = {
     o2H: `${ln("Weltorden des Goldenen Sterns")}${ln("der Kulturdiplomatie")}`,
     o2Name: "Weltorden des Goldenen Sterns der Kulturdiplomatie auf rotem Samt",
     o2P: `${bl("Zusammen mit dem Preis verliehen:")}${ln("Weltorden des Goldenen Sterns")}${ln("der Kulturdiplomatie")}`,
+    ordP: `<span class="bl">Beschluss über die Verleihung des Internationalen Preises</span><span class="ln">„Kulturdiplomatie“</span><span class="bl">Nr. 1029 vom 16. August 2026, Kyjiw.</span>`,
+    o2P: `<span class="bl">Zusammen mit dem Preis verliehen:</span><span class="ln">Weltorden des Goldenen Sterns</span><span class="ln">der Kulturdiplomatie</span><span class="bl">Urkunde Nr. 500 vom 16.08.2026.</span>`,
   },
   en: {
     phEb: "📸 Ceremony", phH: "Presentation of the Award and the Order",
@@ -469,6 +476,8 @@ const T = {
     o2H: `${ln("World Order of the Golden Star")}${ln("of Cultural Diplomacy")}`,
     o2Name: "World Order of the Golden Star of Cultural Diplomacy on red velvet",
     o2P: `${bl("Presented together with the Award:")}${ln("World Order of the Golden Star")}${ln("of Cultural Diplomacy")}`,
+    ordP: `<span class="bl">Decision on conferring the International Award</span><span class="ln">“Cultural Diplomacy”</span><span class="bl">No. 1029 dated 16 August 2026, Kyiv.</span>`,
+    o2P: `<span class="bl">Presented together with the Award:</span><span class="ln">World Order of the Golden Star</span><span class="ln">of Cultural Diplomacy</span><span class="bl">Certificate No. 500 of 16.08.2026.</span>`,
   },
   fr: {
     phEb: "📸 Cérémonie", phH: "Remise du Prix et de l’Ordre",
@@ -514,6 +523,8 @@ const T = {
     o2H: `${ln("Ordre mondial de l’Étoile d’or")}${ln("de la diplomatie culturelle")}`,
     o2Name: "Ordre mondial de l’Étoile d’or de la diplomatie culturelle sur velours rouge",
     o2P: `${bl("Remis avec le Prix :")}${ln("Ordre mondial de l’Étoile d’or")}${ln("de la diplomatie culturelle")}`,
+    ordP: `<span class="bl">Décision d’attribution du Prix international</span><span class="ln">« Diplomatie culturelle »</span><span class="bl">n° 1029 du 16 août 2026, Kyiv.</span>`,
+    o2P: `<span class="bl">Remis avec le Prix :</span><span class="ln">Ordre mondial de l’Étoile d’or</span><span class="ln">de la diplomatie culturelle</span><span class="bl">Certificat n° 500 du 16.08.2026.</span>`,
   },
 };
 
