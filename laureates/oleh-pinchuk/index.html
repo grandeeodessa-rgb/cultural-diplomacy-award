@@ -209,6 +209,8 @@
   .site-btn b{display:block;font:700 1.35rem var(--serif);white-space:nowrap}
   .site-btn .arr{margin-left:auto;font-size:1.4rem;font-weight:700}
   @media(min-width:861px){.site-btn{margin-left:0}}
+  .order.credo{background:linear-gradient(180deg,#f6edd8,#fffdf7)}
+  .quote{margin-top:18px;padding:16px 20px;border-left:3px solid #c9a45c;background:#fff;border-radius:0 12px 12px 0;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:#34404f;line-height:1.5}
   .src{margin-top:26px;font-size:.82rem;color:#5b6676}
   .src a{color:inherit}
 </style>
@@ -307,6 +309,28 @@
   </div>
 </section>
 
+<section class="order credo" id="credo">
+  <div class="container">
+    <div class="eyebrow" data-t="crEb"></div>
+    <h2 data-t="crH"></h2>
+    <div class="order-grid">
+      <a class="order-badge velvet-frame" href="credo-star.jpg" target="_blank" rel="noopener"><img src="credo-star.jpg" width="944" height="966" loading="lazy" data-t-alt="crName" alt=""></a>
+      <div>
+        <p data-t="crP" style="color:#34404f"></p>
+        <div class="quote" data-t="crCite"></div>
+        <div class="order-meta">
+          <div><span data-t="mNo"></span><b>№ 02</b></div>
+          <div><span data-t="mDate"></span><b>22.02.2010</b></div>
+          <div><span data-t="mCity"></span><b data-t="city"></b></div>
+        </div>
+        <a class="btn btn-gold" href="../../order-credo/" style="margin-top:18px" data-t="crMore"></a>
+      </div>
+    </div>
+    <a class="cert-shot" href="credo-cover.jpg" target="_blank" rel="noopener"><img src="credo-cover-web.jpg" width="1400" height="1027" loading="lazy" data-t-alt="crCoverAlt" alt=""><span data-t="crCoverCap"></span></a>
+    <a class="cert-shot" href="credo-certificate.jpg" target="_blank" rel="noopener"><img src="credo-certificate-web.jpg" width="1400" height="1027" loading="lazy" data-t-alt="crCertAlt" alt=""><span data-t="crCertCap"></span></a>
+  </div>
+</section>
+
 <footer>
   <div class="container">
     <span>© 2026 <span data-t="foot"></span></span>
@@ -319,12 +343,16 @@ const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}
 const S = {fl:"https://www.radiosvoboda.org/a/news-shevchenko-pamiatnyk-italia/31141806.html", fair:"https://www.fair.org.ua/oleh-pinchuk-maister-bronzovoi-skulptury-z-ironiieiu/", lb:"https://lb.ua/file/person/3942_pinchuk_oleg_stepanovich.html", kp:"https://www.kyivpost.com/multimedia/video/russians-want-to-instill-culture-of-barbarity-in-ukraine-sculptor-oleh-pinchuk", esu:"https://www.esu.com.ua/pdf/file/884041.pdf"};
 const T = {
   uk: {
+    crEb: "🌟 Всесвітній орден", crH: `${ln("Всесвітній Орден")}${ln("Золотої Зірки «Кредо»")}`, crName: "Всесвітній Орден Золотої Зірки «Кредо»",
+    crP: `${bl("Рішення про нагородження")}${ln("Всесвітнім Орденом Золотої Зірки «Кредо»")}${bl("№ 02 від 22 лютого 2010 року, місто Київ.")}`,
+    crCite: "«За видатні досягнення в мистецтві скульптури, створення творів, що поєднують філософію, іронію та глибокі людські смисли, а також за гідне представлення України у провідних музеях і колекціях світу».",
+    crMore: "🌟 Про орден «Кредо» →", crCertCap: `${bl("Посвідчення до")}${ln("Всесвітнього Ордена Золотої Зірки «Кредо»")}`, crCoverCap: `${bl("Обкладинка посвідчення ордена «Кредо»")}`, crCertAlt: "Посвідчення ордена «Кредо» — Олег Пінчук, № 02 від 22.02.2010", crCoverAlt: "Червона обкладинка посвідчення ордена «Кредо»",
     siteLbl: "Офіційний сайт митця", certCap: `${bl("Посвідчення до")}${ln("Всесвітнього ордена Золотої Зірки")}${ln("культурної дипломатії")}`, coverCap: `${bl("Обкладинка посвідчення")}`, certAlt: "Посвідчення кавалера ордена — Олег Пінчук, № 02 від 22.02.2022", coverAlt: "Червона обкладинка посвідчення з орденом",
     title: "Олег Пінчук — лауреат міжнародної премії «Культурна дипломатія»",
     brand: "Культурна дипломатія", brandSub: "Міжнародна премія", back: "← На головну",
     eyebrow: `${ln("🏆 Лауреат")}${ln("міжнародної премії")}${ln("«Культурна дипломатія»")}`,
     name: `${ln("Олег Пінчук")}`, countries: "Україна",
-    intro: `${bl("За рішенням громадської організації")}${ln("<b>«Посольство культурної дипломатії»</b>")}${bl("присвоюється")}${ln("<b>Міжнародна премія «Культурна дипломатія»</b>")}${bl("та вручається")}${ln("<b>Всесвітній орден Золотої Зірки</b>")}${ln("<b>культурної дипломатії</b>")}${bl("скульпторові, народному художнику України")}${ln("<b>Олегу Степановичу Пінчуку</b> 🗿✨")}`,
+    intro: `${bl("За рішенням громадської організації")}${ln("<b>«Посольство культурної дипломатії»</b>")}${bl("присвоюється")}${ln("<b>Міжнародна премія «Культурна дипломатія»</b>")}${bl("та вручається")}${ln("<b>Всесвітній орден Золотої Зірки</b>")}${ln("<b>культурної дипломатії</b>")}${bl("скульпторові, народному художнику України")}${ln("<b>Олегу Степановичу Пінчуку</b> 🗿✨")}${bl("Кавалер")}${ln("<b>Всесвітнього Ордена Золотої Зірки «Кредо»</b>")}${bl("з 2010 року")}`,
     profileEb: "💼 Творчий шлях", profileH: "Діяльність",
     role1: "Скульптор, майстер арт-інсталяцій, графік; народний художник України (2018), член Національної спілки художників України з 1990 року",
     role2: "Автор пам’ятника Тарасу Шевченку у Флоренції (2021) та пам’ятника «Борцям за волю України» в Дубні (2017)",
@@ -355,12 +383,16 @@ const T = {
     foot: `${bl("ГО")}${ln("«Посольство культурної дипломатії»")}`, back2: "Міжнародна премія «Культурна дипломатія» →"
   },
   de: {
+    crEb: "🌟 Weltorden", crH: `${ln("Weltorden des")}${ln("Goldenen Sterns „Credo“")}`, crName: "Weltorden des Goldenen Sterns „Credo“",
+    crP: `${bl("Beschluss über die Verleihung des")}${ln("Weltordens des Goldenen Sterns „Credo“")}${bl("Nr. 02 vom 22. Februar 2010, Kyjiw.")}`,
+    crCite: "„Für herausragende Leistungen in der Bildhauerkunst, für Werke, die Philosophie, Ironie und tiefe menschliche Bedeutung vereinen, sowie für die würdige Vertretung der Ukraine in führenden Museen und Sammlungen der Welt.“",
+    crMore: "🌟 Über den Orden „Credo“ →", crCertCap: `${bl("Ordensausweis zum")}${ln("Weltorden des Goldenen Sterns „Credo“")}`, crCoverCap: `${bl("Einband des Ordensausweises „Credo“")}`, crCertAlt: "Ordensausweis „Credo“ — Oleh Pinchuk, Nr. 02 vom 22.02.2010", crCoverAlt: "Roter Einband des Ordensausweises „Credo“",
     siteLbl: "Offizielle Website des Künstlers", certCap: `${bl("Ordensausweis zum")}${ln("Weltorden des Goldenen Sterns")}${ln("der Kulturdiplomatie")}`, coverCap: `${bl("Einband des Ordensausweises")}`, certAlt: "Ordensausweis — Oleh Pinchuk, Nr. 02 vom 22.02.2022", coverAlt: "Roter Einband des Ordensausweises",
     title: "Oleh Pinchuk — Preisträger des Internationalen Preises „Kulturdiplomatie“",
     brand: "Kulturdiplomatie", brandSub: "Internationaler Preis", back: "← Startseite",
     eyebrow: `${ln("🏆 Preisträger des")}${ln("Internationalen Preises")}${ln("„Kulturdiplomatie“")}`,
     name: `${ln("Oleh Pinchuk")}`, countries: "Ukraine",
-    intro: `${bl("Auf Beschluss der gemeinnützigen Organisation")}${ln("<b>„Botschaft der Kulturdiplomatie“</b>")}${bl("werden verliehen:")}${ln("<b>Internationaler Preis „Kulturdiplomatie“</b>")}${bl("und")}${ln("<b>Weltorden des Goldenen Sterns</b>")}${ln("<b>der Kulturdiplomatie</b>")}${bl("an den Bildhauer, Volkskünstler der Ukraine")}${ln("<b>Oleh Pinchuk</b> 🗿✨")}`,
+    intro: `${bl("Auf Beschluss der gemeinnützigen Organisation")}${ln("<b>„Botschaft der Kulturdiplomatie“</b>")}${bl("werden verliehen:")}${ln("<b>Internationaler Preis „Kulturdiplomatie“</b>")}${bl("und")}${ln("<b>Weltorden des Goldenen Sterns</b>")}${ln("<b>der Kulturdiplomatie</b>")}${bl("an den Bildhauer, Volkskünstler der Ukraine")}${ln("<b>Oleh Pinchuk</b> 🗿✨")}${bl("Träger des")}${ln("<b>Weltordens des Goldenen Sterns „Credo“</b>")}${bl("seit 2010")}`,
     profileEb: "💼 Künstlerischer Weg", profileH: "Tätigkeit",
     role1: "Bildhauer, Meister der Kunstinstallation, Grafiker; Volkskünstler der Ukraine (2018), seit 1990 Mitglied des Nationalen Künstlerverbands der Ukraine",
     role2: "Schöpfer des Taras-Schewtschenko-Denkmals in Florenz (2021) und des Denkmals „Den Kämpfern für die Freiheit der Ukraine“ in Dubno (2017)",
@@ -391,12 +423,16 @@ const T = {
     foot: `${bl("Gemeinnützige Organisation")}${ln("„Botschaft der Kulturdiplomatie“")}`, back2: "Internationaler Preis „Kulturdiplomatie“ →"
   },
   en: {
+    crEb: "🌟 World Order", crH: `${ln("World Order of the")}${ln("Golden Star “Credo”")}`, crName: "World Order of the Golden Star “Credo”",
+    crP: `${bl("Decision on awarding the")}${ln("World Order of the Golden Star “Credo”")}${bl("No. 02 dated February 22, 2010, Kyiv.")}`,
+    crCite: "“For outstanding achievements in the art of sculpture, for creating works that unite philosophy, irony and deep human meaning, and for worthily representing Ukraine in leading museums and collections of the world.”",
+    crMore: "🌟 About the Order “Credo” →", crCertCap: `${bl("Certificate of the")}${ln("World Order of the Golden Star “Credo”")}`, crCoverCap: `${bl("Cover of the “Credo” Order certificate")}`, crCertAlt: "“Credo” Order certificate — Oleh Pinchuk, No. 02 of 22.02.2010", crCoverAlt: "Red cover of the “Credo” Order certificate",
     siteLbl: "Artist’s official website", certCap: `${bl("Certificate of the")}${ln("World Order of the Golden Star")}${ln("of Cultural Diplomacy")}`, coverCap: `${bl("Certificate cover")}`, certAlt: "Order certificate — Oleh Pinchuk, No. 02 of 22.02.2022", coverAlt: "Red cover of the order certificate",
     title: "Oleh Pinchuk — Laureate of the International Cultural Diplomacy Award",
     brand: "Cultural Diplomacy", brandSub: "International Award", back: "← Home",
     eyebrow: `${ln("🏆 Laureate of the")}${ln("International Award")}${ln("“Cultural Diplomacy”")}`,
     name: `${ln("Oleh Pinchuk")}`, countries: "Ukraine",
-    intro: `${bl("By the decision of the public organization")}${ln("<b>“Embassy of Cultural Diplomacy”</b>")}${bl("the")}${ln("<b>International Award “Cultural Diplomacy”</b>")}${bl("and the")}${ln("<b>World Order of the Golden Star</b>")}${ln("<b>of Cultural Diplomacy</b>")}${bl("are presented to the sculptor, People’s Artist of Ukraine")}${ln("<b>Oleh Pinchuk</b> 🗿✨")}`,
+    intro: `${bl("By the decision of the public organization")}${ln("<b>“Embassy of Cultural Diplomacy”</b>")}${bl("the")}${ln("<b>International Award “Cultural Diplomacy”</b>")}${bl("and the")}${ln("<b>World Order of the Golden Star</b>")}${ln("<b>of Cultural Diplomacy</b>")}${bl("are presented to the sculptor, People’s Artist of Ukraine")}${ln("<b>Oleh Pinchuk</b> 🗿✨")}${bl("Holder of the")}${ln("<b>World Order of the Golden Star “Credo”</b>")}${bl("since 2010")}`,
     profileEb: "💼 Creative path", profileH: "Activities",
     role1: "Sculptor, master of art installations, graphic artist; People’s Artist of Ukraine (2018), member of the National Union of Artists of Ukraine since 1990",
     role2: "Author of the Taras Shevchenko monument in Florence (2021) and the monument “To the Fighters for the Freedom of Ukraine” in Dubno (2017)",
@@ -427,12 +463,16 @@ const T = {
     foot: `${bl("Public organization")}${ln("“Embassy of Cultural Diplomacy”")}`, back2: "International Award “Cultural Diplomacy” →"
   },
   fr: {
+    crEb: "🌟 Ordre mondial", crH: `${ln("Ordre mondial de")}${ln("l’Étoile d’or « Credo »")}`, crName: "Ordre mondial de l’Étoile d’or « Credo »",
+    crP: `${bl("Décision d’attribution de")}${ln("l’Ordre mondial de l’Étoile d’or « Credo »")}${bl("n° 02 du 22 février 2010, Kyiv.")}`,
+    crCite: "« Pour des réalisations remarquables dans l’art de la sculpture, pour des œuvres qui unissent philosophie, ironie et profonde humanité, et pour avoir dignement représenté l’Ukraine dans les grands musées et collections du monde. »",
+    crMore: "🌟 À propos de l’Ordre « Credo » →", crCertCap: `${bl("Certificat de")}${ln("l’Ordre mondial de l’Étoile d’or « Credo »")}`, crCoverCap: `${bl("Couverture du certificat « Credo »")}`, crCertAlt: "Certificat de l’Ordre « Credo » — Oleh Pinchuk, n° 02 du 22.02.2010", crCoverAlt: "Couverture rouge du certificat de l’Ordre « Credo »",
     siteLbl: "Site officiel de l’artiste", certCap: `${bl("Certificat de")}${ln("l’Ordre mondial de l’Étoile d’or")}${ln("de la diplomatie culturelle")}`, coverCap: `${bl("Couverture du certificat")}`, certAlt: "Certificat de l’Ordre — Oleh Pinchuk, n° 02 du 22.02.2022", coverAlt: "Couverture rouge du certificat",
     title: "Oleh Pinchuk — lauréat du Prix international « Diplomatie culturelle »",
     brand: "Diplomatie culturelle", brandSub: "Prix international", back: "← Accueil",
     eyebrow: `${ln("🏆 Lauréat du")}${ln("Prix international")}${ln("« Diplomatie culturelle »")}`,
     name: `${ln("Oleh Pinchuk")}`, countries: "Ukraine",
-    intro: `${bl("Par décision de l’organisation publique")}${ln("<b>« Ambassade de la diplomatie culturelle »</b>")}${bl("sont décernés le")}${ln("<b>Prix international « Diplomatie culturelle »</b>")}${bl("et")}${ln("<b>l’Ordre mondial de l’Étoile d’or</b>")}${ln("<b>de la diplomatie culturelle</b>")}${bl("au sculpteur, Artiste du peuple d’Ukraine")}${ln("<b>Oleh Pinchuk</b> 🗿✨")}`,
+    intro: `${bl("Par décision de l’organisation publique")}${ln("<b>« Ambassade de la diplomatie culturelle »</b>")}${bl("sont décernés le")}${ln("<b>Prix international « Diplomatie culturelle »</b>")}${bl("et")}${ln("<b>l’Ordre mondial de l’Étoile d’or</b>")}${ln("<b>de la diplomatie culturelle</b>")}${bl("au sculpteur, Artiste du peuple d’Ukraine")}${ln("<b>Oleh Pinchuk</b> 🗿✨")}${bl("Titulaire de")}${ln("<b>l’Ordre mondial de l’Étoile d’or « Credo »</b>")}${bl("depuis 2010")}`,
     profileEb: "💼 Parcours", profileH: "Activités",
     role1: "Sculpteur, maître de l’installation, graphiste ; Artiste du peuple d’Ukraine (2018), membre de l’Union nationale des artistes d’Ukraine depuis 1990",
     role2: "Auteur du monument à Taras Chevtchenko à Florence (2021) et du monument « Aux combattants pour la liberté de l’Ukraine » à Doubno (2017)",

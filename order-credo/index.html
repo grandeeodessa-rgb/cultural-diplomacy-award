@@ -485,7 +485,7 @@ function setLang(code){
   document.querySelectorAll("[data-t-alt]").forEach(el => el.alt = L[el.dataset.tAlt] || "");
   $("#symGrid").innerHTML = L.sym.map(([i,h,p]) => `<div class="card"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
   $("#chips").innerHTML = L.noms.map(n => `<span>${n}</span>`).join("");
-  $("#hGrid").innerHTML = L.groups.map(([i,h,list]) => `<div class="card"><h3><span>${i}</span><span>${h}</span></h3><ul>${list.map(([n,d]) => `<li><b>${n}</b><small>${d}</small></li>`).join("")}</ul></div>`).join("");
+  $("#hGrid").innerHTML = L.groups.map(([i,h,list]) => `<div class="card"><h3><span>${i}</span><span>${h}</span></h3><ul>${list.map(([n,d]) => `<li><b>${/Пінчук|Pinchuk/.test(n) ? `<a href="../laureates/oleh-pinchuk/" style="color:var(--gold2)">${n} →</a>` : n}</b><small>${d}</small></li>`).join("")}</ul></div>`).join("");
   $("#getsGrid").innerHTML = L.gets.map(([i,h,p]) => `<div class="card"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
   $("#steps").innerHTML = L.steps.map(([h,p]) => `<li><b>${h}</b><span>${p}</span></li>`).join("");
   const sel = $("#f-nom"), cur = sel.selectedIndex;
