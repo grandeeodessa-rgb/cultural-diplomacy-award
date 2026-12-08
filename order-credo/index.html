@@ -213,6 +213,18 @@ input,select,textarea,.out pre{background:rgba(11,20,48,.85)}
   </div>
 </section>
 
+<section class="sky" id="patent">
+  <div class="container two" style="align-items:center">
+    <a href="patent.jpg" target="_blank" rel="noopener" style="display:block;max-width:420px;width:100%;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 3px rgba(212,175,95,.6)"><img src="patent.jpg" width="1018" height="1400" loading="lazy" alt="" data-t-alt="patH" style="display:block;width:100%;height:auto"></a>
+    <div>
+      <div class="eyebrow" data-t="patEb"></div>
+      <h2 data-t="patH"></h2>
+      <p class="lead" data-t="patP" style="margin-top:14px"></p>
+      <div class="quote" data-t="patQ"></div>
+    </div>
+  </div>
+</section>
+
 <section id="nominations">
   <div class="container">
     <div class="eyebrow" data-t="nomEb"></div>
@@ -320,6 +332,7 @@ input,select,textarea,.out pre{background:rgba(11,20,48,.85)}
 const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}</span>`;
 const T = {
   uk: {
+    patEb: "📜 Охорона прав", patH: "Патент України", patP: "Зовнішній вигляд ордена захищено Патентом України на промисловий зразок, зареєстрованим у Державному реєстрі патентів України на промислові зразки 11 листопада 2013 року.", patQ: "<span class=\"ln\">№ 25764</span><span class=\"ln\">«Нагорода-орден</span><span class=\"ln\">дванадцятипроменева зірка</span><span class=\"ln\">«Кредо-до-зірок»</span><span class=\"ln\">(Credo-ad-Astra)»</span>",
     rec4Eb: "Кавалерка ордена · 2011", rec4Name: `${ln("Монсеррат Кабальє")}`, rec4Role: "Оперна співачка · Іспанія", rec4More: "Рішення № 08 від 12.12.2011 · сторінка →",
     rec5Eb: "Кавалер ордена · 2010", rec5Name: `${ln("П’єр Рішар")}`, rec5Role: "Актор, режисер · Франція", rec5More: "Рішення № 04 від 15.09.2010 · сторінка →",
     rec6Eb: "Кавалер ордена · 2010", rec6Name: `${ln("Гері Мур")}`, rec6Role: "Гітарист, співак · Північна Ірландія", rec6More: "Рішення № 05 від 07.10.2010 · сторінка →",
@@ -376,6 +389,7 @@ const T = {
     footT: `${ln("Всесвітній Орден Золотої Зірки «Кредо»")}`, footS: `${bl("Ініціатор —")}${ln("ГО «Посольство культурної дипломатії»")}`, footHome: "← На головну сайту"
   },
   de: {
+    patEb: "📜 Rechtsschutz", patH: "Patent der Ukraine", patP: "Das Erscheinungsbild des Ordens ist durch ein ukrainisches Geschmacksmusterpatent geschützt, eingetragen im Staatlichen Patentregister der Ukraine am 11. November 2013.", patQ: "<span class=\"ln\">Nr. 25764</span><span class=\"ln\">„Auszeichnung-Orden</span><span class=\"ln\">Zwölfstrahliger Stern</span><span class=\"ln\">„Credo-ad-Astra““</span>",
     rec4Eb: "Ordensträgerin · 2011", rec4Name: `${ln("Montserrat Caballé")}`, rec4Role: "Opernsängerin · Spanien", rec4More: "Beschluss Nr. 08 vom 12.12.2011 · zur Seite →",
     rec5Eb: "Ordensträger · 2010", rec5Name: `${ln("Pierre Richard")}`, rec5Role: "Schauspieler, Regisseur · Frankreich", rec5More: "Beschluss Nr. 04 vom 15.09.2010 · zur Seite →",
     rec6Eb: "Ordensträger · 2010", rec6Name: `${ln("Gary Moore")}`, rec6Role: "Gitarrist, Sänger · Nordirland", rec6More: "Beschluss Nr. 05 vom 07.10.2010 · zur Seite →",
@@ -432,6 +446,7 @@ const T = {
     footT: `${ln("Weltorden des Goldenen Sterns „Credo“")}`, footS: `${bl("Initiator —")}${ln("„Botschaft der Kulturdiplomatie“")}`, footHome: "← Zur Startseite"
   },
   en: {
+    patEb: "📜 Legal protection", patH: "Patent of Ukraine", patP: "The design of the Order is protected by a Ukrainian industrial design patent, entered in the State Register of Patents of Ukraine on 11 November 2013.", patQ: "<span class=\"ln\">No. 25764</span><span class=\"ln\">“Award-Order</span><span class=\"ln\">Twelve-Pointed Star</span><span class=\"ln\">“Credo-ad-Astra””</span>",
     rec4Eb: "Holder of the Order · 2011", rec4Name: `${ln("Montserrat Caballé")}`, rec4Role: "Opera singer · Spain", rec4More: "Decision No. 08 of 12.12.2011 · view page →",
     rec5Eb: "Holder of the Order · 2010", rec5Name: `${ln("Pierre Richard")}`, rec5Role: "Actor, director · France", rec5More: "Decision No. 04 of 15.09.2010 · view page →",
     rec6Eb: "Holder of the Order · 2010", rec6Name: `${ln("Gary Moore")}`, rec6Role: "Guitarist, singer · Northern Ireland", rec6More: "Decision No. 05 of 07.10.2010 · view page →",
@@ -488,6 +503,7 @@ const T = {
     footT: `${ln("World Order of the Golden Star “Credo”")}`, footS: `${bl("Initiated by")}${ln("“Embassy of Cultural Diplomacy”")}`, footHome: "← Main site"
   },
   fr: {
+    patEb: "📜 Protection juridique", patH: "Brevet d’Ukraine", patP: "L’apparence de l’Ordre est protégée par un brevet ukrainien de dessin industriel, inscrit au Registre d’État des brevets d’Ukraine le 11 novembre 2013.", patQ: "<span class=\"ln\">n° 25764</span><span class=\"ln\">« Distinction-ordre</span><span class=\"ln\">Étoile à douze branches</span><span class=\"ln\">« Credo-ad-Astra » »</span>",
     rec4Eb: "Titulaire de l’Ordre · 2011", rec4Name: `${ln("Montserrat Caballé")}`, rec4Role: "Cantatrice · Espagne", rec4More: "Décision n° 08 du 12.12.2011 · voir la page →",
     rec5Eb: "Titulaire de l’Ordre · 2010", rec5Name: `${ln("Pierre Richard")}`, rec5Role: "Acteur, réalisateur · France", rec5More: "Décision n° 04 du 15.09.2010 · voir la page →",
     rec6Eb: "Titulaire de l’Ordre · 2010", rec6Name: `${ln("Gary Moore")}`, rec6Role: "Guitariste, chanteur · Irlande du Nord", rec6More: "Décision n° 05 du 07.10.2010 · voir la page →",
