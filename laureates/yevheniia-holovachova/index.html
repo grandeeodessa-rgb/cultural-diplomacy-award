@@ -244,7 +244,7 @@
       <div class="latin"><span class="ln">Evgeniia Golovachova</span></div>
       <div class="flags"><span>🇺🇦</span><b data-t="countries"></b><span>🌍</span></div>
       <p class="award-line" data-t="intro"></p>
-      <p style="margin-top:14px"><a class="btn btn-gold" href="#documents" data-t="dcEb"></a></p>
+      <p style="margin-top:14px"><a class="btn btn-gold" href="#documents" data-t="dcEb"></a> <a class="btn btn-ghost" href="#velich" data-t="vlEb" style="color:#f0d696;border-color:#c9a45c;margin-top:8px"></a></p>
       
     </div>
   </div>
@@ -294,7 +294,7 @@
           <div><span data-t="mDate"></span><b>26.11.2026</b></div>
           <div><span data-t="mCity"></span><b data-t="city"></b></div>
         </div>
-        <div class="tags"><span>#ЄвгеніяГоловачова</span><span>#КультурнаДипломатія</span><span>#ОрденКультурноїДипломатії</span><span>#КультурнийДипломат</span><span>#ВірчаГрамота</span><span>#ПосольствоКультурноїДипломатії</span><span>#EvgeniiaGolovachova</span><span>#CulturalDiplomacy</span></div>
+        <div class="tags"><span>#ЄвгеніяГоловачова</span><span>#КультурнаДипломатія</span><span>#ОрденКультурноїДипломатії</span><span>#КультурнийДипломат</span><span>#ВірчаГрамота</span><span>#ПосольствоКультурноїДипломатії</span><span>#ВеличЖінкиУкраїни</span><span>#EvgeniiaGolovachova</span><span>#CulturalDiplomacy</span></div>
         <div class="actions">
           <button class="btn btn-gold" id="share" data-t="share"></button>
           <a class="btn btn-ghost" href="diploma.jpg" download="Diploma-Evgeniia-Golovachova.jpg" data-t="dpDl"></a>
@@ -355,8 +355,34 @@
   .pair .certs a{display:block;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 3px rgba(201,164,92,.55)}
   .pair .certs img{display:block;width:100%;height:auto}
   .pair .certs.two{grid-template-columns:2fr 1.4fr;align-items:center}
-  @media(max-width:760px){.pair{grid-template-columns:1fr}.pair .certs.two{grid-template-columns:1fr}}
+  .pair.v2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  @media(max-width:760px){.pair,.pair.v2{grid-template-columns:1fr}.pair .certs.two{grid-template-columns:1fr}}
 </style>
+<section class="cred" id="velich" style="background:linear-gradient(180deg,#13263f,#0d1b2e);border-top:1px solid rgba(201,164,92,.25)">
+  <div class="container">
+    <div class="eyebrow" data-t="vlEb"></div>
+    <h2 data-t="vlH"></h2>
+    <p class="lead" data-t="vlLead"></p>
+    <div class="pair v2">
+      <div class="certs"><a href="velich-gramota.jpg" target="_blank" rel="noopener"><img src="velich-gramota.jpg" width="812" height="1200" loading="lazy" alt=""></a></div>
+      <div class="cred-text" style="margin-top:0">
+        <h3 data-t="vlTxtH"></h3>
+        <div data-t="vlTxt"></div>
+        <div class="cred-meta">
+          <div><span data-t="mNo"></span><b>№ 165</b></div>
+          <div><span data-t="mDate"></span><b>06.10.2026</b></div>
+          <div><span data-t="mCity"></span><b data-t="city"></b></div>
+        </div>
+      </div>
+    </div>
+    <div class="pair">
+      <a class="aw cd" href="../yevheniia-kharsiuk/order.jpg" target="_blank" rel="noopener"><img src="../yevheniia-kharsiuk/order.jpg" alt="" loading="lazy" style="border-radius:14px;box-shadow:0 0 0 3px #c9a45c,0 24px 50px rgba(0,0,0,.55)"><div class="cap" data-t="vlOrd"></div></a>
+      <div class="certs"><a href="velich-order-cert.jpg" target="_blank" rel="noopener"><img src="velich-order-cert.jpg" width="788" height="538" loading="lazy" alt=""></a><a href="velich-set.jpg" target="_blank" rel="noopener"><img src="velich-set.jpg" width="1600" height="1200" loading="lazy" alt=""></a></div>
+    </div>
+    <div style="margin-top:22px;text-align:center"><a class="btn btn-gold" href="../../velich-zhinky-ukrainy/" data-t="vlSite"></a></div>
+  </div>
+</section>
+
 <section class="cred" id="documents">
   <div class="container">
     <div class="eyebrow" data-t="dcEb"></div>
@@ -483,6 +509,13 @@ const T = {
     dpDl: "⬇ Завантажити диплом",
     dpOpen: "🔍 Відкрити більшим",
     src: "",
+    vlEb: "👑 Велич Жінки України",
+    vlH: "<span class=\"ln\">Міжнародна премія</span><span class=\"ln\">«Велич Жінки України»</span>",
+    vlLead: "За рішенням громадської організації «Посольство культурної дипломатії» Євгенію Олександрівну Головачову нагороджено міжнародною премією «Велич Жінки України» (перший етап) і Всесвітнім орденом Зірки «Велич Жінки України» (другий етап).",
+    vlTxtH: "🌟👑 Міжнародне визнання та почесна нагорода",
+    vlTxt: "<p>Рішенням № 165 від 06.10.2026 року (м. Київ) Євгенії Олександрівні Головачовій присуджено високу міжнародну премію «Велич Жінки України». 13.10.2026 року їй вручено Всесвітній орден Зірки «Велич Жінки України».</p><p>Титул і орден вручено за активну громадську діяльність, вагомі досягнення у сфері моди як української фотомоделі та fashion-блогерки, а також за гідне представлення України на міжнародній арені у статусі фіналістки престижних конкурсів краси. 💃📸🌍</p><p>Євгенія надихає цілеспрямованістю, елегантністю й невтомною енергією, показуючи світу силу, красу й таланти українських жінок. Ця нагорода — заслужене визнання її яскравого життєвого шляху та внеску в популяризацію української культури й краси на міжнародному рівні. 👑💖💐</p>",
+    vlOrd: "<span class=\"ln\">Всесвітній орден Зірки</span><span class=\"ln\">«Велич Жінки України»</span><small>Посвідчення № 165 від 13.10.2026</small>",
+    vlSite: "👑 Сайт премії «Велич Жінки України» →",
   },
   de: {
     brand: "Kulturdiplomatie",
@@ -564,6 +597,13 @@ const T = {
     dpDl: "⬇ Diplom herunterladen",
     dpOpen: "🔍 Groß öffnen",
     src: "",
+    vlEb: "👑 Größe der Frau der Ukraine",
+    vlH: "<span class=\"ln\">Internationaler Preis</span><span class=\"ln\">„Größe der Frau der Ukraine“</span>",
+    vlLead: "Auf Beschluss der gemeinnützigen Organisation „Botschaft der Kulturdiplomatie“ erhielt Evgeniia Golovachova den Internationalen Preis „Größe der Frau der Ukraine“ (erste Stufe) und den Weltorden des Sterns „Größe der Frau der Ukraine“ (zweite Stufe).",
+    vlTxtH: "🌟👑 Internationale Anerkennung und Ehrenauszeichnung",
+    vlTxt: "<p>Mit Beschluss Nr. 165 vom 06.10.2026 (Kyjiw) wurde Evgeniia Golovachova der Internationale Preis „Größe der Frau der Ukraine“ zuerkannt. Am 13.10.2026 wurde ihr der Weltorden des Sterns „Größe der Frau der Ukraine“ überreicht.</p><p>Titel und Orden wurden verliehen für ihr aktives gesellschaftliches Engagement, bedeutende Erfolge in der Mode als ukrainisches Fotomodell und Fashion-Bloggerin sowie für die würdige Vertretung der Ukraine als Finalistin renommierter Schönheitswettbewerbe. 💃📸🌍</p><p>Evgeniia inspiriert mit Zielstrebigkeit, Eleganz und unermüdlicher Energie und zeigt der Welt die Stärke, Schönheit und Talente ukrainischer Frauen. 👑💖💐</p>",
+    vlOrd: "<span class=\"ln\">Weltorden des Sterns</span><span class=\"ln\">„Größe der Frau der Ukraine“</span><small>Urkunde Nr. 165 vom 13.10.2026</small>",
+    vlSite: "👑 Website „Größe der Frau der Ukraine“ →",
   },
   en: {
     brand: "Cultural Diplomacy",
@@ -645,6 +685,13 @@ const T = {
     dpDl: "⬇ Download diploma",
     dpOpen: "🔍 Open full size",
     src: "",
+    vlEb: "👑 Greatness of the Woman of Ukraine",
+    vlH: "<span class=\"ln\">International Award</span><span class=\"ln\">“Greatness of the Woman of Ukraine”</span>",
+    vlLead: "By the decision of the public organization “Embassy of Cultural Diplomacy”, Evgeniia Golovachova received the International Award “Greatness of the Woman of Ukraine” (first stage) and the World Order of the Star “Greatness of the Woman of Ukraine” (second stage).",
+    vlTxtH: "🌟👑 International recognition and an honorary award",
+    vlTxt: "<p>By Decision No. 165 of 06.10.2026 (Kyiv), Evgeniia Golovachova was awarded the International Award “Greatness of the Woman of Ukraine”. On 13.10.2026 she was presented with the World Order of the Star “Greatness of the Woman of Ukraine”.</p><p>The title and the order were conferred for her active public work, notable achievements in fashion as a Ukrainian photo model and fashion blogger, and for worthily representing Ukraine internationally as a finalist of prestigious beauty pageants. 💃📸🌍</p><p>Evgeniia inspires with her determination, elegance and tireless energy, showing the world the strength, beauty and talents of Ukrainian women. This award is a well-deserved recognition of her bright path and her contribution to promoting Ukrainian culture and beauty internationally. 👑💖💐</p>",
+    vlOrd: "<span class=\"ln\">World Order of the Star</span><span class=\"ln\">“Greatness of the Woman of Ukraine”</span><small>Certificate No. 165 of 13.10.2026</small>",
+    vlSite: "👑 “Greatness of the Woman of Ukraine” site →",
   },
   fr: {
     brand: "Diplomatie culturelle",
@@ -726,6 +773,13 @@ const T = {
     dpDl: "⬇ Télécharger le diplôme",
     dpOpen: "🔍 Ouvrir en grand",
     src: "",
+    vlEb: "👑 Grandeur de la femme d’Ukraine",
+    vlH: "<span class=\"ln\">Prix international</span><span class=\"ln\">« Grandeur de la femme d’Ukraine »</span>",
+    vlLead: "Par décision de l’organisation publique « Ambassade de la diplomatie culturelle », Evgeniia Golovachova a reçu le Prix international « Grandeur de la femme d’Ukraine » (première étape) et l’Ordre mondial de l’Étoile « Grandeur de la femme d’Ukraine » (seconde étape).",
+    vlTxtH: "🌟👑 Reconnaissance internationale et distinction d’honneur",
+    vlTxt: "<p>Par la décision n° 165 du 06.10.2026 (Kyiv), Evgeniia Golovachova a reçu le Prix international « Grandeur de la femme d’Ukraine ». Le 13.10.2026, l’Ordre mondial de l’Étoile « Grandeur de la femme d’Ukraine » lui a été remis.</p><p>Le titre et l’ordre lui ont été décernés pour son engagement public actif, ses réussites dans la mode comme mannequin photo et blogueuse ukrainienne, et pour avoir dignement représenté l’Ukraine en tant que finaliste de prestigieux concours de beauté. 💃📸🌍</p><p>Evgeniia inspire par sa détermination, son élégance et son énergie inlassable, en montrant au monde la force, la beauté et les talents des femmes ukrainiennes. 👑💖💐</p>",
+    vlOrd: "<span class=\"ln\">Ordre mondial de l’Étoile</span><span class=\"ln\">« Grandeur de la femme d’Ukraine »</span><small>Certificat n° 165 du 13.10.2026</small>",
+    vlSite: "👑 Site « Grandeur de la femme d’Ukraine » →",
   },
 };
 
