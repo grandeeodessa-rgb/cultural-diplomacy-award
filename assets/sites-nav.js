@@ -131,7 +131,17 @@
   });
   document.addEventListener("click", function (e) { if (!pop.contains(e.target)) { pop.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); } });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") pop.classList.remove("open"); });
+  function fixOld() {
+    var sv = document.querySelector("svg.honor-badge");
+    if (sv) {
+      var a = document.createElement("a"); a.className = "honor-badge"; a.href = ROOT + "cultural-diplomat/";
+      a.style.cssText = "display:block;aspect-ratio:1;border-radius:50%;width:100%;max-width:360px;justify-self:center;margin-inline:auto";
+      a.innerHTML = '<img src="' + ROOT + 'media/cultural-diplomat-badge.png" width="560" height="560" alt="Почесний знак «Культурний дипломат»" style="display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 6px #c9a45c,0 0 0 9px rgba(240,214,150,.35),0 30px 70px rgba(0,0,0,.6)">';
+      sv.parentNode.replaceChild(a, sv);
+    }
+  }
   function mount() {
+    fixOld();
     var f = document.querySelector("footer");
     if (f && f.parentNode) f.parentNode.insertBefore(sec, f); else document.body.appendChild(sec);
     document.body.appendChild(pop); document.body.appendChild(btn);
