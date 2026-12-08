@@ -139,6 +139,7 @@
   .lightbox img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.6)}
   .lb-close{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
   @media print{.dip-frame{box-shadow:none;max-width:100%}.zoom,.lightbox{display:none}}
+  /* starhero */ .hero::before{display:none} .hero{background:#050817 radial-gradient(ellipse 120% 80% at 60% -10%,#1d2c63 0,#0c1433 50%,#050817 100%)!important}
 </style>
 <style>
   .order{padding:80px 0;background:linear-gradient(180deg,#fffdf7,#f6edd8)}
@@ -530,5 +531,6 @@ if (!T[start]) { try { start = localStorage.getItem("kd-lang"); } catch(e){} }
 if (start && !T[start]) start = "en";
 setLang(T[start] ? start : "uk");
 </script>
+<script src="../../assets/starsky.js" data-mode="hero" data-target=".hero"></script>
 </body>
 </html>
