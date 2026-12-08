@@ -3,6 +3,10 @@
 (function () {
   var me = document.currentScript;
   var ROOT = me.src.replace(/assets\/sites-nav\.js.*$/, "");
+  var FB = "https://www.facebook.com/share/1ACX6rbVFG/";
+  var FBN = ["Посольство культурної дипломатії", "Embassy of Cultural Diplomacy"];
+  var FBT = { uk: ["Ми у Facebook", "Підписуйтеся →"], en: ["Follow us on Facebook", "Follow →"], de: ["Wir auf Facebook", "Folgen →"], fr: ["Suivez-nous sur Facebook", "Suivre →"], ja: ["Facebook", "フォロー →"] };
+  var FBI = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M14 8.5V6.8c0-.8.5-1 1-1h2.4V2.2L14.1 2C10.9 2 10 4.3 10 6.3v2.2H7.6v3.7H10V22h4v-9.8h3l.5-3.7H14z"/></svg>';
   var SITES = [
     { p: "", img: "laureates/ivan-marchuk/emblem.jpg", n: {
       uk: ["Міжнародна премія", "«Культурна дипломатія»"], en: ["International Award", "“Cultural Diplomacy”"],
@@ -39,7 +43,7 @@
     "background:linear-gradient(180deg,#f3d995,#c99a3e);color:#1a1405;font:700 14px/1 Montserrat,'Segoe UI',Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35) inset}" +
     ".snv-btn img{width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #7a5a1f}" +
     ".snv-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}" +
-    ".snv-pop{position:fixed;left:12px;bottom:72px;z-index:9991;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 100px);overflow:auto;padding:12px;border-radius:18px;" +
+    ".snv-pop{position:fixed;left:12px;bottom:134px;z-index:9991;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 100px);overflow:auto;padding:12px;border-radius:18px;" +
     "background:rgba(7,11,26,.97);border:1px solid rgba(212,175,95,.5);box-shadow:0 24px 70px rgba(0,0,0,.6);display:none}" +
     ".snv-pop.open{display:block}" +
     ".snv-pop .t{font:700 11px/1.3 Montserrat,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#d4af5f;padding:6px 8px 10px}" +
@@ -75,6 +79,16 @@
     ".snv-chip .nm{min-width:0;flex:1}.snv-chip .snv-l{font-size:12.5px}.snv-chip .snv-l.s{font-size:13px;font-weight:700;color:#f0d696}" +
     ".snv-hint{display:none;text-align:center;margin-top:4px;font:500 11px/1 Montserrat,Arial,sans-serif;color:#97a1ae}" +
     "@media(max-width:700px){.snv-hint{display:block}}" +
+    ".snv-fb{display:flex;align-items:center;gap:14px;max-width:760px;margin:0 auto 26px;padding:16px 18px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1877f2,#0b5bd3);box-shadow:0 16px 40px rgba(24,119,242,.35),0 0 0 2px rgba(255,255,255,.18) inset;text-align:left}" +
+    ".snv-fb:hover{filter:brightness(1.08)}" +
+    ".snv-fb .ic{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}" +
+    ".snv-fb .nm{min-width:0;flex:1}.snv-fb .t1{display:block;font:700 12px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#dbe8ff}" +
+    ".snv-fb .snv-l{font-size:17px;font-weight:700;color:#fff}.snv-fb .snv-l.s{font-size:15px;font-weight:600;color:#e6efff}" +
+    ".snv-fb .go{flex:none;padding:9px 14px;border-radius:999px;background:#fff;color:#0b5bd3;font:700 13px/1 Montserrat,Arial,sans-serif}" +
+    "@media(max-width:520px){.snv-fb{flex-wrap:wrap}.snv-fb .go{width:100%;text-align:center}}" +
+    ".snv-fbbtn{position:fixed;left:14px;bottom:72px;z-index:9989;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#1877f2;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 3px rgba(255,255,255,.85)}" +
+    ".snv-chip.fbc{background:#1877f2;border-color:#5e9ef7}.snv-chip.fbc .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}.snv-chip.fbc .snv-l.s{color:#fff}" +
+    ".snv-item.fbi{background:#1877f2}.snv-item.fbi .ic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}.snv-item.fbi small,.snv-item.fbi .snv-l.s{color:#fff}" +
     ".snv-card em{font:600 12px/1 Montserrat,Arial,sans-serif;font-style:normal;color:#c9d0da}";
   document.head.appendChild(css);
 
@@ -95,16 +109,17 @@
   function stripHTML(lg, t) {
     return '<div class="w"><div class="hd">🌐 ' + t.btn + '</div><div class="snv-row">' + SITES.map(function (s, i) {
       return '<a class="snv-chip' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + '"><img src="' + ROOT + s.img + '" alt="" loading="lazy"><span class="nm">' + names(s, lg) + "</span></a>";
-    }).join("") + '</div><div class="snv-hint">' + t.sw + "</div></div>";
+    }).join("") + '<a class="snv-chip fbc" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="snv-l">📘 ' + FBT[lg][0] + '</span><span class="snv-l s">' + FBN[0] + '</span></span></a></div><div class="snv-hint">' + t.sw + "</div></div>";
   }
+  function fbNames() { return '<span class="snv-l">' + FBN[0] + '</span><span class="snv-l s">' + FBN[1] + "</span>"; }
   function render() {
     var lg = lang(), t = TX[lg];
     btn.innerHTML = '<img src="' + ROOT + SITES[cur < 0 ? 0 : cur].img + '" alt=""><span>' + t.btn + "</span>";
-    pop.innerHTML = '<div class="t"><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + "</span></div>" + SITES.map(function (s, i) {
+    pop.innerHTML = '<div class="t"><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + "</span></div>" + '<a class="snv-item fbi" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm">' + fbNames() + "<small>📘 " + FBT[lg][0] + " · " + FBT[lg][1] + "</small></span></a>" + SITES.map(function (s, i) {
       return '<a class="snv-item' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + '"><img src="' + ROOT + s.img + '" alt=""><span class="nm">' + names(s, lg) +
         "<small>" + (i === cur ? "✓ " + t.here : t.go) + "</small></span></a>";
     }).join("");
-    sec.innerHTML = '<div class="w"><div class="eb">' + t.eb + '</div><h2><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + '</span></h2><div class="snv-grid">' + SITES.map(function (s, i) {
+    sec.innerHTML = '<div class="w"><div class="eb">' + t.eb + '</div><h2><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + '</span></h2>' + '<a class="snv-fb" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="t1">📘 ' + FBT[lg][0] + "</span>" + fbNames() + '</span><span class="go">' + FBT[lg][1] + '</span></a><div class="snv-grid">' + SITES.map(function (s, i) {
       return '<a class="snv-card' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + '"><img src="' + ROOT + s.img + '" alt="" loading="lazy"><span class="nm">' + names(s, lg) +
         "</span><em>" + (i === cur ? "✓ " + t.here : t.go) + "</em></a>";
     }).join("") + "</div></div>";
@@ -120,6 +135,7 @@
     var f = document.querySelector("footer");
     if (f && f.parentNode) f.parentNode.insertBefore(sec, f); else document.body.appendChild(sec);
     document.body.appendChild(pop); document.body.appendChild(btn);
+    var fb = document.createElement("a"); fb.className = "snv-fbbtn"; fb.href = FB; fb.target = "_blank"; fb.rel = "noopener"; fb.title = "Facebook — " + FBN[0] + " / " + FBN[1]; fb.setAttribute("aria-label", fb.title); fb.innerHTML = FBI; document.body.appendChild(fb);
     var secs = [].filter.call(document.querySelectorAll("body > section, body > main > section"), function (x) { return x !== sec && x.offsetHeight > 0; });
     var at = [];
     if (secs.length) at.push(secs[0]);
