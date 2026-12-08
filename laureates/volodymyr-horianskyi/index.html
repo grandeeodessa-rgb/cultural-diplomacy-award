@@ -315,6 +315,17 @@
   </div>
 </section>
 
+
+<section id="video" style="background:#0d1b2e;color:#fff">
+  <div class="container" style="text-align:center">
+    <div class="eyebrow" data-t="vidEb"></div>
+    <h2 data-t="vidH" style="color:#fff"></h2>
+    <p data-t="vidP" style="color:#c9d0da;margin-top:8px"></p>
+    <video controls playsinline preload="metadata" poster="video-poster.jpg" style="display:block;width:100%;max-width:420px;aspect-ratio:540/960;margin:26px auto 0;border-radius:18px;background:#000;box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 0 3px rgba(201,164,92,.6)">
+      <source src="ceremony.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
 <footer>
   <div class="container">
     <span>© 2026 <span data-t="foot"></span></span>
@@ -327,6 +338,7 @@ const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}
 const S = {"gz": "https://gazeta.ua/articles/culture-newspaper/_lyublyu-tekilu/122292", "ob": "https://news.obozrevatel.com/ukr/show/people/nemae-v-mene-dachi-v-krimu-volodimir-goryanskij-pro-hitroschi-bogdana-stupki-podarunok-z-okupovanoi-kadiivki-ta-den-narodzhennya-24-lyutogo.htm", "im": "https://www.imdb.de/name/nm0331412/"};
 const T = {
   uk: {
+    vidEb: "🎬 Церемонія", vidH: "Відео церемонії", vidP: "Урочисте вручення нагород «Культурна дипломатія».",
     brand: "Культурна дипломатія",
     brandSub: "Міжнародна премія",
     back: "← На головну",
@@ -371,6 +383,7 @@ const T = {
     o2P: `${bl("Разом з премією вручено")}${ln("Почесний знак «Культурний дипломат»")}${bl("складову премії «Культурна дипломатія».")}`,
   },
   de: {
+    vidEb: "🎬 Zeremonie", vidH: "Video der Zeremonie", vidP: "Feierliche Verleihung der Auszeichnungen „Kulturdiplomatie“.",
     brand: "Kulturdiplomatie",
     brandSub: "Internationaler Preis",
     back: "← Startseite",
@@ -415,6 +428,7 @@ const T = {
     o2P: `${bl("Zusammen mit dem Preis verliehen:")}${ln("Ehrenzeichen „Kulturdiplomat“")}${bl("Bestandteil des Preises „Kulturdiplomatie“.")}`,
   },
   en: {
+    vidEb: "🎬 Ceremony", vidH: "Video of the ceremony", vidP: "The “Cultural Diplomacy” award ceremony.",
     brand: "Cultural Diplomacy",
     brandSub: "International Award",
     back: "← Home",
@@ -459,6 +473,7 @@ const T = {
     o2P: `${bl("Presented together with the Award:")}${ln("Badge of Honour “Cultural Diplomat”")}${bl("part of the “Cultural Diplomacy” Award.")}`,
   },
   fr: {
+    vidEb: "🎬 Cérémonie", vidH: "Vidéo de la cérémonie", vidP: "La cérémonie de remise des distinctions « Diplomatie culturelle ».",
     brand: "Diplomatie culturelle",
     brandSub: "Prix international",
     back: "← Accueil",
