@@ -8,6 +8,9 @@
   var FBT = { uk: ["Ми у Facebook", "Підписуйтеся →"], en: ["Follow us on Facebook", "Follow →"], de: ["Wir auf Facebook", "Folgen →"], fr: ["Suivez-nous sur Facebook", "Suivre →"], ja: ["Facebook", "フォロー →"] };
   var FBI = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M14 8.5V6.8c0-.8.5-1 1-1h2.4V2.2L14.1 2C10.9 2 10 4.3 10 6.3v2.2H7.6v3.7H10V22h4v-9.8h3l.5-3.7H14z"/></svg>';
   var SITES = [
+    { p: "embassy/", img: "logo.png", n: {
+      uk: ["Громадська організація", "«Посольство культурної дипломатії»"], en: ["Public organization", "“Embassy of Cultural Diplomacy”"],
+      de: ["Gemeinnützige Organisation", "„Botschaft der kulturellen Diplomatie“"], fr: ["Organisation publique", "« Ambassade de la diplomatie culturelle »"], ja: ["公益団体", "「文化外交大使館」"] } },
     { p: "", img: "laureates/ivan-marchuk/emblem.jpg", n: {
       uk: ["Міжнародна премія", "«Культурна дипломатія»"], en: ["International Award", "“Cultural Diplomacy”"],
       de: ["Internationaler Preis", "„Kulturdiplomatie“"], fr: ["Prix international", "« Diplomatie culturelle »"], ja: ["国際賞", "「文化外交」"] } },
@@ -34,8 +37,8 @@
   var path = location.pathname;
   var cur = -1;
   if (!/\/laureates\//.test(path)) {
-    for (var i = 1; i < SITES.length; i++) if (path.indexOf("/" + SITES[i].p) > -1) cur = i;
-    if (cur < 0) cur = 0;
+    for (var i = 0; i < SITES.length; i++) if (SITES[i].p && path.indexOf("/" + SITES[i].p) > -1) cur = i;
+    if (cur < 0) for (var j = 0; j < SITES.length; j++) if (!SITES[j].p) cur = j;
   }
   var css = document.createElement("style");
   css.textContent =
