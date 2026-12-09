@@ -230,6 +230,11 @@ input,select,textarea,.out pre{background:rgba(11,20,48,.85)}
   <div class="container" style="text-align:center">
     <div class="eyebrow" data-t="cvEb"></div>
     <h2 data-t="cvH"></h2>
+    <h3 data-t="cvYt" style="text-align:center;margin-top:24px"></h3>
+    <div style="position:relative;width:100%;max-width:900px;aspect-ratio:16/9;margin:18px auto 0;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 0 3px rgba(201,164,92,.6)">
+      <iframe src="https://www.youtube-nocookie.com/embed/lG9qgDQQCh0?rel=0" title="YouTube video" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <h3 data-t="cvAnn0" style="text-align:center;margin-top:40px"></h3>
     <video controls playsinline preload="metadata" poster="../media/awards-announcement.jpg" style="display:block;width:100%;max-width:900px;aspect-ratio:16/9;margin:24px auto 0;border-radius:18px;background:#000;box-shadow:0 26px 60px rgba(0,0,0,.35),0 0 0 3px rgba(201,164,92,.6)"><source src="../media/awards-announcement.mp4" type="video/mp4"></video>
     <h3 data-t="cvAnn" style="text-align:center;margin-top:40px"></h3>
     <video controls playsinline preload="metadata" poster="../media/award-anniversary.jpg" style="display:block;width:100%;max-width:900px;aspect-ratio:848/480;margin:18px auto 0;border-radius:18px;background:#000;box-shadow:0 26px 60px rgba(0,0,0,.35),0 0 0 3px rgba(201,164,92,.6)"><source src="../media/award-anniversary.mp4" type="video/mp4"></video>
@@ -364,6 +369,7 @@ input,select,textarea,.out pre{background:rgba(11,20,48,.85)}
 const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}</span>`;
 const T = {
   uk: {
+    cvYt: "🎬 Відео ордена «Кредо»",
   cvBb: "🎬 Анонс The Grand Awarding Ceremony на білборді",
   cvAnn: "🎬 Вручення нагороди на ювілейному вечорі",
   fdGroup: "🏅 Лауреати та кавалери на урочистій церемонії",
@@ -427,6 +433,7 @@ const T = {
     footT: `${ln("Всесвітній Орден Золотої Зірки «Кредо»")}`, footS: `${bl("Ініціатор —")}${ln("ГО «Посольство культурної дипломатії»")}`, footHome: "← На головну сайту"
   },
   de: {
+    cvYt: "🎬 Video zum Orden „Credo“",
   cvBb: "🎬 The Grand Awarding Ceremony auf einer Plakatwand",
   cvAnn: "🎬 Preisverleihung bei einer Jubiläumsgala",
   fdGroup: "🏅 Preisträger und Ordensträger bei der Feier",
@@ -490,6 +497,7 @@ const T = {
     footT: `${ln("Weltorden des Goldenen Sterns „Credo“")}`, footS: `${bl("Initiator —")}${ln("„Botschaft der Kulturdiplomatie“")}`, footHome: "← Zur Startseite"
   },
   en: {
+    cvYt: "🎬 Video of the “Credo” Order",
   cvBb: "🎬 The Grand Awarding Ceremony on a city billboard",
   cvAnn: "🎬 Award presentation at an anniversary gala",
   fdGroup: "🏅 Laureates and holders at the gala ceremony",
@@ -553,6 +561,7 @@ const T = {
     footT: `${ln("World Order of the Golden Star “Credo”")}`, footS: `${bl("Initiated by")}${ln("“Embassy of Cultural Diplomacy”")}`, footHome: "← Main site"
   },
   fr: {
+    cvYt: "🎬 Vidéo de l’Ordre « Credo »",
   cvBb: "🎬 The Grand Awarding Ceremony sur un panneau d’affichage",
   cvAnn: "🎬 Remise de distinction lors d’une soirée anniversaire",
   fdGroup: "🏅 Lauréats et titulaires lors de la cérémonie",
