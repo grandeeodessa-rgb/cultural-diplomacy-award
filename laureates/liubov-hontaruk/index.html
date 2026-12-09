@@ -215,8 +215,8 @@
       <div class="eyebrow" data-t="dipEb"></div>
       <h2 data-t="dipH"></h2>
     </div>
-    <a class="dip-frame" href="order-certificate.jpg" id="dipOpen">
-      <img src="order-certificate.jpg" width="965" height="685" loading="lazy" data-t-alt="dipAlt" alt="Грамота лауреатки Олени Птащенко">
+    <a class="dip-frame" href="diploma.jpg" id="dipOpen">
+      <img src="diploma-web.jpg" width="1200" height="1697" loading="lazy" data-t-alt="dipAlt" alt="Грамота лауреатки Олени Птащенко">
       <span class="zoom" data-t="zoom">🔍 Збільшити</span>
     </a>
         <div class="dip-meta">
@@ -229,6 +229,7 @@
       <div class="vord-g">
         <a href="order-box.jpg" target="_blank" rel="noopener" class="vord-o"><img src="order-box.jpg" width="768" height="1024" loading="lazy" alt=""></a>
         <div class="vord-c">
+          <a href="order-certificate.jpg" target="_blank" rel="noopener"><img src="order-certificate.jpg" width="965" height="685" loading="lazy" alt=""></a>
           <a href="order-cover.jpg" target="_blank" rel="noopener"><img src="order-cover.jpg" width="963" height="692" loading="lazy" alt=""></a>
         </div>
       </div>
@@ -283,7 +284,13 @@ const T = {
     hyH: "Гімн Жіночій Величі",
     hyLead: "На честь кожної лауреатки звучать слова, що уособлюють їхню незламну внутрішню красу:",
     hyAuth: "Голова ГО «Посольство культурної дипломатії», автор і керівник проєкту «Культурна дипломатія», розробник нагороди — Роман Володимирович Каширін",
-    mNo: "Посвідчення"
+    mNo: "Посвідчення",
+    mNo: "Рішення",
+    eyebrow: "🌟 Лауреатка Міжнародної премії · кавалерка Всесвітнього ордена Зірки",
+    dipEb: "📜 Грамота лауреатки",
+    dipH: "Міжнародна премія «Велич Жінки України»",
+    dipAlt: "Грамота лауреатки Любові Гонтарук",
+    intro: "За рішенням громадської організації <b>«Посольство культурної дипломатії»</b> присвоюється Міжнародна премія <b>«Велич Жінки України»</b> з врученням <b>Всесвітнього ордена Золотої Зірки «Велич Жінки України»</b> 👑🌟"
   },
   en: {
     countries: "Ukraine",
@@ -315,7 +322,13 @@ const T = {
     hyH: "Hymn to Women’s Greatness",
     hyLead: "Words dedicated to every laureate (in Ukrainian):",
     hyAuth: "Head of the NGO “Embassy of Cultural Diplomacy”, author and leader of the “Cultural Diplomacy” project, creator of the award — Roman Kashyrin",
-    mNo: "Certificate"
+    mNo: "Certificate",
+    mNo: "Decision",
+    eyebrow: "🌟 Laureate of the International Award · holder of the World Order of the Star",
+    dipEb: "📜 Laureate certificate",
+    dipH: "International Award “Greatness of the Woman of Ukraine”",
+    dipAlt: "Laureate certificate of Liubov Hontaruk",
+    intro: "By the decision of the public organization <b>“Embassy of Cultural Diplomacy”</b>, the International Award <b>“Greatness of the Woman of Ukraine”</b> is conferred together with the <b>World Order of the Golden Star “Greatness of the Woman of Ukraine”</b> 👑🌟"
   },
   de: {
     countries: "Ukraine",
@@ -347,7 +360,13 @@ const T = {
     hyH: "Hymne an die Größe der Frau",
     hyLead: "Worte für jede Preisträgerin (auf Ukrainisch):",
     hyAuth: "Vorsitzender der NGO „Botschaft der Kulturdiplomatie“, Autor und Leiter des Projekts „Kulturdiplomatie“, Schöpfer der Auszeichnung — Roman Kaschyrin",
-    mNo: "Urkunde"
+    mNo: "Urkunde",
+    mNo: "Beschluss",
+    eyebrow: "🌟 Preisträgerin des Internationalen Preises · Trägerin des Weltordens des Sterns",
+    dipEb: "📜 Ehrenurkunde",
+    dipH: "Internationaler Preis „Größe der Frau der Ukraine“",
+    dipAlt: "Ehrenurkunde von Liubov Hontaruk",
+    intro: "Auf Beschluss der gemeinnützigen Organisation <b>„Botschaft der Kulturdiplomatie“</b> wird der Internationale Preis <b>„Größe der Frau der Ukraine“</b> mit dem <b>Weltorden des Goldenen Sterns „Größe der Frau der Ukraine“</b> verliehen 👑🌟"
   },
   fr: {
     countries: "Ukraine",
@@ -379,7 +398,13 @@ const T = {
     hyH: "Hymne à la grandeur des femmes",
     hyLead: "Des mots dédiés à chaque lauréate (en ukrainien) :",
     hyAuth: "Président de l’ONG « Ambassade de la diplomatie culturelle », auteur et responsable du projet « Diplomatie culturelle », créateur de la distinction — Roman Kachyrine",
-    mNo: "Certificat"
+    mNo: "Certificat",
+    mNo: "Décision",
+    eyebrow: "🌟 Lauréate du Prix international · titulaire de l’Ordre mondial de l’Étoile",
+    dipEb: "📜 Diplôme de lauréate",
+    dipH: "Prix international « Grandeur de la Femme d’Ukraine »",
+    dipAlt: "Diplôme d’honneur de Liubov Hontaruk",
+    intro: "Par décision de l’organisation publique <b>« Ambassade de la diplomatie culturelle »</b>, le Prix international <b>« Grandeur de la Femme d’Ukraine »</b> est décerné avec l’<b>Ordre mondial de l’Étoile d’or « Grandeur de la Femme d’Ukraine »</b> 👑🌟"
   },
 };
 function fitLn(){document.querySelectorAll(".ln").forEach(e=>{e.style.fontSize="";if(!e.offsetParent)return;let f=parseFloat(getComputedStyle(e).fontSize),k=0;while(e.scrollWidth>e.clientWidth+1&&f>12&&k++<80){f-=.5;e.style.fontSize=f+"px";}});}
@@ -405,7 +430,7 @@ document.getElementById("share").addEventListener("click", async () => {
   const t = document.getElementById("toast"); t.textContent = L.copied; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200);
 });
 const lb = document.getElementById("lightbox");
-document.getElementById("dipOpen").addEventListener("click", e => { e.preventDefault(); lb.querySelector("img").src = "order-certificate.jpg"; lb.querySelector("img").alt = L.dipAlt; lb.classList.add("open"); });
+document.getElementById("dipOpen").addEventListener("click", e => { e.preventDefault(); lb.querySelector("img").src = "diploma.jpg"; lb.querySelector("img").alt = L.dipAlt; lb.classList.add("open"); });
 lb.addEventListener("click", () => lb.classList.remove("open"));
 addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
 let start = new URLSearchParams(location.search).get("lang");
