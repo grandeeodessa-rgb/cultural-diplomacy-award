@@ -46,6 +46,14 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,11,26,.88);backdrop-fi
 nav.menu{display:flex;gap:4px}
 nav.menu a{text-decoration:none;font-size:.82rem;font-weight:600;color:#cfd5e2;padding:8px 10px;border-radius:999px}
 nav.menu a:hover{color:#fff;background:rgba(212,175,95,.14)}
+.lselw{display:flex;align-items:center;gap:4px;flex:none;padding:2px 2px 2px 10px;border:1px solid var(--gold);border-radius:999px;background:rgba(212,175,95,.12)}
+.lselw .glob{font-size:1rem}.lselw .langsel{border:0;background:transparent;padding:6px 4px;max-width:132px;min-width:0}.lselw{overflow:hidden;padding-right:6px}
+.lstrip{margin:26px auto 0;max-width:640px;padding:14px 16px;border:1px solid rgba(212,175,95,.45);border-radius:18px;background:rgba(7,11,26,.45)}
+.lst-h{font:600 .85rem var(--sans);letter-spacing:.06em;color:#e8d29a;text-transform:uppercase;margin-bottom:10px}
+.lflags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.lflags button{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:6px 10px;font:600 .78rem var(--sans);cursor:pointer}
+.lflags button span{font-size:1.15rem;line-height:1}
+.lflags button.active{background:var(--gold);color:#1a1405;border-color:var(--gold)}
 .langsel{flex:none;max-width:175px;background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font:600 .8rem var(--sans);cursor:pointer}.langsel option{color:#111;background:#fff}
 .langs{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;flex:none}
 .langs button{border:0;background:none;color:#cfd5e2;font:700 .72rem var(--sans);padding:6px 9px;border-radius:999px;cursor:pointer}
@@ -132,7 +140,7 @@ footer .ln{color:#fff}
     <nav class="menu" id="menu">
       <a href="#about" data-t="nAbout"></a><a href="#awards" data-t="nAwards"></a><a href="#laureates" data-t="nLaur"></a><a href="#diplomats" data-t="nDipl"></a><a href="#founder" data-t="nFounder"></a><a href="#media" data-t="nMedia"></a><a href="#contact" data-t="nContact"></a>
     </nav>
-    <select class="langsel" id="langs" aria-label="Language / Мова"><option value="uk">🇺🇦 Українська</option><option value="en">🇬🇧 English</option><option value="de">🇩🇪 Deutsch</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="it">🇮🇹 Italiano</option><option value="pt">🇵🇹 Português</option><option value="pl">🇵🇱 Polski</option><option value="nl">🇳🇱 Nederlands</option><option value="ro">🇷🇴 Română</option><option value="cs">🇨🇿 Čeština</option><option value="tr">🇹🇷 Türkçe</option><option value="ka">🇬🇪 ქართული</option><option value="hy">🇦🇲 Հայերեն</option><option value="he">🇮🇱 עברית</option><option value="ar">🇸🇦 العربية</option><option value="hi">🇮🇳 हिन्दी</option><option value="zh">🇨🇳 中文</option><option value="ja">🇯🇵 日本語</option><option value="ko">🇰🇷 한국어</option></select>
+    <label class="lselw" title="Language / Мова"><span class="glob">🌐</span><select class="langsel" id="langs" aria-label="Language / Мова"><option value="uk">🇺🇦 Українська</option><option value="en">🇬🇧 English</option><option value="de">🇩🇪 Deutsch</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="it">🇮🇹 Italiano</option><option value="pt">🇵🇹 Português</option><option value="pl">🇵🇱 Polski</option><option value="nl">🇳🇱 Nederlands</option><option value="ro">🇷🇴 Română</option><option value="cs">🇨🇿 Čeština</option><option value="tr">🇹🇷 Türkçe</option><option value="ka">🇬🇪 ქართული</option><option value="hy">🇦🇲 Հայերեն</option><option value="he">🇮🇱 עברית</option><option value="ar">🇸🇦 العربية</option><option value="hi">🇮🇳 हिन्दी</option><option value="zh">🇨🇳 中文</option><option value="ja">🇯🇵 日本語</option><option value="ko">🇰🇷 한국어</option></select></label>
     <button class="burger" id="burger" aria-label="Menu">☰</button>
   </div>
 </header>
@@ -148,6 +156,7 @@ footer .ln{color:#fff}
       <a class="btn btn-ghost" href="#laureates" data-t="ctaLaur"></a>
       <a class="btn btn-fb" href="https://www.facebook.com/share/1ACX6rbVFG/" target="_blank" rel="noopener">📘 Facebook</a>
     </div>
+    <div class="lstrip"><div class="lst-h">🌐 <b>20</b> <span data-t="sSince"></span></div><div class="lflags" id="lflags"><button type="button" data-l="uk" title="Українська"><span>🇺🇦</span>UK</button><button type="button" data-l="en" title="English"><span>🇬🇧</span>EN</button><button type="button" data-l="de" title="Deutsch"><span>🇩🇪</span>DE</button><button type="button" data-l="fr" title="Français"><span>🇫🇷</span>FR</button><button type="button" data-l="es" title="Español"><span>🇪🇸</span>ES</button><button type="button" data-l="it" title="Italiano"><span>🇮🇹</span>IT</button><button type="button" data-l="pt" title="Português"><span>🇵🇹</span>PT</button><button type="button" data-l="pl" title="Polski"><span>🇵🇱</span>PL</button><button type="button" data-l="nl" title="Nederlands"><span>🇳🇱</span>NL</button><button type="button" data-l="ro" title="Română"><span>🇷🇴</span>RO</button><button type="button" data-l="cs" title="Čeština"><span>🇨🇿</span>CS</button><button type="button" data-l="tr" title="Türkçe"><span>🇹🇷</span>TR</button><button type="button" data-l="ka" title="ქართული"><span>🇬🇪</span>KA</button><button type="button" data-l="hy" title="Հայերեն"><span>🇦🇲</span>HY</button><button type="button" data-l="he" title="עברית"><span>🇮🇱</span>HE</button><button type="button" data-l="ar" title="العربية"><span>🇸🇦</span>AR</button><button type="button" data-l="hi" title="हिन्दी"><span>🇮🇳</span>HI</button><button type="button" data-l="zh" title="中文"><span>🇨🇳</span>ZH</button><button type="button" data-l="ja" title="日本語"><span>🇯🇵</span>JA</button><button type="button" data-l="ko" title="한국어"><span>🇰🇷</span>KO</button></div></div>
     <div class="stats">
       <div class="stat"><b>6</b><span data-t="sAwards"></span></div>
       <div class="stat"><b id="sLaur">0</b><span data-t="sLaur"></span></div>
@@ -312,7 +321,7 @@ function setLang(c){
   try{localStorage.setItem("kd-lang",c)}catch(e){}
   document.documentElement.lang=c; document.title=L.title;
   document.querySelectorAll("[data-t]").forEach(el=>{if(L[el.dataset.t]!=null) el.innerHTML=L[el.dataset.t];});
-  $("#langs").value=c; document.documentElement.dir=["ar","he"].includes(c)?"rtl":"ltr";
+  $("#langs").value=c; document.querySelectorAll("#lflags button").forEach(b=>b.classList.toggle("active",b.dataset.l===c)); document.documentElement.dir=["ar","he"].includes(c)?"rtl":"ltr";
   $("#dirs").innerHTML=L.dirs.map(([e,t])=>`<li><span>${e}</span><div>${t}</div></li>`).join("");
   $("#powers").innerHTML=L.powers.map(([e,t])=>`<li><span>${e}</span><div>${t}</div></li>`).join("");
   $("#awgrid").innerHTML=AW.map(a=>{const d=L.aw[a.k];return `<a class="aw" href="${a.p}"><img src="${a.img}" alt="" loading="lazy"><span class="tag">${d[0]}</span><span class="nm">${ln(d[1])}${d[2]?`<span class="ln s">${d[2]}</span>`:""}</span><p>${d[3]}</p><em>${L.open}</em></a>`}).join("");
@@ -324,6 +333,7 @@ function setLang(c){
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filter=b.dataset.k;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));renderReg();});
 $("#q").addEventListener("input",renderReg);
 $("#langs").addEventListener("change",e=>setLang(e.target.value));
+$("#lflags").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.l);});
 $("#burger").addEventListener("click",()=>$("#menu").classList.toggle("open"));
 $("#menu").addEventListener("click",e=>{if(e.target.closest("a"))$("#menu").classList.remove("open");});
 $("#sLaur").textContent=new Set(REG.map(r=>r.s)).size;
