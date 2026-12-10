@@ -61,9 +61,21 @@ p{margin:0 0 14px}a{color:inherit}
 .nav a:hover{color:var(--gold)}
 @media(max-width:760px){.top .wrap{flex-wrap:wrap;gap:4px}.nav{margin-left:0;width:100%}}
 </style>
+<style>
+.twk{position:absolute;z-index:3;width:var(--tw,26%);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen}
+.twk::before{content:"";position:absolute;inset:26%;border-radius:50%;background:radial-gradient(circle,#fff 0,#fff 14%,rgba(255,246,214,.95) 28%,rgba(255,214,120,.55) 48%,rgba(255,190,80,0) 72%);animation:twkGlow 2.2s ease-in-out infinite}
+.twk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0,rgba(255,250,230,0) 8%,#fff 50%,rgba(255,250,230,0) 92%,transparent) center/100% 3% no-repeat,linear-gradient(0deg,transparent 0,rgba(255,250,230,0) 8%,#fff 50%,rgba(255,250,230,0) 92%,transparent) center/3% 100% no-repeat;filter:drop-shadow(0 0 4px #fff3c4) drop-shadow(0 0 10px #ffd36e);animation:twkRay 2.2s ease-in-out infinite}
+.twk i{position:absolute;inset:18%;background:linear-gradient(90deg,transparent 10%,rgba(255,255,255,.9) 50%,transparent 90%) center/100% 2% no-repeat,linear-gradient(0deg,transparent 10%,rgba(255,255,255,.9) 50%,transparent 90%) center/2% 100% no-repeat;transform:rotate(45deg);animation:twkRay2 2.2s ease-in-out infinite}
+@keyframes twkGlow{0%,100%{opacity:.55;transform:scale(.75)}45%{opacity:1;transform:scale(1.25)}55%{opacity:1;transform:scale(1.15)}}
+@keyframes twkRay{0%,100%{opacity:.35;transform:scale(.55) rotate(0deg)}45%{opacity:1;transform:scale(1.15) rotate(8deg)}60%{opacity:.85;transform:scale(.95) rotate(10deg)}}
+@keyframes twkRay2{0%,100%{opacity:.15;transform:rotate(45deg) scale(.5)}50%{opacity:.9;transform:rotate(52deg) scale(.95)}}
+.brand .lg{position:relative;display:inline-block;width:34px;height:34px;flex:none}
+.brand .lg img{display:block}
+@media (prefers-reduced-motion:reduce){.twk::before,.twk::after,.twk i{animation-duration:6s}}
+</style>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="medal.jpg" alt="">Велич Жінки України</a>
+    <a class="brand" href="#top"><span class="lg"><img src="medal.jpg" alt=""><span class="twk" style="left:49.7%;top:27.2%;--tw:90%"><i></i></span></span>Велич Жінки України</a>
     <nav class="nav" aria-label="Розділи">
       <a href="#about">Про премію</a><a href="#award">Відзнака</a><a href="#laureates">Лауреатки</a><a href="#nominations">Номінації</a><a href="#special">Спеціальні</a><a href="#goals">Цілі</a><a href="#ode">Гімн-Ода</a><a href="#apply">Подати кандидатуру</a>
     </nav>
@@ -96,7 +108,7 @@ p{margin:0 0 14px}a{color:inherit}
         <a class="btn ghost" href="https://www.facebook.com/share/p/1ELuSigNn6/" target="_blank" rel="noopener">Відео нагородження</a>
       </div>
     </div>
-    <div class="medal"><img src="medal.jpg" alt="Медаль Міжнародної премії «Велич Жінки України»: золота жіноча постать на тлі тризуба, пшеничних колосків і синьої емалі" width="900" height="900"></div>
+    <div class="medal"><img src="medal.jpg" alt="Медаль Міжнародної премії «Велич Жінки України»: золота жіноча постать на тлі тризуба, пшеничних колосків і синьої емалі" width="900" height="900"><span class="twk" style="left:49.7%;top:30.4%;--tw:36%"><i></i></span></div>
   </div>
 </section>
 
