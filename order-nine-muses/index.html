@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Орден Дев'яти Муз</title>
+<meta name="claude:search" content="Сайт геральдичного ордена Дев'яти Муз з девізом ORDO PRO CULTURA, VITAE MUSAE. Повне тлумачення символіки знака: зоряні німби, дев'ять муз, лаври, лілії, ключі, ліхтар-храм, свічка, білий камінь і шишка, а також історія паризького братерства «Дев'ять Сестер», відродженого Романом Каширіним. Темна порфирова гама з золотом і перламутровим диском знака.">
+<meta name="description" content="Геральдичний орден «Ordo Pro Cultura / Vitae Musae»: символіка, дев'ять муз, ліхтар, девіз і традиція «Дев'яти Сестер».">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ГО «Посольство культурної дипломатії»">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-nine-muses/">
+<meta property="og:title" content="Орден Дев'яти Муз · Ordo Pro Cultura / Vitae Musae">
+<meta property="og:description" content="Геральдичний орден в ім'я Культури: символіка знака, дев'ять муз, ліхтар-серце ордена, девіз і відроджена традиція «Дев'яти Сестер».">
+<meta property="og:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-nine-muses/og.jpg">
+<meta property="og:image:secure_url" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-nine-muses/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-nine-muses/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: таємничий, урочистий, як нічна церемонія при свічках у храмі муз
+   IDEA: сайт поводиться як скарбниця ордена: перламутровий диск знака світить у порфировій темряві, як місяць
+   PICTURE: знак ордена в центрі перламутрового кола, довкола обертаються дев'ять зірок, у серці мерехтить свічка
+   COLOUR and TYPE: порфира (темне вино з фіалковим відтінком), старе золото, слонова кістка, іскра алого; Cormorant Garamond + EB Garamond
+   LAYOUT: героїка-коло, шлях до світла концентричними колами, атлас символів з виносками, музи, девіз, «Дев'ять Сестер», скарбниця, премія */
+:root{color-scheme:dark;--bg:#170912;--bg2:#211019;--panel:#2a1422;--line:#4a2a3e;--gold:#d8b56a;--gold2:#f1dca0;--ink:#f3e9da;--soft:#c9b6ae;--alo:#c4162f;--pearl:#fbf6ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal;background:var(--bg);color:var(--ink);font:20px/1.7 "EB Garamond",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.6vw,52px);color:var(--gold2)}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lat{font-family:"Cormorant Garamond",serif;font-style:normal;color:var(--gold)}
+.nw{white-space:nowrap}
+.intro{max-width:780px;color:var(--soft);margin:16px 0 0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+
+/* античний устрій: колони, сходи, аркади */
+.band{position:relative}
+.band:not(.hero):not(.foot)::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;pointer-events:none;opacity:.55;background:radial-gradient(circle at 50% 100%,transparent 26px,rgba(216,181,106,.55) 27px 28px,transparent 29px) 0 0/64px 46px repeat-x,linear-gradient(90deg,rgba(216,181,106,.45) 0 2px,transparent 2px) 31px 0/64px 46px repeat-x;-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.stairs{display:grid;justify-items:center;gap:5px;padding:0 max(5vw,16px);margin:0 auto;max-width:1240px;position:relative;z-index:1}
+.stairs i{display:block;height:8px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(216,181,106,.35) 15%,rgba(241,220,160,.9) 50%,rgba(216,181,106,.35) 85%,transparent);background-size:250% 100%;animation:stair 4s ease-in-out infinite}
+.stairs i:nth-child(1){width:34%;animation-delay:.9s}.stairs i:nth-child(2){width:50%;animation-delay:.6s}.stairs i:nth-child(3){width:66%;animation-delay:.3s}.stairs i:nth-child(4){width:82%;animation-delay:0s}
+@keyframes stair{0%,100%{background-position:100% 0;opacity:.45}50%{background-position:0 0;opacity:1}}
+.item,.lessay>div,.muse,.names li,.word,.cross>div,.who,.origin{position:relative;margin:72px 0 52px!important;padding:30px 52px 30px!important;border:none!important;border-radius:0!important;background:
+ url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2034%2022%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236e5218%22/%3E%3Cstop%20offset%3D%22.38%22%20stop-color%3D%22%23f1dca0%22/%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%23c9a24a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235a4212%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2234%22%20height%3D%224%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M3%204h28c0%204-3%207-14%207S3%208%203%204z%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%226%22%20cy%3D%229%22%20r%3D%224.6%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%235a4212%22%20stroke-width%3D%22.8%22/%3E%3Ccircle%20cx%3D%226%22%20cy%3D%229%22%20r%3D%221.8%22%20fill%3D%22none%22%20stroke%3D%22%235a4212%22%20stroke-width%3D%22.8%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%224.6%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%235a4212%22%20stroke-width%3D%22.8%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%221.8%22%20fill%3D%22none%22%20stroke%3D%22%235a4212%22%20stroke-width%3D%22.8%22/%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%2222%22%20height%3D%223%22%20fill%3D%22url%28%23g%29%22/%3E%3Crect%20x%3D%227%22%20y%3D%2217%22%20width%3D%2220%22%20height%3D%225%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E") left top/34px 22px no-repeat,
+ url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2034%2022%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236e5218%22/%3E%3Cstop%20offset%3D%22.38%22%20stop-color%3D%22%23f1dca0%22/%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%23c9a24a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235a4212%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2234%22%20height%3D%224%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M3%204h28c0%204-3%207-14%207S3%208%203%204z%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%226%22%20cy%3D%229%22%20r%3D%224.6%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%235a4212%22%20stroke-width%3D%22.8%22/%3E%3Ccircle%20cx%3D%226%22%20cy%3D%229%22%20r%3D%221.8%22%20fill%3D%22none%22%20stroke%3D%22%235a4212%22%20stroke-width%3D%22.8%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%224.6%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%235a4212%22%20stroke-width%3D%22.8%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%221.8%22%20fill%3D%22none%22%20stroke%3D%22%235a4212%22%20stroke-width%3D%22.8%22/%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%2222%22%20height%3D%223%22%20fill%3D%22url%28%23g%29%22/%3E%3Crect%20x%3D%227%22%20y%3D%2217%22%20width%3D%2220%22%20height%3D%225%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E") right top/34px 22px no-repeat,
+ url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2034%2016%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236e5218%22/%3E%3Cstop%20offset%3D%22.38%22%20stop-color%3D%22%23f1dca0%22/%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%23c9a24a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235a4212%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%2222%22%20height%3D%223%22%20fill%3D%22url%28%23g%29%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%2226%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22url%28%23g%29%22/%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%2224%22%20height%3D%222%22%20fill%3D%22%235a4212%22/%3E%3Crect%20x%3D%222%22%20y%3D%229%22%20width%3D%2230%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22url%28%23g%29%22/%3E%3Crect%20x%3D%220%22%20y%3D%2213%22%20width%3D%2234%22%20height%3D%223%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E") left bottom/34px 16px no-repeat,
+ url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2034%2016%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236e5218%22/%3E%3Cstop%20offset%3D%22.38%22%20stop-color%3D%22%23f1dca0%22/%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%23c9a24a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235a4212%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%2222%22%20height%3D%223%22%20fill%3D%22url%28%23g%29%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%2226%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22url%28%23g%29%22/%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%2224%22%20height%3D%222%22%20fill%3D%22%235a4212%22/%3E%3Crect%20x%3D%222%22%20y%3D%229%22%20width%3D%2230%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22url%28%23g%29%22/%3E%3Crect%20x%3D%220%22%20y%3D%2213%22%20width%3D%2234%22%20height%3D%223%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E") right bottom/34px 16px no-repeat,
+ url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236e5218%22/%3E%3Cstop%20offset%3D%22.38%22%20stop-color%3D%22%23f1dca0%22/%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%23c9a24a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235a4212%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2220%22%20height%3D%2210%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20stroke%3D%22%235a4212%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%22.9%22%3E%3Cpath%20d%3D%22M3%200v10M7%200v10M10%200v10M13%200v10M17%200v10%22/%3E%3C/g%3E%3C/svg%3E") left 7px top/20px 10px repeat-y,
+ url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236e5218%22/%3E%3Cstop%20offset%3D%22.38%22%20stop-color%3D%22%23f1dca0%22/%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%23c9a24a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235a4212%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2220%22%20height%3D%2210%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20stroke%3D%22%235a4212%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%22.9%22%3E%3Cpath%20d%3D%22M3%200v10M7%200v10M10%200v10M13%200v10M17%200v10%22/%3E%3C/g%3E%3C/svg%3E") right 7px top/20px 10px repeat-y,
+ linear-gradient(180deg,rgba(0,0,0,.25),transparent 18%),
+ radial-gradient(ellipse 70% 60% at 50% 40%,#3a1a2c,#22101b)!important}
+.names li{padding:26px 46px!important}
+.item::before,.lessay>div::before,.muse::before,.names li::before,.word::before,.cross>div::before,.who::before,.origin::before{content:"";position:absolute;left:-10px;right:-10px;top:-58px;height:60px;display:block;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f6e4ad%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23c9a24a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237d5e1d%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22t%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234a2238%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232a1422%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon%20points%3D%220%2C47%20200%2C0%20400%2C47%22%20fill%3D%22url%28%23a%29%22/%3E%3Cpolygon%20points%3D%2234%2C43%20200%2C8%20366%2C43%22%20fill%3D%22%236e5218%22/%3E%3Cpolygon%20points%3D%2244%2C42%20200%2C11%20356%2C42%22%20fill%3D%22url%28%23t%29%22/%3E%3Crect%20x%3D%220%22%20y%3D%2246%22%20width%3D%22400%22%20height%3D%2214%22%20fill%3D%22url%28%23a%29%22/%3E%3Crect%20x%3D%220%22%20y%3D%2252%22%20width%3D%22400%22%20height%3D%221.4%22%20fill%3D%22%236e5218%22/%3E%3Cg%20fill%3D%22%236e5218%22%3E%3Crect%20x%3D%224%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%2252%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%2276%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22100%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22124%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22148%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22160%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22172%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22184%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22196%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22208%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22220%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22232%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22244%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22256%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22268%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22280%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22292%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22304%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22316%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22328%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22340%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22352%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22364%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22376%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3Crect%20x%3D%22388%22%20y%3D%2254%22%20width%3D%225%22%20height%3D%224%22/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));animation:none}
+.item::after,.lessay>div::after,.muse::after,.names li::after,.word::after,.cross>div::after,.who::after,.origin::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-34px;height:30px;inset:auto auto -34px -4%;width:108%;background:
+ linear-gradient(180deg,#f1dca0,#c9a24a 40%,#7d5e1d) center 0/94% 8px no-repeat,
+ linear-gradient(180deg,#e6c77e,#b8913c 40%,#6e5218) center 10px/100% 9px no-repeat,
+ linear-gradient(180deg,#d8b56a,#a07a2a 40%,#5a4212) center 21px/106% 9px no-repeat;
+ box-shadow:none;border-radius:0;animation:stepglow 4.5s ease-in-out infinite}
+.stairgo{position:absolute;left:-4%;right:-4%;bottom:-112px;display:grid;justify-items:center;gap:5px;pointer-events:none;z-index:1}
+.stairgo i{display:block;height:8px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(216,181,106,.45) 12%,rgba(241,220,160,.95) 50%,rgba(216,181,106,.45) 88%,transparent);background-size:250% 100%;animation:stair 4s ease-in-out infinite}
+.stairgo i:nth-child(1){width:40%;animation-delay:.9s}.stairgo i:nth-child(2){width:56%;animation-delay:.6s}.stairgo i:nth-child(3){width:72%;animation-delay:.3s}.stairgo i:nth-child(4){width:88%}
+@keyframes stepglow{0%,100%{filter:brightness(.85)}50%{filter:brightness(1.25) drop-shadow(0 0 6px rgba(241,220,160,.5))}}
+.muse::before{display:block!important}
+.item,.lessay>div,.muse,.names li,.word,.cross>div,.who,.origin{overflow:visible!important}
+.llist,.list{gap:140px!important}
+
+.stepline{display:block;height:26px;margin:-40px auto -14px;width:60%;background:linear-gradient(90deg,transparent,rgba(241,220,160,.85),transparent) 0 0/100% 2px no-repeat}
+.llist .item .stp,.list .item .stp{display:block;font:500 18px "Cormorant Garamond",serif;color:var(--gold);margin-bottom:2px}
+.lstage .pine{position:absolute;left:50%;top:10.5%;width:15%;height:15%;transform:translate(-50%,-50%);border-radius:46% 46% 40% 40%;overflow:hidden;mix-blend-mode:screen;z-index:3;pointer-events:none}
+.lstage .pine::before{content:"";position:absolute;left:-30%;right:-30%;height:45%;background:linear-gradient(180deg,transparent,rgba(255,240,190,.95),transparent);animation:pineup 2.8s ease-in-out infinite}
+.lstage .pine::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 45% 40%,rgba(255,230,160,.7),transparent 60%);animation:breathe 2.2s ease-in-out infinite alternate}
+@keyframes pineup{0%{top:110%}70%,100%{top:-50%}}
+.trav{position:absolute;width:12%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:3;pointer-events:none;background:radial-gradient(circle,#fff 0 6%,rgba(255,236,170,.95) 12%,transparent 34%),linear-gradient(0deg,transparent 48%,rgba(255,240,200,1) 50%,transparent 52%),linear-gradient(90deg,transparent 48%,rgba(255,240,200,1) 50%,transparent 52%);-webkit-mask:radial-gradient(circle,#000 14%,transparent 60%);mask:radial-gradient(circle,#000 14%,transparent 60%);filter:drop-shadow(0 0 4px rgba(255,200,90,1));animation:trav 3.4s ease-in-out infinite}
+@keyframes trav{0%{left:var(--x1);top:var(--y1);opacity:0}15%{opacity:1}85%{opacity:1}100%{left:var(--x2);top:var(--y2);opacity:0}}
+
+.verbs{align-items:end}
+@media(min-width:700px){.verbs li:nth-child(1){margin-top:75px}.verbs li:nth-child(2){margin-top:60px}.verbs li:nth-child(3){margin-top:45px}.verbs li:nth-child(4){margin-top:30px}.verbs li:nth-child(5){margin-top:15px}}
+.verbs li{border-radius:8px 8px 2px 2px!important;border-bottom:4px solid #9a7424!important;background:linear-gradient(90deg,rgba(216,181,106,.06),rgba(241,220,160,.22),rgba(216,181,106,.06));background-size:250% 100%;animation:stair 4s ease-in-out infinite}
+.verbs li:nth-child(2){animation-delay:.3s}.verbs li:nth-child(3){animation-delay:.6s}.verbs li:nth-child(4){animation-delay:.9s}.verbs li:nth-child(5){animation-delay:1.2s}.verbs li:nth-child(6){animation-delay:1.5s}
+@media(max-width:600px){.item,.lessay>div,.muse,.names li,.word,.cross>div,.who,.origin{padding:26px 42px!important}.band{padding-left:12px;padding-right:12px}}
+p,li,dd,figcaption,.cc{text-wrap:pretty}
+.mean,.gift,.quote,.quote p,.final{color:var(--ink)!important;font-style:normal!important}
+.title .g{font-style:normal!important}
+em,i:not(.stairs i):not(.stairgo i){font-style:normal}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:rgba(23,9,18,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:10px max(5vw,16px)}
+.org{font:600 clamp(15px,1.7vw,18px)/1.2 "Cormorant Garamond",serif;color:var(--gold);white-space:nowrap}
+.nav{display:flex;flex-wrap:wrap;gap:0 18px}
+.nav a{color:var(--ink);text-decoration:none;font-size:18px;padding:8px 0;border-bottom:1px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-color:var(--gold);outline:none}
+@media(max-width:700px){.top{position:relative}.nav{gap:0 14px}.nav a{font-size:17px}}
+</style>
+<header class="top"><div class="wrap">
+  <span class="org">ГО «Посольство культурної дипломатії»</span>
+  <nav class="nav"><a href="#film">Фільм</a><a href="#zasnovnyky">Засновники</a><a href="#likhtar">Ліхтар</a><a href="#shliakh">Шлях до світла</a><a href="#symbolika">Символи</a><a href="#poslannia">Послання</a><a href="#muzy">Музи</a><a href="#deviz">Девіз</a><a href="#lozha">«Дев'ять Сестер»</a><a href="#skarbnytsia">Скарбниця</a><a href="#premiia">Премія</a></nav>
+</div></header>
+
+<style>
+.hero{text-align:center;background:radial-gradient(ellipse 70% 60% at 50% 42%,#4a1426 0%,#2a0d1c 45%,var(--bg) 80%);position:relative;overflow:hidden;padding-top:clamp(36px,5vw,72px)}
+.orb{position:relative;width:min(620px,86vw);aspect-ratio:1;margin:0 auto}
+.disc{position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle at 50% 46%,#fffdf7 0%,var(--pearl) 55%,#eadfc4 80%,#c9ae73 100%);box-shadow:0 0 0 1px #c9a24a,0 0 0 9px rgba(216,181,106,.10),0 0 0 10px rgba(216,181,106,.45),0 0 90px 10px rgba(241,220,160,.22),0 40px 90px -30px #000;overflow:hidden}
+.disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.flame{position:absolute;left:49.4%;top:49.6%;width:30%;height:30%;margin:-15% 0 0 -15%;border-radius:50%;background:radial-gradient(circle,rgba(255,176,60,.55),rgba(255,176,60,0) 65%);mix-blend-mode:multiply;animation:flick 3.2s ease-in-out infinite alternate}
+@keyframes flick{0%{opacity:.35;transform:scale(.92)}40%{opacity:.7}70%{opacity:.5;transform:scale(1.04)}100%{opacity:.8;transform:scale(1)}}
+.rays{position:absolute;inset:-48%;z-index:0;pointer-events:none;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(241,220,160,.17) 0deg 2.6deg,transparent 2.6deg 20deg);-webkit-mask:radial-gradient(circle,#000 20%,rgba(0,0,0,.55) 38%,transparent 70%);mask:radial-gradient(circle,#000 20%,rgba(0,0,0,.55) 38%,transparent 70%);animation:turn 110s linear infinite reverse,breathe 6s ease-in-out infinite alternate}
+.rays.b{background:repeating-conic-gradient(from 7deg,rgba(255,196,120,.12) 0deg 1.2deg,transparent 1.2deg 11deg);animation:turn 70s linear infinite,breathe 4.4s ease-in-out infinite alternate-reverse}
+.rays.c{inset:-20%;background:radial-gradient(circle,rgba(255,214,140,.35),rgba(196,22,47,.12) 45%,transparent 70%);-webkit-mask:none;mask:none;animation:breathe 5s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.45}to{opacity:1}}
+.disc{z-index:2}.ring9{z-index:3}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:2}
+.sheen{position:absolute;inset:-30%;background:linear-gradient(115deg,transparent 42%,rgba(255,250,230,.9) 50%,transparent 58%);mix-blend-mode:soft-light;animation:sheen 8s ease-in-out infinite}
+@keyframes sheen{0%{transform:translateX(-55%)}55%,100%{transform:translateX(55%)}}
+.glint{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.2);opacity:0;background:radial-gradient(circle,#fff 0 5%,rgba(255,230,150,.95) 9%,transparent 30%),linear-gradient(0deg,transparent 48%,rgba(255,236,170,1) 50%,transparent 52%),linear-gradient(90deg,transparent 48%,rgba(255,236,170,1) 50%,transparent 52%);-webkit-mask:radial-gradient(circle,#000 12%,transparent 62%);mask:radial-gradient(circle,#000 12%,transparent 62%);filter:drop-shadow(0 0 3px rgba(255,170,40,.95));animation:glint 3.6s ease-in-out infinite}
+@keyframes glint{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}12%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(25deg)}26%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(45deg)}}
+.glint.sm{width:6%}
+.fl{position:absolute;transform-origin:50% 100%;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;background:radial-gradient(ellipse at 50% 78%,#fffbe0 0 16%,#ffd65a 36%,#ff9a26 58%,rgba(230,60,20,.35) 72%,transparent 80%);filter:drop-shadow(0 0 4px rgba(255,150,40,.95)) drop-shadow(0 0 10px rgba(255,120,30,.6));animation:burn .85s ease-in-out infinite alternate}
+.fl::after{content:"";position:absolute;left:30%;right:30%;top:30%;bottom:8%;border-radius:50%;background:radial-gradient(ellipse at 50% 70%,#fff 0 30%,rgba(255,255,255,0) 70%);animation:burn .6s ease-in-out infinite alternate-reverse}
+@keyframes burn{0%{transform:translateX(-50%) scale(1,1) skewX(-4deg)}30%{transform:translateX(-50%) scale(.9,1.12) skewX(3deg)}65%{transform:translateX(-50%) scale(1.06,.94) skewX(-2deg)}100%{transform:translateX(-50%) scale(.95,1.08) skewX(4deg)}}
+.disc img,.stage img{animation:alive 6s ease-in-out infinite alternate}
+@keyframes alive{from{filter:brightness(1) saturate(1)}to{filter:brightness(1.06) saturate(1.15)}}
+.ring9{position:absolute;inset:0;width:100%;height:100%;animation:turn 140s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.ring9 path{fill:var(--gold2)}.ring9 circle{fill:none;stroke:rgba(216,181,106,.28);stroke-width:.3}
+.orb{width:min(760px,97vw)!important}
+.disc{inset:3.5%!important;background:linear-gradient(125deg,#a9d8ff,#5aa4e6 28%,#dff2ff 52%,#6fb6ee 74%,#bfe4ff)!important;background-size:320% 320%!important;animation:sky 16s ease-in-out infinite alternate}
+.disc .sheen{opacity:.55}
+@keyframes sky{0%{background-position:0% 20%}100%{background-position:100% 80%}}
+.disc::before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse 30% 18% at 25% 30%,rgba(255,255,255,.75),transparent 70%),radial-gradient(ellipse 34% 16% at 75% 72%,rgba(255,255,255,.6),transparent 70%),radial-gradient(ellipse 22% 12% at 70% 22%,rgba(255,255,255,.5),transparent 70%);animation:clouds 26s ease-in-out infinite alternate}
+@keyframes clouds{from{transform:translate(-6%,2%)}to{transform:translate(6%,-3%)}}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.28),transparent 25%,rgba(255,250,220,.22),transparent 50%,rgba(255,255,255,.28),transparent 75%);animation:turn 30s linear infinite;mix-blend-mode:soft-light}
+.art{position:absolute;inset:-2.5%;z-index:1}
+.disc .art img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:normal;filter:drop-shadow(0 6px 10px rgba(20,40,80,.35))}
+.disc .flame{mix-blend-mode:normal;background:radial-gradient(circle,rgba(255,170,60,.45),rgba(255,170,60,0) 60%)}
+.gem{position:absolute;width:3.2%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 38%,#fff 0 22%,rgba(240,248,255,.95) 40%,rgba(210,230,255,.55) 60%,transparent 74%);mix-blend-mode:normal;animation:gem 2.6s ease-in-out infinite}
+.gem.sun{width:2.6%}
+@keyframes gem{0%,100%{opacity:.55;filter:drop-shadow(0 0 2px rgba(255,255,255,.6))}50%{opacity:1;filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 3px rgba(190,220,255,.9))}}
+.sky{background:linear-gradient(125deg,#a9d8ff,#5aa4e6 28%,#dff2ff 52%,#6fb6ee 74%,#bfe4ff)!important;background-size:320% 320%!important;animation:sky 16s ease-in-out infinite alternate}
+.sky::before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse 30% 18% at 25% 30%,rgba(255,255,255,.75),transparent 70%),radial-gradient(ellipse 34% 16% at 75% 72%,rgba(255,255,255,.6),transparent 70%),radial-gradient(ellipse 22% 12% at 70% 22%,rgba(255,255,255,.5),transparent 70%);animation:clouds 26s ease-in-out infinite alternate}
+.stage.sky .art img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:normal;filter:drop-shadow(0 6px 10px rgba(20,40,80,.35))}
+.lstage.sky img{z-index:1;filter:drop-shadow(0 6px 12px rgba(20,40,80,.35))}
+.lstage.sky .glow{mix-blend-mode:normal;background:radial-gradient(circle,rgba(255,170,60,.35),transparent 60%);z-index:2}
+.stage.sky .sheen,.lstage.sky .sheen{opacity:.55}
+.title{font-size:clamp(40px,7.4vw,88px);color:var(--ink);margin-top:clamp(18px,3vw,32px);font-weight:600}
+.title span{display:block;white-space:nowrap}
+.title .g{color:var(--gold2);font-style:normal;font-weight:500}
+.sub{font:500 clamp(18px,2.4vw,26px)/1.3 "Cormorant Garamond",serif;color:var(--gold);margin:14px 0 0}
+.sub span{white-space:nowrap}
+.lead{max-width:760px;margin:clamp(22px,3vw,36px) auto 0;font-size:clamp(18px,2vw,20px);color:var(--ink)}
+</style>
+<section class="band hero" id="orden"><div class="wrap">
+  <div class="orb">
+    <div class="rays c" aria-hidden="true"></div><div class="rays" aria-hidden="true"></div><div class="rays b" aria-hidden="true"></div>
+    <svg class="ring9" viewBox="0 0 100 100" aria-hidden="true" id="ring9"><circle cx="50" cy="50" r="48.6"/></svg>
+    <div class="disc" id="disc"><div class="art" id="art"><img src="order.webp" alt="Знак ордена Дев'яти Муз: золота дев'ятипроменева зірка з постатями муз під зоряними німбами, лаврами, ліліями, ключами та ліхтарем у центрі"><div class="flame"></div></div></div>
+  </div>
+  <h1 class="title"><span>Орден</span><span class="g">Дев'яти Муз</span></h1>
+  <p class="sub"><span>Геральдичний орден</span> <span>«Ordo Pro Cultura / Vitae Musae»</span></p>
+  <p class="lead">Уночі, коли гаснуть вогні міст, у храмі муз горить одна свічка. Її полум'я не боїться ні вітру, ні часу, бо його підтримують дев'ять безсмертних сестер. Орден Дев'яти Муз є знаком тих, кому довірено це світло: митців, мислителів і подвижників, що своїм талантом зігрівають світ і несуть красу крізь кордони та епохи.</p>
+</div></section>
+
+<style>
+.film{background:radial-gradient(ellipse 70% 70% at 50% 45%,#3a1424,var(--bg) 75%);text-align:center}
+.screen{position:relative;width:100vw;max-width:1500px;margin:clamp(22px,3vw,36px) 0 0;left:50%;transform:translateX(-50%)}
+.screen video{display:block;width:100%;aspect-ratio:16/9;background:#000;box-shadow:0 30px 80px -30px #000}
+.film .intro{margin-left:auto;margin-right:auto}
+.film.band{padding-left:0;padding-right:0;padding-bottom:0}
+.film h2,.film .intro{padding:0 max(5vw,16px)}
+@media(min-width:1500px){.screen video{border-radius:8px}}
+</style>
+<section class="band film" id="film"><div class="wrap">
+  <h2>Фільм ордена</h2>
+  <p class="intro">Сходи Аркадії, храм муз і світло, що сходить на достойних. Подивіться, як оживає знак Ордена Дев'яти Муз.</p>
+  <div class="screen">
+    <video src="film.mp4" poster="film-poster.jpg" controls muted playsinline loop preload="metadata"></video>
+  </div>
+</div></section>
+
+<style>
+.lineage{background:linear-gradient(180deg,var(--bg),#1d0a16);text-align:center;padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px)}
+.lin{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;max-width:1000px;margin:clamp(22px,3vw,34px) auto 0}
+@media(max-width:700px){.lin{grid-template-columns:minmax(0,1fr)}.lin .arc{transform:rotate(90deg)}}
+.who{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+.who .yr{font:500 20px "Cormorant Garamond",serif;color:var(--gold)}
+.who h3{font-size:clamp(26px,3vw,34px);color:var(--gold2);margin:6px 0 8px}
+.who h3 span{display:block;white-space:nowrap}
+.who p{margin:0;font-size:19px;color:var(--soft)}
+.arc{font:500 34px/1 "Cormorant Garamond",serif;color:var(--gold2)}
+</style>
+<section class="band lineage" id="zasnovnyky"><div class="wrap">
+  <h2>Від «Дев'яти Сестер» до Дев'яти Муз</h2>
+  <div class="lin">
+    <div class="who"><div class="yr">1715–1771 · Париж</div><h3><span>Клод-Адріан</span><span>Гельвецій</span></h3><p>Філософ Просвітництва, натхненник і ідейний засновник ордена «Дев'ять Сестер». Саме він задумав співдружність, що обійме всі науки й мистецтва під покровом дев'яти муз.</p></div>
+    <div class="arc" aria-hidden="true">✦</div>
+    <div class="who"><div class="yr">Наш час · Україна</div><h3><span>Роман</span><span>Каширін</span></h3><p>Автор і засновник <span class="nw">Ордена Дев'яти Муз</span>, що відродив традицію «Дев'яти Сестер» і дав їй нове ім'я та новий знак.</p></div>
+  </div>
+</div></section>
+
+<style>
+.lant{background:radial-gradient(ellipse 60% 60% at 50% 55%,#3a1422,var(--bg) 75%)}
+.lplate{position:relative;display:grid;grid-template-columns:minmax(0,260px) minmax(0,420px) minmax(0,260px);justify-content:center;gap:clamp(30px,4vw,64px);margin-top:clamp(28px,4vw,48px)}
+.lstage{position:relative;aspect-ratio:939/1305;border-radius:210px 210px 24px 24px;overflow:hidden;box-shadow:0 0 0 1px #c9a24a,0 0 90px rgba(255,190,100,.18),0 30px 70px -24px #000;z-index:1;background:#fff}
+.lstage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lstage .glow{position:absolute;left:49.5%;top:46%;width:60%;height:40%;margin:-20% 0 0 -30%;border-radius:50%;background:radial-gradient(circle,rgba(255,170,60,.5),transparent 65%);mix-blend-mode:multiply;animation:flick 2.8s ease-in-out infinite alternate}
+.lcol{display:flex;flex-direction:column;justify-content:space-around;gap:14px;z-index:2}
+#llines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+#llines line{stroke:var(--gold);stroke-width:1;opacity:.75}#llines circle{fill:var(--gold2);stroke:#3a1a2f;stroke-width:1.5}
+#llines .on line{stroke:var(--gold2);stroke-width:2;opacity:1}
+.ldet{max-width:860px;margin:clamp(26px,3vw,40px) auto 0;text-align:center;min-height:13em}
+.ldet h3{font-size:clamp(28px,3vw,36px);color:var(--gold2)}.ldet p{margin:10px 0 0}.ldet .mean{color:var(--gold);font-style:normal}
+.llist{display:none;gap:14px;list-style:none;margin:24px 0 0;padding:0}
+@media(max-width:1020px){.lplate{display:block}.lcol,#llines,.ldet{display:none}.lstage{width:min(420px,100%);margin:0 auto}.llist{display:grid}}
+.lessay{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:clamp(36px,5vw,60px)}
+.lessay .wide{grid-column:1/-1}
+.map{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 22px}
+.map li{padding:10px 0;border-bottom:1px solid var(--line);font-size:19px}
+.map b{display:block;font:600 21px/1.2 "Cormorant Garamond",serif;color:var(--gold2)}
+.map span{color:var(--ink)}
+.lessay div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 22px}
+.lessay h3{font-size:28px;color:var(--gold2);margin-bottom:8px}.lessay p{margin:0 0 6px;font-size:19px}
+.pineal{margin-top:clamp(36px,5vw,60px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.pineal{grid-template-columns:minmax(0,1fr)}}
+.spiral{width:min(320px,80%);aspect-ratio:1;justify-self:center;animation:turn 120s linear infinite}
+.spiral circle{fill:var(--gold2)}
+.pineal h3{font-size:clamp(30px,3.4vw,40px);color:var(--gold2);margin-bottom:12px}.pineal p{margin:0 0 14px}
+</style>
+<section class="band lant" id="likhtar"><div class="wrap">
+  <h2>Ліхтар: серце ордена</h2>
+  <p class="intro">Усе на знаку обертається довкола одного предмета. Дев'ять муз, лаври, лілії, ключі й девіз існують лише для того, щоб оберігати світло, яке горить у центрі. Ліхтар є серцем ордена, і читати його треба знизу вгору: від чаші до шишки, від землі до осяяння. Це вертикаль світла.</p>
+  <div class="lplate" id="lplate">
+    <div class="lcol" id="lcolL"></div>
+    <div class="lstage sky" id="lstage"><img src="lantern.webp" alt="Ліхтар у центрі знака ордена: чаша-основа, колони, свічка, полум'я з білим каменем, купол і шишка"><div class="glow"></div></div>
+    <div class="lcol" id="lcolR"></div>
+    <svg id="llines" aria-hidden="true"></svg>
+  </div>
+  <div class="ldet" id="ldet" aria-live="polite"></div>
+  <ol class="llist" id="llist"></ol>
+  <div class="lessay">
+    <div><h3>Ліхтар Діогена</h3><p>Філософ Діоген ходив Афінами серед білого дня з запаленим ліхтарем і казав, що шукає людину. Ліхтар ордена продовжує цей пошук: він шукає достойних. Кожен, кого вшановано Орденом Дев'яти Муз, є тим, кого знайшло це світло.</p></div>
+    <div><h3>Олива в світильнику</h3><p>Світильник горить лише доти, доки в ньому є олива. Людина є світильником, а олива є щоденною працею, знанням і любов'ю до своєї справи, що живлять її вогонь. Талант без праці гасне, як лампа без оливи. Кавалери ордена не дали своєму світлу згаснути: роками вони підливали оливу праці, і тому їхнє полум'я сяє й сьогодні.</p></div>
+
+    <div class="wide"><h3>Світильник і людина</h3><p>Ліхтар ордена є образом самої людини. Ще Плутарх писав, що розум не посудина, яку треба наповнити, а вогонь, який треба запалити. Знак читається саме так:</p>
+      <ul class="map">
+        <li><b>Чаша-основа</b><span>корені, рід, рідна земля, на якій стоїть людина</span></li>
+        <li><b>Колони і стіни</b><span>тіло, храм духу, що береже вогонь від вітрів світу</span></li>
+        <li><b>Свічка</b><span>життя, яке згоряє в праці, щоб світити іншим</span></li>
+        <li><b>Полум'я</b><span>душа, що завжди тягнеться вгору</span></li>
+        <li><b>Білий камінь</b><span>талант і чисте сумління, коштовний дар, вкладений у людину від народження</span></li>
+        <li><b>Купол</b><span>мрія і високий ідеал, під покровом яких зростає дух</span></li>
+        <li><b>Шишка</b><span>розум і внутрішній зір, що бачить суть речей</span></li>
+      </ul>
+      <p>Кожен кавалер ордена є таким світильником: у ньому горить душа, сяє талант і світить розум.</p></div>
+    <div class="wide"><h3>Вогонь серед вогнів</h3><p>Полум'я ордена стоїть у ряду найвеличніших вогнів людства:</p>
+      <ul class="map">
+        <li><b>Вогонь Вести</b><span>у Римі весталки вдень і вночі берегли священне полум'я, бо поки воно горить, живе місто. Так орден береже вогонь культури, поки живе народ.</span></li>
+        <li><b>Олімпійський смолоскип</b><span>вогонь, що переходить з рук у руки. Так і талант передається від учителя до учня, від покоління до покоління.</span></li>
+        <li><b>Вогонь колоністів</b><span>вирушаючи засновувати нове місто, давні греки несли з собою вогонь зі спільного вогнища рідного полісу. Так і культура переносить світло рідної землі за моря, і воно запалює нові домівки.</span></li>
+        <li><b>Свічка Джефферсона</b><span>Томас Джефферсон писав, що той, хто запалює свою свічку від моєї, отримує світло, не залишаючи мене в темряві. Так і знання: віддане іншим, воно не зменшується, а множиться.</span></li>
+      </ul></div>
+
+  </div>
+  <div class="pineal">
+    <svg class="spiral" id="spiral" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+    <div>
+      <h3>Шишка і третє око</h3>
+      <p>Найвища точка ліхтаря належить шишці, і це найглибший символ усього знака. У глибині людського мозку лежить крихітна залоза, яку анатоми за її форму назвали шишкоподібною, латиною glandula pinealis, від pinea, «соснова шишка». Рене Декарт вважав її головним осідком душі, місцем, де дух зустрічається з тілом. Давні містичні традиції бачили в ній «третє око», орган внутрішнього бачення.</p>
+      <p>Луски шишки закручені двома спіралями, і числа цих спіралей майже завжди належать до ряду Фібоначчі, пов'язаного з золотим перетином. Природа сама вписала в шишку закон гармонії, за яким митці будують красу.</p>
+      <p>Тому шишка над полум'ям означає вершину шляху: пробуджене внутрішнє бачення. Справжній митець бачить те, чого не бачать інші, і показує це світові. Ось що вінчає світло ордена.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.path{background:var(--bg)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(28px,4vw,48px)}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.rings{width:min(460px,100%);aspect-ratio:1;justify-self:center}
+.rings circle{fill:none;stroke:var(--gold);stroke-width:.35;opacity:.5;transition:opacity .3s,stroke-width .3s}
+.rings circle.on{opacity:1;stroke-width:1.1;stroke:var(--gold2)}
+.rings .core{fill:url(#cg);stroke:none;opacity:1}
+.rings .tw{transform-box:fill-box;transform-origin:center;animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.55)}50%{opacity:1;transform:scale(1.25)}}
+.rings .core{transform-box:fill-box;transform-origin:center;animation:sun 3.6s ease-in-out infinite}
+.rings .core2{fill:url(#cg2);stroke:none;opacity:0;transform-box:fill-box;transform-origin:center;animation:sun2 2.7s ease-in-out infinite}
+@keyframes sun{0%,100%{transform:scale(.92)}50%{transform:scale(1.08)}}
+@keyframes sun2{0%,100%{opacity:0;transform:scale(.8)}50%{opacity:.9;transform:scale(1.1)}}
+.rings .sr{transform-origin:50px 50px;animation:turn 40s linear infinite}
+.rings .sr2{transform-origin:50px 50px;animation:turn 26s linear infinite reverse}
+.rings .sr line,.rings .sr2 line{stroke:#f1dca0;stroke-linecap:round}
+.rings .sr{opacity:.7}.rings .sr2{opacity:.45;animation-name:turn,flick2}
+@keyframes flick2{0%,100%{opacity:.2}50%{opacity:.7}}
+.rings text{fill:var(--soft);font:600 3.1px "Cormorant Garamond",serif;letter-spacing:.2px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.step{padding:14px 18px;border-left:1px solid var(--line);cursor:pointer;transition:border-color .3s,background .3s}
+.step.on{border-color:var(--gold2);background:linear-gradient(90deg,rgba(216,181,106,.10),transparent)}
+.step h3{font-size:26px;color:var(--gold2)}
+.step p{margin:4px 0 0;color:var(--soft);font-size:19px}
+.origin{max-width:860px;margin:clamp(32px,4vw,56px) auto 0;padding:24px 26px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#2a1422,#1b0b15)}
+.origin h3{font-size:clamp(26px,3vw,32px);color:var(--gold2);margin-bottom:10px}
+.origin p{margin:0 0 12px}.origin p:last-child{margin:0}
+.step:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+</style>
+<section class="band path" id="shliakh"><div class="wrap">
+  <h2>Шлях до світла</h2>
+  <p class="intro">Знак ордена є зашифрованим посланням. Його читають, як давню мапу паломника: ззовні всередину, від зірок на краю неба до полум'я в серці святилища. П'ять кіл, п'ять ступенів посвяти, і кожен наближає до таємниці.</p>
+  <div class="pgrid">
+    <svg class="rings" viewBox="0 0 100 100" id="rings" aria-hidden="true">
+      <defs><radialGradient id="cg"><stop offset="0" stop-color="#ffd27a"/><stop offset=".45" stop-color="#d8913a" stop-opacity=".55"/><stop offset="1" stop-color="#d8913a" stop-opacity="0"/></radialGradient><radialGradient id="cg2"><stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".8"/><stop offset="1" stop-color="#c4162f" stop-opacity="0"/></radialGradient></defs>
+    </svg>
+    <ol class="steps" id="steps"></ol>
+  </div>
+  <div class="origin">
+    <h3>Звідки походять ці кола</h3>
+    <p>П'ять кіл не накладені на знак ззовні: вони вже є в ньому самому. Орден побудований концентрично, від країв до центру. На кінцях променів сяють зоряні німби, нижче стоять музи, між ними росте сад лаврів і лілій, далі золоте кільце девізу з ключами, а в самому серці горить вогонь у ліхтарі-храмі. Схема «Шлях до світла» лише читає цю будову як п'ять ступенів сходження.</p>
+    <p>Таке прочитання має глибоке коріння. Античні мислителі уявляли всесвіт як вкладені одна в одну небесні сфери, що звучать у гармонії. У 1496 році італійський композитор і теоретик музики Франкіно Гафуріо відкрив свій трактат «Practica musicae» гравюрою «Гармонія сфер»: над світом сидить Аполлон, а від нього вниз, крізь небеса, сходять музи, і кожна пов'язана зі своєю сферою. Знак ордена продовжує цю традицію: дев'ять муз довкола світла, і рух від зовнішнього кола до вогню в центрі як шлях від натхнення до осяяння.</p>
+  </div>
+</div></section>
+
+<style>
+.sym{background:linear-gradient(180deg,var(--bg),var(--bg2) 20%,var(--bg2))}
+.plate{position:relative;display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) minmax(0,250px);gap:clamp(36px,5vw,72px);margin-top:clamp(28px,4vw,48px)}
+.col{display:flex;flex-direction:column;justify-content:space-around;gap:14px;position:relative;z-index:2}
+.cc{background:rgba(42,20,34,.94);border:1px solid rgba(216,181,106,.55);border-radius:10px;padding:11px 14px;text-align:center;cursor:pointer;color:var(--soft);font-size:17px;line-height:1.38;transition:background .25s,box-shadow .25s,border-color .25s}
+.cc b{display:block;font:600 21px/1.12 "Cormorant Garamond",serif;color:var(--gold2);margin-bottom:3px}
+.cc:hover,.cc.on{background:#3a1a2f;border-color:var(--gold2);box-shadow:0 0 26px -4px rgba(241,220,160,.45)}
+.cc:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.stage{position:relative;aspect-ratio:1;align-self:center;border-radius:50%;background:radial-gradient(circle at 50% 46%,#fffdf7,var(--pearl) 55%,#eadfc4 82%,#c9ae73);box-shadow:0 0 0 1px #c9a24a,0 0 70px rgba(241,220,160,.18),0 30px 70px -24px #000;z-index:1;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+.lines line{stroke:var(--gold);stroke-width:1;opacity:.75}
+.lines circle{fill:var(--gold2);stroke:#3a1a2f;stroke-width:1.5}
+.lines .on line{stroke:var(--gold2);stroke-width:2;opacity:1}
+.detail{max-width:860px;margin:clamp(26px,3vw,40px) auto 0;text-align:center;min-height:12em}
+.detail h3{font-size:clamp(28px,3vw,36px);color:var(--gold2)}
+.detail p{margin:10px 0 0}.detail .mean{color:var(--gold);font-style:normal}
+.base{max-width:860px;margin:18px auto 0;text-align:center;color:var(--soft);border-top:1px solid var(--line);padding-top:20px}
+.base b{color:var(--gold2);font:600 24px "Cormorant Garamond",serif}
+.list{display:none;gap:14px;list-style:none;margin:24px 0 0;padding:0}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.item h3{font-size:26px;color:var(--gold2)}.item p{margin:8px 0 0;font-size:19px}.item .mean{color:var(--gold);font-style:normal}
+@media(max-width:1020px){.plate{display:block}.col,.lines,.detail{display:none}.stage{width:min(540px,100%);margin:0 auto}.list{display:grid}}
+</style>
+<section class="band sym" id="symbolika"><div class="wrap">
+  <h2>Атлас символів</h2>
+  <p class="intro">Кожна деталь знака промовляє. Наведіть курсор на підпис або торкніться його, і золота нитка покаже, де живе символ, а під знаком відкриється його повне тлумачення.</p>
+  <div class="plate" id="plate">
+    <div class="col" id="colL"></div>
+    <div class="stage sky" id="stage"><div class="art" id="art2"><img src="order.webp" alt="Знак ордена з підписами символів"></div></div>
+    <div class="col" id="colR"></div>
+    <svg class="lines" id="lines" aria-hidden="true"></svg>
+  </div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+  <p class="base" id="base"></p>
+  <ol class="list" id="list"></ol>
+</div></section>
+
+<style>
+.msg{background:radial-gradient(ellipse 70% 60% at 50% 30%,#3b1424,var(--bg2) 70%)}
+.cross{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:clamp(28px,4vw,44px)}
+.cross div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.cross h3{font-size:28px;color:var(--gold2);margin-bottom:8px}.cross p{margin:0;font-size:19px}
+.verbs{list-style:none;margin:clamp(30px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.verbs li{text-align:center;padding:18px 12px;border:1px solid rgba(216,181,106,.5);border-radius:999px;background:rgba(216,181,106,.06)}
+.verbs b{display:block;font:600 26px/1.1 "Cormorant Garamond",serif;color:var(--gold2)}
+.verbs span{font-size:17px;color:var(--soft)}
+.final{max-width:860px;margin:clamp(30px,4vw,48px) auto 0;text-align:center;font:500 clamp(22px,2.6vw,28px)/1.45 "Cormorant Garamond",serif;color:var(--gold2)}
+</style>
+<section class="band msg" id="poslannia"><div class="wrap">
+  <h2>Послання знака</h2>
+  <p class="intro">Окремі символи є словами. Разом вони складаються в одне речення, і це речення є кредо ордена.</p>
+  <div class="cross">
+    <div><h3>Вертикаль: шлях угору</h3><p>Ліхтар веде від землі до неба: від чаші-основи через свічку й полум'я до білого каменя й шишки. Це шлях кожного творця, від смиренної праці до осяяння. Культура підносить людину.</p></div>
+    <div><h3>Коло: світло на всі боки</h3><p>Дев'ять муз і дев'ять зоряних німбів розходяться від центру на всі боки світу. Те, що запалено всередині, не можна тримати для себе: його треба віддати людям і народам. Культура єднає світ.</p></div>
+    <div><h3>Хрест вертикалі й кола</h3><p>Де вертикаль перетинає коло, стоїть вогонь. Глибина й широта, дух і світ зустрічаються в одній точці. Ключі відмикають цю точку лише тим, хто прийшов служити, а девіз скріплює вірність обітницею.</p></div>
+  </div>
+  <ol class="verbs">
+    <li><b>Прийняти</b><span>чаша-основа</span></li>
+    <li><b>Вберегти</b><span>колони храму</span></li>
+    <li><b>Живити собою</b><span>свічка</span></li>
+    <li><b>Увічнити</b><span>білий камінь у полум'ї</span></li>
+    <li><b>Усвідомити</b><span>шишка</span></li>
+    <li><b>Віддати світові</b><span>дев'ять променів</span></li>
+  </ol>
+  <p class="final">Культура є вогнем, який людина отримала від неба. Його треба прийняти, вберегти, живити собою, увічнити в творі, усвідомити серцем і віддати світові. Хто пройшов цей шлях, гідний носити знак Дев'яти Муз.</p>
+</div></section>
+
+<style>
+.muses{background:var(--bg2)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:clamp(28px,4vw,44px)}
+.muse{background:linear-gradient(160deg,#311728,#22101b);border:1px solid var(--line);border-radius:18px;padding:24px 24px 22px;position:relative;overflow:hidden}
+.muse .halo{content:"";position:absolute;right:56px;top:28px;width:40px;height:40px;background:radial-gradient(circle,rgba(214,215,122,.9) 0 3px,transparent 4px),conic-gradient(from 0deg,transparent 0 10deg,rgba(241,220,160,.5) 10deg 14deg,transparent 14deg 40deg,rgba(241,220,160,.5) 40deg 44deg,transparent 44deg 70deg,rgba(241,220,160,.5) 70deg 74deg,transparent 74deg 100deg,rgba(241,220,160,.5) 100deg 104deg,transparent 104deg 130deg,rgba(241,220,160,.5) 130deg 134deg,transparent 134deg 160deg,rgba(241,220,160,.5) 160deg 164deg,transparent 164deg 190deg,rgba(241,220,160,.5) 190deg 194deg,transparent 194deg 220deg,rgba(241,220,160,.5) 220deg 224deg,transparent 224deg 250deg,rgba(241,220,160,.5) 250deg 254deg,transparent 254deg 280deg,rgba(241,220,160,.5) 280deg 284deg,transparent 284deg 310deg,rgba(241,220,160,.5) 310deg 314deg,transparent 314deg 340deg,rgba(241,220,160,.5) 340deg 344deg,transparent 344deg);border-radius:50%}
+.muse h3{font-size:34px;color:var(--gold2);white-space:nowrap}
+.muse .gr{font:500 21px/1.2 "Cormorant Garamond",serif;color:var(--soft);margin:2px 0 12px}
+.muse dl{margin:0;display:grid;gap:8px}
+.muse dt{font:600 15.5px/1.2 "EB Garamond",serif;color:var(--gold);text-transform:none}
+.muse dd{margin:0;font-size:19px}
+.muse .gift{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-style:normal;color:var(--gold2);font-size:19px}
+</style>
+<section class="band muses" id="muzy"><div class="wrap">
+  <h2>Дев'ять сестер довкола вогню</h2>
+  <p class="intro">Дев'ять постатей у довгих античних шатах стоять на променях зірки, і над головою кожної сяє зоряний німб із каменем. Це доньки Зевса й Мнемосіни, богині Пам'яті, народжені після дев'яти ночей, а тому кожна муза є пам'яттю, що стала піснею. Разом вони втілюють дев'ять видів мистецтва і дев'ять шляхів, якими людський дух сходить до прекрасного.</p>
+  <div class="mgrid" id="mgrid"></div>
+</div></section>
+
+<style>
+.motto{background:radial-gradient(ellipse 60% 70% at 50% 40%,#3a1222,var(--bg) 75%);text-align:center}
+.seal{display:inline-block;margin-top:clamp(26px,3vw,40px);padding:clamp(26px,4vw,46px) clamp(22px,5vw,70px);border:1px solid var(--gold);border-radius:999px;box-shadow:inset 0 0 0 7px var(--bg),inset 0 0 0 8px rgba(216,181,106,.5),0 0 80px -20px rgba(241,220,160,.3)}
+.seal .l{font:600 clamp(28px,5.4vw,58px)/1.08 "Cormorant Garamond",serif;color:var(--gold2);letter-spacing:.05em;display:block;white-space:nowrap}
+.seal .t{font:400 clamp(17px,2vw,21px)/1.4 "EB Garamond",serif;color:var(--soft);display:block;margin:6px 0 16px}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:clamp(30px,4vw,48px);text-align:left}
+.word{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.word h3{font-size:30px;color:var(--gold2);letter-spacing:.04em}
+.word p{margin:8px 0 0;font-size:19px}
+.motto .text{max-width:780px;margin:clamp(28px,3vw,44px) auto 0;text-align:left}
+</style>
+<section class="band motto" id="deviz"><div class="wrap">
+  <h2>Девіз, викарбуваний у золоті</h2>
+  <div class="seal">
+    <span class="l">ORDO PRO CULTURA</span><span class="t">Орден в ім'я Культури, найвище визнання</span>
+    <span class="l">VITAE MUSAE</span><span class="t" style="margin-bottom:0">Музи Життя, джерело життєвого натхнення</span>
+  </div>
+  <div class="words" id="words"></div>
+  <div class="text">
+    <p>Латина обрана не випадково. Це мова, якою Європа віками говорила про вічне, і слова, вибиті нею на металі, звучать однаково в Києві, Парижі та Нью-Йорку. Девіз замикає медальйон у коло, а коло не має ні початку, ні кінця: так і служіння культурі, раз розпочате, триває поза межами одного людського віку.</p>
+    <p>Друга половина девізу ховає тонку таємницю. Латинське <span class="lat">vitae</span> водночас означає «життя» в родовому й давальному відмінках, тож VITAE MUSAE читається двічі: «Музи Життя» і «Музи, віддані життю». Перше прочитання каже, звідки приходить натхнення. Друге каже, кому воно служить.</p>
+  </div>
+</div></section>
+
+<style>
+.lodge{background:var(--bg2)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr);max-width:900px;gap:clamp(28px,5vw,72px);margin-top:clamp(26px,3vw,44px);align-items:start}
+@media(max-width:860px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+.lgrid p{margin:0 0 16px}
+.names{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.names li{display:grid;gap:4px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.names b{font:600 22px/1.15 "Cormorant Garamond",serif;color:var(--gold2)}
+.names span{font-size:18px;color:var(--soft)}
+.quote{margin:22px 0 0;padding:20px 24px;border-left:2px solid var(--gold);font-style:normal;color:var(--gold2);background:linear-gradient(90deg,rgba(216,181,106,.08),transparent)}
+.ntitle{font-size:clamp(28px,3.4vw,38px);color:var(--gold2);margin:clamp(36px,5vw,60px) 0 18px}
+.names{max-height:none}
+</style>
+<section class="band lodge" id="lozha"><div class="wrap">
+  <h2>Орден «Дев'ять Сестер»: відродження традиції</h2>
+  <p class="intro">У Парижі доби Просвітництва вже сяяло братерство, назване на честь муз. Під його знаком єдналися найяскравіші уми свого часу: філософи, поети, вчені, художники й дипломати двох континентів.</p>
+  <div class="lgrid">
+    <div>
+      <p>Ініціатором був <span class="nw">Клод-Адріан Гельвецій</span> (1715–1771), славетний філософ, автор трактату «Про розум». Він мріяв про співдружність, що обійме представників усіх наук і мистецтв, і саме тому вона дістала ім'я «Дев'ять Сестер», на честь дев'яти муз. Гельвецій не дожив до здійснення задуму. Його друг, астроном <span class="nw">Жозеф-Жером Лаланд</span>, втілив мрію навесні 1776 року, а вдова філософа, мадам Гельвецій, господиня знаменитого салону в Отеї, щедро підтримала заснування.</p>
+      <p>Статут братерства, схвалений 1777 року, проголошував, що до чеснот своїх членів воно долучає плекання наук, словесності й мистецтв, бо мистецтва мають безцінну здатність зближувати людей. Метою було служіння людству через мистецтво й науку, поширення освіти та захист несправедливо скривджених.</p>
+      <p>4 квітня 1778 року до «Дев'яти Сестер» було прийнято Вольтера, і супроводжував його в урочистому обряді сам Бенджамін Франклін, посланець молодих Сполучених Штатів. Невдовзі Франклін очолив братерство як Високоповажний Майстер і стояв на чолі «Дев'яти Сестер» у 1779–1781 роках. Братерство відіграло помітну роль у здобутті французької підтримки американської незалежності, а його член, скульптор Гудон, вирушив за океан, щоб утілити в мармурі образ Джорджа Вашингтона.</p>
+      <div class="quote">
+        <p style="margin:0 0 12px">Минуло два з половиною століття. Автор і засновник <span class="nw">Ордена Дев'яти Муз</span> <span class="nw">Роман Каширін</span> вирішив відродити орден «Дев'ять Сестер», дати йому нове ім'я, <span class="nw">Орден Дев'яти Муз</span>, і продовжити славетну традицію.</p>
+        <p style="margin:0">Музи, що колись єднали Париж і Філадельфію, сьогодні єднають Україну та Америку. Як у часи Франкліна й Вольтера, орден збирає під своїм знаком тих, хто служить культурі, і знову стверджує, що мистецтво є найшляхетнішою дипломатією, а культура є мостом між народами.</p>
+      </div>
+    </div>
+  </div>
+  <h3 class="ntitle">Видатні члени «Дев'яти Сестер»</h3>
+  <ul class="names" id="names"></ul>
+</div></section>
+
+<style>
+.vault{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(26px,3vw,40px);padding-bottom:10px}
+.car figure{flex:0 0 min(440px,84vw);scroll-snap-align:start;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.car img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.car figcaption{padding:14px 18px;font-size:18px;color:var(--soft)}
+.car figcaption b{display:block;font:600 24px/1.2 "Cormorant Garamond",serif;color:var(--gold2)}
+.arrows{display:flex;gap:10px;margin-top:12px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:22px;cursor:pointer}
+.arrows button:hover{background:rgba(216,181,106,.12)}
+.arrows button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+</style>
+<section class="band vault" id="skarbnytsia"><div class="wrap">
+  <h2>Скарбниця ордена</h2>
+  <p class="intro">Знак ордена втілено в металі: рельєфне золото, ажурний медальйон, крізь який просвічує оксамит, срібна емаль ключів, свічка з каменем у полум'ї та дев'ять зоряних німбів. Кавалер отримує його в оксамитовому футлярі, як і належить нагороді найвищого достоїнства.</p>
+  <div class="car" id="car" tabindex="0">
+    <figure><img src="photo.jpg" alt="Знак ордена Ordo Pro Cultura у металі на алому оксамиті" loading="lazy"><figcaption><b>Знак у металі</b>Золотий рельєф на алому оксамиті</figcaption></figure>
+    <figure><img src="case-blue.jpg" alt="Знак ордена в синьому оксамитовому футлярі" loading="lazy"><figcaption><b>Синій футляр</b>Орден на оксамитовому ложементі</figcaption></figure>
+    <figure><img src="case-red.jpg" alt="Дизайн знака ордена в червоному оксамитовому футлярі" loading="lazy"><figcaption><b>Червоний футляр</b>Дизайн-візуалізація</figcaption></figure>
+  </div>
+  <div class="arrows"><button type="button" id="prev" aria-label="Попереднє фото">‹</button><button type="button" id="next" aria-label="Наступне фото">›</button></div>
+</div></section>
+
+<style>
+.prize{background:var(--bg)}
+.zgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(26px,4vw,60px);align-items:center;margin-top:clamp(26px,3vw,40px)}
+@media(max-width:800px){.zgrid{grid-template-columns:minmax(0,1fr)}}
+.dip{margin:0;max-width:460px;justify-self:center}
+.dip img{display:block;width:100%;border-radius:6px;box-shadow:0 0 0 1px var(--line),0 30px 70px -26px #000}
+.dip figcaption{font-size:17px;color:var(--soft);margin-top:10px;text-align:center}
+.ztext h3{font-size:clamp(26px,3vw,34px);color:var(--gold2);margin-bottom:14px}
+.ztext p{margin:0 0 14px}
+</style>
+<section class="band prize" id="premiia"><div class="wrap">
+  <h2>Міжнародна премія «PRO CULTURA»</h2>
+  <div class="zgrid">
+    <figure class="dip"><img src="diploma.jpg" alt="Диплом DIPLOMA PRO INGENIO, PRAEMIUM PRO CULTURA" loading="lazy"><figcaption>Диплом лауреата Міжнародної премії «PRO CULTURA»</figcaption></figure>
+    <div class="ztext">
+      <h3><span class="nw">DIPLOMA PRO INGENIO</span><br><span class="nw">PRAEMIUM PRO CULTURA</span></h3>
+      <p>Диплом «За талант» вручається лауреатам Міжнародної премії «PRO CULTURA». Його вінчає знак ордена, а саме тло постає як вхід до античного храму: величні колони, фронтон зі священним орнаментом і сходи, що ведуть угору, до світла.</p>
+      <p>У глибині, за колонадою, проступають постаті муз. Так кожен лауреат переступає поріг храму мистецтва і стає поруч із тими, хто віками надихав поетів, музикантів і майстрів сцени.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.foot{text-align:center;color:var(--soft);font-size:18px;border-top:1px solid var(--line);background:var(--bg)}
+.foot .org{display:block;font-size:clamp(18px,2.4vw,24px);margin-bottom:6px}
+.foot .lat{display:block;margin-top:10px;font-size:20px}
+</style>
+<footer class="band foot">
+  <span class="org">ГО «Посольство культурної дипломатії»</span>
+  Українсько-американська громадська організація
+  <span class="lat">Ordo pro cultura · Vitae Musae</span>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* зорі довкола героїчного кола */
+const ring=document.getElementById('ring9');
+const star=(x,y,r)=>`<path d="M${x} ${y-r}L${x+r*.22} ${y-r*.22}L${x+r} ${y}L${x+r*.22} ${y+r*.22}L${x} ${y+r}L${x-r*.22} ${y+r*.22}L${x-r} ${y}L${x-r*.22} ${y-r*.22}Z"/>`;
+ring.insertAdjacentHTML('beforeend',Array.from({length:9},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/9;return star(50+48.6*Math.cos(a),50+48.6*Math.sin(a),1.5)}).join(''));
+
+
+/* ліхтар */
+const LS=[
+ {side:"R",x:50,y:10,t:"Шишка",c:"Пробуджене внутрішнє бачення",d:"Вершину ліхтаря вінчає золотий фініал у формі соснової шишки з рельєфними лусками.",m:"Символ безсмертя, відродження й осяяного розуму. Від соснової шишки дістала ім'я шишкоподібна залоза, яку Декарт назвав осідком душі, а містики «третім оком». Над вогнем стоїть внутрішній зір: здатність бачити суть речей."},
+ {side:"L",x:50,y:27,t:"Купол",c:"Небесне склепіння і покров",d:"Гранчастий дах ліхтаря здіймається над колонами, як купол храму.",m:"Купол є образом неба над святилищем. Він накриває вогонь покровом і нагадує, що творчість живе під покровом високого ідеалу, а мета її завжди вгорі."},
+ {side:"R",x:49.5,y:42,t:"Полум'я",c:"Душа людини, що тягнеться вгору",d:"Над свічкою здіймається язик полум'я, завжди спрямований угору.",m:"Полум'я є душею. Воно єдине у світі тягнеться вгору всупереч тяжінню, не знає спокою і, віддаючи світло, не зменшується: від однієї свічки можна запалити тисячу, і її вогонь не стане слабшим. Так і культура: чим більше її віддаєш, тим більше її стає."},
+ {side:"R",x:49.5,y:51,t:"Білий камінь",c:"Знак чистоти, схвалення й щасливого дня",d:"У самому полум'ї сяє круглий гранований білий камінь.",m:"Білий колір є кольором чистоти, світла й істини. Римляни відзначали щасливі дні білим камінцем, а в Афінах білий камінець, опущений в урну, означав голос «за»: схвалення й визнання. Так і орден віддає свій білий камінь за кожного, хто гідний шани. Камінь у полум'ї є кристалізованою миттю натхнення: вогонь минає, а твір лишається навіки."},
+ {side:"L",x:29,y:54,t:"Колони і стіни",c:"Храм муз, що береже вогонь",d:"Тіло ліхтаря утворюють колони з темними гранями між ними: маленький храм-ротонда.",m:"Стіни захищають полум'я від вітру, як академії, музеї й театри захищають творчість від буревіїв часу. Це Мусейон, дім муз, від якого походить слово «музей»."},
+ {side:"L",x:50,y:63,t:"Свічка",c:"Служіння, що світить іншим",d:"Усередині храму стоїть свічка, з якої народжується полум'я.",m:"Свічка віддає себе, щоб світити іншим, і тому вона є найчистішим образом служіння. Таким є кожен кавалер ордена: він згоряє в праці, щоб у світі стало світліше."},
+ {side:"L",x:50,y:88,t:"Чаша-основа",c:"Земля, що приймає небесний дар",d:"Ліхтар стоїть на широкій основі у формі чаші.",m:"Чаша є посудиною, готовою прийняти дар. Звідси починається вертикаль світла: від смиренної готовності прийняти натхнення до осяяння на вершині."}
+];
+const lp=document.getElementById('lplate'),lst=document.getElementById('lstage'),lsv=document.getElementById('llines'),ld=document.getElementById('ldet');
+const lcard=i=>`<div class="cc" data-l="${i}" tabindex="0" role="button"><b>${esc(LS[i].t)}</b>${esc(LS[i].c)}</div>`;
+const lby=side=>LS.map((s,i)=>i).filter(i=>LS[i].side===side).sort((a,b)=>LS[a].y-LS[b].y);
+document.getElementById('lcolL').innerHTML=lby('L').map(lcard).join('');
+document.getElementById('lcolR').innerHTML=lby('R').map(lcard).join('');
+const UP=["Чаша-основа","Колони і стіни","Свічка","Полум'я","Білий камінь","Купол","Шишка"];
+document.getElementById('llist').innerHTML=UP.map(t=>LS.find(x=>x.t===t)).map(s=>`<li class="item"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><p class="mean">${esc(s.m)}</p></li>`).join('');
+let lcur=3;
+function ldraw(){const P=lp.getBoundingClientRect(),R=lst.getBoundingClientRect();if(!R.width)return;
+ lsv.innerHTML=LS.map((s,i)=>{const c=lp.querySelector(`.cc[data-l="${i}"]`).getBoundingClientRect();const px=R.left-P.left+R.width*s.x/100,py=R.top-P.top+R.height*s.y/100;const cx=s.side==='L'?c.right-P.left:c.left-P.left,cy=c.top-P.top+c.height/2;return `<g data-l="${i}" class="${i===lcur?'on':''}"><line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}"/><circle cx="${px}" cy="${py}" r="3.5"/></g>`}).join('')}
+function lpick(i){lcur=+i;lp.querySelectorAll('.cc').forEach(e=>e.classList.toggle('on',+e.dataset.l===lcur));lsv.querySelectorAll('g').forEach(e=>e.classList.toggle('on',+e.dataset.l===lcur));const s=LS[lcur];ld.innerHTML=`<h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><p class="mean">${esc(s.m)}</p>`}
+lp.addEventListener('mouseover',e=>{const c=e.target.closest('.cc');if(c)lpick(c.dataset.l)});
+lp.addEventListener('click',e=>{const c=e.target.closest('.cc');if(c)lpick(c.dataset.l)});
+lp.addEventListener('keydown',e=>{const c=e.target.closest('.cc');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();lpick(c.dataset.l)}});
+const lro=new ResizeObserver(()=>{ldraw();lpick(lcur)});lro.observe(lp);ldraw();lpick(lcur);
+/* спіраль Фібоначчі */
+document.getElementById('spiral').innerHTML=Array.from({length:233},(_,i)=>{const a=i*2.39996323,r=3.1*Math.sqrt(i);return `<circle cx="${(r*Math.cos(a)).toFixed(2)}" cy="${(r*Math.sin(a)).toFixed(2)}" r="${(0.6+i/233*1.6).toFixed(2)}" opacity="${(0.35+0.65*i/233).toFixed(2)}"/>`}).join('');
+
+
+/* живий знак: полум'я, відблиски, сяйво */
+const HALOS=[[48.75,7.9],[23.1,18.5],[76.25,17.9],[9.4,42.5],[90.9,42.25],[14,70],[85.6,70.1],[34.4,88.75],[64.75,88.75]];
+function alive(el,f,pts,center,sheen){if(!el)return;
+  const fx=document.createElement('div');fx.className='fx';
+  let h=sheen?'<div class="sheen"></div>':'';
+  h+=`<div class="fl" style="left:${f.x}%;top:${f.y-f.h}%;width:${f.w}%;height:${f.h}%"></div>`;
+  h+=pts.map((p,i)=>`<div class="glint sm" style="left:${p[0]}%;top:${p[1]}%;animation-delay:${(i*0.41).toFixed(2)}s"></div>`).join('');
+  h+=pts.map((p,i)=>`<div class="gem" style="left:${p[0]}%;top:${p[1]}%;animation-delay:${(i*0.29).toFixed(2)}s"></div>`).join('');
+  h+=`<div class="gem sun" style="left:${center[0]}%;top:${center[1]}%"></div>`;
+  h+=`<div class="glint" style="left:${center[0]}%;top:${center[1]}%;animation-delay:1.7s;animation-duration:2.8s"></div>`;
+  fx.innerHTML=h;el.appendChild(fx)}
+alive(document.getElementById('art'),{x:49.8,y:48.7,w:2,h:3.6},HALOS,[49.7,49.8],true);
+alive(document.getElementById('art2'),{x:49.8,y:48.7,w:2,h:3.6},HALOS,[49.7,49.8],true);
+alive(document.getElementById('lstage'),{x:49.5,y:47.5,w:8,h:10},[],[49.5,51],true);
+
+
+/* сходи між розділами, сяйво шишки і ключів */
+document.querySelectorAll('section.band:not(.hero)').forEach(sec=>{const d=document.createElement('div');d.className='stairs';d.setAttribute('aria-hidden','true');d.innerHTML='<i></i><i></i><i></i><i></i>';sec.parentNode.insertBefore(d,sec)});
+{const L=document.getElementById('lstage');if(L){const fx=document.createElement('div');fx.style.cssText='position:absolute;inset:0;pointer-events:none';
+fx.innerHTML='<div class="pine"></div>'+[[4,23,24,37,0],[96,23,76,37,1.7],[6,60,22,66,.9],[94,60,78,66,2.5]].map(k=>`<div class="trav" style="--x1:${k[0]}%;--y1:${k[1]}%;--x2:${k[2]}%;--y2:${k[3]}%;animation-delay:${k[4]}s"></div>`).join('');L.appendChild(fx)}}
+const ORD=['Сходинка перша','Сходинка друга','Сходинка третя','Сходинка четверта','Сходинка п\'ята','Сходинка шоста','Сходинка сьома'];
+document.querySelectorAll('#llist .item').forEach((li,i)=>li.insertAdjacentHTML('afterbegin',`<span class="stp">${ORD[i]}</span>`));
+
+document.querySelectorAll('#llist .item:not(:last-child),#list .item:not(:last-child)').forEach(li=>li.insertAdjacentHTML('beforeend','<span class="stairgo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'));
+
+{const v=document.querySelector('#film video');if(v&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{threshold:.5});io.observe(v)}}
+/* шлях до світла */
+const P=[
+ {l:"Німби",t:"Небо зоряних німбів",r:46,d:"Подорож починається на самому краю знака, де над головами муз сяють дев'ять зірок із каменями. Це небо, звідки сходить натхнення: недосяжне, але видиме кожному, хто підводить погляд."},
+ {l:"Музи",t:"Хоровод муз",r:37,d:"Нижче стоять самі сестри. Вони обернені до центру, наче почесна варта довкола вогню, і їхні шати розходяться разом із променями зірки на всі боки світу."},
+ {l:"Сад",t:"Сад лаврів і лілій",r:28,d:"Між постатями росте священний сад: вічнозелений лавр Аполлона й королівська лілія. Тут слава поєднується з чистотою, бо справжня шана не буває без шляхетності."},
+ {l:"Брама",t:"Брама девізу",r:19,d:"Золоте коло з написом ORDO PRO CULTURA · VITAE MUSAE є брамою святилища, а схрещені ключі, золотий і срібний, відмикають її лише тим, хто прийшов служити."},
+ {l:"Вогонь",t:"Святилище вогню",r:10,d:"У самому серці стоїть ліхтар-храм. У ньому горить свічка, у полум'ї сяє білий камінь, а дах вінчає шишка безсмертя. Це кінцева точка шляху: світло, заради якого існує весь орден."}
+];
+const rs=document.getElementById('rings');
+const ray=(n,r1,r2,w)=>Array.from({length:n},(_,i)=>{const t=i*2*Math.PI/n;return `<line x1="${50+r1*Math.cos(t)}" y1="${50+r1*Math.sin(t)}" x2="${50+r2*Math.cos(t)}" y2="${50+r2*Math.sin(t)}" stroke-width="${w}"/>`}).join('');
+rs.insertAdjacentHTML('beforeend',`<g class="sr">${ray(18,12.6,14.6,.3)}</g><g class="sr2">${ray(9,12.6,15,.5)}</g>`);
+rs.insertAdjacentHTML('beforeend','<circle class="core" cx="50" cy="50" r="12"/>'+P.map((p,i)=>`<circle data-i="${i}" cx="50" cy="50" r="${p.r}"/>`).join('')+P.map((p,i)=>`<text x="50" y="${i===4?51.1:50-p.r+3.6}" text-anchor="middle"${i===4?' style="fill:#2a1422"':''}>${esc(p.l)}</text>`).join('')+Array.from({length:9},(_,i)=>{const t=-Math.PI/2+i*2*Math.PI/9;return `<path class="tw" style="animation-delay:${(i*0.37).toFixed(2)}s" fill="#f1dca0" d="${(()=>{const x=50+46*Math.cos(t),y=50+46*Math.sin(t),r=1.6;return `M${x} ${y-r}L${x+r*.25} ${y-r*.25}L${x+r} ${y}L${x+r*.25} ${y+r*.25}L${x} ${y+r}L${x-r*.25} ${y+r*.25}L${x-r} ${y}L${x-r*.25} ${y-r*.25}Z`})()}"/>`}).join(''));
+document.getElementById('steps').innerHTML=P.map((p,i)=>`<li class="step" data-i="${i}" tabindex="0"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></li>`).join('');
+const pickStep=i=>{document.querySelectorAll('.step').forEach(e=>e.classList.toggle('on',+e.dataset.i===+i));rs.querySelectorAll('circle[data-i]').forEach(e=>e.classList.toggle('on',+e.dataset.i===+i))};
+const steps=document.getElementById('steps');
+steps.addEventListener('mouseover',e=>{const s=e.target.closest('.step');if(s)pickStep(s.dataset.i)});
+steps.addEventListener('focusin',e=>{const s=e.target.closest('.step');if(s)pickStep(s.dataset.i)});
+steps.addEventListener('click',e=>{const s=e.target.closest('.step');if(s)pickStep(s.dataset.i)});
+pickStep(4);
+
+/* атлас символів */
+const S=[
+ {side:"L",x:48.3,y:19.3,t:"Дев'ять муз",c:"Втілення дев'яти видів мистецтва",
+  d:"На променях зірки стоять дев'ять жіночих постатей в античних шатах. Одна тримає ліру, інші несуть атрибути своїх мистецтв, і всі обернені до вогню в центрі.",
+  m:"Втілення дев'яти видів мистецтва. Доньки Мнемосіни, богині Пам'яті, нагадують, що творчість є пам'яттю людства, яка навчилася співати. Орден ставить свого кавалера в їхнє коло, поруч із вічними покровительками таланту."},
+ {side:"L",x:38.8,y:26.9,t:"Флер-де-лі",c:"Духовна чистота та королівська прихильність до культури",
+  d:"Між постатями муз розквітають золоті геральдичні лілії. Їхня назва веде від грецького λείριον через латинське lilium до французького lis.",
+  m:"Символ духовної чистоти та королівської прихильності до культури. З найдавніших часів лілія означала чистоту, у середньовічній геральдиці стала знаком шляхетності й світла, а червона лілія Флоренції, колиски Відродження, назавжди поєднала цю квітку з розквітом мистецтв."},
+ {side:"L",x:24.6,y:28.7,t:"Лаврові гілки",c:"Вінець поетів і переможців, слава, що не в'яне",
+  d:"Увесь знак рясно оповитий лавровим листям, що розходиться від центру разом із променями зірки.",
+  m:"Лавр є священним деревом Аполлона. За міфом, німфа Дафна обернулася на лавр, і бог зробив дерево вічнозеленим, а з його гілок сплів собі вінок. Лавровий вінець отримували переможці Піфійських ігор у Дельфах, а латинське laureatus, «увінчаний лавром», дало світові слово «лауреат»."},
+ {side:"L",x:38.8,y:44,t:"Схрещені ключі",c:"Золотий і срібний: ключі до знання та натхнення",
+  d:"За ліхтарем схрещено два ключі, золотий і срібний, як у найшанованішій традиції європейської геральдики.",
+  m:"Ключі до знання та натхнення, символ доступу до скарбів культури. У класичній геральдиці золотий ключ означає владу, що сягає неба, а срібний означає владу на землі. В ордені вони єднають небесний дар натхнення із земною майстерністю: лише разом вони відмикають браму храму мистецтва."},
+ {side:"L",x:36.5,y:59.5,t:"Коло девізу",c:"«Орден в ім'я Культури» та «Музи Життя»",
+  d:"Медальйон оперізує золоте кільце з написом ORDO PRO CULTURA вгорі та VITAE MUSAE внизу. У металі медальйон ажурний, і крізь нього просвічує оксамит.",
+  m:"ORDO PRO CULTURA означає «Орден в ім'я Культури», найвище визнання. VITAE MUSAE означає «Музи Життя», джерело життєвого натхнення. Саме коло є образом вічності та вірності обітниці, що не має кінця."},
+ {side:"R",x:76.2,y:17.6,t:"Зоряні німби (9)",c:"Зірки з білими каменями над головами муз",
+  d:"Над головою кожної музи сяє німб у вигляді променистої зірки з білим каменем. Їх рівно дев'ять, і вони вінчають кінці променів знака.",
+  m:"Символ дев'яти муз та провідного світла натхнення. Зірка над головою з давніх-давен позначала небесну природу й безсмертя. Дев'ять німбів утворюють навколо знака сузір'я, а десятий білий камінь горить у серці святилища, як світло Аполлона Мусагета, проводиря муз."},
+ {side:"R",x:58.8,y:34.7,t:"ORDO PRO CULTURA",c:"Орден в ім'я Культури",
+  d:"Верхня дуга девізу, викарбувана великими римськими літерами над ліхтарем і ключами.",
+  m:"Найвище визнання. Латинське cultura походить від дієслова colere: обробляти, плекати, шанувати. Цицерон називав філософію «культурою душі». Отже, кавалер ордена є тим, хто плекає людську душу так, як садівник плекає священний сад."},
+ {side:"R",x:49.1,y:37.5,t:"Фініал-шишка",c:"Безсмертя і вічне відродження",
+  d:"Купол ліхтаря вінчає декоративний фініал у формі золотої шишки.",
+  m:"Один із найдавніших символів людства. Шишки тримають крилаті постаті на ассирійських рельєфах, шишкою увінчаний тирс Діоніса, а величезна бронзова Пінья II століття, яку згадує Данте, досі стоїть у Ватикані як знак безсмертя та відродження. Вічнозелена сосна не скидає вбрання, і так само не вмирає справжня творчість."},
+ {side:"R",x:53.5,y:49.3,t:"Ліхтар-храм",c:"Золотий храм із колонами, Мусейон",
+  d:"У центрі знака височіє золотий ліхтар, збудований як ротонда з колонами, з дахом-куполом і широкою основою-чашею.",
+  m:"Святилище муз греки називали мусейоном, і саме звідси походить слово «музей». Найславетнішим був Мусейон Александрії, де під покровом муз збиралися найкращі вчені еллінського світу. Ліхтар-храм в ордені є цим святилищем: домом, де шанують творців, бережуть пам'ять і передають світло."},
+ {side:"R",x:49.4,y:49.6,t:"Свічка і білий камінь",c:"Палаюча свічка з білим каменем у полум'ї",
+  d:"Усередині храму горить свічка, і в самому її полум'ї сяє білий камінь.",
+  m:"Світло лампи з білим каменем. Свічка віддає себе, щоб світити іншим, і тому вона є найчистішим образом служіння. Камінь у полум'ї робить вогонь вічним: він горить, не згоряючи. Це серце всього ордена, десята зоря, до якої ведуть дев'ять інших."}
+];
+const plate=document.getElementById('plate'),stage=document.getElementById('stage'),svg=document.getElementById('lines'),det=document.getElementById('detail');
+const card=i=>`<div class="cc" data-i="${i}" tabindex="0" role="button"><b>${esc(S[i].t)}</b>${esc(S[i].c)}</div>`;
+const byY=side=>S.map((s,i)=>i).filter(i=>S[i].side===side).sort((a,b)=>S[a].y-S[b].y);
+document.getElementById('colL').innerHTML=byY('L').map(card).join('');
+document.getElementById('colR').innerHTML=byY('R').map(card).join('');
+document.getElementById('base').innerHTML='<b>Золота зірка.</b> Основа знака: розлога дев\'ятипроменева зірка з рельєфного золота. Золото є металом сонця й Аполлона, найвищої шани та нетлінності, а дев\'ять променів несуть славу кавалера на всі боки світу.';
+document.getElementById('list').innerHTML=S.map(s=>`<li class="item"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><p class="mean">${esc(s.m)}</p></li>`).join('');
+let cur=9;
+const IMG=-0.025,SC=1.05;
+function draw(){
+  const Pr=plate.getBoundingClientRect(),R=stage.getBoundingClientRect();
+  if(!R.width)return;
+  svg.innerHTML=S.map((s,i)=>{const c=plate.querySelector(`.cc[data-i="${i}"]`).getBoundingClientRect();
+    const px=R.left-Pr.left+R.width*(IMG+SC*s.x/100),py=R.top-Pr.top+R.height*(IMG+SC*s.y/100);
+    const cx=s.side==='L'?c.right-Pr.left:c.left-Pr.left,cy=c.top-Pr.top+c.height/2;
+    return `<g data-i="${i}" class="${i===cur?'on':''}"><line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}"/><circle cx="${px}" cy="${py}" r="3.5"/></g>`}).join('');
+}
+function pick(i){cur=+i;
+  plate.querySelectorAll('.cc').forEach(e=>e.classList.toggle('on',+e.dataset.i===cur));
+  svg.querySelectorAll('g').forEach(e=>e.classList.toggle('on',+e.dataset.i===cur));
+  const s=S[cur];det.innerHTML=`<h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><p class="mean">${esc(s.m)}</p>`;
+}
+plate.addEventListener('mouseover',e=>{const c=e.target.closest('.cc');if(c)pick(c.dataset.i)});
+plate.addEventListener('click',e=>{const c=e.target.closest('.cc');if(c)pick(c.dataset.i)});
+plate.addEventListener('keydown',e=>{const c=e.target.closest('.cc');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(c.dataset.i)}});
+const ro=new ResizeObserver(()=>{draw();pick(cur)});ro.observe(plate);
+draw();pick(cur);
+
+/* музи */
+const M=[
+ ["Калліопа","Καλλιόπη","«Прекрасноголоса»","Епічна поезія та красномовство","Восковна табличка й стилос, сувій або книга","Найстарша й наймудріша з сестер, провідниця всього хору. Мати співця Орфея.","Благословляє авторів великих творів, ораторів і всіх, чиє слово здатне вести народи."],
+ ["Кліо","Κλειώ","«Та, що прославляє»","Історія","Сувій, лавровий вінок","Хранителька пам'яті народів, що вписує подвиги в книгу вічності й рятує імена від забуття.","Благословляє істориків, літописців, дослідників і тих, хто береже пам'ять свого народу."],
+ ["Евтерпа","Εὐτέρπη","«Та, що щедро тішить»","Лірична поезія й музика","Подвійна флейта","Муза, чия мелодія приносить людському серцю радість і спокій.","Благословляє композиторів, музикантів і поетів-ліриків."],
+ ["Талія","Θάλεια","«Квітуча»","Комедія та буколічна поезія","Комічна маска, пастуший посох, плющовий вінок","Покровителька сміху, що лікує душу і відкриває правду легким словом.","Благословляє акторів комедії, сатириків і всіх, хто дарує людям радість."],
+ ["Мельпомена","Μελπομένη","«Співоча»","Трагедія","Трагічна маска, плющовий вінок, меч","Муза високої драми, що через страждання веде до очищення і мудрості.","Благословляє драматургів, трагічних акторів і майстрів сцени."],
+ ["Терпсихора","Τερψιχόρη","«Та, що радіє танцю»","Танець і хоровий спів","Ліра та плектр","Володарка руху й ритму, у якому тіло стає музикою.","Благословляє танцівників, хореографів і хори."],
+ ["Ерато","Ἐρατώ","«Чарівна»","Любовна поезія","Кіфара, ліра","Натхненниця пісень серця, що оспівують кохання і красу.","Благословляє поетів кохання, співаків і романтиків."],
+ ["Полігімнія","Πολύμνια","«Багатогімна»","Священні гімни, пантоміма","Покривало, задумлива постава","Муза урочистого співу й піднесеного мовчання, що буває красномовнішим за слова.","Благословляє духовних співців, акторів пантоміми й тих, хто служить святому."],
+ ["Уранія","Οὐρανία","«Небесна»","Астрономія і наука","Небесна сфера, циркуль, вінець із зірок","Та, що вчить дивитися на зорі й пізнавати гармонію всесвіту.","Благословляє науковців, дослідників і мрійників, що прагнуть до зірок."]
+];
+document.getElementById('mgrid').innerHTML=M.map(m=>`<article class="muse"><h3>${esc(m[0])}</h3><div class="gr">${esc(m[1])} · ${esc(m[2])}</div><dl><dt>Мистецтво</dt><dd>${esc(m[3])}</dd><dt>Атрибути</dt><dd>${esc(m[4])}</dd><dt>Образ</dt><dd>${esc(m[5])}</dd></dl><p class="gift">${esc(m[6])}</p></article>`).join('');
+
+/* слова девізу */
+const W=[
+ ["ORDO","Порядок, ряд, гармонійний устрій. Для римлян це слово означало і стрій, і стан, і світовий лад. Орден є гармонією достойних, вишикуваних в один почесний ряд."],
+ ["PRO","«За», «в ім'я», «заради». Маленьке слово великої вірності: усе, що робить орден, він робить не для себе, а для культури."],
+ ["CULTURA","Від colere: обробляти, плекати, шанувати. Культура в первісному сенсі є дбайливою працею над душею, як над священним садом."],
+ ["VITAE","Життя. Слово, що стоїть у двох відмінках одночасно і тому відкриває девізу подвійне прочитання."],
+ ["MUSAE","Музи, дев'ять доньок Зевса й Мнемосіни. Від їхнього імені походять слова «музика» і «музей»."]
+];
+document.getElementById('words').innerHTML=W.map(w=>`<div class="word"><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('');
+
+/* Дев'ять Сестер */
+const N=[
+ ["Клод-Адріан Гельвецій","1715–1771","Філософ, автор трактату «Про розум», ініціатор задуму «Дев'яти Сестер»"],
+ ["Мадам Гельвецій","1722–1800","Анна-Катерина де Ліньївіль, господиня салону в Отеї, покровителька заснування"],
+ ["Жозеф-Жером Лаланд","1732–1807","Астроном, засновник братерства та його перший Високоповажний Майстер"],
+ ["Бенджамін Франклін","1706–1790","Вчений, винахідник, дипломат, один із батьків-засновників США; Високоповажний Майстер у 1779–1781 роках"],
+ ["Вольтер","1694–1778","Філософ і письменник, світоч Просвітництва; прийнятий 4 квітня 1778 року"],
+ ["Джон Пол Джонс","1747–1792","Морський герой Війни за незалежність, батько американського флоту"],
+ ["Жан-Антуан Гудон","1741–1828","Скульптор, автор бюстів Вольтера, Франкліна, Джефферсона, Лафаєта і статуї Вашингтона"],
+ ["Жан-Батист Грез","1725–1805","Живописець, майстер жанрового портрета"],
+ ["Карл Верне","1758–1836","Живописець і рисувальник"],
+ ["Жан-Мішель Моро","1741–1814","Гравер і рисувальник, літописець побуту XVIII століття"],
+ ["Нікколо Піччінні","1728–1800","Італійський оперний композитор, кумир паризької сцени"],
+ ["Ніколя Далайрак","1753–1809","Композитор, автор численних комічних опер"],
+ ["Франсуа Ле","1758–1831","Співак Паризької опери"],
+ ["Жан-Франсуа Мармонтель","1723–1799","Письменник, автор «Моральних повістей», укладач «Енциклопедії»"],
+ ["Ніколя Шамфор","1741–1794","Письменник, майстер афоризму"],
+ ["Луї де Фонтан","1757–1821","Поет, згодом великий магістр Імператорського університету"],
+ ["Антуан Кур де Жебелен","1725–1784","Вчений-гуманіст, дослідник давніх мов і міфів"],
+ ["Бернар де Ласепед","1756–1825","Натураліст, продовжувач праць Бюффона"],
+ ["Жак-Етьєн Монгольф'є","1745–1799","Винахідник повітряної кулі, що вперше підняла людину в небо"],
+ ["П'єр-Жан-Жорж Кабаніс","1757–1808","Лікар і філософ"],
+ ["Еммануель-Жозеф Сієс","1748–1836","Політичний мислитель, автор памфлета «Що таке третій стан?»"],
+ ["П'єр-Луї Женгене","1748–1815","Історик літератури, дослідник італійського Відродження"],
+ ["Ніколя-Луї Франсуа де Нефшато","1750–1828","Поет і державний діяч"],
+ ["Жан-Ніколя Демуньє","1751–1814","Літератор і перекладач, депутат Установчих зборів"],
+ ["Камій Демулен","1760–1794","Журналіст і публіцист, полум'яне перо своєї доби"],
+ ["Ніколя Роз","1745–1819","Композитор і музикант, бібліотекар Паризької консерваторії"],
+ ["Адріан-Ніколя П'єдефер, маркіз де ла Саль","1735–1818","Високоповажний Майстер у 1781–1783 роках"],
+ ["Жозеф-Іньяс Гільйотен","1738–1814","Лікар, професор анатомії"],
+ ["Домінік-Жозеф Гара","1749–1833","Письменник, філософ і державний діяч"],
+ ["Ніколя Брікер де ла Діксмері","1731?–1791","Літератор, автор записки на захист братерства 1779 року"],
+ ["Жан-Сільвен Байї","1736–1793","Астроном, перший мер Парижа; традиційно називається серед членів"],
+ ["Маркіз де Кондорсе","1743–1794","Математик і філософ; традиційно називається серед членів"],
+ ["Шарль Дюпаті","1746–1788","Правник і письменник, Високоповажний Майстер 1784 року"],
+ ["Клод-Еммануель де Пасторе","1755–1840","Правник і державний діяч, Високоповажний Майстер 1788–1789 років"]
+];
+document.getElementById('names').innerHTML=N.map(n=>`<li><b>${esc(n[0])}</b><span><em>${esc(n[1])}</em> · ${esc(n[2])}</span></li>`).join('');
+
+/* скарбниця */
+const car=document.getElementById('car');const step=d=>{const f=car.querySelector('figure');car.scrollBy({left:d*(f.offsetWidth+18),behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));document.getElementById('next').addEventListener('click',()=>step(1));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+/* цілі слова: нерозривний дефіс у складених словах */
+{const NB=n=>{if(n.nodeType===3){if(/\p{L}-\p{L}/u.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/(\p{L})-(?=\p{L})/gu,'$1\u2011')}else if(n.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(n.tagName))n.childNodes.forEach(NB)};
+NB(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(NB))).observe(document.body,{childList:true,subtree:true})}
+}
+</script>
+</body>
+</html>
