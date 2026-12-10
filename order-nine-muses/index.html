@@ -169,6 +169,21 @@ em,i:not(.stairs i):not(.stairgo i){font-style:normal}
 </div></section>
 
 <style>
+.film{background:var(--bg);padding:0 0 clamp(20px,3vw,40px)}
+.screen{position:relative;width:100vw;max-width:1500px;margin:0;left:50%;transform:translateX(-50%)}
+.screen video{display:block;width:100%;aspect-ratio:16/9;background:#000;box-shadow:0 30px 80px -30px #000}
+.film .intro{margin-left:auto;margin-right:auto}
+.film.band{padding-left:0;padding-right:0;padding-bottom:0}
+.film h2,.film .intro{padding:0 max(5vw,16px)}
+@media(min-width:1500px){.screen video{border-radius:8px}}
+</style>
+<section class="film" id="film">
+  <div class="screen">
+    <video src="film.mp4" poster="film-poster.jpg" controls muted playsinline loop preload="metadata"></video>
+  </div>
+</section>
+
+<style>
 .prize{background:var(--bg)}
 .zgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(26px,4vw,60px);align-items:center;margin-top:clamp(26px,3vw,40px)}
 @media(max-width:800px){.zgrid{grid-template-columns:minmax(0,1fr)}}
@@ -215,20 +230,7 @@ em,i:not(.stairs i):not(.stairgo i){font-style:normal}
   <p class="fin">Разом ці символи складаються в одне послання. Диплом є порталом: колони тримають небо, фронтон вінчає подвиг, аркада веде крізь брами слави, а сходи з хмар з'єднують землю з небом. Кожен лауреат переступає цей поріг і входить у гай муз, до Аркадії, де натхнення не згасає. Тому й сайт ордена збудовано як храм: колони, сходи й аркади супроводжують читача від першого кроку до вогню в серці знака.</p>
 </div></section>
 
-<style>
-.film{background:var(--bg);padding:0 0 clamp(20px,3vw,40px)}
-.screen{position:relative;width:100vw;max-width:1500px;margin:0;left:50%;transform:translateX(-50%)}
-.screen video{display:block;width:100%;aspect-ratio:16/9;background:#000;box-shadow:0 30px 80px -30px #000}
-.film .intro{margin-left:auto;margin-right:auto}
-.film.band{padding-left:0;padding-right:0;padding-bottom:0}
-.film h2,.film .intro{padding:0 max(5vw,16px)}
-@media(min-width:1500px){.screen video{border-radius:8px}}
-</style>
-<section class="film" id="film">
-  <div class="screen">
-    <video src="film.mp4" poster="film-poster.jpg" controls muted playsinline loop preload="metadata"></video>
-  </div>
-</section>
+
 
 <style>
 .lineage{background:linear-gradient(180deg,var(--bg),#1d0a16);text-align:center;padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px)}
