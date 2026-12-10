@@ -16,7 +16,7 @@ def mk(org1,org2,orgQ,o):
     d['brand']=ln2(org1,org2); d['h1']=ln2(org1,org2)
     d['foot']=ln2(d.pop('footL'),orgQ)
     d['dirs']=[[e,t] for e,t in zip(["🎭","🔬","🏅","📰","🤝","🏆"],d['dirs'])]
-    d['powers']=[[e,t] for e,t in zip(["📜","🎖","🌍"],d['powers'])]
+    d['powers']=[[e,t] for e,t in zip(["📜","<img src='../assets/icons/badge-cd.png' alt='' style='height:1.6em;width:1.6em;vertical-align:-0.35em;display:inline-block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))'>","🌍"],d['powers'])]
     d['aw']=dict(zip(["cd","credo","velich","hip","go","sign"],d['aw']))
     d['kinds']=dict(zip(["cd","credo","velich","hip","go"],d['kinds']))
     return d
