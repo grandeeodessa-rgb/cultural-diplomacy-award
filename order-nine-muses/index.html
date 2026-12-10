@@ -829,27 +829,29 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!a.paus
 {const ss=window.speechSynthesis,B=document.getElementById('rd');if(!ss||!window.SpeechSynthesisUtterance){if(B)B.remove();document.getElementById('rdn')?.remove();document.getElementById('rds')?.remove()}else{
 const NX=document.getElementById('rdn'),ST=document.getElementById('rds'),ICO=document.getElementById('rdi');
 const P_PLAY='M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.2-1.2a3.3 3.3 0 0 0 0-4.6zM18.6 6a8.6 8.6 0 0 1 0 12l-1.2-1.2a6.9 6.9 0 0 0 0-9.6z',P_PAUSE='M7 5h4v14H7zM13 5h4v14h-4z';
-const SKIP='header,.top,[class*=snv],#rd,#rdn,#rds,#lyre,.detail,.ldet,svg,script,style,.stairs,.stairgo,.arrows,.vh,[aria-hidden=true]';
-let bad=0,Q=[],qi=0,active=false,paused=false,cur=null,chunks=[],ci=0;
+const SKIP='header,.top,footer,[class*=snv],#rd,#rdn,#rds,#lyre,.detail,.ldet,.cc,.lcol,.col,.lplate,.plate,.stage,.lstage,figure,figcaption,.car,.film,video,.yr,.gr,.seal,.lat,svg,script,style,.stairs,.stairgo,.arrows,.vh,[aria-hidden=true]';
+let wd=0,bad=0,Q=[],qi=0,active=false,paused=false,cur=null,chunks=[],ci=0;
 const tx=e=>(e.offsetParent!==null&&e.innerText)||e.textContent;
 const clean=t=>t.replace(/[\u2011]/g,'-').replace(/\u00a0/g,' ').replace(/\s*\n\s*/g,'. ').replace(/([.!?…:;,])\.\s/g,'$1 ').replace(/\s+/g,' ').trim();
-const SEL='h1,h2,h3,h4,p,dt,dd,figcaption,li,blockquote,.cc,.yr,.gr,.seal .l,.seal .t,.car b,.lat,footer .org';
+const SEL='h2,h3,h4,p,dt,dd,li,blockquote';
 const build=()=>{const all=[...document.querySelectorAll(SEL)].filter(e=>!e.closest(SKIP)&&clean(e.textContent).length>1);
  return all.filter(e=>!all.some(o=>o!==e&&o.contains(e)))};
 const txt=e=>{if(e.classList.contains('cc')){try{e.click()}catch(_){}const d=e.dataset.l!==undefined?document.getElementById('ldet'):document.getElementById('detail');
  const b=e.querySelector('b'),h=d&&d.querySelector('h3'),bt=b?clean(b.textContent):'';const cap=b?clean(tx(e).replace(b.innerText||b.textContent,'')):'';let body=d?clean(tx(d)):clean(tx(e));
  if(h&&clean(h.textContent)===bt)body=clean([...d.children].filter(x=>x!==h).map(x=>tx(x)).join(' '));return bt+'. '+(cap?cap+'. ':'')+body}
  return clean(tx(e))};
+const say=t=>t.normalize('NFC').replace(/[Ͱ-Ͽἀ-῿]+/g,' ').replace(/[\u{1F000}-\u{1FAFF}☀-➿←-⇿⬀-⯿️‍]/gu,' ').replace(/[«»„“”"‘`*_#|~^<>\[\]{}()=+•·●◆◇✦✧★☆♦❖§¶…]/g,m=>m==='…'?'.':' ').replace(/\s*[\/\\]\s*/g,', ').replace(/\s[—–-]\s/g,', ').replace(/(\d)\s*[—–-]\s*(\d)/g,'$1 до $2').replace(/\s*([.,:;!?])(\s*[.,:;!?])+/g,'$1').replace(/[—–]/g,', ').replace(/\s+([.,:;!?])/g,'$1').replace(/^[\s.,:;!?-]+/,'').replace(/\s+/g,' ').trim();
 const split=t=>{const out=[];let buf='';(t.match(/[^.!?…:;]+[.!?…:;]*\s*/g)||[t]).forEach(x=>{if((buf+x).length>220&&buf){out.push(buf);buf=x}else buf+=x});if(buf.trim())out.push(buf);return out};
 const lang=()=>window.__RU?'ru':'uk';
 const voice=()=>{const v=ss.getVoices(),l=lang();return v.find(x=>x.lang&&x.lang.toLowerCase().startsWith(l)&&/google|natural|premium|enhanced/i.test(x.name))||v.find(x=>x.lang&&x.lang.toLowerCase().startsWith(l))||null};
 const mark=e=>{if(cur)cur.classList.remove('reading');cur=e;if(e){e.classList.add('reading');if(e.offsetParent){const r=e.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-90)e.scrollIntoView({block:'center',behavior:'smooth'})}}};
 const ui=()=>{document.body.classList.toggle('rdon',active);B.classList.toggle('play',active&&!paused);ICO.setAttribute('d',active&&!paused?P_PAUSE:P_PLAY);B.setAttribute('aria-label',active&&!paused?'Пауза':'Слухати')};
 const speakChunk=()=>{if(!active||paused)return;if(ci>=chunks.length){qi++;return next()}
- const u=new SpeechSynthesisUtterance(chunks[ci]);const v=voice();if(v)u.voice=v;u.lang=lang()==='ru'?'ru-RU':'uk-UA';u.rate=0.95;u.pitch=1;
- u.onend=()=>{if(!active||paused)return;bad=0;ci++;speakChunk()};u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;if(++bad>2){stop();return}ci++;speakChunk()};ss.speak(u)};
+ const sp=say(chunks[ci]);if(!/[\p{L}\d]/u.test(sp)){ci++;return speakChunk()}const u=new SpeechSynthesisUtterance(sp);const v=voice();if(v)u.voice=v;u.lang=lang()==='ru'?'ru-RU':'uk-UA';u.rate=0.95;u.pitch=1;
+ u.onend=()=>{if(!active||paused)return;bad=0;ci++;speakChunk()};u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;if(++bad>6){stop();return}ci++;speakChunk()};window.__rdu=u;ss.speak(u);clearTimeout(wd);wd=setTimeout(dog,4000)};
+const dog=()=>{if(!active||paused)return;if(!ss.speaking&&!ss.pending){ci++;speakChunk()}else{if(ss.speaking&&!ss.paused&&/Android/i.test(navigator.userAgent)===false){ss.pause();ss.resume()}wd=setTimeout(dog,4000)}};
 const next=()=>{if(qi>=Q.length){stop();return}const e=Q[qi];mark(e);chunks=split(txt(e));ci=0;speakChunk()};
-const stop=()=>{active=false;paused=false;ss.cancel();mark(null);ui()};
+const stop=()=>{clearTimeout(wd);active=false;paused=false;ss.cancel();mark(null);ui()};
 const startHere=()=>{bad=0;Q=build();qi=Q.findIndex(e=>e.offsetParent&&e.getBoundingClientRect().bottom>90);if(qi<0)qi=0;active=true;paused=false;ui();ss.cancel();next()};
 B.addEventListener('click',e=>{e.stopPropagation();if(!active)startHere();else if(!paused){paused=true;ss.cancel();ui()}else{paused=false;ui();speakChunk()}});
 NX.addEventListener('click',e=>{e.stopPropagation();if(!active)return;ss.cancel();let j=qi+1;while(j<Q.length&&!/^H[12]$/.test(Q[j].tagName))j++;qi=Math.min(j,Q.length);paused=false;ui();next()});
