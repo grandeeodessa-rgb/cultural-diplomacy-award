@@ -848,15 +848,27 @@ const lang=()=>window.__RU?'ru':'uk';
 const voice=()=>{const v=ss.getVoices(),l=lang();return v.find(x=>x.lang&&x.lang.toLowerCase().startsWith(l)&&/google|natural|premium|enhanced/i.test(x.name))||v.find(x=>x.lang&&x.lang.toLowerCase().startsWith(l))||null};
 const mark=e=>{if(cur)cur.classList.remove('reading');cur=e;if(e){e.classList.add('reading');if(e.offsetParent){const r=e.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-90)e.scrollIntoView({block:'center',behavior:'smooth'})}}};
 const ui=()=>{document.body.classList.toggle('rdon',active);B.classList.toggle('play',active&&!paused);ICO.setAttribute('d',active&&!paused?P_PAUSE:P_PLAY);B.setAttribute('aria-label',active&&!paused?'Пауза':'Слухати')};
+const DESK=/Chrome\//.test(navigator.userAgent)&&!/Android|Mobile|iPhone|iPad|Edg\//.test(navigator.userAgent);
+let fired=null;
 const speakChunk=()=>{if(!active||paused)return;if(ci>=chunks.length){qi++;return next()}
- const sp=say(chunks[ci]);if(!/[\p{L}\d]/u.test(sp)){ci++;return speakChunk()}const u=new SpeechSynthesisUtterance(sp);const v=voice();if(v)u.voice=v;u.lang=lang()==='ru'?'ru-RU':'uk-UA';u.rate=0.95;u.pitch=1;
- u.onend=()=>{if(!active||paused)return;bad=0;ci++;speakChunk()};u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;if(++bad>6){stop();return}ci++;speakChunk()};window.__rdu=u;ss.speak(u);clearTimeout(wd);wd=setTimeout(dog,4000)};
-const dog=()=>{if(!active||paused)return;if(!ss.speaking&&!ss.pending){ci++;speakChunk()}else{if(ss.speaking&&!ss.paused&&/Android/i.test(navigator.userAgent)===false){ss.pause();ss.resume()}wd=setTimeout(dog,4000)}};
+ const sp=say(chunks[ci]);if(!/[\p{L}\d]/u.test(sp)){ci++;return speakChunk()}
+ const u=new SpeechSynthesisUtterance(sp);const v=voice();if(v)u.voice=v;u.lang=lang()==='ru'?'ru-RU':'uk-UA';u.rate=0.95;u.pitch=1;
+ const st={done:false};fired=st;const t0=Date.now(),est=Math.max(7000,sp.length*120+5000);
+ const adv=()=>{if(st.done||fired!==st)return;st.done=true;clearTimeout(wd);if(!active||paused)return;ci++;setTimeout(speakChunk,60)};
+ u.onend=()=>{bad=0;adv()};
+ u.onerror=e=>{if(st.done||fired!==st)return;if(e.error==='interrupted'||e.error==='canceled'){if(!active||paused)return;}else if(++bad>12){st.done=true;stop();return}adv()};
+ window.__rdu=u;clearTimeout(wd);
+ const dog=()=>{if(st.done||fired!==st||!active||paused)return;const el=Date.now()-t0;
+  if(DESK&&ss.speaking&&!ss.paused&&el<est*3){ss.pause();ss.resume();wd=setTimeout(dog,9000);return}
+  if(el<est){wd=setTimeout(dog,est-el);return}
+  if(ss.speaking&&el<est*2){wd=setTimeout(dog,2000);return}
+  st.done=true;try{ss.cancel()}catch(_){}ci++;setTimeout(speakChunk,120)};
+ wd=setTimeout(dog,DESK?9000:est);ss.speak(u)};
 const next=()=>{if(qi>=Q.length){stop();return}const e=Q[qi];mark(e);chunks=split(txt(e));ci=0;speakChunk()};
-const stop=()=>{clearTimeout(wd);active=false;paused=false;ss.cancel();mark(null);ui()};
-const startHere=()=>{bad=0;Q=build();qi=Q.findIndex(e=>e.offsetParent&&e.getBoundingClientRect().bottom>90);if(qi<0)qi=0;active=true;paused=false;ui();ss.cancel();next()};
-B.addEventListener('click',e=>{e.stopPropagation();if(!active)startHere();else if(!paused){paused=true;ss.cancel();ui()}else{paused=false;ui();speakChunk()}});
-NX.addEventListener('click',e=>{e.stopPropagation();if(!active)return;ss.cancel();let j=qi+1;while(j<Q.length&&!/^H[12]$/.test(Q[j].tagName))j++;qi=Math.min(j,Q.length);paused=false;ui();next()});
+const stop=()=>{fired=null;clearTimeout(wd);active=false;paused=false;ss.cancel();mark(null);ui()};
+const startHere=()=>{bad=0;Q=build();qi=Q.findIndex(e=>e.offsetParent&&e.getBoundingClientRect().bottom>90);if(qi<0)qi=0;active=true;paused=false;ui();fired=null;ss.cancel();next()};
+B.addEventListener('click',e=>{e.stopPropagation();if(!active)startHere();else if(!paused){paused=true;fired=null;clearTimeout(wd);ss.cancel();ui()}else{paused=false;ui();speakChunk()}});
+NX.addEventListener('click',e=>{e.stopPropagation();if(!active)return;fired=null;clearTimeout(wd);ss.cancel();let j=qi+1;while(j<Q.length&&!/^H[12]$/.test(Q[j].tagName))j++;qi=Math.min(j,Q.length);paused=false;ui();next()});
 ST.addEventListener('click',e=>{e.stopPropagation();stop()});
 if(ss.onvoiceschanged!==undefined)ss.onvoiceschanged=()=>{};ss.getVoices();
 addEventListener('pagehide',()=>ss.cancel())}}
