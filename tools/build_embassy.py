@@ -113,6 +113,24 @@ foot='<span class="ln">Organisation publique</span><span class="ln">« Ambassade
 from embassy_langs import L as XL, NAMES, ORDER, FLAGS
 import sys
 T.update(XL)
+MUSES={"uk":["Геральдичний орден","Дев'яти Муз"],"en":["Heraldic Order","of the Nine Muses"],"de":["Heraldischer Orden","der Neun Musen"],
+"fr":["Ordre héraldique","des Neuf Muses"],"es":["Orden heráldica","de las Nueve Musas"],"it":["Ordine araldico","delle Nove Muse"],
+"pt":["Ordem heráldica","das Nove Musas"],"pl":["Order heraldyczny","Dziewięciu Muz"],"nl":["Heraldische orde","van de Negen Muzen"],
+"ro":["Ordinul heraldic","al celor Nouă Muze"],"ro-MD":["Ordinul heraldic","al celor Nouă Muze"],"cs":["Heraldický řád","Devíti múz"],
+"tr":["Heraldik Nişan","Dokuz Müz"],"ka":["ჰერალდიკური ორდენი","ცხრა მუზის"],"hy":["Հերալդիկ շքանշան","Ինը մուսաների"],
+"he":["המסדר ההרלדי","של תשע המוזות"],"ar":["الوسام الشعاري","للملهمات التسع"],"hi":["नौ म्यूज़ों का","हेराल्डिक ऑर्डर"],
+"zh":["九缪斯","纹章勋章"],"zh-TW":["九繆斯","紋章勳章"],"ja":["九人のミューズ","紋章勲章"],"ko":["아홉 뮤즈","문장 훈장"],
+"no":["Heraldisk orden","for de ni muser"],"fi":["Yhdeksän muusan","heraldinen ritarikunta"],"sv":["De nio musernas","heraldiska orden"],
+"bg":["Хералдически орден","на Деветте музи"],"hu":["A Kilenc Múzsa","heraldikai rendje"],"az":["Doqquz Muza","Heraldik Ordeni"],
+"lt":["Devynių mūzų","heraldinis ordinas"],"lv":["Deviņu mūzu","heraldiskais ordenis"],"et":["Üheksa muusa","heraldiline orden"],
+"da":["De ni musers","heraldiske orden"],"sk":["Heraldický rád","Deviatich múz"],"el":["Εραλδικό Τάγμα","των Εννέα Μουσών"],
+"hr":["Heraldički red","Devet muza"],"sl":["Heraldični red","Devetih muz"],"ga":["Ord Araltach","na Naoi Múis"],"mt":["Ordni Araldiku","tad-Disa' Mużi"],
+"lb":["Heraldeschen Orden","vun den Néng Musen"],"ca":["Orde heràldic","de les Nou Muses"],"is":["Heraldísk orða","níu músanna"],
+"sq":["Urdhri heraldik","i Nëntë Muzave"],"mk":["Хералдички орден","на Деветте музи"],"bs":["Heraldički orden","Devet muza"],
+"cnr":["Heraldički orden","Devet muza"],"crh":["Doquz Muza","Geraldik Ordeni"]}
+for c,d in T.items():
+    m=MUSES.get(c,MUSES["en"])
+    d['aw']['muses']=[d['aw']['hip'][0],m[0],m[1],"Ordo Pro Cultura · Vitae Musae"]
 for c,d in T.items():
     if len(d['awOpts'])==5: d['awOpts'].insert(4, d['aw']['go'][1]+' '+d['aw']['go'][2])
 LAT=("Roman Volodymyrovych","Kashyrin")

@@ -26,6 +26,9 @@
     { p: "grandy-odesy/", img: "grandy-odesy/order-square.jpg", n: {
       uk: ["Всесвітній орден", "«Гранди Одеси»"], en: ["World Order", "“Grandees of Odessa”"],
       de: ["Weltorden", "„Grandees of Odessa“"], fr: ["Ordre mondial", "« Grandees of Odessa »"], ja: ["世界勲章", "「オデッサのグランディ」"] } },
+    { p: "order-nine-muses/", img: "order-nine-muses/order-square.jpg", n: {
+      uk: ["Геральдичний орден", "Дев'яти Муз"], en: ["Heraldic Order", "of the Nine Muses"],
+      de: ["Heraldischer Orden", "der Neun Musen"], fr: ["Ordre héraldique", "des Neuf Muses"], ja: ["九人のミューズ", "紋章勲章"] } },
     { p: "cultural-diplomat/", img: "cultural-diplomat/medal.png", n: {
       uk: ["Почесний знак", "«Культурний дипломат»"], en: ["Badge of Honour", "“Cultural Diplomat”"],
       de: ["Ehrenzeichen", "„Kulturdiplomat“"], fr: ["Insigne d’honneur", "« Diplomate culturel »"], ja: ["名誉章", "「文化外交官」"] } }
