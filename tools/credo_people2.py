@@ -239,9 +239,9 @@ P2['michaela-rose']=mk(flag='🇩🇪',fem=True,latin='Michaela Rose',icon='🎶
   de=[['„Hello Mr. Monkey“','1977–1978','Der Hit, mit dem der internationale Erfolg von „Arabesque“ begann.','wp'],['30 Millionen Tonträger','Goldene Auszeichnungen','Die Verkäufe von „Arabesque“ überstiegen 30 Millionen.','im'],['Comeback','2006','Neue Besetzung von „Arabesque“ unter Michaela Rose, Tourneen durch Europa und Asien.','ar']],
   en=[['“Hello Mr. Monkey”','1977–1978','The hit that launched Arabesque’s international success.','wp'],['30 million records','Gold awards','Arabesque’s sales have topped 30 million.','im'],['Comeback','2006','A new Arabesque line-up led by Michaela Rose, touring Europe and Asia.','ar']],
   fr=[['« Hello Mr. Monkey »','1977–1978','Le tube qui a lancé le succès international d’« Arabesque ».','wp'],['30 millions de disques','Disques d’or','Les ventes d’« Arabesque » ont dépassé 30 millions.','im'],['Retour','2006','Une nouvelle formation d’« Arabesque » menée par Michaela Rose, en tournée en Europe et en Asie.','ar']]))
-P2['nataliia-shelepnytska']=mk(flag=UA,fem=True,latin='Nataliia Shelepnytska',icon='🎼',ogRole='Оперна співачка · Народна артистка України',site='http://shelepnytska.com',siteName='shelepnytska.com',
- name=dict(uk='Наталія Шелепницька',de='Natalija Schelepnyzka',en='Nataliia Shelepnytska',fr='Nataliia Chelepnytska'),
- dat=dict(uk='Наталії Михайлівні Шелепницькій',de='Natalija Schelepnyzka',en='Nataliia Shelepnytska',fr='Nataliia Chelepnytska'),
+P2['nataliia-shelepnytska']=mk(flag=UA,fem=True,latin='Nataliya Shelepnytska',icon='🎼',ogRole='Оперна співачка · Народна артистка України',site='http://shelepnytska.com',siteName='shelepnytska.com',
+ name=dict(uk='Наталія Шелепницька',de='Nataliya Shelepnytska',en='Nataliya Shelepnytska',fr='Nataliya Shelepnytska'),
+ dat=dict(uk='Наталії Михайлівні Шелепницькій',de='Nataliya Shelepnytska',en='Nataliya Shelepnytska',fr='Nataliya Shelepnytska'),
  country=dict(uk='Україна',de='Ukraine',en='Ukraine',fr='Ukraine'),
  who=dict(uk='оперній співачці, народній артистці України',de='an die Opernsängerin, Volkskünstlerin der Ukraine',en='to the opera singer, People’s Artist of Ukraine',fr='à la cantatrice, Artiste du peuple d’Ukraine'),
  S=dict(site='http://shelepnytska.com/ukr/biografiya.html',logos='https://logos-ukraine.com.ua/articles/shelepnytska-nataliia-mykhailivna',u44='https://www.44.ua/news/850956/koncert-natalii-selepnickoj-muzika-ednae-nas'),
