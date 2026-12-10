@@ -557,7 +557,7 @@ em,i:not(.stairs i):not(.stairgo i){font-style:normal}
 #lyre:focus-visible{outline:2px solid #f1dca0;outline-offset:3px}
 </style>
 <button type="button" id="lyre" aria-label="Звук гаю муз" title=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3c-2 3-2 8 1 11h10c3-3 3-8 1-11"/><path d="M5 3h3M16 3h3"/><path d="M7 14l1 6h8l1-6"/><line x1="10" y1="6" x2="10" y2="14"/><line x1="12" y1="5" x2="12" y2="14"/><line x1="14" y1="6" x2="14" y2="14"/></svg></button>
-<audio id="grove" src="grove.mp3?v=2" loop preload="none"></audio>
+<audio id="grove" src="grove-soft.mp3" loop preload="none"></audio>
 <script>
 {
 /* цілісні назви: нерозривні пробіли */
@@ -801,7 +801,7 @@ if(on){tr(document.body);setTimeout(()=>window.__FIT&&__FIT(),60)}}
 window.__FIT=FIT;addEventListener('resize',FIT);if(document.fonts)document.fonts.ready.then(FIT);setTimeout(FIT,50)}
 
 /* звук гаю муз: тихий, вмикається з першим дотиком, вимикається лірою */
-{const a=document.getElementById('grove'),b=document.getElementById('lyre');if(a&&b){const VOL=0.5;let want=true,fadeT=0;
+{const a=document.getElementById('grove'),b=document.getElementById('lyre');if(a&&b){const VOL=0.35;let want=true,fadeT=0;
 try{want=localStorage.getItem('grove')!=='off'}catch(e){}
 const fade=(to,ms,done)=>{clearInterval(fadeT);const from=a.volume,st=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-st)/ms);a.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);done&&done()}},50)};
 const start=()=>{a.volume=0;const p=a.play();if(p&&p.then)p.then(()=>{b.classList.add('on');fade(VOL,4000)}).catch(()=>{})};
