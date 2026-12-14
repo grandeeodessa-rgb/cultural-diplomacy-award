@@ -99,12 +99,13 @@ P.push({cls:"paper front",html:`<div class="pg title motto"><i class="frame"></i
  <div class="tm">${TX.motto}</div><div class="folio">6</div></div>`});
 L.forEach((l,i)=>{
   const n=lauLeft(i), cap=capLine(l), wide=l.w/l.h>=1.2;
+  const gal=window.KGAL?KGAL.strip(l):"";
   const pic=`<button type="button" data-zoom="${i}" aria-label="${TX.zoom}"${wide?"":` style="aspect-ratio:${l.w}/${l.h};--ar:${(l.w/l.h).toFixed(4)}"`}><img data-src="${l.img}" alt="${esc(ALT[l.kind])}: ${esc(fullName(l))}"><span class="zoom">⤢</span></button>`;
   const body = wide
     ? `<div class="pic hz">${pic}</div><div class="sig">${medal}<div class="on">${ORDER}</div></div>`
     : `<div class="pic vt ${l.kind}">${pic}</div>`;
-  P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip ${l.kind}"><i class="frame"></i><div class="eb">${EB[l.kind](l)}</div>
-   ${body}${cap?`<div class="cap">${cap}</div>`:""}<div class="folio">${n}</div></div>`});
+  P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip ${l.kind}${gal?" hasgal":""}"><i class="frame"></i><div class="eb">${EB[l.kind](l)}</div>
+   ${body}${gal}${cap?`<div class="cap">${cap}</div>`:""}<div class="folio">${n}</div></div>`});
   const ml=metaLine(l);
   P.push({cls:"paper front",slug:l.slug,html:`<div class="pg lau ${l.g}"><i class="frame"></i>${medal}
    <div class="eb"><span class="ln">${TX.eyeb(l)}</span>${l.joint?`<span class="ln joint">${TX.joint}</span>`:""}</div>
@@ -372,7 +373,7 @@ book.addEventListener("click",e=>{
 });
 // перегляд грамоти
 const lb=$(".lb");
-function openLb(i){const l=L[i];lb.querySelector("img").src=l.img;lb.querySelector("img").alt=TX.award(l);lb.classList.add("on");}
+function openLb(i){const l=L[i]; if(window.KGAL&&(B.laureates[i].photos||[]).length){KGAL.open(B.laureates[i],0);return;}lb.querySelector("img").src=l.img;lb.querySelector("img").alt=TX.award(l);lb.classList.add("on");}
 function closeLb(){lb.classList.remove("on");}
 lb.addEventListener("click",closeLb);
 

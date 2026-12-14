@@ -92,12 +92,12 @@ P.push({cls:"paper back",html:`<div class="pg prose"><i class="frame"></i>${TX.p
 P.push({cls:"paper front",html:`<div class="pg toc"><i class="frame"></i><h3>${TX.toc}</h3><i class="orn"></i><ol>${L.map((l,i)=>
  `<li><a href="${PFX}${l.slug}/" data-go="${l.slug}"><span class="nm fit">${esc(l.given)} ${esc(l.surname)}</span><span class="dots"></span><span class="n">${lauLeft(i)}</span></a></li>`).join("")}</ol><div class="folio">4</div></div>`});
 L.forEach((l,i)=>{
-  const n=lauLeft(i);
+  const n=lauLeft(i), gal=window.KGAL?KGAL.strip(l):"";
   if(l.photo) P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip ph"><i class="frame"></i><div class="eb">${TX.ebPhoto(l)}</div>
-   <div class="pic"><button type="button" data-zoom="${i}" data-kind="photo" aria-label="${TX.zoomPh}" style="aspect-ratio:${l.pw}/${l.ph};--ar:${(l.pw/l.ph).toFixed(4)}"><img data-src="${l.photo}" alt="${esc(TX.altPh(l))}"><span class="zoom">⤢</span></button></div>
+   <div class="pic"><button type="button" data-zoom="${i}" data-kind="photo" aria-label="${TX.zoomPh}" style="aspect-ratio:${l.pw}/${l.ph};--ar:${(l.pw/l.ph).toFixed(4)}"><img data-src="${l.photo}" alt="${esc(TX.altPh(l))}"><span class="zoom">⤢</span></button></div>${gal}
    <div class="cap">${TX.cap(l)}<button type="button" class="gr" data-zoom="${i}">${TX.grBtn}</button></div><div class="folio">${n}</div></div>`});
   else P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip"><i class="frame"></i><div class="eb">${TX.ebCert(l)}</div>
-   <div class="pic"><button type="button" data-zoom="${i}" aria-label="${TX.zoomCert}"><img data-src="img/${l.slug}.jpg" alt="${esc(TX.altCert(l))}"><span class="zoom">⤢</span></button></div>
+   <div class="pic"><button type="button" data-zoom="${i}" aria-label="${TX.zoomCert}"><img data-src="img/${l.slug}.jpg" alt="${esc(TX.altCert(l))}"><span class="zoom">⤢</span></button></div>${gal}
    <div class="cap">${TX.cap(l)}</div><div class="folio">${n}</div></div>`});
   P.push({cls:"paper front",slug:l.slug,html:`<div class="pg lau"><i class="frame"></i>${medal}
    <div class="eb">${TX.eyeb}</div>
@@ -364,7 +364,7 @@ book.addEventListener("click",e=>{
 });
 // перегляд грамоти
 const lb=$(".lb");
-function openLb(i,k){const l=L[i],p=k==="photo"&&l.photo;lb.querySelector("img").src=p? l.photo : `img/${l.slug}.jpg`;lb.querySelector("img").alt=`${p?TX.lbPh:TX.lbCert}: ${l.given} ${l.surname}`;lb.classList.add("on");}
+function openLb(i,k){const l=L[i],p=k==="photo"&&l.photo; if(p&&window.KGAL&&(B.laureates[i].photos||[]).length){KGAL.open(B.laureates[i],0);return;}lb.querySelector("img").src=p? l.photo : `img/${l.slug}.jpg`;lb.querySelector("img").alt=`${p?TX.lbPh:TX.lbCert}: ${l.given} ${l.surname}`;lb.classList.add("on");}
 function closeLb(){lb.classList.remove("on");}
 lb.addEventListener("click",closeLb);
 

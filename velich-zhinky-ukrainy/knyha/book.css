@@ -267,3 +267,5 @@ a{color:inherit}
 html[lang="en"] .cv .award{font-size:calc(var(--u)*4.4)}
 html[lang="en"] .cv .award .ln:first-child{font-size:.85em}
 html[lang="en"] .bcv b{font-size:calc(var(--u)*4.3)}
+.dip:not(.ph):has(> .gal) .pic{container-type:size}
+.dip:not(.ph):has(> .gal) .pic button{height:auto;width:min(100cqw,calc(100cqh * .7071));max-height:100%}
