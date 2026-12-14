@@ -1,0 +1,114 @@
+/* Мерцание камней на орденах и логотипе.
+   Координаты камней — в процентах от исходного изображения: [x, y, радиус, цвет?]
+   цвет: "w" — бриллиант (по умолчанию), "r" — рубин, "g" — тёплое золотое сияние. */
+(function () {
+  "use strict";
+  var STONES = {
+    "logo.png": [[50,2.7,1.3],[67.8,8.4,1.3],[80.9,22.6,1.3],[80,42.4,1.3],[80.9,62.7,1.3],[67.8,76.8,1.3],[50,81.7,1.3],[32.2,76.8,1.3],[19.1,62.7,1.3],[20,42.4,1.3],[19.1,22.6,1.3],[32.2,8.4,1.3],[14.2,42.8,1.3],[85.8,42.8,1.3]],
+    "laureates/ivan-marchuk/emblem.jpg": [[50,17.6,1],[63.4,21.3,1],[73.4,31.3,1],[72.8,44.8,1],[73.4,58.1,1],[63.5,68,1],[49.5,72.4,1],[36.1,68,1],[26.3,58.1,1],[27,44.8,1],[26.3,31.3,1],[36.3,21.3,1],[22.8,44.9,1],[77,44.9,1]],
+    "order-credo/star.jpg": [[46.3,33.3,1.1],[57.7,38.3,1.1],[31.6,42.8,1.1],[35.8,43.7,1.1],[43.9,48.4,1.1],[56.9,49.6,1.1],[45.7,53.1,1.1],[62.7,53,1.1],[67.1,56.2,1.1],[43.7,60.1,1.1],[60.5,63.6,1.1],[36.9,62.7,1.3,"r"]],
+    "velich-zhinky-ukrainy/medal.jpg": [[50,26,2.4,"g"]],
+    "order-hippocrates/order-square.jpg": [[42,20.9,1.3],[81.8,39.8,1.3],[18.4,49.1,1.3],[62,72.4,1.3]],
+    "grandy-odesy/order-square.jpg": [[48,29.8,1.6]],
+    "order-nine-muses/order-square.jpg": [[49,9.1,1.8],[75.4,18.4,1.8],[89.6,42.8,1.8],[84.1,69.8,1.8],[64.2,87.6,1.8],[35.8,87.6,1.8],[15.2,69.8,1.8],[10.6,42.8,1.8],[24.1,19.3,1.8],[49.6,49.3,1.2,"g"]]
+  };
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var css =
+    ".ss-ov{position:absolute;pointer-events:none;overflow:hidden;z-index:2}" +
+    ".ss{position:absolute;transform:translate(-50%,-50%) scale(0);opacity:0;mix-blend-mode:screen;animation:ss-flash var(--d) ease-in-out var(--l) infinite}" +
+    ".ss::before,.ss::after{content:'';position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}" +
+    ".ss::before{width:100%;height:9%;background:linear-gradient(90deg,transparent,var(--c),#fff,var(--c),transparent);box-shadow:0 0 0 0 transparent}" +
+    ".ss::after{width:9%;height:100%;background:linear-gradient(180deg,transparent,var(--c),#fff,var(--c),transparent)}" +
+    ".ss i{position:absolute;left:50%;top:50%;width:34%;height:34%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0,#fff 22%,var(--c) 45%,transparent 72%)}" +
+    ".ss b{position:absolute;left:50%;top:50%;width:62%;height:62%;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(90deg,transparent,var(--c),transparent) center/100% 5% no-repeat,linear-gradient(180deg,transparent,var(--c),transparent) center/5% 100% no-repeat;opacity:.75}" +
+    "@keyframes ss-flash{0%,62%,100%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(0deg)}" +
+    "70%{opacity:.55;transform:translate(-50%,-50%) scale(.55) rotate(10deg)}" +
+    "76%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(22deg)}" +
+    "82%{opacity:.8;transform:translate(-50%,-50%) scale(.7) rotate(34deg)}" +
+    "90%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(45deg)}}";
+  var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+
+  var COL = { w: "rgba(220,235,255,.95)", r: "rgba(255,90,140,.95)", g: "rgba(255,226,150,.95)" };
+
+  function keyOf(src) {
+    src = (src || "").split("?")[0].split("#")[0];
+    for (var k in STONES) {
+      if (src === k || src.slice(-(k.length + 1)) === "/" + k) return k;
+    }
+    return null;
+  }
+
+  function parsePos(v, free) {
+    v = (v || "50%").trim();
+    if (v.slice(-1) === "%") return free * parseFloat(v) / 100;
+    if (v === "left" || v === "top") return 0;
+    if (v === "right" || v === "bottom") return free;
+    if (v === "center") return free / 2;
+    return parseFloat(v) || 0;
+  }
+
+  function layout(img, ov, k) {
+    var w = img.clientWidth, h = img.clientHeight;
+    var nw = img.naturalWidth, nh = img.naturalHeight;
+    if (!w || !h || !nw || !nh || Math.min(w, h) < 40) { ov.style.display = "none"; return; }
+    ov.style.display = "";
+    var cs = getComputedStyle(img), fit = cs.objectFit, cw = w, ch = h;
+    if (fit === "contain" || fit === "cover" || fit === "scale-down") {
+      var s = fit === "cover" ? Math.max(w / nw, h / nh) : Math.min(w / nw, h / nh);
+      if (fit === "scale-down") s = Math.min(s, 1);
+      cw = nw * s; ch = nh * s;
+    } else if (fit === "none") { cw = nw; ch = nh; }
+    var pos = (cs.objectPosition || "50% 50%").split(/\s+/);
+    var ox = parsePos(pos[0], w - cw), oy = parsePos(pos[1] || "50%", h - ch);
+    ov.style.left = (img.offsetLeft + img.clientLeft) + "px";
+    ov.style.top = (img.offsetTop + img.clientTop) + "px";
+    ov.style.width = w + "px"; ov.style.height = h + "px";
+    ov.style.borderRadius = cs.borderRadius;
+    var kids = ov.children;
+    STONES[k].forEach(function (p, i) {
+      var el = kids[i]; if (!el) return;
+      var size = Math.max(10, cw * p[2] / 100 * 6.5);
+      el.style.left = (ox + cw * p[0] / 100) + "px";
+      el.style.top = (oy + ch * p[1] / 100) + "px";
+      el.style.width = el.style.height = size + "px";
+    });
+  }
+
+  function attach(img) {
+    if (img.__ss) return;
+    var k = keyOf(img.getAttribute("src"));
+    if (!k) return;
+    img.__ss = 1;
+    var parent = img.parentNode;
+    if (getComputedStyle(parent).position === "static") parent.style.position = "relative";
+    var ov = document.createElement("span");
+    ov.className = "ss-ov"; ov.setAttribute("aria-hidden", "true");
+    STONES[k].forEach(function (p) {
+      var s = document.createElement("span");
+      s.className = "ss";
+      s.style.setProperty("--c", COL[p[3] || "w"]);
+      s.style.setProperty("--d", (2.6 + Math.random() * 3.4).toFixed(2) + "s");
+      s.style.setProperty("--l", (-Math.random() * 6).toFixed(2) + "s");
+      s.innerHTML = "<b></b><i></i>";
+      ov.appendChild(s);
+    });
+    img.insertAdjacentElement("afterend", ov);
+    var go = function () { layout(img, ov, k); };
+    if (img.complete) go(); else img.addEventListener("load", go);
+    if (window.ResizeObserver) new ResizeObserver(go).observe(img);
+    window.addEventListener("resize", go);
+  }
+
+  function scan(root) {
+    if (root.tagName === "IMG") attach(root);
+    if (root.querySelectorAll) [].forEach.call(root.querySelectorAll("img"), attach);
+  }
+  function start() {
+    scan(document.body);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) scan(n); }); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
