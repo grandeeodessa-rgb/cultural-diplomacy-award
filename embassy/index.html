@@ -44,7 +44,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,11,26,.88);backdrop-fi
 .brand small{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .brand span{min-width:0}
 nav.menu{display:flex;gap:4px}
-nav.menu a{text-decoration:none;font-size:.82rem;font-weight:600;color:#cfd5e2;padding:8px 10px;border-radius:999px}
+nav.menu a{white-space:nowrap;text-decoration:none;font-size:.82rem;font-weight:600;color:#cfd5e2;padding:8px 10px;border-radius:999px}
 nav.menu a:hover{color:#fff;background:rgba(212,175,95,.14)}
 .lselw{display:flex;align-items:center;gap:4px;flex:none;padding:2px 2px 2px 10px;border:1px solid var(--gold);border-radius:999px;background:rgba(212,175,95,.12)}
 .lselw .glob{font-size:1rem}.lselw .langsel{border:0;background:transparent;padding:6px 4px;max-width:132px;min-width:0}.lselw{overflow:hidden;padding-right:6px}
@@ -59,7 +59,8 @@ nav.menu a:hover{color:#fff;background:rgba(212,175,95,.14)}
 .langs button{border:0;background:none;color:#cfd5e2;font:700 .72rem var(--sans);padding:6px 9px;border-radius:999px;cursor:pointer}
 .langs button.active{background:var(--gold);color:#1a1405}
 .burger{display:none;flex:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:none;color:#fff;font-size:1.3rem;cursor:pointer}
-@media(max-width:1060px){nav.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;padding:10px 4%;background:rgba(7,11,26,.98);border-bottom:1px solid var(--line)}nav.menu.open{display:flex}nav.menu a{padding:12px 14px;font-size:.95rem}.burger{display:block}}
+header .w{width:min(1360px,96%)}
+@media(max-width:1360px){nav.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;padding:10px 4%;background:rgba(7,11,26,.98);border-bottom:1px solid var(--line)}nav.menu.open{display:flex}nav.menu a{padding:12px 14px;font-size:.95rem}.burger{display:block}}
 @media(max-width:600px){.brand>span{display:none}.langs button{padding:6px 8px}}
 /* hero */
 .hero{padding:clamp(40px,7vw,90px) 0 clamp(50px,8vw,100px);text-align:center}
@@ -138,7 +139,7 @@ footer .ln{color:#fff}
   <div class="w bar">
     <a class="brand" href="#top"><img src="../logo.png" alt=""><span><b data-t="brand"></b><small data-t="brandSub"></small></span></a>
     <nav class="menu" id="menu">
-      <a href="#about" data-t="nAbout"></a><a href="#awards" data-t="nAwards"></a><a href="#laureates" data-t="nLaur"></a><a href="#diplomats" data-t="nDipl"></a><a href="#founder" data-t="nFounder"></a><a href="#media" data-t="nMedia"></a><a href="#contact" data-t="nContact"></a>
+      <a href="#about" data-t="nAbout"></a><a href="#awards" data-t="nAwards"></a><a href="#laureates" data-t="nLaur"></a><a href="#diplomats" data-t="nDipl"></a><a href="#founder" data-t="nFounder"></a><a href="#media" data-t="nMedia"></a><a href="#contact" data-t="nContact"></a><a href="biblioteka/" id="nLib"></a>
     </nav>
     <label class="lselw" title="Language / Мова"><span class="glob">🌐</span><select class="langsel" id="langs" aria-label="Language / Мова"><option value="uk">🇺🇦 Українська</option><option value="crh">Qırımtatarca</option><option value="en">🇬🇧 English</option><option value="de">🇩🇪 Deutsch</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="ca">🇦🇩 Català</option><option value="it">🇮🇹 Italiano</option><option value="pt">🇵🇹 Português</option><option value="pl">🇵🇱 Polski</option><option value="lt">🇱🇹 Lietuvių</option><option value="lv">🇱🇻 Latviešu</option><option value="et">🇪🇪 Eesti</option><option value="nl">🇳🇱 Nederlands</option><option value="no">🇳🇴 Norsk</option><option value="sv">🇸🇪 Svenska</option><option value="da">🇩🇰 Dansk</option><option value="ga">🇮🇪 Gaeilge</option><option value="mt">🇲🇹 Malti</option><option value="lb">🇱🇺 Lëtzebuergesch</option><option value="fi">🇫🇮 Suomi</option><option value="is">🇮🇸 Íslenska</option><option value="ro">🇷🇴 Română</option><option value="ro-MD">🇲🇩 Română (Moldova)</option><option value="bg">🇧🇬 Български</option><option value="cs">🇨🇿 Čeština</option><option value="sk">🇸🇰 Slovenčina</option><option value="hu">🇭🇺 Magyar</option><option value="el">🇬🇷 Ελληνικά</option><option value="hr">🇭🇷 Hrvatski</option><option value="sl">🇸🇮 Slovenščina</option><option value="sq">🇦🇱 Shqip</option><option value="mk">🇲🇰 Македонски</option><option value="bs">🇧🇦 Bosanski</option><option value="cnr">🇲🇪 Crnogorski</option><option value="tr">🇹🇷 Türkçe</option><option value="ka">🇬🇪 ქართული</option><option value="hy">🇦🇲 Հայերեն</option><option value="az">🇦🇿 Azərbaycan</option><option value="he">🇮🇱 עברית</option><option value="ar">🇸🇦 العربية</option><option value="hi">🇮🇳 हिन्दी</option><option value="zh">🇨🇳 中文</option><option value="zh-TW">🇹🇼 繁體中文</option><option value="ja">🇯🇵 日本語</option><option value="ko">🇰🇷 한국어</option></select></label>
     <button class="burger" id="burger" aria-label="Menu">☰</button>
@@ -329,6 +330,7 @@ function setLang(c){
   $("#powers").innerHTML=L.powers.map(([e,t])=>`<li><span>${e}</span><div>${t}</div></li>`).join("");
   $("#awgrid").innerHTML=AW.map(a=>{const d=L.aw[a.k];return `<a class="aw" href="${a.p}"><img src="${a.img}" alt="" loading="lazy"><span class="tag">${d[0]}</span><span class="nm">${ln(d[1])}${d[2]?`<span class="ln s">${d[2]}</span>`:""}</span><p>${d[3]}</p><em>${L.open}</em></a>`}).join("");
   $("#chips").innerHTML=[["all",L.all],["cd",L.kinds.cd],["credo",L.kinds.credo],["velich",L.kinds.velich],["hip",L.kinds.hip],["go",L.kinds.go]].map(([k,t])=>`<button class="chip${k===filter?" active":""}" data-k="${k}">${t} (${k==="all"?REG.length:REG.filter(r=>r.k===k).length})</button>`).join("");
+  $("#nLib").textContent=c==="uk"?"Бібліотека альманахів":"Library of Almanacs"; $("#nLib").href="biblioteka/?lang="+(c==="uk"?"uk":"en");
   $("#q").placeholder=L.search;
   $("#f-award").innerHTML=L.awOpts.map(o=>`<option>${o}</option>`).join("");
   renderReg(); fit();
