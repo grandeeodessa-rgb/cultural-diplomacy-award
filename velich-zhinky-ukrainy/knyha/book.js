@@ -1,57 +1,118 @@
 /* Книга-альманах: аркуші, золотий обріз, звук гортання, адреса кожного розвороту */
 (function(){
 "use strict";
-const B=window.BOOK, L=B.laureates, SITE=B.site;
+const B=window.BOOK, LANG=(window.LANG==="en")?"en":"uk", EN=LANG==="en", SITE=B.site;
+const L=B.laureates.map(l=>EN&&l.en?Object.assign({},l,{given:l.en.given,surname:l.en.surname,date:l.en.date,roles:l.en.roles,reasons:l.en.reasons,city:l.city?"Kyiv":""}):l);
+const PFX=EN?"en/":"", ROOT=EN?(B.root_en||B.root+"en/"):B.root;
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const nw=t=>esc(t).replace(/«[^«»]{1,42}»/g,m=>`<span class="nw">${m}</span>`).replace(/[\p{L}\d’'ʼ.]+(?:[-‑–][\p{L}\d’'ʼ.]+)+/gu,m=>`<span class="nw">${m}</span>`);
+const nw=t=>esc(t).replace(/«[^«»]{1,42}»|“[^“”]{1,42}”/g,m=>`<span class="nw">${m}</span>`).replace(/[\p{L}\d’'ʼ.]+(?:[-‑–][\p{L}\d’'ʼ.]+)+/gu,m=>`<span class="nw">${m}</span>`);
 const medal=`<span class="medal"><img src="img/medal.jpg" alt=""></span>`;
-const AWARD=`<span class="ln">Міжнародної премії</span><span class="ln">«Велич Жінки України»</span>`;
+const TX={
+uk:{
+ AWARD:`<span class="ln">Міжнародної премії</span><span class="ln">«Велич Жінки України»</span>`,
+ cover:`<div class="org"><span class="fit">ГО «Посольство культурної дипломатії»</span></div>`, big:"АЛЬМАНАХ", sub:"лауреаток", tom:"Том I · 2026",
+ exl:`<span class="ln">Посольство</span><span class="ln">культурної дипломатії</span>`,
+ title:`<div class="org"><span class="ln">Громадська організація</span><span class="ln">«Посольство культурної дипломатії»</span></div>
+ <h2 class="serif"><span class="ln">Альманах</span><span class="ln">лауреаток</span></h2>`, tm:`<span class="ln">Том перший</span><span class="ln">Київ · 2026</span>`,
+ prose:`<h3>Слово до альманаху</h3><i class="orn"></i>
+ <p class="first">Ця книга — вінок шани українській жінці. На її сторінках золотом вписано імена тих, кого громадська організація <span class="nw">«Посольство культурної дипломатії»</span> удостоїла Міжнародної премії <span class="nw">«Велич Жінки України»</span>.</p>
+ <p>Кожна з них несе у світ світло рідної землі: у слові й пісні, у науці й лікарському покликанні, у мистецтві, праці та служінні громаді. Їхні таланти — золоті нитки, якими вишивається велична доля України.</p>
+ <p>Гортаючи ці сторінки, схиляймо голову перед мудрістю, красою і незламною силою українських жінок — берегинь роду, творчинь майбутнього, посланниць нашої культури в усьому світі.</p>
+ <p>Нехай їхні імена сяють, мов зорі над рідною землею, і надихають нові покоління на звитягу, творчість і любов до України.</p>
+ <div class="sign">Роман Каширін<small>Засновник ГО «Посольство культурної дипломатії»</small></div>`,
+ toc:"Зміст",
+ ebPhoto:l=>`Лауреатка · Грамота № ${esc(l.no)}`, ebCert:l=>`Грамота лауреатки · № ${esc(l.no)}`,
+ zoomPh:"Збільшити фото", zoomCert:"Збільшити грамоту", grBtn:"Грамота ⤢",
+ altPh:l=>`${l.given} ${l.surname} з грамотою та знаком Міжнародної премії «Велич Жінки України»`, altCert:l=>`Грамота лауреатки: ${l.given} ${l.surname}`,
+ cap:l=>`${esc(l.date)}${l.city?` · м. ${esc(l.city)}`:""}`,
+ eyeb:`<span class="ln">Лауреатка премії</span><span class="ln">«Велич Жінки України»</span>`,
+ ogm:n=>`Альманах лауреаток · сторінка ${n}`, reasonsH:"За що присвоєно премію",
+ meta:l=>`Рішення <b>№ ${esc(l.no)}</b> · ${esc(l.date)}${l.city?` · м. ${esc(l.city)}`:""}`,
+ more:"Сторінка лауреатки →", lauUrl:l=>`${SITE}laureates/${l.slug}/`,
+ finH:`<span class="ln">Слава</span><span class="ln">Українській Жінці!</span>`,
+ finP:`Альманах поповнюється новими іменами. Знаєте жінку, чия праця і талант примножують славу України? Подайте її кандидатуру на Міжнародну премію <span class="nw">«Велич Жінки України»</span>.`,
+ btn:"Подати кандидатуру",
+ endb:`<span class="ln">«Велич Жінки України»</span>`, ends:`<span class="ln">Міжнародна премія</span>`,
+ backb:`<span class="ln">Міжнародна премія</span><span class="ln">«Велич Жінки України»</span>`, backorg:`<span class="ln">Громадська організація</span><span class="ln">«Посольство культурної дипломатії»</span>`,
+ docT:l=>l?`${l.given} ${l.surname} — Альманах «Велич Жінки України»`:"Альманах лауреаток Міжнародної премії «Велич Жінки України»",
+ pos:{cover:"Обкладинка",backc:"Задня обкладинка",title:"Титул",s2:"Слово · Зміст",fin:"Слава Українській Жінці",page:(a,b)=>`Сторінка ${a} з ${b}`,spread:(a,b)=>`Розворот ${a} з ${b}`},
+ sndOn:"Вимкнути звук", sndOff:"Увімкнути звук",
+ shareT:l=>l?`${l.given} ${l.surname} — лауреатка Міжнародної премії «Велич Жінки України»`:"Альманах лауреаток Міжнародної премії «Велич Жінки України»",
+ copied:"Посилання на цей розворот скопійовано", linkP:"Посилання:", lbPh:"Фото", lbCert:"Грамота"
+},
+en:{
+ AWARD:`<span class="ln">of the International Award</span><span class="ln">“Greatness of the Woman of Ukraine”</span>`,
+ cover:`<div class="org"><span class="fit">NGO “Embassy of Cultural Diplomacy”</span></div>`, big:"ALMANAC", sub:"of the Laureates", tom:"Volume I · 2026",
+ exl:`<span class="ln">Embassy</span><span class="ln">of Cultural Diplomacy</span>`,
+ title:`<div class="org"><span class="ln">Public organization</span><span class="ln">“Embassy of Cultural Diplomacy”</span></div>
+ <h2 class="serif"><span class="ln">Almanac</span><span class="ln">of the Laureates</span></h2>`, tm:`<span class="ln">Volume One</span><span class="ln">Kyiv · 2026</span>`,
+ prose:`<h3>Foreword</h3><i class="orn"></i>
+ <p class="first">This book is a wreath of honour laid before the Ukrainian woman. Its pages bear, inscribed in gold, the names of those whom the Public organization <span class="nw">“Embassy of Cultural Diplomacy”</span> has deemed worthy of the International Award <span class="nw">“Greatness of the Woman of Ukraine”</span>.</p>
+ <p>Each of them carries the light of her native land into the world: in word and song, in science and the healing vocation, in art, in labour and in service to the community. Their talents are golden threads with which the majestic destiny of Ukraine is embroidered.</p>
+ <p>As we turn these pages, let us bow our heads before the wisdom, beauty and unbreakable strength of Ukrainian women: guardians of the family line, creators of the future, envoys of our culture throughout the world.</p>
+ <p>May their names shine like stars above their native land and inspire new generations to valour, creativity and love for Ukraine.</p>
+ <div class="sign">Roman Kashyrin<small>Founder of the Public organization <span class="nw">“Embassy of Cultural Diplomacy”</span></small></div>`,
+ toc:"Contents",
+ ebPhoto:l=>`Laureate · Certificate No. ${esc(l.no)}`, ebCert:l=>`Laureate certificate · No. ${esc(l.no)}`,
+ zoomPh:"Enlarge photo", zoomCert:"Enlarge certificate", grBtn:"Certificate ⤢",
+ altPh:l=>`${l.given} ${l.surname} with the certificate and the insignia of the International Award “Greatness of the Woman of Ukraine”`, altCert:l=>`Laureate certificate: ${l.given} ${l.surname}`,
+ cap:l=>`${esc(l.date)}${l.city?` · ${esc(l.city)}`:""}`,
+ eyeb:`<span class="ln">Laureate of the Award</span><span class="ln">“Greatness of the Woman of Ukraine”</span>`,
+ ogm:n=>`Almanac of the Laureates · page ${n}`, reasonsH:"Grounds for the award",
+ meta:l=>`Decision <b>No. ${esc(l.no)}</b> · <span class="nw">${esc(l.date)}</span>${l.city?` · ${esc(l.city)}`:""}`,
+ more:"Laureate’s page →", lauUrl:l=>`${SITE}laureates/${l.slug}/?lang=en`,
+ finH:`<span class="ln">Glory</span><span class="ln">to the Ukrainian Woman!</span>`,
+ finP:`The almanac is enriched with new names. Do you know a woman whose work and talent multiply the glory of Ukraine? Nominate her for the International Award <span class="nw">“Greatness of the Woman of Ukraine”</span>.`,
+ btn:"Submit a nomination",
+ endb:`<span class="ln">“Greatness of the Woman of Ukraine”</span>`, ends:`<span class="ln">International Award</span>`,
+ backb:`<span class="ln">International Award</span><span class="ln">“Greatness of the Woman of Ukraine”</span>`, backorg:`<span class="ln">Public organization</span><span class="ln">“Embassy of Cultural Diplomacy”</span>`,
+ docT:l=>l?`${l.given} ${l.surname} — Almanac “Greatness of the Woman of Ukraine”`:"Almanac of the Laureates of the International Award “Greatness of the Woman of Ukraine”",
+ pos:{cover:"Cover",backc:"Back cover",title:"Title page",s2:"Foreword · Contents",fin:"Glory to the Ukrainian Woman",page:(a,b)=>`Page ${a} of ${b}`,spread:(a,b)=>`Spread ${a} of ${b}`},
+ sndOn:"Turn sound off", sndOff:"Turn sound on",
+ shareT:l=>l?`${l.given} ${l.surname} — Laureate of the International Award “Greatness of the Woman of Ukraine”`:"Almanac of the Laureates of the International Award “Greatness of the Woman of Ukraine”",
+ copied:"Link to this spread copied", linkP:"Link:", lbPh:"Photo", lbCert:"Certificate"
+}}[LANG];
+const AWARD=TX.AWARD;
 const FIRST_L=5; // перша ліва сторінка лауреатки
 const lauLeft=i=>FIRST_L+2*i;
 
 /* ---------- сторінки ---------- */
 const P=[];
 P.push({cls:"cover front",html:`<i class="spine"></i><div class="cf"></div><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
- <div class="cv"><div class="org"><span class="fit">ГО «Посольство культурної дипломатії»</span></div><div class="nest">${medal}</div>
- <h1 class="goldt"><span class="big fit">АЛЬМАНАХ</span><span class="sub">лауреаток</span></h1>
- <div class="award goldt">${AWARD}</div><div class="tom">Том I · 2026</div></div>`});
-P.push({cls:"endp back",html:`<div class="ex">${medal}<b>Ex libris</b><small><span class="ln">Посольство</span><span class="ln">культурної дипломатії</span></small></div>`});
+ <div class="cv">${TX.cover}<div class="nest">${medal}</div>
+ <h1 class="goldt"><span class="big fit">${TX.big}</span><span class="sub">${TX.sub}</span></h1>
+ <div class="award goldt">${AWARD}</div><div class="tom">${TX.tom}</div></div>`});
+P.push({cls:"endp back",html:`<div class="ex">${medal}<b>Ex libris</b><small>${TX.exl}</small></div>`});
 P.push({cls:"paper front",html:`<div class="pg title"><i class="frame"></i>${medal}
- <div class="org"><span class="ln">Громадська організація</span><span class="ln">«Посольство культурної дипломатії»</span></div>
- <h2 class="serif"><span class="ln">Альманах</span><span class="ln">лауреаток</span></h2><div class="aw">${AWARD}</div>
- <div class="tm"><span class="ln">Том перший</span><span class="ln">Київ · 2026</span></div></div>`});
-P.push({cls:"paper back",html:`<div class="pg prose"><i class="frame"></i><h3>Слово до альманаху</h3><i class="orn"></i>
- <p class="first">Ця книга — вінок шани українській жінці. На її сторінках золотом вписано імена тих, кого громадська організація <span class="nw">«Посольство культурної дипломатії»</span> удостоїла Міжнародної премії <span class="nw">«Велич Жінки України»</span>.</p>
- <p>Кожна з них несе у світ світло рідної землі: у слові й пісні, у науці й лікарському покликанні, у мистецтві, праці та служінні громаді. Їхні таланти — золоті нитки, якими вишивається велична доля України.</p>
- <p>Гортаючи ці сторінки, схиляймо голову перед мудрістю, красою і незламною силою українських жінок — берегинь роду, творчинь майбутнього, посланниць нашої культури в усьому світі.</p>
- <p>Нехай їхні імена сяють, мов зорі над рідною землею, і надихають нові покоління на звитягу, творчість і любов до України.</p>
- <div class="sign">Роман Каширін<small>Засновник ГО «Посольство культурної дипломатії»</small></div>
+ ${TX.title}<div class="aw">${AWARD}</div>
+ <div class="tm">${TX.tm}</div></div>`});
+P.push({cls:"paper back",html:`<div class="pg prose"><i class="frame"></i>${TX.prose}
  </div>`});
-P.push({cls:"paper front",html:`<div class="pg toc"><i class="frame"></i><h3>Зміст</h3><i class="orn"></i><ol>${L.map((l,i)=>
- `<li><a href="${l.slug}/" data-go="${l.slug}"><span class="nm fit">${esc(l.given)} ${esc(l.surname)}</span><span class="dots"></span><span class="n">${lauLeft(i)}</span></a></li>`).join("")}</ol><div class="folio">4</div></div>`});
+P.push({cls:"paper front",html:`<div class="pg toc"><i class="frame"></i><h3>${TX.toc}</h3><i class="orn"></i><ol>${L.map((l,i)=>
+ `<li><a href="${PFX}${l.slug}/" data-go="${l.slug}"><span class="nm fit">${esc(l.given)} ${esc(l.surname)}</span><span class="dots"></span><span class="n">${lauLeft(i)}</span></a></li>`).join("")}</ol><div class="folio">4</div></div>`});
 L.forEach((l,i)=>{
   const n=lauLeft(i);
-  if(l.photo) P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip ph"><i class="frame"></i><div class="eb">Лауреатка · Грамота № ${esc(l.no)}</div>
-   <div class="pic"><button type="button" data-zoom="${i}" data-kind="photo" aria-label="Збільшити фото" style="aspect-ratio:${l.pw}/${l.ph};--ar:${(l.pw/l.ph).toFixed(4)}"><img data-src="${l.photo}" alt="${esc(l.given)} ${esc(l.surname)} з грамотою та знаком Міжнародної премії «Велич Жінки України»"><span class="zoom">⤢</span></button></div>
-   <div class="cap">${esc(l.date)}${l.city?` · м. ${esc(l.city)}`:""}<button type="button" class="gr" data-zoom="${i}">Грамота ⤢</button></div><div class="folio">${n}</div></div>`});
-  else P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip"><i class="frame"></i><div class="eb">Грамота лауреатки · № ${esc(l.no)}</div>
-   <div class="pic"><button type="button" data-zoom="${i}" aria-label="Збільшити грамоту"><img data-src="img/${l.slug}.jpg" alt="Грамота лауреатки: ${esc(l.given)} ${esc(l.surname)}"><span class="zoom">⤢</span></button></div>
-   <div class="cap">${esc(l.date)}${l.city?` · м. ${esc(l.city)}`:""}</div><div class="folio">${n}</div></div>`});
+  if(l.photo) P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip ph"><i class="frame"></i><div class="eb">${TX.ebPhoto(l)}</div>
+   <div class="pic"><button type="button" data-zoom="${i}" data-kind="photo" aria-label="${TX.zoomPh}" style="aspect-ratio:${l.pw}/${l.ph};--ar:${(l.pw/l.ph).toFixed(4)}"><img data-src="${l.photo}" alt="${esc(TX.altPh(l))}"><span class="zoom">⤢</span></button></div>
+   <div class="cap">${TX.cap(l)}<button type="button" class="gr" data-zoom="${i}">${TX.grBtn}</button></div><div class="folio">${n}</div></div>`});
+  else P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip"><i class="frame"></i><div class="eb">${TX.ebCert(l)}</div>
+   <div class="pic"><button type="button" data-zoom="${i}" aria-label="${TX.zoomCert}"><img data-src="img/${l.slug}.jpg" alt="${esc(TX.altCert(l))}"><span class="zoom">⤢</span></button></div>
+   <div class="cap">${TX.cap(l)}</div><div class="folio">${n}</div></div>`});
   P.push({cls:"paper front",slug:l.slug,html:`<div class="pg lau"><i class="frame"></i>${medal}
-   <div class="eb"><span class="ln">Лауреатка премії</span><span class="ln">«Велич Жінки України»</span></div>
-   <h2><span class="ln fit">${esc(l.given)}</span><span class="ln fit">${esc(l.surname)}</span></h2><i class="orn"></i><div class="og-meta">Альманах лауреаток · сторінка ${n+1}</div>
+   <div class="eb">${TX.eyeb}</div>
+   <h2><span class="ln fit">${esc(l.given)}</span><span class="ln fit">${esc(l.surname)}</span></h2><i class="orn"></i><div class="og-meta">${TX.ogm(n+1)}</div>
    <div class="body"><ul class="roles">${l.roles.map(r=>`<li>${nw(r)}</li>`).join("")}</ul>
-   <h4>За що присвоєно премію</h4><ol class="reasons">${l.reasons.map(r=>`<li>${nw(r)}</li>`).join("")}</ol>
-   <div class="meta">Рішення <b>№ ${esc(l.no)}</b> · ${esc(l.date)}${l.city?` · м. ${esc(l.city)}`:""}</div>
-   <div><a class="more" href="${SITE}laureates/${l.slug}/" target="_blank" rel="noopener">Сторінка лауреатки →</a></div></div>
+   <h4>${TX.reasonsH}</h4><ol class="reasons">${l.reasons.map(r=>`<li>${nw(r)}</li>`).join("")}</ol>
+   <div class="meta">${TX.meta(l)}</div>
+   <div><a class="more" href="${TX.lauUrl(l)}" target="_blank" rel="noopener">${TX.more}</a></div></div>
    <div class="folio">${n+1}</div></div>`});
 });
-P.push({cls:"paper back",html:`<div class="pg fin"><i class="frame"></i>${medal}<h3><span class="ln">Слава</span><span class="ln">Українській Жінці!</span></h3>
- <p>Альманах поповнюється новими іменами. Знаєте жінку, чия праця і талант примножують славу України? Подайте її кандидатуру на Міжнародну премію <span class="nw">«Велич Жінки України»</span>.</p>
- <a class="btn" href="${SITE}velich-zhinky-ukrainy/#apply" target="_blank" rel="noopener">Подати кандидатуру</a><div class="folio">${P.length}</div></div>`});
-P.push({cls:"endp front",html:`<div class="ex">${medal}<b><span class="ln">«Велич Жінки України»</span></b><small><span class="ln">Міжнародна премія</span></small></div>`});
-P.push({cls:"cover back",html:`<i class="spine"></i><div class="cf"></div><div class="bcv">${medal}<b class="goldt"><span class="ln">Міжнародна премія</span><span class="ln">«Велич Жінки України»</span></b><small><span class="ln">Громадська організація</span><span class="ln">«Посольство культурної дипломатії»</span></small></div>`});
+P.push({cls:"paper back",html:`<div class="pg fin"><i class="frame"></i>${medal}<h3>${TX.finH}</h3>
+ <p>${TX.finP}</p>
+ <a class="btn" href="${SITE}velich-zhinky-ukrainy/#apply" target="_blank" rel="noopener">${TX.btn}</a><div class="folio">${P.length}</div></div>`});
+P.push({cls:"endp front",html:`<div class="ex">${medal}<b>${TX.endb}</b><small>${TX.ends}</small></div>`});
+P.push({cls:"cover back",html:`<i class="spine"></i><div class="cf"></div><div class="bcv">${medal}<b class="goldt">${TX.backb}</b><small>${TX.backorg}</small></div>`});
 if(P.length%2) throw new Error("непарна кількість сторінок");
 const M=P.length, NL=M/2;
 
@@ -230,10 +291,10 @@ function currentSlug(){
 }
 function afterMove(){
   const sl=currentSlug();
-  const url = sl? sl+"/" : "./";
+  const url = ROOT+(sl? sl+"/" : "");
   try{ history.replaceState(null,"",url); }catch(e){}
   const l=sl&&L.find(x=>x.slug===sl);
-  document.title = l? `${l.given} ${l.surname} — Альманах «Велич Жінки України»` : "Альманах лауреаток Міжнародної премії «Велич Жінки України»";
+  document.title = TX.docT(l);
   ui(); hideHint();
 }
 
@@ -243,14 +304,14 @@ function ui(){
   if(!posEl) return;
   const sl=currentSlug(), l=sl&&L.find(x=>x.slug===sl);
   let label;
-  if(s===0) label="Обкладинка"; else if(s===NL) label="Задня обкладинка";
+  if(s===0) label=TX.pos.cover; else if(s===NL) label=TX.pos.backc;
   else if(l) label=`${l.given} ${l.surname}`;
-  else if(s===1) label="Титул"; else if(s===2) label="Слово · Зміст"; else label="Слава Українській Жінці";
-  posEl.innerHTML=`<b>${esc(label)}</b>${single?`Сторінка ${c+1} з ${M}`:`Розворот ${s+1} з ${NL+1}`}`;
+  else if(s===1) label=TX.pos.title; else if(s===2) label=TX.pos.s2; else label=TX.pos.fin;
+  posEl.innerHTML=`<b>${esc(label)}</b>${single?TX.pos.page(c+1,M):TX.pos.spread(s+1,NL+1)}`;
   const nb=posEl.querySelector("b"); if(nb&&nb.clientWidth&&nb.scrollWidth>nb.clientWidth){ nb.style.fontSize=(16*nb.clientWidth/nb.scrollWidth*.98).toFixed(2)+"px"; }
   bPrev.disabled = single? c<=0 : s<=0;
   bNext.disabled = single? c>=M-1 : s>=NL;
-  const sb=$("#snd"); if(sb){sb.innerHTML=soundOn?ICON.on:ICON.off; sb.setAttribute("aria-label",soundOn?"Вимкнути звук":"Увімкнути звук");}
+  const sb=$("#snd"); if(sb){sb.innerHTML=soundOn?ICON.on:ICON.off; sb.setAttribute("aria-label",soundOn?TX.sndOn:TX.sndOff);}
 }
 const ICON={on:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`,
  off:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>`};
@@ -260,12 +321,23 @@ function toast(t){const e=$(".toast");e.textContent=t;e.classList.add("on");setT
 bPrev&&bPrev.addEventListener("click",prev);
 bNext&&bNext.addEventListener("click",next);
 $("#snd")&&$("#snd").addEventListener("click",()=>{soundOn=!soundOn;try{localStorage.setItem("almanakh-sound",soundOn?"on":"off");}catch(e){} if(soundOn) flipSound("page"); ui();});
+/* перемикач мови УКР / ENG */
+(function(){
+  const bar=$(".bar"), tb=$("#toc"); if(!bar||!tb) return;
+  const sw=document.createElement("div"); sw.className="lng"; sw.setAttribute("role","group"); sw.setAttribute("aria-label",EN?"Language":"Мова");
+  sw.innerHTML=`<button type="button" data-l="uk"${EN?"":' aria-current="true"'}>УКР</button><button type="button" data-l="en"${EN?' aria-current="true"':""}>ENG</button>`;
+  bar.insertBefore(sw,tb);
+  sw.addEventListener("click",e=>{const b=e.target.closest("button[data-l]"); if(!b) return; const to=b.dataset.l;
+    try{localStorage.setItem("vz-lang",to);}catch(er){}
+    if(to===LANG) return; const sl=currentSlug();
+    location.href=B.root+(to==="en"?"en/":"")+(sl?sl+"/":"");});
+})();
 $("#toc")&&$("#toc").addEventListener("click",()=>goPage(4));
 $("#share")&&$("#share").addEventListener("click",async()=>{
-  const sl=currentSlug(), url=B.root+(sl?sl+"/":""), l=sl&&L.find(x=>x.slug===sl);
-  const title= l? `${l.given} ${l.surname} — лауреатка Міжнародної премії «Велич Жінки України»` : "Альманах лауреаток Міжнародної премії «Велич Жінки України»";
+  const sl=currentSlug(), url=ROOT+(sl?sl+"/":""), l=sl&&L.find(x=>x.slug===sl);
+  const title=TX.shareT(l);
   if(navigator.share){ try{ await navigator.share({title,url}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
-  try{ await navigator.clipboard.writeText(url); toast("Посилання на цей розворот скопійовано"); }catch(e){ prompt("Посилання:",url); }
+  try{ await navigator.clipboard.writeText(url); toast(TX.copied); }catch(e){ prompt(TX.linkP,url); }
 });
 document.addEventListener("keydown",e=>{
   if($(".lb.on")){ if(e.key==="Escape") closeLb(); return; }
@@ -292,7 +364,7 @@ book.addEventListener("click",e=>{
 });
 // перегляд грамоти
 const lb=$(".lb");
-function openLb(i,k){const l=L[i],p=k==="photo"&&l.photo;lb.querySelector("img").src=p? l.photo : `img/${l.slug}.jpg`;lb.querySelector("img").alt=`${p?"Фото":"Грамота"}: ${l.given} ${l.surname}`;lb.classList.add("on");}
+function openLb(i,k){const l=L[i],p=k==="photo"&&l.photo;lb.querySelector("img").src=p? l.photo : `img/${l.slug}.jpg`;lb.querySelector("img").alt=`${p?TX.lbPh:TX.lbCert}: ${l.given} ${l.surname}`;lb.classList.add("on");}
 function closeLb(){lb.classList.remove("on");}
 lb.addEventListener("click",closeLb);
 

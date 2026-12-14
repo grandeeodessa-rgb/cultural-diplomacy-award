@@ -257,3 +257,13 @@ a{color:inherit}
 .dip.ph .pic img{object-fit:cover;object-position:top}
 .dip .cap .gr{margin-left:calc(var(--u)*2.4);font:600 calc(var(--u)*2.4) Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold3);border:1px solid rgba(156,113,40,.5);border-radius:999px;padding:calc(var(--u)*.6) calc(var(--u)*2);background:none;cursor:zoom-in;vertical-align:middle}
 .og .dip .gr{display:none}
+/* перемикач мови */
+.lng{display:flex;height:44px;border-radius:999px;border:1px solid rgba(240,211,138,.35);background:rgba(10,18,60,.55);overflow:hidden;flex:none}
+.lng button{min-width:44px;padding:0 10px;font:600 12px Montserrat,sans-serif;letter-spacing:.06em;color:rgba(240,211,138,.7);background:none;border:0;cursor:pointer;white-space:nowrap}
+.lng button[aria-current]{background:rgba(201,151,63,.28);color:var(--gold2)}
+.lng button:focus-visible{outline:2px solid var(--gold2);outline-offset:-2px}
+@media(max-width:380px){.lng button{min-width:40px;padding:0 7px}.bar{gap:4px}}
+/* англійська назва премії довша — менший кегль, щоб назва стояла цілою в рамці */
+html[lang="en"] .cv .award{font-size:calc(var(--u)*4.4)}
+html[lang="en"] .cv .award .ln:first-child{font-size:.85em}
+html[lang="en"] .bcv b{font-size:calc(var(--u)*4.3)}
