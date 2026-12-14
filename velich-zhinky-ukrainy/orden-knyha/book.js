@@ -52,9 +52,8 @@ L.forEach((l,i)=>{
    <div><a class="more" href="${SITE}laureates/${l.slug}/" target="_blank" rel="noopener">Сторінка кавалерки →</a></div></div>
    <div class="folio">${n+1}</div></div>`});
 });
-P.push({cls:"paper back",html:`<div class="pg fin"><i class="frame"></i>${medal}<h3><span class="ln">Слава</span><span class="ln">Українській Жінці!</span></h3>
- <p>Альманах поповнюється новими іменами. Знаєте жінку, чия праця і талант примножують славу України? Подайте її кандидатуру на Міжнародну премію <span class="nw">«Велич Жінки України»</span> — першу сходинку до орденської зірки.</p>
- <a class="btn" href="${SITE}velich-zhinky-ukrainy/#apply" target="_blank" rel="noopener">Подати кандидатуру</a><div class="folio">${P.length}</div></div>`});
+P.push({cls:"paper back",html:`<div class="pg fin ode"><i class="frame"></i>${medal}<h3><span class="ln">Ода</span><span class="ln">Українській Жінці</span></h3><i class="orn"></i>
+ <div class="poem"><div class="st"><span class="ln">Над Україною зоря сіяє —</span><span class="ln">То велич жінки в золотім вінці;</span><span class="ln">Вона і рід, і правду зберігає,</span><span class="ln">І віри світоч у своїй руці.</span></div><div class="st"><span class="ln">У слові, пісні, праці і науці</span><span class="ln">Її талант, як колос, золотий;</span><span class="ln">Вона гойдає вічність на долоні</span><span class="ln">І дарить світу подих свій святий.</span></div><div class="st"><span class="ln">Через моря, кордони і століття</span><span class="ln">Несе вона Вкраїни честь і стяг,</span><span class="ln">І пломеніє, мов зоря орденська,</span><span class="ln">Її служіння на усіх шляхах.</span></div><div class="st"><span class="ln">Тож лийся, гімне, понад небесами,</span><span class="ln">Хай кожне серце вторить, мов струна:</span><span class="ln">Слава Тобі, Українська Жінко, —</span><span class="ln">Велична, вірна, вільна і ясна!</span></div></div><div class="folio">${P.length}</div></div>`});
 P.push({cls:"endp front",html:`<div class="ex">${medal}<b><span class="ln">«Велич Жінки України»</span></b><small><span class="ln">Всесвітній орден</span></small></div>`});
 P.push({cls:"cover back",html:`<i class="spine"></i><div class="cf"></div><div class="bcv">${medal}<b class="goldt">${ORDER}</b><small><span class="ln">Громадська організація</span><span class="ln">«Посольство культурної дипломатії»</span></small></div>`});
 if(P.length%2) throw new Error("непарна кількість сторінок");
@@ -139,10 +138,11 @@ function fitToc(a){
   if(nm.scrollWidth>avail){const fs=parseFloat(getComputedStyle(nm).fontSize);nm.style.fontSize=(fs*avail/nm.scrollWidth)+"px";}
 }
 function fitAll(){
-  document.querySelectorAll(".lau,.prose").forEach(pg=>{
+  document.querySelectorAll(".lau,.prose,.ode").forEach(pg=>{
     pg.classList.remove("scroll");pg.style.setProperty("--fs",1);
     const body=pg.querySelector(".body")||pg;
-    const over=()=>body===pg? pg.scrollHeight>pg.clientHeight+1 : body.scrollHeight>body.clientHeight+1;
+    const poem=pg.querySelector(".poem"), fo=pg.querySelector(".folio");
+    const over=()=>poem? poem.offsetTop+poem.offsetHeight > fo.offsetTop-pw*.02 : body===pg? pg.scrollHeight>pg.clientHeight+1 : body.scrollHeight>body.clientHeight+1;
     let f=1; const mn=.56; while(over()&&f>mn){f-=.01;pg.style.setProperty("--fs",f.toFixed(2));}
     if(over()) pg.classList.add("scroll");
   });
@@ -250,7 +250,7 @@ function ui(){
   let label;
   if(s===0) label="Обкладинка"; else if(s===NL) label="Задня обкладинка";
   else if(l) label=`${l.given} ${l.surname}`;
-  else if(s===1) label="Титул"; else if(s===2) label="Слово · Зміст"; else label="Слава Українській Жінці";
+  else if(s===1) label="Титул"; else if(s===2) label="Слово · Зміст"; else label="Ода Українській Жінці";
   posEl.innerHTML=`<b>${esc(label)}</b>${single?`Сторінка ${c+1} з ${M}`:`Розворот ${s+1} з ${NL+1}`}`;
   const nb=posEl.querySelector("b"); if(nb&&nb.clientWidth&&nb.scrollWidth>nb.clientWidth){ nb.style.fontSize=(16*nb.clientWidth/nb.scrollWidth*.98).toFixed(2)+"px"; }
   bPrev.disabled = single? c<=0 : s<=0;

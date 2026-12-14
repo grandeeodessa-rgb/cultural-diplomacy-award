@@ -283,3 +283,16 @@ a{color:inherit}
 .dip.set .pic{margin-bottom:calc(var(--u)*1)}
 .dip .pic.vt{display:flex;justify-content:center;align-items:center}
 .dip .pic.vt button{height:100%;width:auto;max-width:100%;max-height:100%}
+/* ода на останній сторінці */
+.ode{justify-content:flex-start;padding-top:calc(var(--u)*7)}
+.ode .medal.star{width:calc(var(--u)*16*(.5 + .5*var(--fs,1)));flex:none}
+.ode h3{margin-top:calc(var(--u)*2);font-size:calc(var(--u)*6.4*(.6 + .4*var(--fs,1)))}
+.ode h3 .ln:first-child{font-size:.62em;letter-spacing:.3em;text-transform:uppercase;color:var(--gold3);font-weight:600}
+.ode .orn{flex:none}
+.ode .poem{margin-top:calc(var(--u)*1.5);font:italic 500 1.22em/1.32 "Cormorant Garamond","FreeSerif",serif;color:#2f3152}
+.ode .st+.st{margin-top:.75em}
+.ode .st .ln:nth-child(even){padding-left:1.2em}
+.ode .st:last-child .ln:nth-child(3),.ode .st:last-child .ln:nth-child(4){font-weight:700;font-style:normal;color:var(--blue);padding-left:0}
+.ode a.btn{margin-top:auto;font-size:.78em;padding:calc(var(--u)*1.8) calc(var(--u)*5)}
+.ode{justify-content:center;padding-bottom:calc(var(--u)*13)}
+.ode{justify-content:flex-start;padding-top:calc(var(--u)*7);padding-bottom:calc(var(--u)*9)}
