@@ -318,5 +318,6 @@ a{color:inherit}
 
 /* знак ордена: завжди цілком, без обрізаних променів */
 .dip .pic.vt.star img{object-fit:contain;background:radial-gradient(circle at 50% 50%,#6a0a0c,#3e0405 75%)}
-.dip .pic.vt.star{container-type:size}
-.dip .pic.vt.star button{height:auto;width:min(100cqw,calc(100cqh * 944 / 966));max-height:100%}
+/* вертикальні зображення: рамка повторює пропорції знімка, нічого не обрізається */
+.dip .pic.vt{container-type:size}
+.dip .pic.vt button{height:auto;width:min(100cqw,calc(100cqh * var(--ar,.7071)));max-height:100%}
