@@ -1,0 +1,26 @@
+/* Живі ефекти: лише на екрані */
+@keyframes spk{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(0)}10%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(30deg)}24%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(50deg)}}
+@keyframes gem{0%,100%{opacity:.5;filter:drop-shadow(0 0 1px rgba(255,255,255,.6))}50%{opacity:1;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 2px rgba(190,220,255,.95))}}
+@keyframes turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
+.medal.star,.dip .pic button{position:relative}
+.medal.star .gem,.medal.star .spk,.dip .pic .gem,.dip .pic .spk{position:absolute;pointer-events:none;z-index:4}
+.gem{width:calc(4.2% * var(--k,1));aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 42% 38%,#fff 0 20%,rgba(240,248,255,.95) 38%,rgba(210,230,255,.5) 58%,transparent 72%);animation:gem 2.4s ease-in-out infinite}
+.spk{width:calc(22% * var(--k,1));aspect-ratio:1;opacity:0;transform:translate(-50%,-50%) scale(.2);background:radial-gradient(circle,#fff 0 4%,rgba(255,240,190,.95) 8%,transparent 26%),linear-gradient(0deg,transparent 48.6%,rgba(255,246,210,1) 50%,transparent 51.4%),linear-gradient(90deg,transparent 48.6%,rgba(255,246,210,1) 50%,transparent 51.4%),linear-gradient(45deg,transparent 49.3%,rgba(255,240,200,.6) 50%,transparent 50.7%),linear-gradient(-45deg,transparent 49.3%,rgba(255,240,200,.6) 50%,transparent 50.7%);-webkit-mask:radial-gradient(circle,#000 10%,transparent 64%);mask:radial-gradient(circle,#000 10%,transparent 64%);filter:drop-shadow(0 0 3px rgba(255,190,80,.9));animation:spk 3.8s ease-in-out infinite}
+/* обкладинка: промені й сяйво за орденом */
+.cover .nest{position:relative;isolation:isolate}
+.cover .nest .medal{z-index:2}
+.cover .nest .rays,.cover .nest .halo{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;z-index:0}
+.cover .nest .rays{width:190%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,226,150,.22) 0deg 2.4deg,transparent 2.4deg 22.5deg);-webkit-mask:radial-gradient(circle,#000 18%,rgba(0,0,0,.5) 34%,transparent 66%);mask:radial-gradient(circle,#000 18%,rgba(0,0,0,.5) 34%,transparent 66%);animation:turn 90s linear infinite}
+.cover .nest .rays.b{background:repeating-conic-gradient(from 11.25deg,rgba(255,200,120,.14) 0deg 1.2deg,transparent 1.2deg 11.25deg);animation-duration:60s;animation-direction:reverse}
+.cover .nest .halo{width:120%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,220,140,.42),rgba(200,40,60,.12) 48%,transparent 70%);animation:breathe 5s ease-in-out infinite}
+.bcv{position:relative}
+.bcv .halo.bk{position:absolute;left:50%;top:38%;width:70%;aspect-ratio:1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,220,140,.3),transparent 68%);animation:breathe 6s ease-in-out infinite}
+/* золоті іскри над сценою */
+.gdust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.stage .viewport{z-index:1}
+.starsky{opacity:.9}
+html{background:radial-gradient(ellipse at 50% 35%,#5a0a1a 0%,#3a0612 45%,#1e0309 100%) fixed #1e0309}
+body{background:transparent!important}
+@media print{.gem,.spk,.rays,.halo,.gdust,.starsky{display:none!important}}
+@media (prefers-reduced-motion:reduce){.gem,.spk,.rays,.halo{animation:none!important}}
