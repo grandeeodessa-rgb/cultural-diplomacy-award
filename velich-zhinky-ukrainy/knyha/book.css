@@ -250,3 +250,10 @@ a{color:inherit}
 .single .lau{padding:calc(var(--u)*6.5) calc(var(--u)*6.6) calc(var(--u)*9.4)}
 .single .lau .roles{line-height:1.25}
 .single .lau .reasons li{margin-top:.32em;line-height:1.25}
+
+/* фото лауреатки з грамотою */
+.dip.ph .pic{container-type:size}
+.dip.ph .pic button{height:auto;width:min(100cqw,calc(100cqh * var(--ar,.6667)));max-height:100%}
+.dip.ph .pic img{object-fit:cover;object-position:top}
+.dip .cap .gr{margin-left:calc(var(--u)*2.4);font:600 calc(var(--u)*2.4) Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold3);border:1px solid rgba(156,113,40,.5);border-radius:999px;padding:calc(var(--u)*.6) calc(var(--u)*2);background:none;cursor:zoom-in;vertical-align:middle}
+.og .dip .gr{display:none}

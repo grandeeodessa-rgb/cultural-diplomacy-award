@@ -32,7 +32,10 @@ P.push({cls:"paper front",html:`<div class="pg toc"><i class="frame"></i><h3>З�
  `<li><a href="${l.slug}/" data-go="${l.slug}"><span class="nm fit">${esc(l.given)} ${esc(l.surname)}</span><span class="dots"></span><span class="n">${lauLeft(i)}</span></a></li>`).join("")}</ol><div class="folio">4</div></div>`});
 L.forEach((l,i)=>{
   const n=lauLeft(i);
-  P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip"><i class="frame"></i><div class="eb">Грамота лауреатки · № ${esc(l.no)}</div>
+  if(l.photo) P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip ph"><i class="frame"></i><div class="eb">Лауреатка · Грамота № ${esc(l.no)}</div>
+   <div class="pic"><button type="button" data-zoom="${i}" data-kind="photo" aria-label="Збільшити фото" style="aspect-ratio:${l.pw}/${l.ph};--ar:${(l.pw/l.ph).toFixed(4)}"><img data-src="${l.photo}" alt="${esc(l.given)} ${esc(l.surname)} з грамотою та знаком Міжнародної премії «Велич Жінки України»"><span class="zoom">⤢</span></button></div>
+   <div class="cap">${esc(l.date)}${l.city?` · м. ${esc(l.city)}`:""}<button type="button" class="gr" data-zoom="${i}">Грамота ⤢</button></div><div class="folio">${n}</div></div>`});
+  else P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip"><i class="frame"></i><div class="eb">Грамота лауреатки · № ${esc(l.no)}</div>
    <div class="pic"><button type="button" data-zoom="${i}" aria-label="Збільшити грамоту"><img data-src="img/${l.slug}.jpg" alt="Грамота лауреатки: ${esc(l.given)} ${esc(l.surname)}"><span class="zoom">⤢</span></button></div>
    <div class="cap">${esc(l.date)}${l.city?` · м. ${esc(l.city)}`:""}</div><div class="folio">${n}</div></div>`});
   P.push({cls:"paper front",slug:l.slug,html:`<div class="pg lau"><i class="frame"></i>${medal}
@@ -285,11 +288,11 @@ stage.addEventListener("pointerup",e=>{
 });
 book.addEventListener("click",e=>{
   const a=e.target.closest("a[data-go]"); if(a){e.preventDefault();goSlug(a.dataset.go);return;}
-  const z=e.target.closest("[data-zoom]"); if(z){openLb(+z.dataset.zoom);}
+  const z=e.target.closest("[data-zoom]"); if(z){openLb(+z.dataset.zoom,z.dataset.kind);}
 });
 // перегляд грамоти
 const lb=$(".lb");
-function openLb(i){const l=L[i];lb.querySelector("img").src=`img/${l.slug}.jpg`;lb.querySelector("img").alt=`Грамота: ${l.given} ${l.surname}`;lb.classList.add("on");}
+function openLb(i,k){const l=L[i],p=k==="photo"&&l.photo;lb.querySelector("img").src=p? l.photo : `img/${l.slug}.jpg`;lb.querySelector("img").alt=`${p?"Фото":"Грамота"}: ${l.given} ${l.surname}`;lb.classList.add("on");}
 function closeLb(){lb.classList.remove("on");}
 lb.addEventListener("click",closeLb);
 
