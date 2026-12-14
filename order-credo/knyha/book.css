@@ -315,3 +315,8 @@ a{color:inherit}
 .lng button[aria-current]{background:rgba(201,151,63,.28);color:var(--gold2)}
 .lng button:focus-visible{outline:2px solid var(--gold2);outline-offset:-2px}
 @media(max-width:380px){.lng button{min-width:40px;padding:0 7px}.bar{gap:4px}}
+
+/* знак ордена: завжди цілком, без обрізаних променів */
+.dip .pic.vt.star img{object-fit:contain;background:radial-gradient(circle at 50% 50%,#6a0a0c,#3e0405 75%)}
+.dip .pic.vt.star{container-type:size}
+.dip .pic.vt.star button{height:auto;width:min(100cqw,calc(100cqh * 944 / 966));max-height:100%}
