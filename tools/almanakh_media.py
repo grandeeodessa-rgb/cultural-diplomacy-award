@@ -88,6 +88,13 @@ for s, d in M.items():
 # Камалія: замість знака ордена — світлина з урочистої церемонії
 k = L['kamaliia']; ph = M['kamaliia']['photos'][0]
 k.update(kind='photo', img=ph['src'], w=ph['w'], h=ph['h'], ebt={'uk': 'Урочиста церемонія', 'en': 'Solemn ceremony'})
+# Андранік Оганісян: світлина з урочистої церемонії замість знака ордена
+OGAN = ('laureates/andranik-oganisyan/ceremony.jpg', 'Андранік Оганісян серед почесних гостей урочистої церемонії', 'Andranik Oganisyan among the guests of honour at a solemn ceremony')
+def ogan(book, l, order_uk, order_en):
+    ph = P(book, OGAN[0], 'andranik-oganisyan', OGAN[1], OGAN[2])
+    l.update(kind='photo', img=ph['src'], w=ph['w'], h=ph['h'], ebt={'uk': 'Урочиста церемонія', 'en': 'Solemn ceremony'},
+             photos=[ph, P(book, 'img/order-photo.jpg', '', order_uk, order_en)])
+ogan(G, L['andranik-oganisyan'], ORDER_UK, ORDER_EN)
 save(G, B)
 
 # ---------- Орден «Кредо» ----------
@@ -95,6 +102,7 @@ C = 'order-credo'; B = load(C); L = {l['slug']: l for l in B['laureates']}
 L['nataliia-shelepnytska'].update(photos=[
     P(C, 'img/nataliia-shelepnytska.jpg', '', 'На урочистій церемонії нагородження', 'At the solemn award ceremony')],
   videos=[V(C, 'media/award-2022-report.mp4', 'media/award-2022-report.jpg', 'nataliia-shelepnytska', 'Спецрепортаж з церемонії премії «Культурна дипломатія»', 'Special report from the “Cultural Diplomacy” Award ceremony')])
+ogan(C, L['andranik-oganisyan'], 'Всесвітній Орден Золотої Зірки «Кредо»', 'World Order of the Golden Star “Credo”')
 save(C, B)
 
 # ---------- «Велич Жінки України» ----------

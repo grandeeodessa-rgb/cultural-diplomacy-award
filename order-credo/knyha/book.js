@@ -99,12 +99,12 @@ P.push({cls:"paper front",html:`<div class="pg title motto"><i class="frame"></i
  <div class="tm">${TX.motto}</div><div class="folio">6</div></div>`});
 L.forEach((l,i)=>{
   const n=lauLeft(i), cap=capLine(l), wide=l.w/l.h>=1.2;
-  const gal=window.KGAL?KGAL.strip(l):"";
-  const pic=`<button type="button" data-zoom="${i}" aria-label="${TX.zoom}"${wide?"":` style="aspect-ratio:${l.w}/${l.h};--ar:${(l.w/l.h).toFixed(4)}"`}><img data-src="${l.img}" alt="${esc(ALT[l.kind])}: ${esc(fullName(l))}"><span class="zoom">⤢</span></button>`;
+  const ebt=l.ebt&&l.ebt[LANG], gal=window.KGAL?KGAL.strip(l):"";
+  const pic=`<button type="button" data-zoom="${i}" aria-label="${TX.zoom}"${wide?"":` style="aspect-ratio:${l.w}/${l.h};--ar:${(l.w/l.h).toFixed(4)}"`}><img data-src="${l.img}" alt="${esc(ebt||ALT[l.kind])}: ${esc(fullName(l))}"><span class="zoom">⤢</span></button>`;
   const body = wide
     ? `<div class="pic hz">${pic}</div><div class="sig">${medal}<div class="on">${ORDER}</div></div>`
     : `<div class="pic vt ${l.kind}">${pic}</div>`;
-  P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip ${l.kind}${gal?" hasgal":""}"><i class="frame"></i><div class="eb">${EB[l.kind](l)}</div>
+  P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip ${l.kind}${gal?" hasgal":""}"><i class="frame"></i><div class="eb">${ebt?esc(ebt):EB[l.kind](l)}</div>
    ${body}${gal}${cap?`<div class="cap">${cap}</div>`:""}<div class="folio">${n}</div></div>`});
   const ml=metaLine(l);
   P.push({cls:"paper front",slug:l.slug,html:`<div class="pg lau ${l.g}"><i class="frame"></i>${medal}

@@ -2,7 +2,7 @@
 import json,re,html,os,sys
 K=sys.argv[1] if len(sys.argv)>1 else 'knyha'
 t=open(f'{K}/data.js').read(); B=json.loads(t[t.index('=')+1:].strip().rstrip(';'))
-ROOT=B['root']; V='202612141900'
+ROOT=B['root']; V='202612141730'
 for lang in ['uk','en']:
     base=open(f'{K}/'+('en/' if lang=='en' else '')+'index.html').read()
     for l in B['laureates']:
