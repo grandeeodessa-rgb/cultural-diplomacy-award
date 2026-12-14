@@ -166,12 +166,12 @@ function flipSound(kind){
   const t0=a.currentTime;
   bp.frequency.setValueAtTime(hard?2600:5200+Math.random()*1500,t0);
   bp.frequency.exponentialRampToValueAtTime(hard?700:1700,t0+dur);
-  const g=a.createGain(); g.gain.value=hard?.5:.38;
+  const g=a.createGain(); g.gain.value=hard?.24:.17;
   src.connect(hp);hp.connect(bp);bp.connect(g);g.connect(a.destination);src.start(t0);
   // м'який удар сторінки, що лягла
   const thump=a.createOscillator(), tg=a.createGain();
   thump.type="sine"; thump.frequency.setValueAtTime(hard?95:150,t0+dur*.78); thump.frequency.exponentialRampToValueAtTime(55,t0+dur);
-  tg.gain.setValueAtTime(0,t0); tg.gain.setValueAtTime(0,t0+dur*.78); tg.gain.linearRampToValueAtTime(hard?.32:.12,t0+dur*.8); tg.gain.exponentialRampToValueAtTime(.001,t0+dur+.12);
+  tg.gain.setValueAtTime(0,t0); tg.gain.setValueAtTime(0,t0+dur*.78); tg.gain.linearRampToValueAtTime(hard?.15:.06,t0+dur*.8); tg.gain.exponentialRampToValueAtTime(.001,t0+dur+.12);
   thump.connect(tg);tg.connect(a.destination);thump.start(t0);thump.stop(t0+dur+.15);
 }
 

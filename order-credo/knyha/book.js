@@ -1,50 +1,105 @@
 /* Книга-альманах кавалерів Всесвітнього Ордена Золотої Зірки «Кредо»: аркуші, золотий обріз, звук гортання, адреса кожного розвороту */
 (function(){
 "use strict";
-const B=window.BOOK, L=B.laureates, SITE=B.site;
+const B=window.BOOK, LANG=(window.LANG==="en")?"en":"uk", EN=LANG==="en", SITE=B.site;
+const L=B.laureates.map(l=>EN&&l.en?Object.assign({},l,{name:l.en.name,lines:l.en.lines,country:l.en.country,date:l.en.date,roles:l.en.roles,reasons:l.en.reasons,city:"Kyiv"}):l);
+const PFX=EN?"en/":"", ROOT=EN?(B.root_en||B.root+"en/"):B.root;
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const nw=t=>esc(t).replace(/«[^«»]{1,42}»/g,m=>`<span class="nw">${m}</span>`).replace(/[\p{L}\d’'ʼ.]+(?:[-‑–][\p{L}\d’'ʼ.]+)+/gu,m=>`<span class="nw">${m}</span>`);
+const nw=t=>esc(t).replace(/«[^«»]{1,42}»|“[^“”]{1,42}”/g,m=>`<span class="nw">${m}</span>`).replace(/[\p{L}\d’'ʼ.]+(?:[-‑–][\p{L}\d’'ʼ.]+)+/gu,m=>`<span class="nw">${m}</span>`);
 const medal=`<span class="medal star"><img src="img/order-star.webp" alt=""></span>`;
-const AWARD=`<span class="ln">Всесвітнього Ордена</span><span class="ln">Золотої Зірки «Кредо»</span>`;
-const ORDER=`<span class="ln">Всесвітній Орден</span><span class="ln">Золотої Зірки «Кредо»</span>`;
-const FIRST_L=7; // перша ліва сторінка кавалера
-const lauLeft=i=>FIRST_L+2*i;
-const fullName=l=>l.name;
-const G={m:"Кавалер",f:"Кавалерка",p:"Кавалери"}, PG={m:"кавалера",f:"кавалерки",p:"кавалерів"};
-const metaLine=l=> l.no ? `Рішення про вручення ордена <span class="nw"><b>№ ${esc(l.no)}</b></span> · <span class="nw">${esc(l.date)}</span> · <span class="nw">м. ${esc(l.city)}</span>` : "";
-const capLine=l=> l.date? `${esc(l.date)} · м. ${esc(l.city)}` : "";
-const EB={cert:l=>l.joint?`Спільне нагородження · № ${esc(l.no)}`:`Посвідчення ордена · № ${esc(l.no)}`, photo:l=>"Вручення ордена", star:l=>"Знак ордена"};
-const ALT={cert:"Посвідчення кавалера ордена «Кредо»", photo:"Вручення ордена «Кредо»", star:"Всесвітній Орден Золотої Зірки «Кредо»"};
-
-/* ---------- сторінки ---------- */
-const P=[];
-P.push({cls:"cover front",html:`<i class="spine"></i><div class="cf"></div><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
- <div class="cv"><div class="org"><span class="fit">ГО «Посольство культурної дипломатії»</span></div><div class="nest">${medal}</div>
- <h1 class="goldt"><span class="big fit">АЛЬМАНАХ</span><span class="sub">кавалерів</span></h1>
- <div class="award goldt">${AWARD}</div><div class="tom">Том I · 2026</div></div>`});
-P.push({cls:"endp back",html:`<div class="ex">${medal}<b>Ex libris</b><small><span class="ln">Посольство</span><span class="ln">культурної дипломатії</span></small></div>`});
-P.push({cls:"paper front",html:`<div class="pg title"><i class="frame"></i>${medal}
- <div class="org"><span class="ln">Громадська організація</span><span class="ln">«Посольство культурної дипломатії»</span></div>
- <h2 class="serif"><span class="ln">Альманах</span><span class="ln">кавалерів</span></h2><div class="aw">${AWARD}</div>
- <div class="tm"><span class="ln">Том перший</span><span class="ln">Київ · 2026</span></div></div>`});
-P.push({cls:"paper back",html:`<div class="pg prose"><i class="frame"></i><h3>Слово до альманаху</h3><i class="orn"></i>
+const TX={
+uk:{
+ AWARD:`<span class="ln">Всесвітнього Ордена</span><span class="ln">Золотої Зірки «Кредо»</span>`,
+ ORDER:`<span class="ln">Всесвітній Орден</span><span class="ln">Золотої Зірки «Кредо»</span>`,
+ G:{m:"Кавалер",f:"Кавалерка",p:"Кавалери"}, PG:{m:"кавалера",f:"кавалерки",p:"кавалерів"},
+ eyeb:l=>`${({m:"Кавалер",f:"Кавалерка",p:"Кавалери"})[l.g]} Ордена «Кредо»`, joint:"Спільне нагородження",
+ meta:l=>`Рішення про вручення ордена <span class="nw"><b>№ ${esc(l.no)}</b></span> · <span class="nw">${esc(l.date)}</span> · <span class="nw">м. ${esc(l.city)}</span>`,
+ cap:l=>`${esc(l.date)} · м. ${esc(l.city)}`,
+ EB:{cert:l=>l.joint?`Спільне нагородження · № ${esc(l.no)}`:`Посвідчення ордена · № ${esc(l.no)}`, photo:l=>"Вручення ордена", star:l=>"Знак ордена"},
+ ALT:{cert:"Посвідчення кавалера ордена «Кредо»", photo:"Вручення ордена «Кредо»", star:"Всесвітній Орден Золотої Зірки «Кредо»"},
+ zoom:"Збільшити зображення", reasonsH:"За що нагороджено", ogm:n=>`Альманах кавалерів · сторінка ${n}`, more:l=>`Сторінка ${({m:"кавалера",f:"кавалерки",p:"кавалерів"})[l.g]} →`, lauUrl:l=>`${SITE}laureates/${l.page}/`,
+ cover:`<div class="org"><span class="fit">ГО «Посольство культурної дипломатії»</span></div>`, big:"АЛЬМАНАХ", sub:"кавалерів", tom:"Том I · 2026",
+ exl:`<span class="ln">Посольство</span><span class="ln">культурної дипломатії</span>`,
+ title:`<div class="org"><span class="ln">Громадська організація</span><span class="ln">«Посольство культурної дипломатії»</span></div>
+ <h2 class="serif"><span class="ln">Альманах</span><span class="ln">кавалерів</span></h2>`, tm:`<span class="ln">Том перший</span><span class="ln">Київ · 2026</span>`,
+ prose:`<h3>Слово до альманаху</h3><i class="orn"></i>
  <p class="first">Ця книга — зоряний літопис честі. На її сторінках закарбовано імена тих, кого громадська організація <span class="nw">«Посольство культурної дипломатії»</span> удостоїла Всесвітнього Ордена Золотої Зірки <span class="nw">«Кредо»</span>.</p>
  <p>Латинське <span class="nw">«Credo»</span> означає <span class="nw">«вірую»</span>. Це віра в людину — у її талант, натхненну працю і здатність робити світ світлішим. Дванадцять золотих променів ордена сяють над глобусом із сузір’ям Центавра, а девіз <span class="nw">«Ad Astra»</span> кличе до зірок кожного, хто прагне найвищих ідеалів.</p>
  <p>Серед кавалерів — учені й перший космонавт незалежної України, державні мужі й митці, співаки світової слави, скульптори, композитори, музиканти. Різні країни, мови й покоління — і одне сузір’я шляхетних імен.</p>
  <p>Гортаючи ці сторінки, схиляймо голову перед тими, чиє світло веде інших і єднає народи. Нехай їхні імена сяють, мов зорі на небосхилі, і надихають нові покоління на звитягу, творчість і любов до людини.</p>
- <div class="sign">Роман Каширін<small>Засновник ГО «Посольство культурної дипломатії»</small></div>
+ <div class="sign">Роман Каширін<small>Засновник ГО «Посольство культурної дипломатії»</small></div>`,
+ toc:"Зміст", motto:`<span class="ln">«Вірую» — «До зірок!»</span>`,
+ odeH:`<span class="ln">Ода</span><span class="ln">Кавалерам «Кредо»</span>`,
+ ode:[["Над світом сходить Зірка золота,","Дванадцять променів — як клятва вірна;","Її несе крізь далі і літа","Одвічне «Кредо», мов свіча нетлінна."],["Учений, зодчий світла і співець,","Митець, що в бронзі вічність закарбує, —","Усіх єднає зоряний вінець","І віра, що над часом торжествує."],["Із різних мов, народів і країн","Зійшлися імена в одне сузір’я,","І сяє їм Центавра ясний рубін,","Мов полум’я любові і довір’я."],["Тож хай гримить над світом, мов орган,","Девіз, що в вишину веде серця:","«Ad Astra!» — до зірок, крізь океан","Віків! І славі вашій — без кінця!"]],
+ endb:`<span class="ln">«Кредо» · Ad Astra</span>`, ends:`<span class="ln">Всесвітній Орден</span><span class="ln">Золотої Зірки</span>`,
+ backorg:`<span class="ln">Громадська організація</span><span class="ln">«Посольство культурної дипломатії»</span>`,
+ docT:l=>l?`${l.name} — Альманах кавалерів Ордена «Кредо»`:"Альманах кавалерів Всесвітнього Ордена Золотої Зірки «Кредо»",
+ pos:{cover:"Обкладинка",backc:"Задня обкладинка",title:"Титул",s2:"Слово · Зміст",s3:"Зміст · Credo Ad Astra",ode:"Ода кавалерам «Кредо»",page:(a,b)=>`Сторінка ${a} з ${b}`,spread:(a,b)=>`Розворот ${a} з ${b}`},
+ sndOn:"Вимкнути звук", sndOff:"Увімкнути звук",
+ shareT:l=>l?`${l.name} — ${({m:"кавалер",f:"кавалерка",p:"кавалери"})[l.g]} Всесвітнього Ордена Золотої Зірки «Кредо»`:"Альманах кавалерів Всесвітнього Ордена Золотої Зірки «Кредо»",
+ copied:"Посилання на цей розворот скопійовано", linkP:"Посилання:", award:l=>`Нагорода: ${l.name}`
+},
+en:{
+ AWARD:`<span class="ln">of the World Order</span><span class="ln">of the Golden Star “Credo”</span>`,
+ ORDER:`<span class="ln">World Order</span><span class="ln">of the Golden Star “Credo”</span>`,
+ eyeb:l=>l.g==="p"?"Holders of the Order “Credo”":"Holder of the Order “Credo”", joint:"Joint award",
+ meta:l=>`Decision on awarding the Order <span class="nw"><b>No. ${esc(l.no)}</b></span> · <span class="nw">${esc(l.date)}</span> · <span class="nw">${esc(l.city)}</span>`,
+ cap:l=>`${esc(l.date)} · ${esc(l.city)}`,
+ EB:{cert:l=>l.joint?`Joint award · No. ${esc(l.no)}`:`Certificate of the Order · No. ${esc(l.no)}`, photo:l=>"Presentation of the Order", star:l=>"Insignia of the Order"},
+ ALT:{cert:"Certificate of a holder of the Order “Credo”", photo:"Presentation of the Order “Credo”", star:"World Order of the Golden Star “Credo”"},
+ zoom:"Enlarge image", reasonsH:"Grounds for the award", ogm:n=>`Almanac of the Holders · page ${n}`, more:l=>l.g==="p"?"Holders’ page →":"Holder’s page →", lauUrl:l=>`${SITE}laureates/${l.page}/?lang=en`,
+ cover:`<div class="org"><span class="ln">Public organization</span><span class="ln">“Embassy of Cultural Diplomacy”</span></div>`, big:"ALMANAC", sub:"of the Holders", tom:"Volume I · 2026",
+ exl:`<span class="ln">Embassy of Cultural Diplomacy</span>`,
+ title:`<div class="org"><span class="ln">Public organization</span><span class="ln">“Embassy of Cultural Diplomacy”</span></div>
+ <h2 class="serif"><span class="ln">Almanac</span><span class="ln">of the Holders</span></h2>`, tm:`<span class="ln">Volume One</span><span class="ln">Kyiv · 2026</span>`,
+ prose:`<h3>Foreword</h3><i class="orn"></i>
+ <p class="first">This book is a starry chronicle of honour. Its pages bear the names of those whom the Public organization <span class="nw">“Embassy of Cultural Diplomacy”</span> has deemed worthy of the World Order of the Golden Star <span class="nw">“Credo”</span>.</p>
+ <p>The Latin <span class="nw">“Credo”</span> means <span class="nw">“I believe”</span>. It is faith in the human being: in talent, in inspired labour and in the power to make the world brighter. The twelve golden rays of the Order shine above a globe bearing the constellation of Centaurus, and the motto <span class="nw">“Ad Astra”</span> calls to the stars all who strive for the loftiest ideals.</p>
+ <p>Among the holders are scientists and the first astronaut of independent Ukraine, statesmen and artists, singers of world renown, sculptors, composers and musicians. Different countries, languages and generations, yet one constellation of noble names.</p>
+ <p>As we turn these pages, let us bow our heads before those whose light guides others and unites nations. May their names shine like stars in the firmament and inspire new generations to valour, creativity and love for humankind.</p>
+ <div class="sign">Roman Kashyrin<small>Founder of the Public organization <span class="nw">“Embassy of Cultural Diplomacy”</span></small></div>`,
+ toc:"Contents", motto:`<span class="ln">“I believe” — “To the stars!”</span>`,
+ odeH:`<span class="ln">Ode</span><span class="ln">to the Holders of “Credo”</span>`,
+ ode:[["Above the world the Golden Star ascends,","Twelve radiant rays, an oath most truly spoken;","Through distant realms and years its light extends,","Borne by eternal “Credo”, flame unbroken."],["The scholar, architect of light, the bard,","The master who in bronze makes time endure,","One starry crown unites in high regard,","And faith that over ages triumphs, pure."],["From many tongues, from nations near and far,","The names unite in one bright constellation;","For them Centaurus lights its ruby star,","A flame of love and trust for every nation."],["So let it ring, like organ thunder, wide,","The motto raising every heart on high:","“Ad Astra!” To the stars, across the tide","Of ages! May your glory never die!"]],
+ endb:`<span class="ln">“Credo” · Ad Astra</span>`, ends:`<span class="ln">World Order</span><span class="ln">of the Golden Star</span>`,
+ backorg:`<span class="ln">Public organization</span><span class="ln">“Embassy of Cultural Diplomacy”</span>`,
+ docT:l=>l?`${l.name} — Almanac of the Holders of the Order “Credo”`:"Almanac of the Holders of the World Order of the Golden Star “Credo”",
+ pos:{cover:"Cover",backc:"Back cover",title:"Title page",s2:"Foreword · Contents",s3:"Contents · Credo Ad Astra",ode:"Ode to the Holders of “Credo”",page:(a,b)=>`Page ${a} of ${b}`,spread:(a,b)=>`Spread ${a} of ${b}`},
+ sndOn:"Turn sound off", sndOff:"Turn sound on",
+ shareT:l=>l?`${l.name} — ${l.g==="p"?"holders":"holder"} of the World Order of the Golden Star “Credo”`:"Almanac of the Holders of the World Order of the Golden Star “Credo”",
+ copied:"Link to this spread copied", linkP:"Link:", award:l=>`Award: ${l.name}`
+}}[LANG];
+const AWARD=TX.AWARD, ORDER=TX.ORDER;
+const FIRST_L=7; // перша ліва сторінка кавалера
+const lauLeft=i=>FIRST_L+2*i;
+const fullName=l=>l.name;
+const metaLine=l=> l.no ? TX.meta(l) : "";
+const capLine=l=> l.date? TX.cap(l) : "";
+const EB=TX.EB, ALT=TX.ALT;
+
+/* ---------- сторінки ---------- */
+const P=[];
+P.push({cls:"cover front",html:`<i class="spine"></i><div class="cf"></div><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+ <div class="cv">${TX.cover}<div class="nest">${medal}</div>
+ <h1 class="goldt"><span class="big fit">${TX.big}</span><span class="sub">${TX.sub}</span></h1>
+ <div class="award goldt">${AWARD}</div><div class="tom">${TX.tom}</div></div>`});
+P.push({cls:"endp back",html:`<div class="ex">${medal}<b>Ex libris</b><small>${TX.exl}</small></div>`});
+P.push({cls:"paper front",html:`<div class="pg title"><i class="frame"></i>${medal}
+ ${TX.title}<div class="aw">${AWARD}</div>
+ <div class="tm">${TX.tm}</div></div>`});
+P.push({cls:"paper back",html:`<div class="pg prose"><i class="frame"></i>${TX.prose}
  </div>`});
-const tocLi=(l,i)=>`<li><a href="${l.slug}/" data-go="${l.slug}"><span class="nm fit">${esc(fullName(l))}</span><span class="dots"></span><span class="n">${lauLeft(i)}</span></a></li>`;
+const tocLi=(l,i)=>`<li><a href="${PFX}${l.slug}/" data-go="${l.slug}"><span class="nm fit">${esc(fullName(l))}</span><span class="dots"></span><span class="n">${lauLeft(i)}</span></a></li>`;
 const HALF=Math.ceil(L.length/2);
-P.push({cls:"paper front",html:`<div class="pg toc"><i class="frame"></i><h3>Зміст</h3><i class="orn"></i><ol>${L.slice(0,HALF).map((l,i)=>tocLi(l,i)).join("")}</ol><div class="folio">4</div></div>`});
-P.push({cls:"paper back",html:`<div class="pg toc"><i class="frame"></i><h3>Зміст</h3><i class="orn"></i><ol>${L.slice(HALF).map((l,i)=>tocLi(l,i+HALF)).join("")}${"<li class=\"pad\"></li>".repeat(Math.max(0,2*HALF-L.length))}</ol><div class="folio">5</div></div>`});
+P.push({cls:"paper front",html:`<div class="pg toc"><i class="frame"></i><h3>${TX.toc}</h3><i class="orn"></i><ol>${L.slice(0,HALF).map((l,i)=>tocLi(l,i)).join("")}</ol><div class="folio">4</div></div>`});
+P.push({cls:"paper back",html:`<div class="pg toc"><i class="frame"></i><h3>${TX.toc}</h3><i class="orn"></i><ol>${L.slice(HALF).map((l,i)=>tocLi(l,i+HALF)).join("")}${"<li class=\"pad\"></li>".repeat(Math.max(0,2*HALF-L.length))}</ol><div class="folio">5</div></div>`});
 P.push({cls:"paper front",html:`<div class="pg title motto"><i class="frame"></i>${medal}
  <div class="aw">${ORDER}</div><h2 class="serif"><span class="ln">Credo</span><span class="ln">Ad Astra</span></h2>
- <div class="tm"><span class="ln">«Вірую» — «До зірок!»</span></div><div class="folio">6</div></div>`});
+ <div class="tm">${TX.motto}</div><div class="folio">6</div></div>`});
 L.forEach((l,i)=>{
   const n=lauLeft(i), cap=capLine(l), wide=l.w/l.h>=1.2;
-  const pic=`<button type="button" data-zoom="${i}" aria-label="Збільшити зображення"${wide?"":` style="aspect-ratio:${l.w}/${l.h}"`}><img data-src="${l.img}" alt="${esc(ALT[l.kind])}: ${esc(fullName(l))}"><span class="zoom">⤢</span></button>`;
+  const pic=`<button type="button" data-zoom="${i}" aria-label="${TX.zoom}"${wide?"":` style="aspect-ratio:${l.w}/${l.h}"`}><img data-src="${l.img}" alt="${esc(ALT[l.kind])}: ${esc(fullName(l))}"><span class="zoom">⤢</span></button>`;
   const body = wide
     ? `<div class="pic hz">${pic}</div><div class="sig">${medal}<div class="on">${ORDER}</div></div>`
     : `<div class="pic vt ${l.kind}">${pic}</div>`;
@@ -52,18 +107,18 @@ L.forEach((l,i)=>{
    ${body}${cap?`<div class="cap">${cap}</div>`:""}<div class="folio">${n}</div></div>`});
   const ml=metaLine(l);
   P.push({cls:"paper front",slug:l.slug,html:`<div class="pg lau ${l.g}"><i class="frame"></i>${medal}
-   <div class="eb"><span class="ln">${G[l.g]} Ордена «Кредо»</span>${l.joint?`<span class="ln joint">Спільне нагородження</span>`:""}</div>
-   <h2><span class="ln fit">${esc(l.lines[0])}</span><span class="ln fit">${esc(l.lines[1])}</span></h2><div class="ctry"><span class="ln">${esc(l.country)}</span></div><i class="orn"></i><div class="og-meta">Альманах кавалерів · сторінка ${n+1}</div>
+   <div class="eb"><span class="ln">${TX.eyeb(l)}</span>${l.joint?`<span class="ln joint">${TX.joint}</span>`:""}</div>
+   <h2><span class="ln fit">${esc(l.lines[0])}</span><span class="ln fit">${esc(l.lines[1])}</span></h2><div class="ctry"><span class="ln">${esc(l.country)}</span></div><i class="orn"></i><div class="og-meta">${TX.ogm(n+1)}</div>
    <div class="body"><ul class="roles">${l.roles.map(r=>`<li>${nw(r)}</li>`).join("")}</ul>
-   <h4>За що нагороджено</h4><ol class="reasons">${l.reasons.map(r=>`<li>${nw(r)}</li>`).join("")}</ol>
+   <h4>${TX.reasonsH}</h4><ol class="reasons">${l.reasons.map(r=>`<li>${nw(r)}</li>`).join("")}</ol>
    ${ml?`<div class="meta">${ml}</div>`:`<div class="meta empty"></div>`}
-   <div><a class="more" href="${SITE}laureates/${l.page}/" target="_blank" rel="noopener">Сторінка ${PG[l.g]} →</a></div></div>
+   <div><a class="more" href="${TX.lauUrl(l)}" target="_blank" rel="noopener">${TX.more(l)}</a></div></div>
    <div class="folio">${n+1}</div></div>`});
 });
-P.push({cls:"paper back",html:`<div class="pg fin ode"><i class="frame"></i>${medal}<h3><span class="ln">Ода</span><span class="ln">Кавалерам «Кредо»</span></h3><i class="orn"></i>
- <div class="poem"><div class="st"><span class="ln">Над світом сходить Зірка золота,</span><span class="ln">Дванадцять променів — як клятва вірна;</span><span class="ln">Її несе крізь далі і літа</span><span class="ln">Одвічне «Кредо», мов свіча нетлінна.</span></div><div class="st"><span class="ln">Учений, зодчий світла і співець,</span><span class="ln">Митець, що в бронзі вічність закарбує, —</span><span class="ln">Усіх єднає зоряний вінець</span><span class="ln">І віра, що над часом торжествує.</span></div><div class="st"><span class="ln">Із різних мов, народів і країн</span><span class="ln">Зійшлися імена в одне сузір’я,</span><span class="ln">І сяє їм Центавра ясний рубін,</span><span class="ln">Мов полум’я любові і довір’я.</span></div><div class="st"><span class="ln">Тож хай гримить над світом, мов орган,</span><span class="ln">Девіз, що в вишину веде серця:</span><span class="ln">«Ad Astra!» — до зірок, крізь океан</span><span class="ln">Віків! І славі вашій — без кінця!</span></div></div><div class="folio">${P.length}</div></div>`});
-P.push({cls:"endp front",html:`<div class="ex">${medal}<b><span class="ln">«Кредо» · Ad Astra</span></b><small><span class="ln">Всесвітній Орден</span><span class="ln">Золотої Зірки</span></small></div>`});
-P.push({cls:"cover back",html:`<i class="spine"></i><div class="cf"></div><div class="bcv">${medal}<b class="goldt">${ORDER}</b><small><span class="ln">Громадська організація</span><span class="ln">«Посольство культурної дипломатії»</span></small></div>`});
+P.push({cls:"paper back",html:`<div class="pg fin ode"><i class="frame"></i>${medal}<h3>${TX.odeH}</h3><i class="orn"></i>
+ <div class="poem">${TX.ode.map(st=>`<div class="st">${st.map(x=>`<span class="ln">${x}</span>`).join("")}</div>`).join("")}</div><div class="folio">${P.length}</div></div>`});
+P.push({cls:"endp front",html:`<div class="ex">${medal}<b>${TX.endb}</b><small>${TX.ends}</small></div>`});
+P.push({cls:"cover back",html:`<i class="spine"></i><div class="cf"></div><div class="bcv">${medal}<b class="goldt">${ORDER}</b><small>${TX.backorg}</small></div>`});
 if(P.length%2) throw new Error("непарна кількість сторінок");
 const M=P.length, NL=M/2;
 
@@ -182,12 +237,12 @@ function flipSound(kind){
   const t0=a.currentTime;
   bp.frequency.setValueAtTime(hard?2600:5200+Math.random()*1500,t0);
   bp.frequency.exponentialRampToValueAtTime(hard?700:1700,t0+dur);
-  const g=a.createGain(); g.gain.value=hard?.5:.38;
+  const g=a.createGain(); g.gain.value=hard?.24:.17;
   src.connect(hp);hp.connect(bp);bp.connect(g);g.connect(a.destination);src.start(t0);
   // м'який удар сторінки, що лягла
   const thump=a.createOscillator(), tg=a.createGain();
   thump.type="sine"; thump.frequency.setValueAtTime(hard?95:150,t0+dur*.78); thump.frequency.exponentialRampToValueAtTime(55,t0+dur);
-  tg.gain.setValueAtTime(0,t0); tg.gain.setValueAtTime(0,t0+dur*.78); tg.gain.linearRampToValueAtTime(hard?.32:.12,t0+dur*.8); tg.gain.exponentialRampToValueAtTime(.001,t0+dur+.12);
+  tg.gain.setValueAtTime(0,t0); tg.gain.setValueAtTime(0,t0+dur*.78); tg.gain.linearRampToValueAtTime(hard?.15:.06,t0+dur*.8); tg.gain.exponentialRampToValueAtTime(.001,t0+dur+.12);
   thump.connect(tg);tg.connect(a.destination);thump.start(t0);thump.stop(t0+dur+.15);
 }
 
@@ -243,10 +298,10 @@ function currentSlug(){
 }
 function afterMove(){
   const sl=currentSlug();
-  const url = sl? sl+"/" : "./";
+  const url = PFX+(sl? sl+"/" : "");
   try{ history.replaceState(null,"",url); }catch(e){}
   const l=sl&&L.find(x=>x.slug===sl);
-  document.title = l? `${l.name} — Альманах кавалерів Ордена «Кредо»` : "Альманах кавалерів Всесвітнього Ордена Золотої Зірки «Кредо»";
+  document.title = TX.docT(l);
   ui(); hideHint();
 }
 
@@ -256,14 +311,15 @@ function ui(){
   if(!posEl) return;
   const sl=currentSlug(), l=sl&&L.find(x=>x.slug===sl);
   let label;
-  if(s===0) label="Обкладинка"; else if(s===NL) label="Задня обкладинка";
+  const Q=TX.pos;
+  if(s===0) label=Q.cover; else if(s===NL) label=Q.backc;
   else if(l) label=l.name;
-  else if(s===1) label="Титул"; else if(s===2) label="Слово · Зміст"; else if(s===3) label="Зміст · Credo Ad Astra"; else label="Ода кавалерам «Кредо»";
-  posEl.innerHTML=`<b>${esc(label)}</b>${single?`Сторінка ${c+1} з ${M}`:`Розворот ${s+1} з ${NL+1}`}`;
+  else if(s===1) label=Q.title; else if(s===2) label=Q.s2; else if(s===3) label=Q.s3; else label=Q.ode;
+  posEl.innerHTML=`<b>${esc(label)}</b>${single?Q.page(c+1,M):Q.spread(s+1,NL+1)}`;
   const nb=posEl.querySelector("b"); if(nb){ let f=16; nb.style.fontSize=f+"px"; while(nb.clientWidth&&nb.scrollWidth>nb.clientWidth&&f>9){ f-=.25; nb.style.fontSize=f+"px"; } }
   bPrev.disabled = single? c<=0 : s<=0;
   bNext.disabled = single? c>=M-1 : s>=NL;
-  const sb=$("#snd"); if(sb){sb.innerHTML=soundOn?ICON.on:ICON.off; sb.setAttribute("aria-label",soundOn?"Вимкнути звук":"Увімкнути звук");}
+  const sb=$("#snd"); if(sb){sb.innerHTML=soundOn?ICON.on:ICON.off; sb.setAttribute("aria-label",soundOn?TX.sndOn:TX.sndOff);}
 }
 const ICON={on:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`,
  off:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>`};
@@ -273,12 +329,23 @@ function toast(t){const e=$(".toast");e.textContent=t;e.classList.add("on");setT
 bPrev&&bPrev.addEventListener("click",prev);
 bNext&&bNext.addEventListener("click",next);
 $("#snd")&&$("#snd").addEventListener("click",()=>{soundOn=!soundOn;try{localStorage.setItem("almanakh-sound",soundOn?"on":"off");}catch(e){} if(soundOn) flipSound("page"); ui();});
+/* перемикач мови УКР / ENG */
+(function(){
+  const bar=$(".bar"), tb=$("#toc"); if(!bar||!tb) return;
+  const sw=document.createElement("div"); sw.className="lng"; sw.setAttribute("role","group"); sw.setAttribute("aria-label",EN?"Language":"Мова");
+  sw.innerHTML=`<button type="button" data-l="uk"${EN?"":' aria-current="true"'}>УКР</button><button type="button" data-l="en"${EN?' aria-current="true"':""}>ENG</button>`;
+  bar.insertBefore(sw,tb);
+  sw.addEventListener("click",e=>{const b=e.target.closest("button[data-l]"); if(!b) return; const to=b.dataset.l;
+    try{localStorage.setItem("kd-lang",to);}catch(er){}
+    if(to===LANG) return; const sl=currentSlug();
+    location.href=B.root+(to==="en"?"en/":"")+(sl?sl+"/":"");});
+})();
 $("#toc")&&$("#toc").addEventListener("click",()=>goPage(4));
 $("#share")&&$("#share").addEventListener("click",async()=>{
-  const sl=currentSlug(), url=B.root+(sl?sl+"/":""), l=sl&&L.find(x=>x.slug===sl);
-  const title= l? `${l.name} — ${({m:"кавалер",f:"кавалерка",p:"кавалери"})[l.g]} Всесвітнього Ордена Золотої Зірки «Кредо»` : "Альманах кавалерів Всесвітнього Ордена Золотої Зірки «Кредо»";
+  const sl=currentSlug(), url=ROOT+(sl?sl+"/":""), l=sl&&L.find(x=>x.slug===sl);
+  const title=TX.shareT(l);
   if(navigator.share){ try{ await navigator.share({title,url}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
-  try{ await navigator.clipboard.writeText(url); toast("Посилання на цей розворот скопійовано"); }catch(e){ prompt("Посилання:",url); }
+  try{ await navigator.clipboard.writeText(url); toast(TX.copied); }catch(e){ prompt(TX.linkP,url); }
 });
 document.addEventListener("keydown",e=>{
   if($(".lb.on")){ if(e.key==="Escape") closeLb(); return; }
@@ -305,7 +372,7 @@ book.addEventListener("click",e=>{
 });
 // перегляд грамоти
 const lb=$(".lb");
-function openLb(i){const l=L[i];lb.querySelector("img").src=l.img;lb.querySelector("img").alt=`Нагорода: ${l.name}`;lb.classList.add("on");}
+function openLb(i){const l=L[i];lb.querySelector("img").src=l.img;lb.querySelector("img").alt=TX.award(l);lb.classList.add("on");}
 function closeLb(){lb.classList.remove("on");}
 lb.addEventListener("click",closeLb);
 

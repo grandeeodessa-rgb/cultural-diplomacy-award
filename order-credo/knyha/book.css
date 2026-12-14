@@ -308,3 +308,10 @@ a{color:inherit}
 .lau.p h2 .ln:first-child{font-size:1em;font-weight:700}
 .lau.p h2{font-size:calc(var(--u)*5.6*(.55 + .45*var(--fs,1)))}
 .og .lau.p h2{font-size:calc(var(--u)*9)}
+
+/* перемикач мови */
+.lng{display:flex;height:44px;border-radius:999px;border:1px solid rgba(240,211,138,.35);background:rgba(10,18,60,.55);overflow:hidden;flex:none}
+.lng button{min-width:44px;padding:0 10px;font:600 12px Montserrat,sans-serif;letter-spacing:.06em;color:rgba(240,211,138,.7);background:none;border:0;cursor:pointer;white-space:nowrap}
+.lng button[aria-current]{background:rgba(201,151,63,.28);color:var(--gold2)}
+.lng button:focus-visible{outline:2px solid var(--gold2);outline-offset:-2px}
+@media(max-width:380px){.lng button{min-width:40px;padding:0 7px}.bar{gap:4px}}
