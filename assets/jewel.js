@@ -53,7 +53,10 @@
     ".jw-cap b{display:block;white-space:nowrap;overflow:hidden;font:600 clamp(1.05rem,2.6vw,1.5rem)/1.25 'Cormorant Garamond',Georgia,serif;color:#f6e3b4;text-shadow:0 0 18px rgba(240,214,150,.35);hyphens:none}" +
     ".jw-cap small{display:block;margin-top:6px;font:500 .74rem/1.4 Montserrat,system-ui,sans-serif;color:rgba(246,227,180,.62);letter-spacing:.04em;hyphens:none}" +
     "html.jw-lock,html.jw-lock body{overflow:hidden}" +
+    "@keyframes jw-foil{from{background-position:100% 0}to{background-position:0 0}}" +
     ".jw-ofs,.jw-ofs *,.jw-ofs *::before,.jw-ofs *::after{animation-play-state:paused!important}";
+  var FOIL = "background:linear-gradient(100deg,#b8862e 0%,#f6e3b4 16%,#c99a3e 30%,#fff4d2 44%,#b8862e 58%,#efd391 78%,#b8862e 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:jw-foil 9s ease-in-out infinite alternate;";
+  var FOIL_LT = "background-image:linear-gradient(100deg,#7d5714 0%,#c99a3e 18%,#8a6118 32%,#e0b85c 46%,#7d5714 60%,#b8862e 80%,#7d5714 100%);";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   // промені малюються один раз у растр — далі лише обертання (дешево для телефона)
@@ -255,6 +258,14 @@
       var j = Jewel(host, { sweep: has("sweep"), rays: has("rays"), tilt: has("tilt"), shape: host.getAttribute("data-jewel-shape") || "auto", tone: host.getAttribute("data-jewel-tone") || "dark" });
       if (!j) return;
       host.__jw = j; jewels.push(j);
+      var foil = host.getAttribute("data-jewel-foil");
+      if (foil) { // правило за селектором — переживає перемикання мови, коли текст заголовка перебудовується
+        var lt = host.getAttribute("data-jewel-tone") === "light" || host.hasAttribute("data-jewel-foil-light");
+        var sel = foil.split(",").map(function (x) { return x.trim(); });
+        var fs = document.createElement("style");
+        fs.textContent = sel.join(",") + "{" + FOIL + (lt ? FOIL_LT : "") + "}" + sel.map(function (x) { return x + " *"; }).join(",") + "{-webkit-text-fill-color:transparent}";
+        document.head.appendChild(fs);
+      }
       var sec = host.closest("section"); // промені й відблиск не повинні розширювати сторінку вбік на телефоні
       if (sec && getComputedStyle(sec).overflowX === "visible") sec.style.overflowX = "clip";
       if (has("tilt")) { bindInputs(j, host.closest("section") || document.body); }

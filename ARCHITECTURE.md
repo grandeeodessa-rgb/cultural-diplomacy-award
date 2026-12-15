@@ -11,7 +11,7 @@
    - Всесвітній орден Золотої Зірки культурної дипломатії: `order-golden-star/knyha/` · `order-golden-star/knyha/en/`;
    - премія «Велич Жінки України»: `velich-zhinky-ukrainy/knyha/` · `velich-zhinky-ukrainy/knyha/en/`;
    - Всесвітній Орден Золотої Зірки «Кредо»: `order-credo/knyha/` · `order-credo/knyha/en/` (мерехтіння 11 білих і 1 червоного каменя — `assets/stone-sparkle.js`);
-   - Всесвітній орден Зірки «Велич Жінки України»: `velich-zhinky-ukrainy/orden-knyha/` · `velich-zhinky-ukrainy/orden-knyha/en/` (окремий `book-en.js`, перемикач УКР | ENG переходить на ту саму сторінку іншою мовою; збирає `tools/orden_book_en.py`).
+   - Всесвітній орден Зірки «Велич Жінки України»: `velich-zhinky-ukrainy/orden-knyha/` · `velich-zhinky-ukrainy/orden-knyha/en/` (одна книга `book-one.js` з перемикачем УКР | ENG на місці; тексти — у `book.js` і `book-en.js`, після правки запустити `tools/orden_book_one.py`).
 4. Зворотне посилання: у `<header class="bar">` кожного альманаху після `a.back` стоїть кнопка `a.embl` «Посольство культурної дипломатії» / «Embassy of Cultural Diplomacy» → `embassy/` (en → `embassy/?lang=en`). Стиль кнопки вбудовано в `<head>` сторінки.
 5. Кнопка `a.back` у кожному альманаху вже веде на сайт свого проєкту. Наступний крок: на сайті проєкту (`index.html` — премія «Культурна дипломатія», `velich-zhinky-ukrainy/` — «Велич Жінки України») додати таку саму полицю лише з книгами цього проєкту (премія + орден), скопіювавши розмітку й `BOOKS` з `embassy/biblioteka/`.
 6. Новий альманах: створити `<проєкт>/knyha/` (+ `en/`), додати кнопку `a.embl`, вписати адресу в `BOOKS`, а також у полицю сайту проєкту.
