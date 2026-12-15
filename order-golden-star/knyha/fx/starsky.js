@@ -5,7 +5,7 @@
   var me = document.currentScript;
   var mode = (me && me.dataset.mode) || "page";
   var sel = (me && me.dataset.target) || ".hero";
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = false;
 
   function sky(host, fixed) {
     var c = document.createElement("canvas");

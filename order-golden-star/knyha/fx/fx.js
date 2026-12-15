@@ -4,7 +4,7 @@
 (function(){
 "use strict";
 if(/[?&]og\b/.test(location.search)) return;
-if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
 const STAR=[[50.3,13.4],[50,85.7]], PHOTO=[[50,22.8],[49.9,75.7]];
 function spark(host,pts,k){
   pts.forEach((p,i)=>{

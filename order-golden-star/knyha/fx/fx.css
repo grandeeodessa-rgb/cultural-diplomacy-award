@@ -22,4 +22,4 @@
 html{background:radial-gradient(ellipse at 50% 35%,#1d2d78 0%,#111d55 45%,#0b1438 100%) fixed #0b1438}
 body{background:transparent!important}
 @media print{.gem,.spk,.rays,.halo,.gdust,.starsky{display:none!important}}
-@media (prefers-reduced-motion:reduce){.gem,.spk,.rays,.halo{animation:none!important}}
+

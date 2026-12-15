@@ -153,7 +153,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-si
 footer .container{display:flex;flex-wrap:wrap;gap:14px 36px;justify-content:space-between;align-items:center}
 footer b{display:block;color:#fff;font:600 1.25rem var(--serif)}
 .tags{color:var(--gold);word-spacing:6px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
 
 /* ЗОРЯНЕ НЕБО: живий фон на всю сторінку (assets/starsky.js) */
 html{background:#050817 radial-gradient(ellipse 120% 70% at 50% -10%,#1d2c63 0,#0c1433 45%,#050817 85%) fixed}
@@ -722,8 +722,8 @@ $("#copy").addEventListener("click", async () => {
   catch (e) { const r = document.createRange(); r.selectNodeContents(ot); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 });
 </script>
-<script src="../assets/starsky.js" data-mode="page"></script>
+<script src="../assets/starsky.js?v=202612151400" data-mode="page"></script>
 <script src="../assets/sites-nav.js"></script>
-<script src="../assets/stone-sparkle.js?v=202612151500"></script>
+<script src="../assets/stone-sparkle.js?v=202612151400"></script>
 </body>
 </html>

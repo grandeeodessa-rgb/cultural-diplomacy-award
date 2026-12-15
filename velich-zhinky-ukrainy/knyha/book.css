@@ -188,7 +188,7 @@ a{color:inherit}
 .lb .x{position:absolute;top:10px;right:12px}
 
 .og .bar,.og .nav,.og .hint{display:none!important}
-@media (prefers-reduced-motion:reduce){.leaf,.book{transition-duration:.01s!important}.block .gilt::after,.medal::after{animation:none}}
+
 .og .lau .body,.og .dip .zoom{display:none}
 .og .lau{justify-content:center;padding-top:calc(var(--u)*6)}
 .og .lau .medal{width:calc(var(--u)*30);height:calc(var(--u)*30)}
@@ -234,7 +234,7 @@ a{color:inherit}
 @keyframes foil{from{background-position:150% 0,0 0}to{background-position:-50% 0,0 0}}
 .cover .cf,.cover .corner{filter:drop-shadow(0 calc(var(--u)*.25) 0 rgba(0,0,12,.55))}
 .cover .org,.cover .tom{text-shadow:0 calc(var(--u)*.2) 0 rgba(0,0,12,.6)}
-@media (prefers-reduced-motion:reduce){.cover .goldt{animation:none}}
+
 
 /* телефон: плоска книга — сторінка змінюється без 3D-повороту і без спалаху попередньої */
 .single .book,.single .leaf{transition:none!important}
@@ -245,7 +245,7 @@ a{color:inherit}
 .single .face::after{display:none}
 .single .viewport.pgin{animation:pgin .32s ease-out}
 @keyframes pgin{from{opacity:.25}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.single .viewport.pgin{animation:none}}
+
 /* телефон: більше місця для тексту на сторінці лауреатки */
 .single .lau{padding:calc(var(--u)*6.5) calc(var(--u)*6.6) calc(var(--u)*9.4)}
 .single .lau .roles{line-height:1.25}

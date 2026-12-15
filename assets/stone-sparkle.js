@@ -16,7 +16,7 @@
   };
   // найменший розмір зображення (px), з якого камені мерехтять: дрібні копії знака лишаються спокійними
   var MIN = { "order-credo/star.jpg": 90, "order-credo/knyha/img/order-photo.jpg": 90, "order-credo/knyha/img/order-star.webp": 96 };
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (false) return;
 
   var css =
     ".ss-ov{position:absolute;pointer-events:none;overflow:hidden;z-index:2}" +
