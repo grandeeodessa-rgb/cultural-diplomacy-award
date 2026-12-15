@@ -20,11 +20,12 @@
 
   var css =
     ".ss-ov{position:absolute;pointer-events:none;overflow:hidden;z-index:2}" +
-    ".ss{position:absolute;transform:translate(-50%,-50%) scale(0);opacity:0;mix-blend-mode:screen;animation:ss-flash var(--d) ease-in-out var(--l) infinite;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--c))}" +
+    ".ss{position:absolute;transform:translate(-50%,-50%) scale(0);opacity:0;animation:ss-flash var(--d) ease-in-out var(--l) infinite;will-change:transform,opacity}" +
+    ".ss-ov.ss-off{visibility:hidden}.ss-ov.ss-off .ss{animation-play-state:paused;animation-name:none}" +
     ".ss::before,.ss::after{content:'';position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}" +
     ".ss::before{width:100%;height:9%;background:linear-gradient(90deg,transparent,var(--c),#fff,var(--c),transparent);box-shadow:0 0 0 0 transparent}" +
     ".ss::after{width:9%;height:100%;background:linear-gradient(180deg,transparent,var(--c),#fff,var(--c),transparent)}" +
-    ".ss i{position:absolute;left:50%;top:50%;width:34%;height:34%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0,#fff 22%,var(--c) 45%,transparent 72%)}" +
+    ".ss i{position:absolute;left:50%;top:50%;width:52%;height:52%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0,#fff 14%,var(--c) 30%,rgba(255,255,255,.18) 50%,transparent 72%)}" +
     ".ss b{position:absolute;left:50%;top:50%;width:62%;height:62%;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(90deg,transparent,var(--c),transparent) center/100% 5% no-repeat,linear-gradient(180deg,transparent,var(--c),transparent) center/5% 100% no-repeat;opacity:.75}" +
     "@keyframes ss-flash{0%,62%,100%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(0deg)}" +
     "70%{opacity:.55;transform:translate(-50%,-50%) scale(.55) rotate(10deg)}" +
@@ -81,6 +82,11 @@
     });
   }
 
+  // поза екраном камені не малюються (економія кадрів на телефоні)
+  var IO = window.IntersectionObserver ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle("ss-off", !e.isIntersecting); });
+  }, { rootMargin: "120px" }) : null;
+
   function attach(img) {
     if (img.__ss) return;
     var k = keyOf(img);
@@ -100,6 +106,7 @@
       ov.appendChild(s);
     });
     img.insertAdjacentElement("afterend", ov);
+    if (IO) IO.observe(ov); else ov.__vis = true;
     var go = function () { layout(img, ov, k); };
     if (img.complete) go(); else img.addEventListener("load", go);
     if (window.ResizeObserver) new ResizeObserver(go).observe(img);
