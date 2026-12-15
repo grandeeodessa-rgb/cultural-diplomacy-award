@@ -8,7 +8,7 @@
 2. Бібліотека `embassy/biblioteka/index.html` — полиця з 5 книгами (разом з альманахом ордена «Кредо»), список у масиві `BOOKS`. Мова `uk` відкриває українські альманахи, будь-яка інша — англійські. Якщо `url` дорівнює `null`, книга стоїть з позначкою «Готується до видання».
 3. Альманахи (сайти-книги з гортанням і звуком; сторінки лауреатів `knyha/<slug>/` — це лише OG-переадресації на розворот):
    - премія «Культурна дипломатія»: ще не створено (uk і en = null);
-   - Всесвітній орден Золотої Зірки культурної дипломатії: `order-golden-star/knyha/` · `order-golden-star/knyha/en/`;
+   - Всесвітній орден Золотої Зірки культурної дипломатії: `order-golden-star/knyha/` · `order-golden-star/knyha/en/`; сайт ордена `order-golden-star/` · `order-golden-star/en/` (картки кавалерів беруться з `knyha/data.js`, карта сайту `order-golden-star/sitemap.xml`, розмітка schema.org з організацією `#organization`); кнопка `a.back` альманаху веде на сайт ордена; картка `gs` у «Наші нагороди» на `embassy/` і в `assets/sites-nav.js`;
    - премія «Велич Жінки України»: `velich-zhinky-ukrainy/knyha/` · `velich-zhinky-ukrainy/knyha/en/`;
    - Всесвітній Орден Золотої Зірки «Кредо»: `order-credo/knyha/` · `order-credo/knyha/en/` (мерехтіння 11 білих і 1 червоного каменя — `assets/stone-sparkle.js`);
    - Всесвітній орден Зірки «Велич Жінки України»: `velich-zhinky-ukrainy/orden-knyha/` · `velich-zhinky-ukrainy/orden-knyha/en/` (одна книга `book-one.js` з перемикачем УКР | ENG на місці; тексти — у `book.js` і `book-en.js`, після правки запустити `tools/orden_book_one.py`).

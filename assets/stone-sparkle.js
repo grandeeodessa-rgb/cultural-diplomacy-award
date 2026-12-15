@@ -16,6 +16,7 @@
     "grandy-odesy/order.jpg": [[48,30.5,1.6],[49.5,7.5,1.1,"g"],[93,54.5,1.1,"g"],[46,96,1.1,"g"]],
     "cultural-diplomat/medal.png": [[33,21,1.2,"g"],[58,15.5,1.2,"g"],[72,30,1.1,"g"],[30.5,63,1.1,"g"],[50,93,1.2,"g"]],
     "media/cultural-diplomat-badge.png": [[33,21,1.2,"g"],[58,15.5,1.2,"g"],[72,30,1.1,"g"],[30.5,63,1.1,"g"],[50,93,1.2,"g"]],
+    "order-golden-star/knyha/img/order-photo.jpg": [[50,22.8,1.1],[49.9,75.7,1.1]],
     "order-golden-star/knyha/img/order-star.webp": [[50,13.3,1.3],[50,86,1.3],[50,1.6,1,"g"],[98,50,1,"g"],[2,50,1,"g"]],
     "velich-zhinky-ukrainy/orden-knyha/img/order-star.webp": [[50,27,2.1],[49.5,3,1.1],[93.5,47,1.1],[6,46,1.1],[50,95,1.1]],
     "velich-zhinky-ukrainy/knyha/img/medal.jpg": [[50,26,2.4,"g"]],
