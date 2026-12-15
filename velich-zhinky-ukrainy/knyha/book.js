@@ -36,10 +36,17 @@ uk:{
  finH:`<span class="ln">Слава</span><span class="ln">Українській Жінці!</span>`,
  finP:`Альманах поповнюється новими іменами. Знаєте жінку, чия праця і талант примножують славу України? Подайте її кандидатуру на Міжнародну премію <span class="nw">«Велич Жінки України»</span>.`,
  btn:"Подати кандидатуру",
+ odeH:`<span class="ln">Гімн-Ода</span><span class="ln">Жіночій Величі</span>`,
+ odeI:"Як фінальний акорд цього вшанування, на честь кожної лауреатки звучать слова, що уособлюють її незламну внутрішню красу:",
+ odeS:[
+  ["Ви — диво, що всесвіт наповнює змістом,","У Вашому серці — весна і тепло.","Ви світло несете зірковим намистом,","Де все навкруги в Вашу честь ожило."],
+  ["Ви — Велич Країни, її горда сила,","В Вас мудрість природи і вічний порив.","Це Ви розправляєте творчості крила,","Щоб кожен із нас справжнє щастя зустрів."],
+  ["Прийміть цю відзнаку як знак Вшанування,","Цей титул високий — то Ваш п’єдестал!","Ви — світло для нас, наша віра й кохання,","Ви — справжній, найвищий в житті ідеал."],
+  ["Ви — гордість країни, свята і безкрая,","Вас славити — радість, душі торжество!","Ваш шлях — це мистецтво, що небо вінчає,","Лишаючи людям у спадок добро."]],
  endb:`<span class="ln">«Велич Жінки України»</span>`, ends:`<span class="ln">Міжнародна премія</span>`,
  backb:`<span class="ln">Міжнародна премія</span><span class="ln">«Велич Жінки України»</span>`, backorg:`<span class="ln">Громадська організація</span><span class="ln">«Посольство культурної дипломатії»</span>`,
  docT:l=>l?`${l.given} ${l.surname} — Альманах «Велич Жінки України»`:"Альманах лауреаток Міжнародної премії «Велич Жінки України»",
- pos:{cover:"Обкладинка",backc:"Задня обкладинка",title:"Титул",s2:"Слово · Зміст",fin:"Слава Українській Жінці",page:(a,b)=>`Сторінка ${a} з ${b}`,spread:(a,b)=>`Розворот ${a} з ${b}`},
+ pos:{cover:"Обкладинка",backc:"Задня обкладинка",title:"Титул",s2:"Слово · Зміст",fin:"Слава Українській Жінці",ode:"Гімн-Ода Жіночій Величі",page:(a,b)=>`Сторінка ${a} з ${b}`,spread:(a,b)=>`Розворот ${a} з ${b}`},
  sndOn:"Вимкнути звук", sndOff:"Увімкнути звук",
  shareT:l=>l?`${l.given} ${l.surname} — лауреатка Міжнародної премії «Велич Жінки України»`:"Альманах лауреаток Міжнародної премії «Велич Жінки України»",
  copied:"Посилання на цей розворот скопійовано", linkP:"Посилання:", lbPh:"Фото", lbCert:"Грамота"
@@ -68,10 +75,17 @@ en:{
  finH:`<span class="ln">Glory</span><span class="ln">to the Ukrainian Woman!</span>`,
  finP:`The almanac is enriched with new names. Do you know a woman whose work and talent multiply the glory of Ukraine? Nominate her for the International Award <span class="nw">“Greatness of the Woman of Ukraine”</span>.`,
  btn:"Submit a nomination",
+ odeH:`<span class="ln">Hymn-Ode</span><span class="ln">to the Greatness of Woman</span>`,
+ odeI:"As the final chord of this tribute, words resound in honour of every laureate, embodying her unbreakable inner beauty:",
+ odeS:[
+  ["You are the wonder that fills all the world with meaning,","Within your heart springtime and warmth ever glow;","You carry the light like a necklace of stars, gleaming,","And all things awaken wherever you go."],
+  ["You are the Greatness of Ukraine, her pride and her power,","In you lives nature’s wisdom, an unquenchable fire;","It’s you who unfurls the wide wings of creation each hour,","So all of us find the true joy that lifts us higher."],
+  ["Accept this award as a sign of our deepest devotion,","This lofty high title, your pedestal nobly won!","Our light and our faith, and our love deep as the ocean,","The truest, the highest ideal beneath the sun."],
+  ["You are the pride of the land, ever holy, unending,","To praise you is joy and the soul’s festive height!","Your path is an art, by the heavens crowned, ascending,","And leaves to all people the gift of goodness and light."]],
  endb:`<span class="ln">“Greatness of the Woman of Ukraine”</span>`, ends:`<span class="ln">International Award</span>`,
  backb:`<span class="ln">International Award</span><span class="ln">“Greatness of the Woman of Ukraine”</span>`, backorg:`<span class="ln">Public organization</span><span class="ln">“Embassy of Cultural Diplomacy”</span>`,
  docT:l=>l?`${l.given} ${l.surname} — Almanac “Greatness of the Woman of Ukraine”`:"Almanac of the Laureates of the International Award “Greatness of the Woman of Ukraine”",
- pos:{cover:"Cover",backc:"Back cover",title:"Title page",s2:"Foreword · Contents",fin:"Glory to the Ukrainian Woman",page:(a,b)=>`Page ${a} of ${b}`,spread:(a,b)=>`Spread ${a} of ${b}`},
+ pos:{cover:"Cover",backc:"Back cover",title:"Title page",s2:"Foreword · Contents",fin:"Glory to the Ukrainian Woman",ode:"Hymn-Ode to the Greatness of Woman",page:(a,b)=>`Page ${a} of ${b}`,spread:(a,b)=>`Spread ${a} of ${b}`},
  sndOn:"Turn sound off", sndOff:"Turn sound on",
  shareT:l=>l?`${l.given} ${l.surname} — Laureate of the International Award “Greatness of the Woman of Ukraine”`:"Almanac of the Laureates of the International Award “Greatness of the Woman of Ukraine”",
  copied:"Link to this spread copied", linkP:"Link:", lbPh:"Photo", lbCert:"Certificate"
@@ -111,6 +125,11 @@ L.forEach((l,i)=>{
    <div><a class="more" href="${TX.lauUrl(l)}" target="_blank" rel="noopener">${TX.more}</a></div></div>
    <div class="folio">${n+1}</div></div>`});
 });
+/* Гімн-Ода: окремий розворот перед фінальною сторінкою */
+const stz=(st,k)=>`<div class="st" data-n="${["I","II","III","IV"][k]}">${st.map(v=>`<span class="vl">${esc(v)}</span>`).join("")}</div>`;
+P.push({cls:"paper back",lbl:"ode",html:`<div class="pg ode"><i class="frame"></i><h3>${TX.odeH}</h3><i class="orn"></i>
+ <p class="intro">${esc(TX.odeI)}</p>${TX.odeS.slice(0,2).map((st,k)=>stz(st,k)).join("")}<div class="folio">${P.length}</div></div>`});
+P.push({cls:"paper front",lbl:"ode",html:`<div class="pg ode"><i class="frame"></i>${medal}${TX.odeS.slice(2).map((st,k)=>stz(st,k+2)).join("")}<i class="orn"></i><div class="folio">${P.length}</div></div>`});
 P.push({cls:"paper back",html:`<div class="pg fin"><i class="frame"></i>${medal}<h3>${TX.finH}</h3>
  <p>${TX.finP}</p>
  <a class="btn" href="${SITE}velich-zhinky-ukrainy/#apply" target="_blank" rel="noopener">${TX.btn}</a><div class="folio">${P.length}</div></div>`});
@@ -198,10 +217,10 @@ function fitToc(a){
   if(nm.scrollWidth>avail){const fs=parseFloat(getComputedStyle(nm).fontSize);nm.style.fontSize=(fs*avail/nm.scrollWidth)+"px";}
 }
 function fitAll(){
-  document.querySelectorAll(".lau,.prose").forEach(pg=>{
+  document.querySelectorAll(".lau,.prose,.ode").forEach(pg=>{
     pg.classList.remove("scroll");pg.style.setProperty("--fs",1);
-    const body=pg.querySelector(".body")||pg;
-    const over=()=>body===pg? pg.scrollHeight>pg.clientHeight+1 : body.scrollHeight>body.clientHeight+1;
+    const body=pg.querySelector(".body")||pg, vls=[...pg.querySelectorAll(".vl")];
+    const over=()=>(body===pg? pg.scrollHeight>pg.clientHeight+1 : body.scrollHeight>body.clientHeight+1)||vls.some(v=>v.scrollWidth>v.clientWidth+1);
     let f=1; const mn=single?.7:.66; while(over()&&f>mn){f-=.02;pg.style.setProperty("--fs",f.toFixed(2));}
     if(over()) pg.classList.add("scroll");
   });
@@ -309,7 +328,8 @@ function ui(){
   let label;
   if(s===0) label=TX.pos.cover; else if(s===NL) label=TX.pos.backc;
   else if(l) label=`${l.given} ${l.surname}`;
-  else if(s===1) label=TX.pos.title; else if(s===2) label=TX.pos.s2; else label=TX.pos.fin;
+  else if(s===1) label=TX.pos.title; else if(s===2) label=TX.pos.s2;
+  else{ const pa=single?[P[c]]:[P[2*s-1],P[2*s]]; label=pa.some(p=>p&&p.lbl==="ode")?TX.pos.ode:TX.pos.fin; }
   posEl.innerHTML=`<b>${esc(label)}</b>${single?TX.pos.page(c+1,M):TX.pos.spread(s+1,NL+1)}`;
   const nb=posEl.querySelector("b"); if(nb&&nb.clientWidth&&nb.scrollWidth>nb.clientWidth){ nb.style.fontSize=(16*nb.clientWidth/nb.scrollWidth*.98).toFixed(2)+"px"; }
   bPrev.disabled = single? c<=0 : s<=0;

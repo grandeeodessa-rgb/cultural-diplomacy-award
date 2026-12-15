@@ -269,3 +269,15 @@ html[lang="en"] .cv .award .ln:first-child{font-size:.85em}
 html[lang="en"] .bcv b{font-size:calc(var(--u)*4.3)}
 .dip:not(.ph):has(> .gal) .pic{container-type:size}
 .dip:not(.ph):has(> .gal) .pic button{height:auto;width:min(100cqw,calc(100cqh * .7071));max-height:100%}
+
+/* Гімн-Ода */
+.ode{align-items:center;justify-content:center;text-align:center}
+.ode h3{font:700 calc(var(--u)*6.4*(.6 + .4*var(--fs,1))) "Cormorant Garamond","FreeSerif",serif;color:var(--blue);line-height:1.08;align-self:stretch}
+.ode .intro{margin-top:calc(var(--u)*1.6);font:italic 500 1.12em/1.36 "Cormorant Garamond","FreeSerif",serif;color:#3d3f5c;hyphens:none;-webkit-hyphens:none}
+.ode .medal{flex:none;width:calc(var(--u)*13*(.4 + .6*var(--fs,1)));height:calc(var(--u)*13*(.4 + .6*var(--fs,1)));margin:0 auto calc(var(--u)*1);box-shadow:0 0 0 calc(var(--u)*.45) #c9973f,0 calc(var(--u)*1) calc(var(--u)*3) rgba(28,44,124,.3)}
+.ode .st{align-self:stretch;margin-top:calc(var(--u)*3.2)}
+.ode .st::before{content:attr(data-n);display:block;margin-bottom:calc(var(--u)*.8);font:600 calc(var(--u)*2.6) "Cormorant Garamond","FreeSerif",serif;letter-spacing:.3em;color:var(--gold3)}
+.ode .vl{display:block;white-space:nowrap;font:500 1.3em/1.42 "Cormorant Garamond","FreeSerif",serif;color:var(--ink)}
+.ode .vl:nth-child(odd){font-style:italic;font-weight:600;color:var(--blue)}
+.ode>.orn{margin-top:calc(var(--u)*3)}
+.ode.scroll{justify-content:flex-start;overflow-y:auto;scrollbar-width:thin}
