@@ -265,6 +265,18 @@ function toast(t){const e=$(".toast");e.textContent=t;e.classList.add("on");setT
 bPrev&&bPrev.addEventListener("click",prev);
 bNext&&bNext.addEventListener("click",next);
 $("#snd")&&$("#snd").addEventListener("click",()=>{soundOn=!soundOn;try{localStorage.setItem("almanakh-sound",soundOn?"on":"off");}catch(e){} if(soundOn) flipSound("page"); ui();});
+/* перемикач мови УКР / ENG: той самий розворот іншою мовою */
+(function(){
+  const bar=$(".bar"), tb=$("#toc"); if(!bar||!tb) return;
+  const EN=document.documentElement.lang==="en";
+  const sw=document.createElement("div"); sw.className="lng"; sw.setAttribute("role","group"); sw.setAttribute("aria-label",EN?"Language":"Мова");
+  sw.innerHTML=`<button type="button" data-l="uk"${EN?"":' aria-current="true"'}>УКР</button><button type="button" data-l="en"${EN?' aria-current="true"':""}>ENG</button>`;
+  bar.insertBefore(sw,tb);
+  sw.addEventListener("click",e=>{const b=e.target.closest("button[data-l]"); if(!b) return; const to=b.dataset.l;
+    try{localStorage.setItem("alm-lang",to);}catch(er){}
+    if((to==="en")===EN) return; const sl=currentSlug();
+    location.href=new URL((to==="en"?"en/":"")+(sl?sl+"/":""),document.baseURI).href;});
+})();
 $("#toc")&&$("#toc").addEventListener("click",()=>goPage(4));
 $("#share")&&$("#share").addEventListener("click",async()=>{
   const sl=currentSlug(), url=B.root+(sl?sl+"/":""), l=sl&&L.find(x=>x.slug===sl);

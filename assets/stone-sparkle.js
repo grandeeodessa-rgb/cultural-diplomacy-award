@@ -7,16 +7,20 @@
     "logo.png": [[50,2.7,1.3],[67.8,8.4,1.3],[80.9,22.6,1.3],[80,42.4,1.3],[80.9,62.7,1.3],[67.8,76.8,1.3],[50,81.7,1.3],[32.2,76.8,1.3],[19.1,62.7,1.3],[20,42.4,1.3],[19.1,22.6,1.3],[32.2,8.4,1.3],[14.2,42.8,1.3],[85.8,42.8,1.3]],
     "laureates/ivan-marchuk/emblem.jpg": [[50,17.6,1],[63.4,21.3,1],[73.4,31.3,1],[72.8,44.8,1],[73.4,58.1,1],[63.5,68,1],[49.5,72.4,1],[36.1,68,1],[26.3,58.1,1],[27,44.8,1],[26.3,31.3,1],[36.3,21.3,1],[22.8,44.9,1],[77,44.9,1]],
     "order-credo/star.jpg": [[46.3,33.3,1.1],[57.7,38.3,1.1],[31.6,42.8,1.1],[35.8,43.7,1.1],[43.9,48.4,1.1],[56.9,49.6,1.1],[45.7,53.1,1.1],[62.7,53,1.1],[67.1,56.2,1.1],[43.7,60.1,1.1],[60.5,63.6,1.1],[36.9,62.7,1.3,"r"]],
+    "order-credo/knyha/img/order-photo.jpg": [[46.3,33.3,1.1],[57.7,38.3,1.1],[31.6,42.8,1.1],[35.8,43.7,1.1],[43.9,48.4,1.1],[56.9,49.6,1.1],[45.7,53.1,1.1],[62.7,53,1.1],[67.1,56.2,1.1],[43.7,60.1,1.1],[60.5,63.6,1.1],[36.9,62.7,1.3,"r"]],
+    "order-credo/knyha/img/order-star.webp": [[46.3,31.8,1.17],[58.4,37.3,1.17],[30.6,42.2,1.17],[35.1,43.2,1.17],[43.7,48.3,1.17],[57.5,49.7,1.17],[45.6,53.5,1.17],[63.7,53.4,1.17],[68.3,56.9,1.17],[43.5,61.2,1.17],[61.3,65,1.17],[36.3,64,1.38,"r"]],
     "velich-zhinky-ukrainy/medal.jpg": [[50,26,2.4,"g"]],
     "order-hippocrates/order-square.jpg": [[42,20.9,1.3],[81.8,39.8,1.3],[18.4,49.1,1.3],[62,72.4,1.3]],
     "grandy-odesy/order-square.jpg": [[48,29.8,1.6]],
     "order-nine-muses/order-square.jpg": [[49,9.1,1.8],[75.4,18.4,1.8],[89.6,42.8,1.8],[84.1,69.8,1.8],[64.2,87.6,1.8],[35.8,87.6,1.8],[15.2,69.8,1.8],[10.6,42.8,1.8],[24.1,19.3,1.8],[49.6,49.3,1.2,"g"]]
   };
+  // найменший розмір зображення (px), з якого камені мерехтять: дрібні копії знака лишаються спокійними
+  var MIN = { "order-credo/star.jpg": 90, "order-credo/knyha/img/order-photo.jpg": 90, "order-credo/knyha/img/order-star.webp": 96 };
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var css =
     ".ss-ov{position:absolute;pointer-events:none;overflow:hidden;z-index:2}" +
-    ".ss{position:absolute;transform:translate(-50%,-50%) scale(0);opacity:0;mix-blend-mode:screen;animation:ss-flash var(--d) ease-in-out var(--l) infinite}" +
+    ".ss{position:absolute;transform:translate(-50%,-50%) scale(0);opacity:0;mix-blend-mode:screen;animation:ss-flash var(--d) ease-in-out var(--l) infinite;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--c))}" +
     ".ss::before,.ss::after{content:'';position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}" +
     ".ss::before{width:100%;height:9%;background:linear-gradient(90deg,transparent,var(--c),#fff,var(--c),transparent);box-shadow:0 0 0 0 transparent}" +
     ".ss::after{width:9%;height:100%;background:linear-gradient(180deg,transparent,var(--c),#fff,var(--c),transparent)}" +
@@ -29,15 +33,17 @@
     "90%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(45deg)}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
-  var COL = { w: "rgba(220,235,255,.95)", r: "rgba(255,90,140,.95)", g: "rgba(255,226,150,.95)" };
+  var COL = { w: "rgba(220,235,255,.95)", r: "rgba(255,40,90,.95)", g: "rgba(255,226,150,.95)" };
 
-  function keyOf(src) {
+  function keyOf1(src) {
     src = (src || "").split("?")[0].split("#")[0];
     for (var k in STONES) {
       if (src === k || src.slice(-(k.length + 1)) === "/" + k) return k;
     }
     return null;
   }
+  // спершу атрибут src, потім повна адреса (для відносних шляхів на зразок "star.jpg" чи "img/…")
+  function keyOf(img) { return keyOf1(img.getAttribute("src")) || keyOf1(img.src); }
 
   function parsePos(v, free) {
     v = (v || "50%").trim();
@@ -51,7 +57,7 @@
   function layout(img, ov, k) {
     var w = img.clientWidth, h = img.clientHeight;
     var nw = img.naturalWidth, nh = img.naturalHeight;
-    if (!w || !h || !nw || !nh || Math.min(w, h) < 40) { ov.style.display = "none"; return; }
+    if (!w || !h || !nw || !nh || Math.min(w, h) < (MIN[k] || 40)) { ov.style.display = "none"; return; }
     ov.style.display = "";
     var cs = getComputedStyle(img), fit = cs.objectFit, cw = w, ch = h;
     if (fit === "contain" || fit === "cover" || fit === "scale-down") {
@@ -77,7 +83,7 @@
 
   function attach(img) {
     if (img.__ss) return;
-    var k = keyOf(img.getAttribute("src"));
+    var k = keyOf(img);
     if (!k) return;
     img.__ss = 1;
     var parent = img.parentNode;
@@ -107,8 +113,11 @@
   function start() {
     scan(document.body);
     new MutationObserver(function (ms) {
-      ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) scan(n); }); });
-    }).observe(document.body, { childList: true, subtree: true });
+      ms.forEach(function (m) {
+        if (m.type === "attributes") { if (m.target.tagName === "IMG") attach(m.target); return; }
+        [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) scan(n); });
+      });
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
