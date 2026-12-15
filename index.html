@@ -272,6 +272,10 @@
   .langs button.active{color:#1a1405}
   .hero h1,.hero h1 em{text-shadow:0 0 28px rgba(240,214,150,.25)}
   footer{border-top:1px solid var(--line)}
+/* жива коштовність */
+.hero-jewel{justify-self:center;width:100%;max-width:460px;position:relative}
+.hero-jewel .hero-medal{display:block;width:100%;max-width:none;margin:0 auto}
+@media(max-width:1020px){.hero-jewel{max-width:300px}}
 </style>
 </head>
 <body>
@@ -315,7 +319,7 @@
           <a href="embassy/" class="btn btn-ghost" data-i18n="hero.cta3"></a>
         </div>
       </div>
-      <img class="hero-medal reveal" src="logo.png" data-i18n-alt="logo.alt" alt="">
+      <div class="hero-jewel" data-jewel="sweep rays tilt view" data-jewel-label="sign"><img class="hero-medal reveal" src="logo.png" data-i18n-alt="logo.alt" alt=""></div>
     </div>
     <div class="stats reveal">
       <div class="stat"><b>2022</b><span data-i18n="stat.year"></span></div>
@@ -835,6 +839,8 @@ const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting
 document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
 </script>
 <script src="assets/starsky.js?v=202612151400" data-mode="page"></script>
-<script src="assets/sites-nav.js"></script>
+<script src="assets/jewel.js?v=202612151800"></script>
+<script src="assets/stone-sparkle.js?v=202612151800"></script>
+<script src="assets/sites-nav.js?v=202612151800"></script>
 </body>
 </html>

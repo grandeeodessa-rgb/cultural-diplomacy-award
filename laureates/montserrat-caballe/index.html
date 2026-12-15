@@ -141,6 +141,7 @@
   .lb-close{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
   @media print{.dip-frame{box-shadow:none;max-width:100%}.zoom,.lightbox{display:none}}
   /* starhero */ .hero::before{display:none} .hero{background:#050817 radial-gradient(ellipse 120% 80% at 60% -10%,#1d2c63 0,#0c1433 50%,#050817 100%)!important}
+  .portrait-inner .jw-stage{width:100%;height:100%;display:grid;place-items:center}
 </style>
 <style>
   .order{padding:80px 0;background:linear-gradient(180deg,#fffdf7,#f6edd8)}
@@ -241,7 +242,7 @@
 
 <section class="hero">
   <div class="container hero-grid">
-    <div class="portrait">
+    <div class="portrait" data-jewel="sweep">
       <div class="portrait-inner">
         <img class="medal" src="../oleh-pinchuk/credo-star.jpg" alt="" data-t-alt="ordName">
       </div>
@@ -546,6 +547,8 @@ if (start && !T[start]) start = "en";
 setLang(T[start] ? start : "uk");
 </script>
 <script src="../../assets/starsky.js?v=202612151400" data-mode="hero" data-target=".hero"></script>
-<script src="../../assets/sites-nav.js"></script>
+<script src="../../assets/jewel.js?v=202612151800"></script>
+<script src="../../assets/stone-sparkle.js?v=202612151800"></script>
+<script src="../../assets/sites-nav.js?v=202612151800"></script>
 </body>
 </html>

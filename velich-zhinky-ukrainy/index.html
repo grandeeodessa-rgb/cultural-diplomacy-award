@@ -47,6 +47,10 @@ p{margin:0 0 14px}a{color:inherit}
 .btn.gold{background:linear-gradient(180deg,#f0d38a,#c9973f);color:#1b1607}.btn.ghost{border-color:currentColor;background:none;color:inherit}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 
+/* жива коштовність */
+.medal .jw-stage{width:100%;height:100%;display:grid;place-items:center;z-index:1}
+.medal .jw-btn.ov{bottom:-16px}
+.medal .jw-btn{color:#fff8e6;background:linear-gradient(180deg,rgba(30,44,110,.82),rgba(16,24,70,.88));border-color:rgba(201,151,63,.75)}
 </style>
 </head>
 <body>
@@ -108,7 +112,7 @@ p{margin:0 0 14px}a{color:inherit}
         <a class="btn ghost" href="https://www.facebook.com/share/p/1ELuSigNn6/" target="_blank" rel="noopener">Відео нагородження</a>
       </div>
     </div>
-    <div class="medal"><img src="medal.jpg" alt="Медаль Міжнародної премії «Велич Жінки України»: золота жіноча постать на тлі тризуба, пшеничних колосків і синьої емалі" width="900" height="900"><span class="twk" style="left:49.7%;top:30.4%;--tw:36%"><i></i></span></div>
+    <div class="medal" data-jewel="sweep tilt view" data-jewel-label="medal" data-jewel-btn="overlay"><img src="medal.jpg" alt="Медаль Міжнародної премії «Велич Жінки України»: золота жіноча постать на тлі тризуба, пшеничних колосків і синьої емалі" width="900" height="900"><span class="twk" style="left:49.7%;top:30.4%;--tw:36%"><i></i></span></div>
   </div>
 </section>
 
@@ -564,6 +568,8 @@ if(document.fonts)document.fonts.ready.then(fitAll);
 })();
 </script>
 <script src="../assets/hymn.js"></script>
-<script src="../assets/sites-nav.js"></script>
+<script src="../assets/jewel.js?v=202612151800"></script>
+<script src="../assets/stone-sparkle.js?v=202612151800"></script>
+<script src="../assets/sites-nav.js?v=202612151800"></script>
 </body>
 </html>

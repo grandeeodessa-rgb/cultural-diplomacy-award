@@ -33,14 +33,17 @@ function dust(){
   const x=c.getContext("2d");let W=0,H=0,P=[];
   const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};
   const mk=y=>({x:Math.random()*W,y:y==null?Math.random()*H:H+10,r:.6+Math.random()*1.6,v:.12+Math.random()*.35,w:Math.random()*6.28,a:.25+Math.random()*.6});
+  /* одна готова іскра-спрайт: малюється раз, далі лише копіюється (легко для телефона) */
+  const SPR=document.createElement("canvas");SPR.width=SPR.height=32;
+  {const s=SPR.getContext("2d"),g=s.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,"rgba(255,236,170,1)");g.addColorStop(1,"rgba(255,200,90,0)");s.fillStyle=g;s.fillRect(0,0,32,32);}
   size();P=Array.from({length:Math.round(Math.min(70,W*H/16000))},()=>mk());
   addEventListener("resize",size);
   (function loop(t){
     x.clearRect(0,0,W,H);
     for(const p of P){p.y-=p.v;p.w+=.02;p.x+=Math.sin(p.w)*.25;if(p.y<-10)Object.assign(p,mk(1));
       const f=p.a*(.55+.45*Math.sin(t/600+p.w*3));
-      const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(255,236,170,${f})`);g.addColorStop(1,"rgba(255,200,90,0)");
-      x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,6.283);x.fill();}
+      x.globalAlpha=Math.max(0,f);const R=p.r*4;x.drawImage(SPR,p.x-R,p.y-R,R*2,R*2);}
+    x.globalAlpha=1;
     if(!document.hidden) requestAnimationFrame(loop); else setTimeout(()=>requestAnimationFrame(loop),500);
   })(0);
 }

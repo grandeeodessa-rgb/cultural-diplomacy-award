@@ -163,6 +163,8 @@ footer b{display:block;color:#fff;font:600 1.3rem var(--serif)}
 footer a{color:var(--gold2)}
 .tags{color:var(--gold2);word-spacing:6px}
 
+/* жива коштовність */
+.medal .jw-btn{color:#fff8e6;background:linear-gradient(180deg,rgba(90,11,25,.85),rgba(50,6,14,.9));border-color:rgba(176,132,47,.75)}
 </style>
 </head>
 <body>
@@ -187,7 +189,7 @@ footer a{color:var(--gold2)}
         <a class="btn btn-ghost" href="#idea" data-t="ctaMore"></a>
       </div>
     </div>
-    <div class="medal"><img src="order.jpg" width="900" height="800" data-t-alt="medalAlt" alt=""></div>
+    <div class="medal" data-jewel="sweep rays tilt view" data-jewel-tone="light"><img src="order.jpg" width="900" height="800" data-t-alt="medalAlt" alt=""></div>
   </div>
 </section>
 
@@ -729,6 +731,8 @@ $("#copy").addEventListener("click", async () => {
   catch (e) { const r = document.createRange(); r.selectNodeContents(ot); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 });
 </script>
-<script src="../assets/sites-nav.js"></script>
+<script src="../assets/jewel.js?v=202612151800"></script>
+<script src="../assets/stone-sparkle.js?v=202612151800"></script>
+<script src="../assets/sites-nav.js?v=202612151800"></script>
 </body>
 </html>

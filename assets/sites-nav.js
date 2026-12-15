@@ -95,6 +95,9 @@
     ".snv-fb .snv-l{font-size:17px;font-weight:700;color:#fff}.snv-fb .snv-l.s{font-size:15px;font-weight:600;color:#e6efff}" +
     ".snv-fb .go{flex:none;padding:9px 14px;border-radius:999px;background:#fff;color:#0b5bd3;font:700 13px/1 Montserrat,Arial,sans-serif}" +
     "@media(max-width:520px){.snv-fb{flex-wrap:wrap}.snv-fb .go{width:100%;text-align:center}}" +
+    /* телефон: компактні круглі кнопки, які не закривають текст і з'являються після першого екрана */
+    "@media(max-width:760px){.snv-btn{width:52px;height:52px;padding:0;justify-content:center;gap:0}.snv-btn img{width:40px;height:40px}.snv-btn span{display:none}" +
+    ".snv-btn,.snv-fbbtn{transition:opacity .35s ease,transform .35s ease}html.snv-top .snv-btn,html.snv-top .snv-fbbtn{opacity:0;transform:translateY(24px);pointer-events:none}.snv-fbbtn{bottom:74px}}" +
     ".snv-fbbtn{position:fixed;left:14px;bottom:72px;z-index:9989;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#1877f2;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 3px rgba(255,255,255,.85)}" +
     ".snv-chip.fbc{background:#1877f2;border-color:#5e9ef7}.snv-chip.fbc .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}.snv-chip.fbc .snv-l.s{color:#fff}" +
     ".snv-item.fbi{background:#1877f2}.snv-item.fbi .ic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}.snv-item.fbi small,.snv-item.fbi .snv-l.s{color:#fff}" +
@@ -123,7 +126,7 @@
   function fbNames() { return '<span class="snv-l">' + FBN[0] + '</span><span class="snv-l s">' + FBN[1] + "</span>"; }
   function render() {
     var lg = lang(), t = TX[lg];
-    btn.innerHTML = '<img src="' + ROOT + SITES[cur < 0 ? 0 : cur].img + '" alt=""><span>' + t.btn + "</span>";
+    btn.innerHTML = '<img src="' + ROOT + SITES[cur < 0 ? 0 : cur].img + '" alt=""><span>' + t.btn + "</span>"; btn.setAttribute("aria-label", t.btn);
     pop.innerHTML = '<div class="t"><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + "</span></div>" + '<a class="snv-item fbi" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm">' + fbNames() + "<small>📘 " + FBT[lg][0] + " · " + FBT[lg][1] + "</small></span></a>" + SITES.map(function (s, i) {
       return '<a class="snv-item' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + '"><img src="' + ROOT + s.img + '" alt=""><span class="nm">' + names(s, lg) +
         "<small>" + (i === cur ? "✓ " + t.here : t.go) + "</small></span></a>";
@@ -154,6 +157,8 @@
     var f = document.querySelector("footer");
     if (f && f.parentNode) f.parentNode.insertBefore(sec, f); else document.body.appendChild(sec);
     document.body.appendChild(pop); document.body.appendChild(btn);
+    var topZone = function () { document.documentElement.classList.toggle("snv-top", window.scrollY < window.innerHeight * 0.55 && !pop.classList.contains("open")); };
+    topZone(); window.addEventListener("scroll", topZone, { passive: true });
     var fb = document.createElement("a"); fb.className = "snv-fbbtn"; fb.href = FB; fb.target = "_blank"; fb.rel = "noopener"; fb.title = "Facebook — " + FBN[0] + " / " + FBN[1]; fb.setAttribute("aria-label", fb.title); fb.innerHTML = FBI; document.body.appendChild(fb);
     var secs = [].filter.call(document.querySelectorAll("body > section, body > main > section"), function (x) { return x !== sec && x.offsetHeight > 0; });
     var at = [];

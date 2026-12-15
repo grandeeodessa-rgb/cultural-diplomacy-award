@@ -132,6 +132,10 @@ textarea{min-height:120px;resize:vertical}
 .ok{padding:14px;border-radius:12px;background:rgba(46,160,90,.2);border:1px solid #3bb273;color:#d6ffe6}
 footer{padding:40px 0 110px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem;text-align:center}
 footer .ln{color:#fff}
+/* жива коштовність */
+.emb-j{width:min(240px,60vw);margin:0 auto;position:relative}
+.hero .emb-j .emb{display:block;width:100%}
+.emb-j .jw-btn{margin-top:18px}
 </style>
 </head>
 <body>
@@ -148,7 +152,7 @@ footer .ln{color:#fff}
 
 <section class="hero" id="top">
   <div class="w">
-    <img class="emb" src="../logo.png" alt="">
+    <div class="emb-j" data-jewel="sweep rays tilt view" data-jewel-label="emblem"><img class="emb" src="../logo.png" alt=""></div>
     <h1 data-t="h1"></h1>
     <div class="sub" data-t="sub"></div>
     <div class="cta">
@@ -398,7 +402,8 @@ if(!T[start]){const n=(navigator.language||"uk").slice(0,2);start=T[n]?n:"uk";}
 setLang(start);
 </script>
 <script src="../assets/starsky.js?v=202612151400" data-mode="page"></script>
-<script src="../assets/sites-nav.js"></script>
-<script src="../assets/stone-sparkle.js?v=202612151400"></script>
+<script src="../assets/jewel.js?v=202612151800"></script>
+<script src="../assets/stone-sparkle.js?v=202612151800"></script>
+<script src="../assets/sites-nav.js?v=202612151800"></script>
 </body>
 </html>
