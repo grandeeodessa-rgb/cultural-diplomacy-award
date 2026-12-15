@@ -45,6 +45,7 @@ function dust(){
   })(0);
 }
 function go(){run();dust();}
+window.__fxRun=run;
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",go); else go();
 setTimeout(run,600);
 })();

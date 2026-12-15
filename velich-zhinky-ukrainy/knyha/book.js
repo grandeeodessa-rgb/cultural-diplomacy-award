@@ -1,5 +1,8 @@
 /* Книга-альманах: аркуші, золотий обріз, звук гортання, адреса кожного розвороту */
-(function(){
+window.__almBoot=function(){
+const __S=new AbortController(), __ael=EventTarget.prototype.addEventListener;
+EventTarget.prototype.addEventListener=function(t,f,o){o=(o==null||typeof o==="boolean")?{capture:!!o}:Object.assign({},o);if(!o.signal)o.signal=__S.signal;return __ael.call(this,t,f,o);};
+try{
 "use strict";
 const B=window.BOOK, LANG=(window.LANG==="en")?"en":"uk", EN=LANG==="en", SITE=B.site;
 const L=B.laureates.map(l=>EN&&l.en?Object.assign({},l,{given:l.en.given,surname:l.en.surname,date:l.en.date,roles:l.en.roles,reasons:l.en.reasons,city:l.city?"Kyiv":""}):l);
@@ -291,7 +294,7 @@ function currentSlug(){
 }
 function afterMove(){
   const sl=currentSlug();
-  const url = ROOT+(sl? sl+"/" : "");
+  const url = B.root+(sl? sl+"/" : "")+(EN?"?lang=en":"");
   try{ history.replaceState(null,"",url); }catch(e){}
   const l=sl&&L.find(x=>x.slug===sl);
   document.title = TX.docT(l);
@@ -330,7 +333,7 @@ $("#snd")&&$("#snd").addEventListener("click",()=>{soundOn=!soundOn;try{localSto
   sw.addEventListener("click",e=>{const b=e.target.closest("button[data-l]"); if(!b) return; const to=b.dataset.l;
     try{localStorage.setItem("vz-lang",to);}catch(er){}
     if(to===LANG) return; const sl=currentSlug();
-    location.href=B.root+(to==="en"?"en/":"")+(sl?sl+"/":"");});
+    window.__almSwitch&&window.__almSwitch(to);});
 })();
 $("#toc")&&$("#toc").addEventListener("click",()=>goPage(4));
 $("#share")&&$("#share").addEventListener("click",async()=>{
@@ -388,10 +391,13 @@ document.body.classList.toggle("og",/[?&]og\b/.test(location.search));
 layout();
 const ss=startSlug(), si=ss? L.findIndex(l=>l.slug===ss) : -1;
 if(si>=0){ c=lauLeft(si); s=spreadOf(c); }
+else if(window.START_C!=null){ c=Math.max(0,Math.min(M-1,window.START_C)); s=spreadOf(c); window.START_C=null; }
 applyLeaves(true); loadNear(); camera(true); ui();
 if(si<0) loadNear();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{fitAll();});
 let rt=null; addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(layout,120);});
 setTimeout(hideHint,6000);
-window.__book={goSlug,goPage,next,prev,get s(){return s},get c(){return c},M,NL};
-})();
+window.__book={get slug(){return currentSlug()},goSlug,goPage,next,prev,get s(){return s},get c(){return c},M,NL};
+}finally{EventTarget.prototype.addEventListener=__ael;}
+return ()=>__S.abort();
+};

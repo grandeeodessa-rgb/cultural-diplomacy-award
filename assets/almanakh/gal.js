@@ -2,9 +2,11 @@
    і переглядач із гортанням (стрілки, свайп, клавіші). Дані: поля photos / videos у data.js. */
 (function(){
 "use strict";
-const EN=window.LANG==="en";
-const T=EN?{gal:"Photos and video",fb:"Watch on Facebook",fbS:"The video opens on the Facebook page of the “Embassy of Cultural Diplomacy”",close:"Close",prev:"Previous",next:"Next",of:"of",ph:"Photo",vid:"Video"}
-          :{gal:"Світлини й відео",fb:"Дивитися у Facebook",fbS:"Відео відкриється на сторінці «Посольства культурної дипломатії» у Facebook",close:"Закрити",prev:"Попереднє",next:"Наступне",of:"з",ph:"Світлина",vid:"Відео"};
+let EN,T;
+function __gl(){EN=window.LANG==="en";
+T=EN?{gal:"Photos and video",fb:"Watch on Facebook",fbS:"The video opens on the Facebook page of the “Embassy of Cultural Diplomacy”",close:"Close",prev:"Previous",next:"Next",of:"of",ph:"Photo",vid:"Video"}
+          :{gal:"Світлини й відео",fb:"Дивитися у Facebook",fbS:"Відео відкриється на сторінці «Посольства культурної дипломатії» у Facebook",close:"Закрити",prev:"Попереднє",next:"Наступне",of:"з",ph:"Світлина",vid:"Відео"};}
+__gl();
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const cap=x=>EN&&x.cap_en?x.cap_en:x.cap;
 /* назви нагород і організацій не розриваються */
@@ -76,5 +78,5 @@ document.addEventListener("keydown",e=>{
   else return;
   e.preventDefault(); e.stopImmediatePropagation();
 },true);
-window.KGAL={strip,open,has,items};
+window.KGAL={strip,open,has,items,lang:__gl};
 })();
