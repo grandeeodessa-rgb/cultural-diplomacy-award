@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:L;src:url(file:///usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf);font-weight:400 700}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{background:radial-gradient(ellipse 520px 420px at 50% 42%,#26346e 0%,#17214d 55%,#0c1230 100%);font-family:L,serif;position:relative}
+canvas{position:absolute;inset:0}
+.c{position:absolute;left:50%;top:0;transform:translateX(-50%);width:600px;height:630px;display:flex;flex-direction:column;align-items:center;text-align:center;white-space:nowrap;hyphens:none}
+.glow{position:absolute;left:50%;top:22px;width:340px;height:300px;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,214,130,.38) 0%,rgba(255,200,110,.12) 40%,transparent 68%)}
+img{height:238px;margin-top:26px;position:relative;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+.k{color:#d9b56a;font-size:19px;letter-spacing:4px;font-weight:600;margin-top:16px}
+.t1{color:#fff;font-size:64px;font-weight:700;line-height:1;margin-top:10px;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+.t2{color:#fff;font-size:44px;font-weight:700;line-height:1;margin-top:8px;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+.ln{width:220px;height:2px;margin:18px 0 14px;background:linear-gradient(90deg,transparent,#d9b56a,transparent)}
+.s1{color:#f1d58c;font-size:26px}
+.s2{color:#c9d1ec;font-size:19px;margin-top:8px}
+</style></head><body><canvas id=s width=1200 height=630></canvas>
+<div class=glow></div>
+<div class=c><img src="../logo.png">
+<div class=k>ГРОМАДСЬКА ОРГАНІЗАЦІЯ</div>
+<div class=t1>Посольство</div>
+<div class=t2>культурної дипломатії</div>
+<div class=ln></div>
+<div class=s1>Премії · Ордени · Почесні відзнаки</div>
+<div class=s2>Реєстр лауреатів · Культурні дипломати</div></div>
+<script>
+const x=document.getElementById('s').getContext('2d');let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647;
+for(let i=0;i<420;i++){const px=R()*1200,py=R()*630,z=R();x.globalAlpha=.25+.75*z*z;x.fillStyle=z>.93?'#ffe9b0':'#fff';x.beginPath();x.arc(px,py,.4+z*1.5,0,7);x.fill()}
+</script></body></html>
