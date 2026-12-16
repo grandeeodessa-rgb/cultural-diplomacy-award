@@ -64,49 +64,49 @@ KD_T["es"]={
    "Premio y orden",
    "Premio Internacional",
    "«Diplomacia Cultural»",
-   "El premio y la Orden Mundial de la Estrella de Oro de la Diplomacia Cultural."
+   "Un alto homenaje a quienes, con el arte y los hechos, tienden puentes entre los pueblos y llevan al mundo la grandeza de la cultura ucraniana."
   ],
   "gs": [
    "Orden",
    "Orden Mundial de la Estrella de Oro",
    "de la Diplomacia Cultural",
-   "La máxima distinción, que corona el camino de un laureado del premio «Diplomacia Cultural»."
+   "La más alta distinción de la diplomacia cultural: una estrella de oro que corona el noble camino de un laureado."
   ],
   "credo": [
    "Orden",
    "Orden Mundial de la Estrella de Oro",
    "«Credo»",
-   "La orden «Credo-ad-Astra», patente n.º 25764."
+   "«Creo. ¡Hacia las estrellas!»: una orden para quienes con su luz guían a la humanidad hacia sus más altos ideales."
   ],
   "velich": [
    "Premio y orden",
    "Premio Internacional",
    "«Grandeza de la Mujer de Ucrania»",
-   "El premio y la Orden Mundial de la Estrella «Grandeza de la Mujer de Ucrania»."
+   "Un homenaje a las mujeres ucranianas cuyo talento, sabiduría y espíritu inquebrantable engrandecen a Ucrania en el mundo."
   ],
   "hip": [
    "Orden",
    "Orden Mundial de Hipócrates",
    "«Grand Doctor»",
-   "Distinción para médicos y científicos de la medicina."
+   "«Primum non nocere»: una orden para médicos y científicos que sirven al valor supremo, la vida humana."
   ],
   "go": [
    "Premio y orden",
    "Orden Mundial",
    "«Grandees of Odessa»",
-   "Por una contribución sobresaliente a la prosperidad de Odesa."
+   "Un homenaje a quienes engrandecen la belleza y la prosperidad de Odesa, en su ciudad y en todo el mundo."
   ],
   "sign": [
    "Insignia de honor",
    "Insignia de Honor",
    "«Diplomático Cultural»",
-   "Parte del premio «Diplomacia Cultural», con certificado."
+   "La insignia de honor del laureado de «Diplomacia Cultural», con Hermes: emblema del mensajero de la cultura entre los pueblos."
   ],
   "muses": [
    "Orden",
    "Orden heráldica",
    "de las Nueve Musas",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Una hermandad de artistas y pensadores que hace renacer la tradición parisina de «Las Nueve Hermanas»."
   ]
  },
  "lEb": "Registro",
@@ -164,14 +164,7 @@ KD_T["es"]={
  "fConsent": "Acepto el tratamiento y la publicación de los datos y fotos en el sitio de la organización.",
  "fSend": "Enviar",
  "fOk": "¡Gracias! La candidatura ha sido enviada.",
- "awOpts": [
-  "Premio «Diplomacia Cultural»",
-  "Orden «Credo»",
-  "Premio «Grandeza de la Mujer de Ucrania»",
-  "Orden de Hipócrates",
-  "Orden Mundial «Grandees of Odessa»",
-  "Insignia «Diplomático Cultural»"
- ],
+ "awOpts": [ "Premio «Diplomacia Cultural»", "Orden Mundial de la Estrella de Oro de la Diplomacia Cultural", "Orden «Credo»", "Premio «Grandeza de la Mujer de Ucrania»", "Orden de Hipócrates", "Orden Mundial «Grandees of Odessa»", "Orden heráldica de las Nueve Musas", "Insignia «Diplomático Cultural»" ],
  "brand": "<span class=\"ln\">Embajada de la</span><span class=\"ln\">Diplomacia Cultural</span>",
  "h1": "<span class=\"ln\">Embajada de la</span><span class=\"ln\">Diplomacia Cultural</span>",
  "foot": "<span class=\"ln\">Organización pública</span><span class=\"ln\">«Embajada de la Diplomacia Cultural»</span>",

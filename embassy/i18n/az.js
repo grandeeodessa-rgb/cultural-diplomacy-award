@@ -64,49 +64,49 @@ KD_T["az"]={
    "Mükafat və orden",
    "Beynəlxalq mükafat",
    "“Mədəni Diplomatiya”",
-   "Mükafat və Mədəni Diplomatiyanın Qızıl Ulduz Dünya Ordeni."
+   "Sənət və əməllə xalqlar arasında körpülər quran və Ukrayna mədəniyyətinin əzəmətini dünyaya çatdıranlara yüksək ehtiram."
   ],
   "gs": [
    "Orden",
    "Mədəni Diplomatiyanın",
    "Qızıl Ulduz Dünya Ordeni",
-   "“Mədəni Diplomatiya” mükafatı laureatının yolunu taclandıran ali təltif."
+   "Mədəni diplomatiyanın ən yüksək mükafatı — laureatın nəcib yolunu taclandıran qızıl ulduz."
   ],
   "credo": [
    "Orden",
    "Qızıl Ulduz Dünya Ordeni",
    "“Kredo”",
-   "“Credo-ad-Astra” ordeni, 25764 nömrəli patent."
+   "“İnanıram. Ulduzlara doğru!” — işığı bəşəriyyəti ən uca ideallara aparanlar üçün orden."
   ],
   "velich": [
    "Mükafat və orden",
    "Beynəlxalq mükafat",
    "“Ukrayna Qadınının Əzəməti”",
-   "Mükafat və “Ukrayna Qadınının Əzəməti” Ulduz Dünya Ordeni."
+   "İstedadı, müdrikliyi və sınmaz ruhu ilə Ukraynanın dünyadakı əzəmətini artıran ukraynalı qadınlara ehtiram."
   ],
   "hip": [
    "Orden",
    "Hippokrat Dünya Ordeni",
    "“Grand Doctor”",
-   "Həkimlər və tibb alimləri üçün təltif."
+   "“Primum non nocere” — ən ali dəyərə, insan həyatına xidmət edən həkimlər və alimlər üçün orden."
   ],
   "go": [
    "Mükafat və orden",
    "Dünya Ordeni",
    "“Grandees of Odessa”",
-   "Odessanın rifahına görkəmli töhfəyə görə."
+   "Odessanın əzəmətini, gözəlliyini və firavanlığını artıranlara ehtiram — doğma şəhərdə və bütün dünyada."
   ],
   "sign": [
    "Fəxri nişan",
    "Fəxri nişan",
    "“Mədəni diplomat”",
-   "“Mədəni Diplomatiya” mükafatının bir hissəsi, vəsiqə ilə."
+   "“Mədəni Diplomatiya” laureatının Hermes təsvirli fəxri nişanı — xalqlar arasında mədəniyyət elçisinin rəmzi."
   ],
   "muses": [
    "Orden",
    "Doqquz Muza",
    "Heraldik Ordeni",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Parisin “Doqquz Bacı” ənənəsini dirçəldən sənətkarlar və mütəfəkkirlər qardaşlığı."
   ]
  },
  "lEb": "Reyestr",
@@ -164,14 +164,7 @@ KD_T["az"]={
  "fConsent": "Məlumatların və fotoların təşkilatın saytında emalına və dərcinə razıyam.",
  "fSend": "Göndər",
  "fOk": "Təşəkkür edirik! Təklif göndərildi.",
- "awOpts": [
-  "“Mədəni Diplomatiya” mükafatı",
-  "“Kredo” ordeni",
-  "“Ukrayna Qadınının Əzəməti” mükafatı",
-  "Hippokrat ordeni",
-  "Dünya Ordeni “Grandees of Odessa”",
-  "“Mədəni diplomat” nişanı"
- ],
+ "awOpts": [ "“Mədəni Diplomatiya” mükafatı", "Mədəni Diplomatiyanın Qızıl Ulduz Dünya Ordeni", "“Kredo” ordeni", "“Ukrayna Qadınının Əzəməti” mükafatı", "Hippokrat ordeni", "Dünya Ordeni “Grandees of Odessa”", "Doqquz Muza Heraldik Ordeni", "“Mədəni diplomat” nişanı" ],
  "brand": "<span class=\"ln\">Mədəni Diplomatiya</span><span class=\"ln\">Səfirliyi</span>",
  "h1": "<span class=\"ln\">Mədəni Diplomatiya</span><span class=\"ln\">Səfirliyi</span>",
  "foot": "<span class=\"ln\">İctimai təşkilat</span><span class=\"ln\">“Mədəni Diplomatiya Səfirliyi”</span>",

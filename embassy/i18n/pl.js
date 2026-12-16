@@ -64,49 +64,49 @@ KD_T["pl"]={
    "Nagroda i order",
    "Międzynarodowa Nagroda",
    "„Dyplomacja Kulturalna”",
-   "Nagroda i Światowy Order Złotej Gwiazdy Dyplomacji Kulturalnej."
+   "Wysoki hołd dla tych, którzy sztuką i czynem budują mosty między narodami i niosą światu wielkość kultury ukraińskiej."
   ],
   "gs": [
    "Order",
    "Światowy Order Złotej Gwiazdy",
    "Dyplomacji Kulturalnej",
-   "Najwyższe wyróżnienie, wieńczące drogę laureata nagrody „Dyplomacja Kulturalna”."
+   "Najwyższe wyróżnienie dyplomacji kulturalnej — złota gwiazda wieńcząca szlachetną drogę laureata."
   ],
   "credo": [
    "Order",
    "Światowy Order Złotej Gwiazdy",
    "„Credo”",
-   "Order „Credo-ad-Astra”, patent nr 25764."
+   "„Wierzę. Ku gwiazdom!” — order dla tych, których światło prowadzi ludzkość ku najwyższym ideałom."
   ],
   "velich": [
    "Nagroda i order",
    "Międzynarodowa Nagroda",
    "„Wielkość Kobiety Ukrainy”",
-   "Nagroda i Światowy Order Gwiazdy „Wielkość Kobiety Ukrainy”."
+   "Hołd dla Ukrainek, których talent, mądrość i niezłomny duch pomnażają wielkość Ukrainy w świecie."
   ],
   "hip": [
    "Order",
    "Światowy Order Hipokratesa",
    "„Grand Doctor”",
-   "Wyróżnienie dla lekarzy i naukowców medycyny."
+   "„Primum non nocere” — order dla lekarzy i uczonych, którzy służą najwyższej wartości: ludzkiemu życiu."
   ],
   "go": [
    "Nagroda i order",
    "Światowy Order",
    "„Grandees of Odessa”",
-   "Za wybitny wkład w pomyślność Odessy."
+   "Hołd dla tych, którzy pomnażają wielkość, piękno i pomyślność Odessy — w rodzinnym mieście i na całym świecie."
   ],
   "sign": [
    "Odznaka honorowa",
    "Odznaka Honorowa",
    "„Dyplomata Kulturalny”",
-   "Część nagrody „Dyplomacja Kulturalna”, z legitymacją."
+   "Odznaka honorowa laureata „Dyplomacji Kulturalnej” z Hermesem — symbol posłańca kultury między narodami."
   ],
   "muses": [
    "Order",
    "Order heraldyczny",
    "Dziewięciu Muz",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Bractwo artystów i myślicieli, które odradza paryską tradycję „Dziewięciu Sióstr”."
   ]
  },
  "lEb": "Rejestr",
@@ -164,14 +164,7 @@ KD_T["pl"]={
  "fConsent": "Wyrażam zgodę na przetwarzanie i publikację danych i zdjęć na stronie organizacji.",
  "fSend": "Wyślij",
  "fOk": "Dziękujemy! Zgłoszenie zostało wysłane.",
- "awOpts": [
-  "Nagroda „Dyplomacja Kulturalna”",
-  "Order „Credo”",
-  "Nagroda „Wielkość Kobiety Ukrainy”",
-  "Order Hipokratesa",
-  "Światowy Order „Grandees of Odessa”",
-  "Odznaka „Dyplomata Kulturalny”"
- ],
+ "awOpts": [ "Nagroda „Dyplomacja Kulturalna”", "Światowy Order Złotej Gwiazdy Dyplomacji Kulturalnej", "Order „Credo”", "Nagroda „Wielkość Kobiety Ukrainy”", "Order Hipokratesa", "Światowy Order „Grandees of Odessa”", "Order heraldyczny Dziewięciu Muz", "Odznaka „Dyplomata Kulturalny”" ],
  "brand": "<span class=\"ln\">Ambasada</span><span class=\"ln\">Dyplomacji Kulturalnej</span>",
  "h1": "<span class=\"ln\">Ambasada</span><span class=\"ln\">Dyplomacji Kulturalnej</span>",
  "foot": "<span class=\"ln\">Organizacja społeczna</span><span class=\"ln\">„Ambasada Dyplomacji Kulturalnej”</span>",

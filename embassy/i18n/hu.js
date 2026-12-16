@@ -64,49 +64,49 @@ KD_T["hu"]={
    "Díj és rendjel",
    "Nemzetközi díj",
    "„Kulturális Diplomácia”",
-   "A díj és a Kulturális Diplomácia Aranycsillag Világrendje."
+   "Magas tisztelet azoknak, akik művészettel és tettekkel hidakat építenek a népek között, és a világba viszik az ukrán kultúra nagyságát."
   ],
   "gs": [
    "Rendjel",
    "A Kulturális Diplomácia",
    "Aranycsillag Világrendje",
-   "A „Kulturális Diplomácia” díj kitüntetettjének útját megkoronázó legmagasabb elismerés."
+   "A kulturális diplomácia legmagasabb kitüntetése — aranycsillag, amely megkoronázza a díjazott nemes útját."
   ],
   "credo": [
    "Rendjel",
    "Aranycsillag Világrend",
    "„Credo”",
-   "A „Credo-ad-Astra” rendjel, 25764. sz. szabadalom."
+   "„Hiszek. A csillagokig!” — rend azoknak, akiknek fénye a legmagasabb eszmények felé vezeti az emberiséget."
   ],
   "velich": [
    "Díj és rendjel",
    "Nemzetközi díj",
    "„Az ukrán nő nagysága”",
-   "A díj és „Az ukrán nő nagysága” Csillag Világrend."
+   "Tisztelgés azon ukrán nők előtt, akiknek tehetsége, bölcsessége és töretlen lelke gyarapítja Ukrajna nagyságát a világban."
   ],
   "hip": [
    "Rendjel",
    "Hippokratész Világrend",
    "„Grand Doctor”",
-   "Kitüntetés orvosoknak és orvostudósoknak."
+   "„Primum non nocere” — rend orvosoknak és tudósoknak, akik a legfőbb értéket szolgálják: az emberi életet."
   ],
   "go": [
    "Díj és rendjel",
    "Világrend",
    "„Grandees of Odessa”",
-   "Odessza felvirágzásához való kiemelkedő hozzájárulásért."
+   "Tisztelgés azok előtt, akik gyarapítják Odessza nagyságát, szépségét és jólétét — szülővárosukban és szerte a világon."
   ],
   "sign": [
    "Díszjelvény",
    "Díszjelvény",
    "„Kulturális diplomata”",
-   "A „Kulturális Diplomácia” díj része, igazolvánnyal."
+   "A „Kulturális Diplomácia” díjazottjának Hermész-alakos díszjelvénye — a népek közötti kulturális követ jelképe."
   ],
   "muses": [
    "Rendjel",
    "A Kilenc Múzsa",
    "heraldikai rendje",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Művészek és gondolkodók testvérisége, amely újjáéleszti a párizsi „Kilenc Nővér” hagyományát."
   ]
  },
  "lEb": "Nyilvántartás",
@@ -164,14 +164,7 @@ KD_T["hu"]={
  "fConsent": "Hozzájárulok az adatok és fotók kezeléséhez és közzétételéhez a szervezet oldalán.",
  "fSend": "Küldés",
  "fOk": "Köszönjük! A jelölést elküldtük.",
- "awOpts": [
-  "„Kulturális Diplomácia” díj",
-  "„Credo” rendjel",
-  "„Az ukrán nő nagysága” díj",
-  "Hippokratész-rend",
-  "Világrend „Grandees of Odessa”",
-  "„Kulturális diplomata” jelvény"
- ],
+ "awOpts": [ "„Kulturális Diplomácia” díj", "A Kulturális Diplomácia Aranycsillag Világrendje", "„Credo” rendjel", "„Az ukrán nő nagysága” díj", "Hippokratész-rend", "Világrend „Grandees of Odessa”", "A Kilenc Múzsa heraldikai rendje", "„Kulturális diplomata” jelvény" ],
  "brand": "<span class=\"ln\">A Kulturális Diplomácia</span><span class=\"ln\">Nagykövetsége</span>",
  "h1": "<span class=\"ln\">A Kulturális Diplomácia</span><span class=\"ln\">Nagykövetsége</span>",
  "foot": "<span class=\"ln\">Társadalmi szervezet</span><span class=\"ln\">„A Kulturális Diplomácia Nagykövetsége”</span>",

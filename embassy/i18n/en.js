@@ -66,49 +66,49 @@ KD_T["en"]={
    "Award and order",
    "International Award",
    "“Cultural Diplomacy”",
-   "The award and the World Order of the Golden Star of Cultural Diplomacy."
+   "A high honour for those who, through art and deeds, build bridges between nations and carry the greatness of Ukrainian culture to the world."
   ],
   "gs": [
    "Order",
    "World Order of the Golden Star",
    "of Cultural Diplomacy",
-   "The highest distinction, crowning the path of a laureate of the “Cultural Diplomacy” Award."
+   "The highest distinction of cultural diplomacy — a golden star that crowns the noble path of a laureate."
   ],
   "credo": [
    "Order",
    "World Order of the Golden Star",
    "“Credo”",
-   "The “Credo-ad-Astra” order, patent No. 25764."
+   "“I believe. To the stars!” — an order for those whose light leads humankind towards its highest ideals."
   ],
   "velich": [
    "Award and order",
    "International Award",
    "“Greatness of the Woman of Ukraine”",
-   "The award and the World Order of the Star “Greatness of the Woman of Ukraine”."
+   "A tribute to Ukrainian women whose talent, wisdom and unbreakable spirit add to the greatness of Ukraine in the world."
   ],
   "hip": [
    "Order",
    "World Order of Hippocrates",
    "“Grand Doctor”",
-   "An honour for physicians and medical scientists."
+   "“Primum non nocere” — an order for physicians and scientists who serve the highest value: human life."
   ],
   "go": [
    "Award and Order",
    "World Order",
    "“Grandees of Odessa”",
-   "For an outstanding contribution to the prosperity of Odesa."
+   "A tribute to those who add to the greatness, beauty and prosperity of Odesa — at home and all over the world."
   ],
   "sign": [
    "Badge of honour",
    "Badge of Honour",
    "“Cultural Diplomat”",
-   "Part of the “Cultural Diplomacy” award, with a certificate."
+   "The badge of honour of the “Cultural Diplomacy” laureate, bearing Hermes — the emblem of a messenger of culture between nations."
   ],
   "muses": [
    "Order",
    "Heraldic Order",
    "of the Nine Muses",
-   "Ordo Pro Cultura · Vitae Musae"
+   "A brotherhood of artists and thinkers reviving the Parisian tradition of “Les Neuf Sœurs”."
   ]
  },
  "lEb": "Registry",
@@ -166,14 +166,7 @@ KD_T["en"]={
  "fConsent": "I agree to the processing and publication of the data and photos on the organization’s website.",
  "fSend": "Send",
  "fOk": "Thank you! The nomination has been sent.",
- "awOpts": [
-  "“Cultural Diplomacy” Award",
-  "Order “Credo”",
-  "“Greatness of the Woman of Ukraine” Award",
-  "Order of Hippocrates",
-  "World Order “Grandees of Odessa”",
-  "Badge “Cultural Diplomat”"
- ],
+ "awOpts": [ "“Cultural Diplomacy” Award", "World Order of the Golden Star of Cultural Diplomacy", "Order “Credo”", "“Greatness of the Woman of Ukraine” Award", "Order of Hippocrates", "World Order “Grandees of Odessa”", "Heraldic Order of the Nine Muses", "Badge “Cultural Diplomat”" ],
  "foot": "<span class=\"ln\">Public organization</span><span class=\"ln\">“Embassy of Cultural Diplomacy”</span>",
  "foName": "<span class=\"ln\">Roman Volodymyrovych</span><span class=\"ln\">Kashyrin</span>"
 };

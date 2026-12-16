@@ -61,6 +61,10 @@
   nav ul{display:flex;gap:26px;list-style:none}
   nav a{color:#e9e4d8;text-decoration:none;font-size:.86rem;font-weight:500;letter-spacing:.03em;transition:color .2s}
   nav a:hover{color:var(--gold-2)}
+  /* слова й назви в шапці не розриваються */
+  nav a,.langs button,.brand-text{white-space:nowrap}
+  @media (min-width:1021px) and (max-width:1500px){nav ul{gap:16px}nav a{font-size:.8rem;letter-spacing:.01em}.nav-right{gap:14px}.langs button{padding:6px 8px}}
+  @media (min-width:1021px) and (max-width:1240px){.brand-text{font-size:1rem}nav ul{gap:12px}nav a{font-size:.76rem}.langs button{padding:6px 6px}}
   .burger{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
 
   /* BUTTONS */
@@ -662,7 +666,7 @@
   </div>
 </footer>
 
-<script src="lang.js"></script>
+<script src="lang.js?v=202612161600"></script>
 <script>
 /* ===== НАЛАШТУВАННЯ: вкажіть email, на який надходитимуть заявки ===== */
 const CONTACT_EMAIL = ""; // напр. "info@your-domain.org"
@@ -715,7 +719,7 @@ function setLang(code){
 }
 
 /* назви цілими: кожна назва в лапках — без переносу; якщо не влазить — зменшуємо шрифт */
-const NAME_RE = /((?:ГО|NGO|ONG)\s)?(«[^«»]{1,60}»|“[^“”]{1,60}”|„[^„“”]{1,60}[“”]|「[^「」]{1,30}」)/g;
+const NAME_RE = /((?<![А-Яа-яІіЇїЄєҐґA-Za-z])(?:ГО|NGO|ONG)\s)?(«[^«»]{1,60}»|“[^“”]{1,60}”|„[^„“”]{1,60}[“”]|「[^「」]{1,30}」)/g;
 function wrapNames(root){
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n =>
     (!n.parentElement || n.parentElement.closest("script,style,option,select,textarea,.nw,.ln,head,title")) ? NodeFilter.FILTER_REJECT :
@@ -841,6 +845,7 @@ document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
 <script src="assets/starsky.js?v=202612151400" data-mode="page"></script>
 <script src="assets/jewel.js?v=202612151900"></script>
 <script src="assets/stone-sparkle.js?v=202612151900"></script>
-<script src="assets/sites-nav.js?v=202612151900"></script>
+<script src="assets/media-i18n.js?v=202612161600" defer></script>
+<script src="assets/sites-nav.js?v=202612161600"></script>
 </body>
 </html>

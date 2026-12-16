@@ -64,49 +64,49 @@ KD_T["mt"]={
    "Premju u ordni",
    "Premju Internazzjonali",
    "“Diplomazija Kulturali”",
-   "Il-premju u l-Ordni Dinji tal-Kewkba tad-Deheb tad-Diplomazija Kulturali."
+   "Unur għoli għal dawk li, permezz tal-arti u l-għemil, jibnu pontijiet bejn il-popli u jwasslu lid-dinja l-kobor tal-kultura Ukrena."
   ],
   "gs": [
    "Ordni",
    "Ordni Dinji tal-Kewkba tad-Deheb",
    "tad-Diplomazija Kulturali",
-   "L-ogħla unur, li jinkurona t-triq ta’ rebbieħ tal-premju “Diplomazija Kulturali”."
+   "L-ogħla unur tad-diplomazija kulturali — stilla tad-deheb li tinkuruna t-triq nobbli ta’ rebbieħ."
   ],
   "credo": [
    "Ordni",
    "Ordni Dinji tal-Kewkba tad-Deheb",
    "“Credo”",
-   "L-ordni “Credo-ad-Astra”, privattiva Nru 25764."
+   "“Nemmen. Lejn l-istilel!” — ordni għal dawk li d-dawl tagħhom jiggwida lill-umanità lejn l-ogħla ideali."
   ],
   "velich": [
    "Premju u ordni",
    "Premju Internazzjonali",
    "“Il-Kobor tal-Mara tal-Ukrajna”",
-   "Il-premju u l-Ordni Dinji tal-Kewkba “Il-Kobor tal-Mara tal-Ukrajna”."
+   "Ġieħ lin-nisa Ukreni li t-talent, l-għerf u l-ispirtu bla tfixkil tagħhom ikabbru l-kobor tal-Ukrajna fid-dinja."
   ],
   "hip": [
    "Ordni",
    "Ordni Dinji ta’ Ippokrate",
    "“Grand Doctor”",
-   "Unur għat-tobba u x-xjenzjati tal-mediċina."
+   "“Primum non nocere” — ordni għat-tobba u x-xjenzati li jaqdu l-ogħla valur: il-ħajja tal-bniedem."
   ],
   "go": [
    "Premju u ordni",
    "Ordni Dinji",
    "“Grandees of Odessa”",
-   "Għal kontribut eċċezzjonali għall-prosperità ta’ Odessa."
+   "Ġieħ lil dawk li jkabbru l-kobor, is-sbuħija u l-prosperità ta’ Odessa — f’belthom u madwar id-dinja kollha."
   ],
   "sign": [
    "Badge ta’ unur",
    "Badge ta’ Unur",
    "“Diplomatiku Kulturali”",
-   "Parti mill-premju “Diplomazija Kulturali”, b’ċertifikat."
+   "Is-sinjal ta’ unur tar-rebbieħ tad-“Diplomazija Kulturali”, b’Ermes — emblema tal-messaġġier tal-kultura bejn il-popli."
   ],
   "muses": [
    "Ordni",
    "Ordni Araldiku",
    "tad-Disa' Mużi",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Fratellanza ta’ artisti u ħassieba li terġa’ tqajjem it-tradizzjoni Pariġina tal-“Les Neuf Sœurs”."
   ]
  },
  "lEb": "Reġistru",
@@ -164,14 +164,7 @@ KD_T["mt"]={
  "fConsent": "Naqbel mal-ipproċessar u l-pubblikazzjoni tad-data u r-ritratti fuq is-sit tal-għaqda.",
  "fSend": "Ibgħat",
  "fOk": "Grazzi! In-nominazzjoni ntbagħtet.",
- "awOpts": [
-  "Premju “Diplomazija Kulturali”",
-  "Ordni “Credo”",
-  "Premju “Il-Kobor tal-Mara tal-Ukrajna”",
-  "Ordni ta’ Ippokrate",
-  "Ordni Dinji “Grandees of Odessa”",
-  "Badge “Diplomatiku Kulturali”"
- ],
+ "awOpts": [ "Premju “Diplomazija Kulturali”", "Ordni Dinji tal-Kewkba tad-Deheb tad-Diplomazija Kulturali", "Ordni “Credo”", "Premju “Il-Kobor tal-Mara tal-Ukrajna”", "Ordni ta’ Ippokrate", "Ordni Dinji “Grandees of Odessa”", "Ordni Araldiku tad-Disa' Mużi", "Badge “Diplomatiku Kulturali”" ],
  "brand": "<span class=\"ln\">Ambaxxata tad-</span><span class=\"ln\">Diplomazija Kulturali</span>",
  "h1": "<span class=\"ln\">Ambaxxata tad-</span><span class=\"ln\">Diplomazija Kulturali</span>",
  "foot": "<span class=\"ln\">Għaqda mhux governattiva</span><span class=\"ln\">“Ambaxxata tad-Diplomazija Kulturali”</span>",

@@ -64,49 +64,49 @@ KD_T["da"]={
    "Pris og orden",
    "International pris",
    "»Kulturdiplomati«",
-   "Prisen og Verdensordenen af Guldstjernen for kulturdiplomati."
+   "En høj hyldest til dem, der med kunst og handling bygger broer mellem folk og bærer den ukrainske kulturs storhed ud i verden."
   ],
   "gs": [
    "Orden",
    "Verdensordenen af Guldstjernen",
    "for kulturdiplomati",
-   "Den højeste udmærkelse, der kroner vejen for en modtager af prisen »Kulturdiplomati«."
+   "Kulturdiplomatiets højeste udmærkelse — en guldstjerne, der kroner en prismodtagers ædle vej."
   ],
   "credo": [
    "Orden",
    "Verdensordenen af Guldstjernen",
    "»Credo«",
-   "Ordenen »Credo-ad-Astra«, patent nr. 25764."
+   "»Jeg tror. Mod stjernerne!« — en orden for dem, hvis lys fører menneskeheden mod dens højeste idealer."
   ],
   "velich": [
    "Pris og orden",
    "International pris",
    "»Den ukrainske kvindes storhed«",
-   "Prisen og Stjernens verdensorden »Den ukrainske kvindes storhed«."
+   "En hyldest til ukrainske kvinder, hvis talent, visdom og ubøjelige ånd øger Ukraines storhed i verden."
   ],
   "hip": [
    "Orden",
    "Hippokrates’ verdensorden",
    "»Grand Doctor«",
-   "En udmærkelse til læger og medicinske forskere."
+   "»Primum non nocere« — en orden for læger og forskere, der tjener den højeste værdi: menneskelivet."
   ],
   "go": [
    "Pris og orden",
    "Verdensorden",
    "»Grandees of Odessa«",
-   "For et fremragende bidrag til Odesas velstand."
+   "En hyldest til dem, der øger Odesas storhed, skønhed og velstand — i hjembyen og i hele verden."
   ],
   "sign": [
    "Hædersmærke",
    "Hædersmærke",
    "»Kulturdiplomat«",
-   "En del af prisen »Kulturdiplomati«, med bevis."
+   "Ærestegnet for prismodtageren af »Kulturdiplomati« med Hermes — symbolet på en kulturens budbringer mellem folk."
   ],
   "muses": [
    "Orden",
    "De ni musers",
    "heraldiske orden",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Et broderskab af kunstnere og tænkere, der genopliver den parisiske tradition »De ni søstre«."
   ]
  },
  "lEb": "Register",
@@ -164,14 +164,7 @@ KD_T["da"]={
  "fConsent": "Jeg accepterer behandling og offentliggørelse af oplysninger og billeder på organisationens side.",
  "fSend": "Send",
  "fOk": "Tak! Indstillingen er sendt.",
- "awOpts": [
-  "Prisen »Kulturdiplomati«",
-  "Ordenen »Credo«",
-  "Prisen »Den ukrainske kvindes storhed«",
-  "Hippokrates-ordenen",
-  "Verdensorden »Grandees of Odessa«",
-  "Mærket »Kulturdiplomat«"
- ],
+ "awOpts": [ "Prisen »Kulturdiplomati«", "Verdensordenen af Guldstjernen for kulturdiplomati", "Ordenen »Credo«", "Prisen »Den ukrainske kvindes storhed«", "Hippokrates-ordenen", "Verdensorden »Grandees of Odessa«", "De ni musers heraldiske orden", "Mærket »Kulturdiplomat«" ],
  "brand": "<span class=\"ln\">Ambassaden for</span><span class=\"ln\">kulturdiplomati</span>",
  "h1": "<span class=\"ln\">Ambassaden for</span><span class=\"ln\">kulturdiplomati</span>",
  "foot": "<span class=\"ln\">Almennyttig organisation</span><span class=\"ln\">»Ambassaden for kulturdiplomati«</span>",

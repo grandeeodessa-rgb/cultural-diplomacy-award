@@ -64,49 +64,49 @@ KD_T["ro"]={
    "Premiu și ordin",
    "Premiul Internațional",
    "„Diplomație Culturală”",
-   "Premiul și Ordinul Mondial al Stelei de Aur a Diplomației Culturale."
+   "O înaltă cinstire pentru cei care, prin artă și fapte, construiesc punți între popoare și duc în lume măreția culturii ucrainene."
   ],
   "gs": [
    "Ordin",
    "Ordinul Mondial al Stelei de Aur",
    "a Diplomației Culturale",
-   "Cea mai înaltă distincție, care încununează drumul unui laureat al premiului „Diplomație Culturală”."
+   "Cea mai înaltă distincție a diplomației culturale — o stea de aur care încununează drumul nobil al unui laureat."
   ],
   "credo": [
    "Ordin",
    "Ordinul Mondial al Stelei de Aur",
    "„Credo”",
-   "Ordinul „Credo-ad-Astra”, brevet nr. 25764."
+   "„Cred. Spre stele!” — un ordin pentru cei a căror lumină călăuzește omenirea spre cele mai înalte idealuri."
   ],
   "velich": [
    "Premiu și ordin",
    "Premiul Internațional",
    "„Măreția Femeii Ucrainei”",
-   "Premiul și Ordinul Mondial al Stelei „Măreția Femeii Ucrainei”."
+   "Un omagiu adus femeilor ucrainene al căror talent, înțelepciune și spirit neînfrânt sporesc măreția Ucrainei în lume."
   ],
   "hip": [
    "Ordin",
    "Ordinul Mondial al lui Hipocrate",
    "„Grand Doctor”",
-   "Distincție pentru medici și cercetători în medicină."
+   "„Primum non nocere” — un ordin pentru medicii și savanții care slujesc valoarea supremă: viața omului."
   ],
   "go": [
    "Premiu și ordin",
    "Ordinul Mondial",
    "„Grandees of Odessa”",
-   "Pentru o contribuție remarcabilă la prosperitatea Odesei."
+   "Un omagiu adus celor care sporesc măreția, frumusețea și prosperitatea Odesei — în orașul natal și în întreaga lume."
   ],
   "sign": [
    "Insignă de onoare",
    "Insigna de Onoare",
    "„Diplomat Cultural”",
-   "Parte a premiului „Diplomație Culturală”, cu legitimație."
+   "Însemnul de onoare al laureatului „Diplomației Culturale”, cu Hermes — emblema solului culturii între popoare."
   ],
   "muses": [
    "Ordin",
    "Ordinul heraldic",
    "al celor Nouă Muze",
-   "Ordo Pro Cultura · Vitae Musae"
+   "O frăție de artiști și gânditori care readuce la viață tradiția pariziană a „Celor Nouă Surori”."
   ]
  },
  "lEb": "Registru",
@@ -164,14 +164,7 @@ KD_T["ro"]={
  "fConsent": "Sunt de acord cu prelucrarea și publicarea datelor și fotografiilor pe site-ul organizației.",
  "fSend": "Trimite",
  "fOk": "Mulțumim! Propunerea a fost trimisă.",
- "awOpts": [
-  "Premiul „Diplomație Culturală”",
-  "Ordinul „Credo”",
-  "Premiul „Măreția Femeii Ucrainei”",
-  "Ordinul lui Hipocrate",
-  "Ordinul Mondial „Grandees of Odessa”",
-  "Insigna „Diplomat Cultural”"
- ],
+ "awOpts": [ "Premiul „Diplomație Culturală”", "Ordinul Mondial al Stelei de Aur a Diplomației Culturale", "Ordinul „Credo”", "Premiul „Măreția Femeii Ucrainei”", "Ordinul lui Hipocrate", "Ordinul Mondial „Grandees of Odessa”", "Ordinul heraldic al celor Nouă Muze", "Insigna „Diplomat Cultural”" ],
  "brand": "<span class=\"ln\">Ambasada</span><span class=\"ln\">Diplomației Culturale</span>",
  "h1": "<span class=\"ln\">Ambasada</span><span class=\"ln\">Diplomației Culturale</span>",
  "foot": "<span class=\"ln\">Organizație obștească</span><span class=\"ln\">„Ambasada Diplomației Culturale”</span>",

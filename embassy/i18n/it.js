@@ -64,49 +64,49 @@ KD_T["it"]={
    "Premio e ordine",
    "Premio Internazionale",
    "«Diplomazia Culturale»",
-   "Il premio e l’Ordine Mondiale della Stella d’Oro della Diplomazia Culturale."
+   "Un alto omaggio a chi, con l’arte e con le opere, getta ponti tra i popoli e porta nel mondo la grandezza della cultura ucraina."
   ],
   "gs": [
    "Ordine",
    "Ordine Mondiale della Stella d’Oro",
    "della Diplomazia Culturale",
-   "La massima onorificenza, che corona il percorso di un laureato del premio «Diplomazia Culturale»."
+   "La più alta onorificenza della diplomazia culturale: una stella d’oro che corona il nobile cammino di un laureato."
   ],
   "credo": [
    "Ordine",
    "Ordine Mondiale della Stella d’Oro",
    "«Credo»",
-   "L’ordine «Credo-ad-Astra», brevetto n. 25764."
+   "«Credo. Verso le stelle!»: un ordine per coloro la cui luce guida l’umanità verso i suoi ideali più alti."
   ],
   "velich": [
    "Premio e ordine",
    "Premio Internazionale",
    "«Grandezza della Donna d’Ucraina»",
-   "Il premio e l’Ordine Mondiale della Stella «Grandezza della Donna d’Ucraina»."
+   "Un omaggio alle donne ucraine il cui talento, saggezza e spirito indomito accrescono la grandezza dell’Ucraina nel mondo."
   ],
   "hip": [
    "Ordine",
    "Ordine Mondiale di Ippocrate",
    "«Grand Doctor»",
-   "Riconoscimento per medici e ricercatori in medicina."
+   "«Primum non nocere»: un ordine per medici e scienziati che servono il valore supremo, la vita umana."
   ],
   "go": [
    "Premio e ordine",
    "Ordine Mondiale",
    "«Grandees of Odessa»",
-   "Per un contributo eccezionale alla prosperità di Odessa."
+   "Un omaggio a chi accresce la grandezza, la bellezza e la prosperità di Odessa, nella propria città e nel mondo intero."
   ],
   "sign": [
    "Distintivo d’onore",
    "Distintivo d’Onore",
    "«Diplomatico Culturale»",
-   "Parte del premio «Diplomazia Culturale», con attestato."
+   "L’insegna d’onore del laureato della «Diplomazia Culturale», con Hermes: emblema del messaggero della cultura tra i popoli."
   ],
   "muses": [
    "Ordine",
    "Ordine araldico",
    "delle Nove Muse",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Una confraternita di artisti e pensatori che fa rinascere la tradizione parigina delle «Nove Sorelle»."
   ]
  },
  "lEb": "Registro",
@@ -164,14 +164,7 @@ KD_T["it"]={
  "fConsent": "Acconsento al trattamento e alla pubblicazione dei dati e delle foto sul sito dell’organizzazione.",
  "fSend": "Invia",
  "fOk": "Grazie! La candidatura è stata inviata.",
- "awOpts": [
-  "Premio «Diplomazia Culturale»",
-  "Ordine «Credo»",
-  "Premio «Grandezza della Donna d’Ucraina»",
-  "Ordine di Ippocrate",
-  "Ordine Mondiale «Grandees of Odessa»",
-  "Distintivo «Diplomatico Culturale»"
- ],
+ "awOpts": [ "Premio «Diplomazia Culturale»", "Ordine Mondiale della Stella d’Oro della Diplomazia Culturale", "Ordine «Credo»", "Premio «Grandezza della Donna d’Ucraina»", "Ordine di Ippocrate", "Ordine Mondiale «Grandees of Odessa»", "Ordine araldico delle Nove Muse", "Distintivo «Diplomatico Culturale»" ],
  "brand": "<span class=\"ln\">Ambasciata della</span><span class=\"ln\">Diplomazia Culturale</span>",
  "h1": "<span class=\"ln\">Ambasciata della</span><span class=\"ln\">Diplomazia Culturale</span>",
  "foot": "<span class=\"ln\">Organizzazione pubblica</span><span class=\"ln\">«Ambasciata della Diplomazia Culturale»</span>",

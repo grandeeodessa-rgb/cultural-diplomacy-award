@@ -49,7 +49,7 @@ $("#lflags").addEventListener("click",e=>{const b=e.target.closest("button");if(
 $("#burger").addEventListener("click",()=>$("#menu").classList.toggle("open"));
 $("#menu").addEventListener("click",e=>{if(e.target.closest("a"))$("#menu").classList.remove("open");});
 $("#sLaur").textContent=new Set(REG.map(r=>r.s)).size;
-$("#sCountries").textContent=KD_LANGS.length;
+$("#sCountries").textContent=new Set(REG.flatMap(r=>(r.fl||"").match(/[\u{1F1E6}-\u{1F1FF}]{2}/gu)||[])).size; /* реальна кількість країн лауреатів із реєстру */
 $("#form").addEventListener("submit",async e=>{
   e.preventDefault();
   const data={_subject:"Кандидатура — сайт ГО «Посольство культурної дипломатії»",name:$("#f-name").value,country:$("#f-country").value,award:$("#f-award").value,contact:$("#f-contact").value,about:$("#f-about").value,consent:"так",lang:code};

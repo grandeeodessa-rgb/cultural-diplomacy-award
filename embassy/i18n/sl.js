@@ -64,49 +64,49 @@ KD_T["sl"]={
    "Nagrada in red",
    "Mednarodna nagrada",
    "»Kulturna diplomacija«",
-   "Nagrada in Svetovni red zlate zvezde kulturne diplomacije."
+   "Visoka čast tistim, ki z umetnostjo in dejanji gradijo mostove med narodi in svetu prinašajo veličino ukrajinske kulture."
   ],
   "gs": [
    "Red",
    "Svetovni red zlate zvezde",
    "kulturne diplomacije",
-   "Najvišje odlikovanje, ki krona pot nagrajenca nagrade »Kulturna diplomacija«."
+   "Najvišje odlikovanje kulturne diplomacije — zlata zvezda, ki ovenča plemenito pot nagrajenca."
   ],
   "credo": [
    "Red",
    "Svetovni red zlate zvezde",
    "»Credo«",
-   "Red »Credo-ad-Astra«, patent št. 25764."
+   "»Verjamem. K zvezdam!« — red za tiste, katerih luč vodi človeštvo k najvišjim idealom."
   ],
   "velich": [
    "Nagrada in red",
    "Mednarodna nagrada",
    "»Veličina ukrajinske ženske«",
-   "Nagrada in Svetovni red zvezde »Veličina ukrajinske ženske«."
+   "Poklon Ukrajinkam, katerih talent, modrost in neuklonljiv duh množijo veličino Ukrajine v svetu."
   ],
   "hip": [
    "Red",
    "Hipokratov svetovni red",
    "»Grand Doctor«",
-   "Priznanje za zdravnike in medicinske znanstvenike."
+   "»Primum non nocere« — red za zdravnike in znanstvenike, ki služijo najvišji vrednoti: človeškemu življenju."
   ],
   "go": [
    "Nagrada in red",
    "Svetovni red",
    "»Grandees of Odessa«",
-   "Za izjemen prispevek k blaginji Odese."
+   "Poklon tistim, ki množijo veličino, lepoto in blaginjo Odese — v domačem mestu in po vsem svetu."
   ],
   "sign": [
    "Častni znak",
    "Častni znak",
    "»Kulturni diplomat«",
-   "Del nagrade »Kulturna diplomacija«, s potrdilom."
+   "Častni znak nagrajenca »Kulturne diplomacije« s Hermesom — simbol glasnika kulture med narodi."
   ],
   "muses": [
    "Red",
    "Heraldični red",
    "Devetih muz",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Bratovščina umetnikov in mislecev, ki obuja pariško izročilo »Devetih sester«."
   ]
  },
  "lEb": "Register",
@@ -164,14 +164,7 @@ KD_T["sl"]={
  "fConsent": "Strinjam se z obdelavo in objavo podatkov in fotografij na strani organizacije.",
  "fSend": "Pošlji",
  "fOk": "Hvala! Predlog je poslan.",
- "awOpts": [
-  "Nagrada »Kulturna diplomacija«",
-  "Red »Credo«",
-  "Nagrada »Veličina ukrajinske ženske«",
-  "Hipokratov red",
-  "Svetovni red »Grandees of Odessa«",
-  "Znak »Kulturni diplomat«"
- ],
+ "awOpts": [ "Nagrada »Kulturna diplomacija«", "Svetovni red zlate zvezde kulturne diplomacije", "Red »Credo«", "Nagrada »Veličina ukrajinske ženske«", "Hipokratov red", "Svetovni red »Grandees of Odessa«", "Heraldični red Devetih muz", "Znak »Kulturni diplomat«" ],
  "brand": "<span class=\"ln\">Veleposlaništvo</span><span class=\"ln\">kulturne diplomacije</span>",
  "h1": "<span class=\"ln\">Veleposlaništvo</span><span class=\"ln\">kulturne diplomacije</span>",
  "foot": "<span class=\"ln\">Nevladna organizacija</span><span class=\"ln\">»Veleposlaništvo kulturne diplomacije«</span>",

@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="embassy.css?v=202612160800">
 <script>
 /* Мови сайту; українська вбудована (i18n/uk.js), інші вантажаться лише після вибору */
-window.KD_V="202612160800";window.KD_LANGS=["uk", "en", "de", "fr", "es", "it", "pt", "pl", "nl", "ro", "cs", "tr", "ka", "hy", "he", "ar", "hi", "zh", "ja", "ko", "no", "fi", "sv", "bg", "hu", "az", "lt", "lv", "et", "da", "sk", "el", "hr", "sl", "ga", "mt", "lb", "ca", "is", "sq", "mk", "bs", "cnr", "crh", "zh-TW", "ro-MD"];window.KD_T={};
+window.KD_V="202612161600";window.KD_LANGS=["uk", "en", "de", "fr", "es", "it", "pt", "pl", "nl", "ro", "cs", "tr", "ka", "hy", "he", "ar", "hi", "zh", "ja", "ko", "no", "fi", "sv", "bg", "hu", "az", "lt", "lv", "et", "da", "sk", "el", "hr", "sl", "ga", "mt", "lb", "ca", "is", "sq", "mk", "bs", "cnr", "crh", "zh-TW", "ro-MD"];window.KD_T={};
 (function(){var L=KD_LANGS,s=new URLSearchParams(location.search).get("lang");if(L.indexOf(s)<0){try{s=localStorage.getItem("kd-lang")}catch(e){}}if(L.indexOf(s)<0){var n=(navigator.language||"uk").slice(0,2);s=L.indexOf(n)>=0?n:"uk";}window.KD_START=s;var P={};window.kdLoad=function(c){return P[c]||(P[c]=new Promise(function(ok,no){var e=document.createElement("script");e.src="i18n/"+c+".js?v="+KD_V;e.onload=function(){KD_T[c]?ok():(delete P[c],no())};e.onerror=function(){delete P[c];no()};document.head.appendChild(e);}));};if(s!=="uk")kdLoad(s);})();
 </script>
 </head>
@@ -199,11 +199,12 @@ window.KD_V="202612160800";window.KD_LANGS=["uk", "en", "de", "fr", "es", "it", 
 
 <script src="registry.js?v=202612160800"></script>
 <script src="lib-books.js?v=202612160800"></script>
-<script src="i18n/uk.js?v=202612160800"></script>
-<script src="embassy.js?v=202612160800"></script>
+<script src="i18n/uk.js?v=202612161600"></script>
+<script src="embassy.js?v=202612161600"></script>
 <script src="../assets/starsky.js?v=202612160800" data-mode="page"></script>
 <script src="../assets/jewel.js?v=202612160800"></script>
 <script src="../assets/stone-sparkle.js?v=202612160800"></script>
-<script src="../assets/sites-nav.js?v=202612160800"></script>
+<script src="../assets/media-i18n.js?v=202612161600" defer></script>
+<script src="../assets/sites-nav.js?v=202612161600"></script>
 </body>
 </html>

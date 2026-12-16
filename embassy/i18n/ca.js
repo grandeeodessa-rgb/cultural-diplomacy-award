@@ -64,49 +64,49 @@ KD_T["ca"]={
    "Premi i orde",
    "Premi Internacional",
    "«Diplomàcia Cultural»",
-   "El premi i l’Orde Mundial de l’Estrella d’Or de la Diplomàcia Cultural."
+   "Un alt homenatge a qui, amb l’art i els fets, estén ponts entre els pobles i porta al món la grandesa de la cultura ucraïnesa."
   ],
   "gs": [
    "Orde",
    "Orde Mundial de l’Estrella d’Or",
    "de la Diplomàcia Cultural",
-   "La màxima distinció, que corona el camí d’un guardonat amb el premi «Diplomàcia Cultural»."
+   "La més alta distinció de la diplomàcia cultural: una estrella d’or que corona el noble camí d’un guardonat."
   ],
   "credo": [
    "Orde",
    "Orde Mundial de l’Estrella d’Or",
    "«Credo»",
-   "L’orde «Credo-ad-Astra», patent núm. 25764."
+   "«Crec. Cap a les estrelles!»: un orde per a aquells la llum dels quals guia la humanitat cap als ideals més alts."
   ],
   "velich": [
    "Premi i orde",
    "Premi Internacional",
    "«Grandesa de la Dona d’Ucraïna»",
-   "El premi i l’Orde Mundial de l’Estrella «Grandesa de la Dona d’Ucraïna»."
+   "Un homenatge a les dones ucraïneses el talent, la saviesa i l’esperit indomable de les quals engrandeixen Ucraïna al món."
   ],
   "hip": [
    "Orde",
    "Orde Mundial d’Hipòcrates",
    "«Grand Doctor»",
-   "Distinció per a metges i científics de la medicina."
+   "«Primum non nocere»: un orde per a metges i científics que serveixen el valor suprem, la vida humana."
   ],
   "go": [
    "Premi i orde",
    "Orde Mundial",
    "«Grandees of Odessa»",
-   "Per una contribució excepcional a la prosperitat d’Odessa."
+   "Un homenatge a qui engrandeix la bellesa i la prosperitat d’Odessa, a la seva ciutat i arreu del món."
   ],
   "sign": [
    "Insígnia d’honor",
    "Insígnia d’Honor",
    "«Diplomàtic Cultural»",
-   "Part del premi «Diplomàcia Cultural», amb certificat."
+   "La insígnia d’honor del guardonat amb la «Diplomàcia Cultural», amb Hermes: emblema del missatger de la cultura entre els pobles."
   ],
   "muses": [
    "Orde",
    "Orde heràldic",
    "de les Nou Muses",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Una germandat d’artistes i pensadors que fa renéixer la tradició parisenca de «Les Nou Germanes»."
   ]
  },
  "lEb": "Registre",
@@ -164,14 +164,7 @@ KD_T["ca"]={
  "fConsent": "Accepto el tractament i la publicació de les dades i fotos al web de l’organització.",
  "fSend": "Envia",
  "fOk": "Gràcies! La proposta s’ha enviat.",
- "awOpts": [
-  "Premi «Diplomàcia Cultural»",
-  "Orde «Credo»",
-  "Premi «Grandesa de la Dona d’Ucraïna»",
-  "Orde d’Hipòcrates",
-  "Orde Mundial «Grandees of Odessa»",
-  "Insígnia «Diplomàtic Cultural»"
- ],
+ "awOpts": [ "Premi «Diplomàcia Cultural»", "Orde Mundial de l’Estrella d’Or de la Diplomàcia Cultural", "Orde «Credo»", "Premi «Grandesa de la Dona d’Ucraïna»", "Orde d’Hipòcrates", "Orde Mundial «Grandees of Odessa»", "Orde heràldic de les Nou Muses", "Insígnia «Diplomàtic Cultural»" ],
  "brand": "<span class=\"ln\">Ambaixada de la</span><span class=\"ln\">Diplomàcia Cultural</span>",
  "h1": "<span class=\"ln\">Ambaixada de la</span><span class=\"ln\">Diplomàcia Cultural</span>",
  "foot": "<span class=\"ln\">Organització social</span><span class=\"ln\">«Ambaixada de la Diplomàcia Cultural»</span>",

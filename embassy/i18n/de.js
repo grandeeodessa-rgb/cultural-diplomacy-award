@@ -66,49 +66,49 @@ KD_T["de"]={
    "Preis und Orden",
    "Internationaler Preis",
    "„Kulturdiplomatie“",
-   "Der Preis und der Weltorden des Goldenen Sterns der kulturellen Diplomatie."
+   "Eine hohe Ehrung für alle, die mit Kunst und Tat Brücken zwischen den Völkern bauen und die Größe der ukrainischen Kultur in die Welt tragen."
   ],
   "gs": [
    "Orden",
    "Weltorden des Goldenen Sterns",
    "der kulturellen Diplomatie",
-   "Die höchste Auszeichnung, die den Weg eines Preisträgers des Preises „Kulturdiplomatie“ krönt."
+   "Die höchste Auszeichnung der Kulturdiplomatie — ein goldener Stern, der den edlen Weg eines Preisträgers krönt."
   ],
   "credo": [
    "Orden",
    "Weltorden des Goldenen Sterns",
    "„Credo“",
-   "Der Orden „Credo-ad-Astra“, Patent Nr. 25764."
+   "„Ich glaube. Zu den Sternen!“ — ein Orden für jene, deren Licht die Menschheit zu ihren höchsten Idealen führt."
   ],
   "velich": [
    "Preis und Orden",
    "Internationaler Preis",
    "„Größe der Frau der Ukraine“",
-   "Der Preis und der Weltorden des Sterns „Größe der Frau der Ukraine“."
+   "Eine Ehrung ukrainischer Frauen, deren Talent, Weisheit und unbeugsamer Geist die Größe der Ukraine in der Welt mehren."
   ],
   "hip": [
    "Orden",
    "Weltorden des Hippokrates",
    "„Grand Doctor“",
-   "Auszeichnung für Ärzte und Mediziner."
+   "„Primum non nocere“ — ein Orden für Ärzte und Wissenschaftler, die dem höchsten Gut dienen: dem menschlichen Leben."
   ],
   "go": [
    "Preis und Orden",
    "Weltorden",
    "„Grandees of Odessa“",
-   "Für einen herausragenden Beitrag zum Gedeihen Odesas."
+   "Eine Ehrung für alle, die Größe, Schönheit und Wohlstand Odesas mehren — in der Heimatstadt und in aller Welt."
   ],
   "sign": [
    "Ehrenzeichen",
    "Ehrenzeichen",
    "„Kulturdiplomat“",
-   "Teil des Preises „Kulturdiplomatie“, mit Ausweis."
+   "Das Ehrenzeichen der Preisträger der „Kulturdiplomatie“ mit Hermes — Sinnbild eines Boten der Kultur zwischen den Völkern."
   ],
   "muses": [
    "Orden",
    "Heraldischer Orden",
    "der Neun Musen",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Eine Bruderschaft von Künstlern und Denkern, die die Pariser Tradition der „Neun Schwestern“ erneuert."
   ]
  },
  "lEb": "Register",
@@ -166,14 +166,7 @@ KD_T["de"]={
  "fConsent": "Ich stimme der Verarbeitung und Veröffentlichung der Daten und Fotos auf der Website zu.",
  "fSend": "Senden",
  "fOk": "Danke! Der Vorschlag wurde gesendet.",
- "awOpts": [
-  "Preis „Kulturdiplomatie“",
-  "Orden „Credo“",
-  "Preis „Größe der Frau der Ukraine“",
-  "Hippokrates-Orden",
-  "Weltorden „Grandees of Odessa“",
-  "Ehrenzeichen „Kulturdiplomat“"
- ],
+ "awOpts": [ "Preis „Kulturdiplomatie“", "Weltorden des Goldenen Sterns der kulturellen Diplomatie", "Orden „Credo“", "Preis „Größe der Frau der Ukraine“", "Hippokrates-Orden", "Weltorden „Grandees of Odessa“", "Heraldischer Orden der Neun Musen", "Ehrenzeichen „Kulturdiplomat“" ],
  "foot": "<span class=\"ln\">Gemeinnützige Organisation</span><span class=\"ln\">„Botschaft der kulturellen Diplomatie“</span>",
  "foName": "<span class=\"ln\">Roman Wolodymyrowytsch</span><span class=\"ln\">Kaschyrin</span>"
 };

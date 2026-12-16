@@ -64,49 +64,49 @@ KD_T["is"]={
    "Verðlaun og orða",
    "Alþjóðleg verðlaun",
    "„Menningarerindrekstur“",
-   "Verðlaunin og heimsorða Gullstjörnu menningarerindrekstrar."
+   "Mikill heiður þeim sem með list og verkum byggja brýr milli þjóða og bera mikilfengleika úkraínskrar menningar út í heiminn."
   ],
   "gs": [
    "Orða",
    "Heimsorða Gullstjörnu",
    "menningarerindrekstrar",
-   "Æðsta heiðursmerkið, sem krýnir feril handhafa verðlaunanna „Menningarerindrekstur“."
+   "Æðsta viðurkenning menningarerindrekstrar — gullstjarna sem krýnir göfuga braut verðlaunahafa."
   ],
   "credo": [
    "Orða",
    "Heimsorða Gullstjörnunnar",
    "„Credo“",
-   "Orðan „Credo-ad-Astra“, einkaleyfi nr. 25764."
+   "„Ég trúi. Til stjarnanna!“ — orða fyrir þá sem lýsa mannkyninu leiðina að æðstu hugsjónum."
   ],
   "velich": [
    "Verðlaun og orða",
    "Alþjóðleg verðlaun",
    "„Mikilfengleiki úkraínsku konunnar“",
-   "Verðlaunin og heimsorða stjörnunnar „Mikilfengleiki úkraínsku konunnar“."
+   "Heiður til úkraínskra kvenna sem auka mikilfengleika Úkraínu í heiminum með hæfileikum, visku og óbugandi anda."
   ],
   "hip": [
    "Orða",
    "Heimsorða Hippókratesar",
    "„Grand Doctor“",
-   "Viðurkenning fyrir lækna og vísindamenn í læknisfræði."
+   "„Primum non nocere“ — orða fyrir lækna og vísindamenn sem þjóna æðsta gildinu: mannslífinu."
   ],
   "go": [
    "Verðlaun og orða",
    "Heimsorða",
    "„Grandees of Odessa“",
-   "Fyrir framúrskarandi framlag til velsældar Ódessu."
+   "Heiður þeim sem auka mikilfengleika, fegurð og velsæld Odessu — í heimaborginni og um allan heim."
   ],
   "sign": [
    "Heiðursmerki",
    "Heiðursmerki",
    "„Menningarerindreki“",
-   "Hluti af verðlaununum „Menningarerindrekstur“, með skírteini."
+   "Heiðursmerki verðlaunahafa „Menningarerindrekstrar“ með Hermesi — tákn sendiboða menningar milli þjóða."
   ],
   "muses": [
    "Orða",
    "Heraldísk orða",
    "níu músanna",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Bræðralag listamanna og hugsuða sem endurvekur parísarhefð „Níu systranna“."
   ]
  },
  "lEb": "Skrá",
@@ -164,14 +164,7 @@ KD_T["is"]={
  "fConsent": "Ég samþykki vinnslu og birtingu gagna og mynda á síðu samtakanna.",
  "fSend": "Senda",
  "fOk": "Takk! Tilnefningin hefur verið send.",
- "awOpts": [
-  "Verðlaunin „Menningarerindrekstur“",
-  "Orðan „Credo“",
-  "Verðlaunin „Mikilfengleiki úkraínsku konunnar“",
-  "Hippókratesarorðan",
-  "Heimsorða „Grandees of Odessa“",
-  "Merkið „Menningarerindreki“"
- ],
+ "awOpts": [ "Verðlaunin „Menningarerindrekstur“", "Heimsorða Gullstjörnu menningarerindrekstrar", "Orðan „Credo“", "Verðlaunin „Mikilfengleiki úkraínsku konunnar“", "Hippókratesarorðan", "Heimsorða „Grandees of Odessa“", "Heraldísk orða níu músanna", "Merkið „Menningarerindreki“" ],
  "brand": "<span class=\"ln\">Sendiráð</span><span class=\"ln\">menningarerindrekstrar</span>",
  "h1": "<span class=\"ln\">Sendiráð</span><span class=\"ln\">menningarerindrekstrar</span>",
  "foot": "<span class=\"ln\">Félagasamtök</span><span class=\"ln\">„Sendiráð menningarerindrekstrar“</span>",

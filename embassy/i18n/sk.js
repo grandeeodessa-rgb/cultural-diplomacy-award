@@ -64,49 +64,49 @@ KD_T["sk"]={
    "Cena a rád",
    "Medzinárodná cena",
    "„Kultúrna diplomacia“",
-   "Cena a Svetový rád Zlatej hviezdy kultúrnej diplomacie."
+   "Vysoká pocta tým, ktorí umením a činmi stavajú mosty medzi národmi a nesú svetu veľkosť ukrajinskej kultúry."
   ],
   "gs": [
    "Rád",
    "Svetový rád Zlatej hviezdy",
    "kultúrnej diplomacie",
-   "Najvyššie vyznamenanie, ktoré korunuje cestu laureáta ceny „Kultúrna diplomacia“."
+   "Najvyššie vyznamenanie kultúrnej diplomacie — zlatá hviezda, ktorá korunuje ušľachtilú cestu laureáta."
   ],
   "credo": [
    "Rád",
    "Svetový rád Zlatej hviezdy",
    "„Credo“",
-   "Rád „Credo-ad-Astra“, patent č. 25764."
+   "„Verím. Ku hviezdam!“ — rád pre tých, ktorých svetlo vedie ľudstvo k najvyšším ideálom."
   ],
   "velich": [
    "Cena a rád",
    "Medzinárodná cena",
    "„Veľkosť ženy Ukrajiny“",
-   "Cena a Svetový rád hviezdy „Veľkosť ženy Ukrajiny“."
+   "Pocta Ukrajinkám, ktorých talent, múdrosť a nezlomný duch rozmnožujú veľkosť Ukrajiny vo svete."
   ],
   "hip": [
    "Rád",
    "Svetový rád Hippokrata",
    "„Grand Doctor“",
-   "Ocenenie pre lekárov a vedcov v medicíne."
+   "„Primum non nocere“ — rád pre lekárov a vedcov, ktorí slúžia najvyššej hodnote: ľudskému životu."
   ],
   "go": [
    "Cena a rád",
    "Svetový rád",
    "„Grandees of Odessa“",
-   "Za mimoriadny prínos k prosperite Odesy."
+   "Pocta tým, ktorí rozmnožujú veľkosť, krásu a prosperitu Odesy — v rodnom meste aj na celom svete."
   ],
   "sign": [
    "Čestný odznak",
    "Čestný odznak",
    "„Kultúrny diplomat“",
-   "Súčasť ceny „Kultúrna diplomacia“, s preukazom."
+   "Čestný odznak laureáta „Kultúrnej diplomacie“ s Hermesom — symbol posla kultúry medzi národmi."
   ],
   "muses": [
    "Rád",
    "Heraldický rád",
    "Deviatich múz",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Bratstvo umelcov a mysliteľov, ktoré obnovuje parížsku tradíciu „Deviatich sestier“."
   ]
  },
  "lEb": "Register",
@@ -164,14 +164,7 @@ KD_T["sk"]={
  "fConsent": "Súhlasím so spracovaním a zverejnením údajov a fotografií na stránke organizácie.",
  "fSend": "Odoslať",
  "fOk": "Ďakujeme! Návrh bol odoslaný.",
- "awOpts": [
-  "Cena „Kultúrna diplomacia“",
-  "Rád „Credo“",
-  "Cena „Veľkosť ženy Ukrajiny“",
-  "Rád Hippokrata",
-  "Svetový rád „Grandees of Odessa“",
-  "Odznak „Kultúrny diplomat“"
- ],
+ "awOpts": [ "Cena „Kultúrna diplomacia“", "Svetový rád Zlatej hviezdy kultúrnej diplomacie", "Rád „Credo“", "Cena „Veľkosť ženy Ukrajiny“", "Rád Hippokrata", "Svetový rád „Grandees of Odessa“", "Heraldický rád Deviatich múz", "Odznak „Kultúrny diplomat“" ],
  "brand": "<span class=\"ln\">Veľvyslanectvo</span><span class=\"ln\">kultúrnej diplomacie</span>",
  "h1": "<span class=\"ln\">Veľvyslanectvo</span><span class=\"ln\">kultúrnej diplomacie</span>",
  "foot": "<span class=\"ln\">Občianske združenie</span><span class=\"ln\">„Veľvyslanectvo kultúrnej diplomacie“</span>",

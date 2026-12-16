@@ -64,49 +64,49 @@ KD_T["et"]={
    "Auhind ja orden",
    "Rahvusvaheline auhind",
    "„Kultuuridiplomaatia“",
-   "Auhind ja Kultuuridiplomaatia Kuldtähe maailmaorden."
+   "Kõrge austusavaldus neile, kes kunsti ja tegudega ehitavad sildu rahvaste vahel ning kannavad maailma ukraina kultuuri suurust."
   ],
   "gs": [
    "Orden",
    "Kultuuridiplomaatia",
    "Kuldtähe maailmaorden",
-   "Kõrgeim autasu, mis kroonib „Kultuuridiplomaatia“ auhinna laureaadi teekonda."
+   "Kultuuridiplomaatia kõrgeim autasu — kuldtäht, mis kroonib laureaadi üllast teekonda."
   ],
   "credo": [
    "Orden",
    "Kuldtähe maailmaorden",
    "„Credo“",
-   "Orden „Credo-ad-Astra“, patent nr 25764."
+   "„Ma usun. Tähtede poole!“ — orden neile, kelle valgus juhib inimkonda kõrgeimate ideaalide poole."
   ],
   "velich": [
    "Auhind ja orden",
    "Rahvusvaheline auhind",
    "„Ukraina naise suurus“",
-   "Auhind ja tähe maailmaorden „Ukraina naise suurus“."
+   "Austusavaldus Ukraina naistele, kelle anne, tarkus ja murdumatu vaim suurendavad Ukraina suurust maailmas."
   ],
   "hip": [
    "Orden",
    "Hippokratese maailmaorden",
    "„Grand Doctor“",
-   "Tunnustus arstidele ja meditsiiniteadlastele."
+   "„Primum non nocere“ — orden arstidele ja teadlastele, kes teenivad kõrgeimat väärtust: inimelu."
   ],
   "go": [
    "Auhind ja orden",
    "Maailmaorden",
    "„Grandees of Odessa“",
-   "Silmapaistva panuse eest Odessa heaolusse."
+   "Austusavaldus neile, kes suurendavad Odessa suurust, ilu ja heaolu — kodulinnas ja kogu maailmas."
   ],
   "sign": [
    "Aumärk",
    "Aumärk",
    "„Kultuuridiplomaat“",
-   "Auhinna „Kultuuridiplomaatia“ osa, tunnistusega."
+   "„Kultuuridiplomaatia“ laureaadi aumärk Hermesega — rahvastevahelise kultuurisaadiku sümbol."
   ],
   "muses": [
    "Orden",
    "Üheksa muusa",
    "heraldiline orden",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Kunstnike ja mõtlejate vennaskond, mis taaselustab Pariisi „Üheksa õe“ traditsiooni."
   ]
  },
  "lEb": "Register",
@@ -164,14 +164,7 @@ KD_T["et"]={
  "fConsent": "Nõustun andmete ja fotode töötlemise ning avaldamisega organisatsiooni lehel.",
  "fSend": "Saada",
  "fOk": "Aitäh! Ettepanek on saadetud.",
- "awOpts": [
-  "Auhind „Kultuuridiplomaatia“",
-  "Orden „Credo“",
-  "Auhind „Ukraina naise suurus“",
-  "Hippokratese orden",
-  "Maailmaorden „Grandees of Odessa“",
-  "Märk „Kultuuridiplomaat“"
- ],
+ "awOpts": [ "Auhind „Kultuuridiplomaatia“", "Kultuuridiplomaatia Kuldtähe maailmaorden", "Orden „Credo“", "Auhind „Ukraina naise suurus“", "Hippokratese orden", "Maailmaorden „Grandees of Odessa“", "Üheksa muusa heraldiline orden", "Märk „Kultuuridiplomaat“" ],
  "brand": "<span class=\"ln\">Kultuuridiplomaatia</span><span class=\"ln\">saatkond</span>",
  "h1": "<span class=\"ln\">Kultuuridiplomaatia</span><span class=\"ln\">saatkond</span>",
  "foot": "<span class=\"ln\">Mittetulundusühing</span><span class=\"ln\">„Kultuuridiplomaatia saatkond“</span>",

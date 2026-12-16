@@ -64,49 +64,49 @@ KD_T["ga"]={
    "Gradam agus ord",
    "Gradam Idirnáisiúnta",
    "“Taidhleoireacht Chultúrtha”",
-   "An gradam agus Ord Domhanda Réalta Óir na Taidhleoireachta Cultúrtha."
+   "Ardómós dóibh siúd a thógann droichid idir náisiúin trí ealaín agus trí ghníomh agus a iompraíonn mórgacht chultúr na hÚcráine chuig an domhan."
   ],
   "gs": [
    "Ord",
    "Ord Domhanda Réalta Óir",
    "na Taidhleoireachta Cultúrtha",
-   "An onóir is airde, a chorónaíonn slí buaiteora an ghradaim “Taidhleoireacht Chultúrtha”."
+   "An onóir is airde sa taidhleoireacht chultúrtha — réalta óir a chorónaíonn slí uasal buaiteora."
   ],
   "credo": [
    "Ord",
    "Ord Domhanda na Réalta Óir",
    "“Credo”",
-   "An t-ord “Credo-ad-Astra”, paitinn Uimh. 25764."
+   "“Creidim. Chun na réaltaí!” — ord dóibh siúd a dtreoraíonn a solas an cine daonna i dtreo na n-idéal is airde."
   ],
   "velich": [
    "Gradam agus ord",
    "Gradam Idirnáisiúnta",
    "“Mórgacht Bhean na hÚcráine”",
-   "An gradam agus Ord Domhanda na Réalta “Mórgacht Bhean na hÚcráine”."
+   "Ómós do mhná na hÚcráine a mhéadaíonn a dtallann, a gciall agus a spiorad dobhriste mórgacht na hÚcráine ar fud an domhain."
   ],
   "hip": [
    "Ord",
    "Ord Domhanda Hippocrates",
    "“Grand Doctor”",
-   "Onóir do dhochtúirí agus d’eolaithe leighis."
+   "“Primum non nocere” — ord do dhochtúirí agus d’eolaithe a fhreastalaíonn ar an luach is airde: an bheatha dhaonna."
   ],
   "go": [
    "Gradam agus ord",
    "Ord Domhanda",
    "“Grandees of Odessa”",
-   "As cion thar an gcoitiantacht do rathúnas Odesa."
+   "Ómós dóibh siúd a mhéadaíonn mórgacht, áilleacht agus rathúnas Odesa — ina gcathair dhúchais agus ar fud an domhain."
   ],
   "sign": [
    "Suaitheantas onóra",
    "Suaitheantas Onóra",
    "“Taidhleoir Cultúrtha”",
-   "Cuid den ghradam “Taidhleoireacht Chultúrtha”, le teastas."
+   "Suaitheantas onóra bhuaiteoir na “Taidhleoireachta Cultúrtha”, le Heirméas — siombail theachtaire an chultúir idir náisiúin."
   ],
   "muses": [
    "Ord",
    "Ord Araltach",
    "na Naoi Múis",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Bráithreachas ealaíontóirí agus smaointeoirí a athbheochan traidisiún Pháras “Les Neuf Sœurs”."
   ]
  },
  "lEb": "Clár",
@@ -164,14 +164,7 @@ KD_T["ga"]={
  "fConsent": "Aontaím le próiseáil agus foilsiú na sonraí agus na ngrianghraf ar shuíomh na heagraíochta.",
  "fSend": "Seol",
  "fOk": "Go raibh maith agat! Seoladh an t-ainmniúchán.",
- "awOpts": [
-  "Gradam “Taidhleoireacht Chultúrtha”",
-  "Ord “Credo”",
-  "Gradam “Mórgacht Bhean na hÚcráine”",
-  "Ord Hippocrates",
-  "Ord Domhanda “Grandees of Odessa”",
-  "Suaitheantas “Taidhleoir Cultúrtha”"
- ],
+ "awOpts": [ "Gradam “Taidhleoireacht Chultúrtha”", "Ord Domhanda Réalta Óir na Taidhleoireachta Cultúrtha", "Ord “Credo”", "Gradam “Mórgacht Bhean na hÚcráine”", "Ord Hippocrates", "Ord Domhanda “Grandees of Odessa”", "Ord Araltach na Naoi Múis", "Suaitheantas “Taidhleoir Cultúrtha”" ],
  "brand": "<span class=\"ln\">Ambasáid na</span><span class=\"ln\">Taidhleoireachta Cultúrtha</span>",
  "h1": "<span class=\"ln\">Ambasáid na</span><span class=\"ln\">Taidhleoireachta Cultúrtha</span>",
  "foot": "<span class=\"ln\">Eagraíocht phobail</span><span class=\"ln\">“Ambasáid na Taidhleoireachta Cultúrtha”</span>",
