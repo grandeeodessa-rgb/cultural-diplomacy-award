@@ -38,6 +38,14 @@ h1{font-size:1.3rem;line-height:1.3;color:#f0d68f;margin-top:10px;font-weight:70
 .pic img{position:absolute;left:0;top:0;display:block;width:100%;height:100%;object-fit:contain}
 .pic img.v{z-index:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
 .pic img.an{opacity:0}
+.pic svg.lib{position:absolute;inset:4%;width:92%;height:92%;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.lib .gm{transform-box:fill-box;transform-origin:center;animation:lgm 3.4s ease-in-out infinite}
+.lib .gm:nth-child(2){animation-delay:-.9s;animation-duration:4.1s}.lib .gm:nth-child(3){animation-delay:-1.7s}.lib .gm:nth-child(4){animation-delay:-2.6s;animation-duration:3.8s}
+.lib .gm:nth-child(5){animation-delay:-.4s;animation-duration:4.6s}.lib .gm:nth-child(6){animation-delay:-2.1s;animation-duration:5s}.lib .gm:nth-child(7){animation-delay:-3.1s;animation-duration:4.3s}.lib .gm:nth-child(8){animation-delay:-1.2s;animation-duration:3.6s}
+@keyframes lgm{0%,62%,100%{opacity:.55;transform:scale(.7)}74%{opacity:1;transform:scale(1.9)}84%{opacity:.8;transform:scale(1)}}
+.lib .glow{animation:lgw 5s ease-in-out infinite}
+@keyframes lgw{0%,100%{opacity:.55}50%{opacity:1}}
+
 .nm{display:block;margin-top:7px;font-size:.74rem;line-height:1.3;color:#f3ead2}
 .nm small{display:block;font-size:.92em;color:#d4af5f;font-family:system-ui,sans-serif;letter-spacing:.02em}
 h2{text-align:center;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:#d4af5f;font-family:system-ui,sans-serif;margin:26px 0 12px;font-weight:600}
@@ -71,7 +79,8 @@ var AW=[
  {u:"../order-credo/",i:"i/order-credo/knyha/img/order-star.webp",uk:["Всесвітній Орден Золотої Зірки","«Кредо»"],en:["World Order of the Golden Star","“Credo”"]},
  {u:"../order-hippocrates/",i:"i/cut-hip.webp",a:"i/order-hippocrates/order.jpg",uk:["Всесвітній орден Гіппократа","«Гранд Доктор»"],en:["World Order of Hippocrates","“Grand Doctor”"]},
  {u:"../grandy-odesy/",i:"i/cut-go.webp",a:"i/grandy-odesy/order.jpg",uk:["Всесвітній орден","«Гранди Одеси»"],en:["World Order","“Grandees of Odessa”"]},
- {u:"../order-nine-muses/",i:"i/cut-muses.webp",a:"i/order-nine-muses/order-square.jpg",k:.96,uk:["Орден Дев'яти Муз","PRO CULTURA"],en:["Order of the Nine Muses","PRO CULTURA"]}
+ {u:"../order-nine-muses/",i:"i/cut-muses.webp",a:"i/order-nine-muses/order-square.jpg",k:.96,uk:["Орден Дев'яти Муз","PRO CULTURA"],en:["Order of the Nine Muses","PRO CULTURA"]},
+ {u:"../embassy/biblioteka/",s:1,lang:1,uk:["Сайти-книги","Бібліотека альманахів"],en:["Book-Websites","Library of Almanacs"],ring:{uk:["БІБЛІОТЕКА","АЛЬМАНАХІВ"],en:["LIBRARY","OF ALMANACS"]}}
 ];
 var BK=[
  {u:{uk:"../order-golden-star/knyha/?lang=uk",en:"../order-golden-star/knyha/?lang=en"},uk:["Альманах кавалерів","Всесвітній орден Золотої Зірки культурної дипломатії"],en:["Almanac of the Holders","World Order of the Golden Star of Cultural Diplomacy"]},
@@ -84,6 +93,27 @@ var T={
  uk:{name:"Посольство культурної дипломатії",bar:"Орденська планка",more:"Сайти й альманахи",site:["Головний сайт","Посольство культурної дипломатії"],title:"Посольство культурної дипломатії — Орденська планка"},
  en:{name:"Embassy of Cultural Diplomacy",bar:"Ribbon Bar of Honours",more:"Websites and Almanacs",site:["Main website","Embassy of Cultural Diplomacy"],title:"Embassy of Cultural Diplomacy — Ribbon Bar of Honours"}
 };
+var LIBSVG='<svg class="lib" viewBox="0 0 200 200" aria-hidden="true"><defs>'+
+ '<linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c0"/><stop offset=".35" stop-color="#e3b95b"/><stop offset=".68" stop-color="#9a6a22"/><stop offset="1" stop-color="#f2d07c"/></linearGradient>'+
+ '<linearGradient id="lgD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b88a3a"/><stop offset="1" stop-color="#6b4614"/></linearGradient>'+
+ '<radialGradient id="lgB" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#2d4c9e"/><stop offset=".6" stop-color="#15296c"/><stop offset="1" stop-color="#0a1540"/></radialGradient>'+
+ '<radialGradient id="lgR" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>'+
+ '<path id="lgT" d="M30 100A70 70 0 0 1 170 100"/><path id="lgU" d="M21 100A79 79 0 0 0 179 100"/></defs>'+
+ '<circle cx="100" cy="100" r="98" fill="url(#lgG)"/><circle cx="100" cy="100" r="93" fill="none" stroke="#6b4614" stroke-width="1.2" opacity=".7"/>'+
+ '<circle cx="100" cy="100" r="89" fill="url(#lgB)" stroke="#5a3b10" stroke-width="1.5"/>'+
+ '<text font-family="Georgia,serif" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="url(#lgG)"><textPath href="#lgT" startOffset="50%" text-anchor="middle" class="r1"></textPath></text>'+
+ '<text font-family="Georgia,serif" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="url(#lgG)"><textPath href="#lgU" startOffset="50%" text-anchor="middle" class="r2"></textPath></text>'+
+ '<path d="M25 94l1.8 4.2 4.5.4-3.4 3 1 4.4-3.9-2.3-3.9 2.3 1-4.4-3.4-3 4.5-.4z" fill="url(#lgG)"/><path d="M175 94l1.8 4.2 4.5.4-3.4 3 1 4.4-3.9-2.3-3.9 2.3 1-4.4-3.4-3 4.5-.4z" fill="url(#lgG)"/>'+
+ '<circle cx="100" cy="100" r="61" fill="url(#lgB)" stroke="url(#lgG)" stroke-width="3.2"/>'+
+ '<circle cx="100" cy="88" r="38" fill="url(#lgR)" class="glow"/>'+
+ '<g stroke="url(#lgG)" stroke-width="1.3" stroke-linecap="round" opacity=".8"><path d="M100 88V60M100 88L84 64M100 88L116 64M100 88L72 72M100 88L128 72M100 88L91 61M100 88L109 61"/></g>'+
+ '<path d="M100 51l2.4 5.6 6 .5-4.6 4 1.4 5.9-5.2-3.1-5.2 3.1 1.4-5.9-4.6-4 6-.5z" fill="#fff6d6"/>'+
+ '<path d="M100 130C86 122 70 120 52 124V96C70 92 86 94 100 102C114 94 130 92 148 96V124C130 120 114 122 100 130Z" fill="url(#lgD)"/>'+
+ '<path d="M100 125C88 117 73 115 57 118V90C73 86 88 88 100 96Z" fill="url(#lgG)" stroke="#6b4614" stroke-width=".8"/>'+
+ '<path d="M100 125C112 117 127 115 143 118V90C127 86 112 88 100 96Z" fill="url(#lgG)" stroke="#6b4614" stroke-width=".8"/>'+
+ '<g fill="none" stroke="#7a5218" stroke-width=".9" opacity=".75"><path d="M64 96C75 93 86 94 95 99M64 102C75 99 86 100 95 105M64 108C75 105 86 106 95 111M64 114C75 111 86 112 95 117"/><path d="M136 96C125 93 114 94 105 99M136 102C125 99 114 100 105 105M136 108C125 105 114 106 105 111M136 114C125 111 114 112 105 117"/></g>'+
+ '<path d="M100 96V125" stroke="#6b4614" stroke-width="1.2"/>'+
+ '<g class="gems" fill="#fff"><circle class="gm" cx="100" cy="5.5" r="2.6"/><circle class="gm" cx="194.5" cy="100" r="2.6"/><circle class="gm" cx="100" cy="194.5" r="2.6"/><circle class="gm" cx="5.5" cy="100" r="2.6"/><circle class="gm" cx="167" cy="33" r="2"/><circle class="gm" cx="33" cy="167" r="2"/><circle class="gm" cx="33" cy="33" r="2"/><circle class="gm" cx="167" cy="167" r="2"/></g></svg>';
 function q(s){return document.querySelector(s)}
 function set(l){
   if(!T[l])l="uk";
@@ -94,14 +124,16 @@ function set(l){
   var ql=l==="en"?"?lang=en":"";
   q(".emb").href="../embassy/"+ql;
   if(!q("#bar").children.length){
-    q("#bar").innerHTML=AW.map(function(a,k){return '<a class="aw" data-k="'+k+'"><span class="pic"><span class="z"'+(a.z?' style="transform:scale('+a.z+')"':'')+'><img class="v" src="'+a.i+'" alt=""'+(a.k?' style="transform:scale('+a.k+')"':'')+'>'+(a.a?'<img class="an" src="'+a.a+'" alt="">':'')+'</span></span><span class="nm"><small></small><b></b></span></a>'}).join("");
+    q("#bar").innerHTML=AW.map(function(a,k){return '<a class="aw" data-k="'+k+'"><span class="pic">'+(a.s?LIBSVG:'<span class="z"'+(a.z?' style="transform:scale('+a.z+')"':'')+'><img class="v" src="'+a.i+'" alt=""'+(a.k?' style="transform:scale('+a.k+')"':'')+'>'+(a.a?'<img class="an" src="'+a.a+'" alt="">':'')+'</span>')+'</span><span class="nm"><small></small><b></b></span></a>'}).join("");
   }
-  [].forEach.call(document.querySelectorAll(".aw"),function(e){var a=AW[+e.dataset.k];e.href=a.u+(a.lang?(l==="en"?"?lang=en":"?lang=uk"):ql);e.querySelector("small").textContent=a[l][0];e.querySelector("b").textContent=a[l][1];e.setAttribute("aria-label",a[l].join(" "))});
+  [].forEach.call(document.querySelectorAll(".aw"),function(e){var a=AW[+e.dataset.k];e.href=a.u+(a.lang?(l==="en"?"?lang=en":"?lang=uk"):ql);e.querySelector("small").textContent=a[l][0];e.querySelector("b").textContent=a[l][1];e.setAttribute("aria-label",a[l].join(" "));if(a.ring){e.querySelector(".r1").textContent=a.ring[l][0];e.querySelector(".r2").textContent=a.ring[l][1]}});
   q("#btns").innerHTML='<a class="btn main" href="../embassy/'+ql+'">'+t.site[0]+'<br>'+t.site[1]+'</a>'+BK.map(function(b){return '<a class="btn" href="'+b.u[l]+'"><small>'+b[l][0]+'</small>'+b[l][1]+'</a>'}).join("");
 }
+function mid(){var b=q("#bar"),n=getComputedStyle(b).gridTemplateColumns.split(" ").length,last=b.lastElementChild,c=b.children.length;last.style.gridColumn=(c%n===1&&n%2===1)?String((n+1)/2):"";}
+window.addEventListener("resize",mid);
 [].forEach.call(document.querySelectorAll(".lang button"),function(b){b.addEventListener("click",function(){set(b.dataset.l)})});
 var l0="uk";try{l0=new URLSearchParams(location.search).get("lang")||localStorage.getItem("planka-lang")||"uk"}catch(e){}
-set(l0);
+set(l0);mid();
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 })();
 </script>
