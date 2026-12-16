@@ -52,7 +52,7 @@ h2{text-align:center;font-size:.8rem;letter-spacing:.22em;text-transform:upperca
 .btns{display:grid;grid-template-columns:1fr;gap:10px}
 .btn{display:block;padding:13px 16px;border:1px solid rgba(212,175,95,.6);border-radius:14px;background:rgba(212,175,95,.09);text-align:center;font-size:.92rem;line-height:1.35}
 .btn.main{background:linear-gradient(180deg,#e7c67a,#b88d3e);color:#0b1433;font-weight:700;border-color:#e7c67a}
-.btn small{display:block;font-size:.78em;color:#d4af5f;font-family:system-ui,sans-serif}
+.btn small{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px;font:800 1.08em/1.2 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f3d995;text-shadow:0 0 10px rgba(243,217,149,.55),0 0 22px rgba(212,175,95,.35)}.btn small .al{min-width:0;white-space:normal;text-wrap:balance;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:keep-all}.btn small .tw{flex:none;width:18px;height:18px;fill:#ffe9a8;filter:drop-shadow(0 0 4px #ffd76a) drop-shadow(0 0 9px rgba(255,215,106,.7));animation:twk 1.9s ease-in-out infinite}.btn small .tw.r{animation-delay:-.95s}.btn:nth-child(3n) small .tw{animation-duration:2.3s}.btn:nth-child(3n+1) small .tw{animation-duration:1.6s}@keyframes twk{0%,100%{opacity:.35;transform:scale(.55) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
 @media (min-width:600px){.btns{grid-template-columns:1fr 1fr}.btn.main{grid-column:1/-1}}
 </style>
 </head>
@@ -93,6 +93,7 @@ var T={
  uk:{name:"Посольство культурної дипломатії",bar:"Орденська планка",more:"Сайти й альманахи",site:["Головний сайт","Посольство культурної дипломатії"],title:"Посольство культурної дипломатії — Орденська планка"},
  en:{name:"Embassy of Cultural Diplomacy",bar:"Ribbon Bar of Honours",more:"Websites and Almanacs",site:["Main website","Embassy of Cultural Diplomacy"],title:"Embassy of Cultural Diplomacy — Ribbon Bar of Honours"}
 };
+var TWS='<svg class="tw" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0z"/></svg>';
 var LIBSVG='<svg class="lib" viewBox="0 0 200 200" aria-hidden="true"><defs>'+
  '<linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c0"/><stop offset=".35" stop-color="#e3b95b"/><stop offset=".68" stop-color="#9a6a22"/><stop offset="1" stop-color="#f2d07c"/></linearGradient>'+
  '<linearGradient id="lgD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b88a3a"/><stop offset="1" stop-color="#6b4614"/></linearGradient>'+
@@ -127,7 +128,7 @@ function set(l){
     q("#bar").innerHTML=AW.map(function(a,k){return '<a class="aw" data-k="'+k+'"><span class="pic">'+(a.s?LIBSVG:'<span class="z"'+(a.z?' style="transform:scale('+a.z+')"':'')+'><img class="v" src="'+a.i+'" alt=""'+(a.k?' style="transform:scale('+a.k+')"':'')+'>'+(a.a?'<img class="an" src="'+a.a+'" alt="">':'')+'</span>')+'</span><span class="nm"><small></small><b></b></span></a>'}).join("");
   }
   [].forEach.call(document.querySelectorAll(".aw"),function(e){var a=AW[+e.dataset.k];e.href=a.u+(a.lang?(l==="en"?"?lang=en":"?lang=uk"):ql);e.querySelector("small").textContent=a[l][0];e.querySelector("b").textContent=a[l][1];e.setAttribute("aria-label",a[l].join(" "));if(a.ring){e.querySelector(".r1").textContent=a.ring[l][0];e.querySelector(".r2").textContent=a.ring[l][1]}});
-  q("#btns").innerHTML='<a class="btn main" href="../embassy/'+ql+'">'+t.site[0]+'<br>'+t.site[1]+'</a>'+BK.map(function(b){return '<a class="btn" href="'+b.u[l]+'"><small>'+b[l][0]+'</small>'+b[l][1]+'</a>'}).join("");
+  q("#btns").innerHTML='<a class="btn main" href="../embassy/'+ql+'">'+t.site[0]+'<br>'+t.site[1]+'</a>'+BK.map(function(b){return '<a class="btn" href="'+b.u[l]+'"><small>'+TWS+'<span class="al">'+b[l][0]+'</span>'+TWS.replace('tw"','tw r"')+'</small>'+b[l][1]+'</a>'}).join("");
 }
 function mid(){var b=q("#bar"),n=getComputedStyle(b).gridTemplateColumns.split(" ").length,last=b.lastElementChild,c=b.children.length;last.style.gridColumn=(c%n===1&&n%2===1)?String((n+1)/2):"";}
 window.addEventListener("resize",mid);
