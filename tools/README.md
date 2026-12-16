@@ -1,7 +1,6 @@
 # Інструменти сайтів (для Claude)
 
-- `build_embassy.py` + `embassy_template.html` + `embassy_langs.py` + `reg.json` — збирають `embassy/index.html` (46 мов, реєстр лауреатів).
-  Запуск: скопіювати `embassy_template.html` і `reg.json` у `/home/claude/work/`, скрипти — у `/home/claude/scripts/`, потім `python3 build_embassy.py`.
+- ЗАСТАРІЛО, не запускати: `build_embassy.py` + `embassy_template.html` + `embassy_langs.py` + `reg.json` колись збирали `embassy/index.html` одним файлом. Тепер сторінка розділена (`embassy/i18n/<код>.js`, `embassy.js`, `registry.js`, `lib-books.js`, `embassy.css`) і правиться напряму — див. ARCHITECTURE.md, розділ «Сторінка Посольства».
 - `build_cd.py`, `vas_build.py`, `kuchma_build.py`, `ogan_build.py` … — сторінки лауреатів «Культурна дипломатія».
 - `build_credo2_base.py`, `credo_people2.py`, `ogan_credo.py` — сторінки ордена «Кредо».
 - `hip_*.py` — орден Гіппократа.

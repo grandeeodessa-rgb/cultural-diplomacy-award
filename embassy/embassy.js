@@ -1,0 +1,60 @@
+// Код сторінки Посольства. Тексти мов — embassy/i18n/<код>.js (KD_T), реєстр — registry.js, полиця — lib-books.js.
+const T = KD_T;
+const AW = [
+  {k:"cd", p:"../", img:"../laureates/ivan-marchuk/emblem.jpg"},
+  {k:"gs", p:"../order-golden-star/", img:"../order-golden-star/knyha/img/order-photo.jpg"},
+  {k:"credo", p:"../order-credo/", img:"../order-credo/star.jpg"},
+  {k:"velich", p:"../velich-zhinky-ukrainy/", img:"../velich-zhinky-ukrainy/medal.jpg"},
+  {k:"hip", p:"../order-hippocrates/", img:"../order-hippocrates/order-square.jpg"},
+  {k:"go", p:"../grandy-odesy/", img:"../grandy-odesy/order-square.jpg"},
+  {k:"muses", p:"../order-nine-muses/", img:"../order-nine-muses/order-square.jpg"},
+  {k:"sign", p:"../cultural-diplomat/", img:"../media/cultural-diplomat-badge.png"}
+];
+const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}</span>`;
+let L, code="uk", filter="all";
+const $ = s => document.querySelector(s);
+function fit(){document.querySelectorAll(".ln").forEach(e=>{e.style.fontSize="";if(!e.offsetParent)return;let f=parseFloat(getComputedStyle(e).fontSize),k=0;while(e.scrollWidth>e.clientWidth+1&&f>6&&k++<80){f-=.5;e.style.fontSize=f+"px";}});}
+function renderReg(){
+  const q=($("#q").value||"").toLowerCase().trim();
+  const list=REG.filter(r=>(filter==="all"||r.k===filter)&&(!q||(r.n+" "+r.l+" "+(r.nat||"")).toLowerCase().includes(q)));
+  $("#reg").innerHTML=list.map(r=>`<a class="lc" href="${r.u||`../laureates/${r.s}/`}"><img src="${r.im||`../laureates/${r.s}/${r.img}`}" alt="" loading="lazy"><div><b>${r.n}</b><small>${r.l}${r.nat?` · ${r.nat}`:""} ${r.fl}</small><i class="${r.k}">${L.kinds[r.k]}</i></div></a>`).join("");
+  $("#count").textContent=L.found.replace("{n}",list.length);
+}
+function renderLib(c){const L2=LIB_T[c];$("#libEb").textContent=L2.eb;$("#libH").innerHTML=L2.h;$("#libP").textContent=L2.p;$("#libMore").textContent=L2.more;$("#libMore").href="biblioteka/?lang="+c;
+  $("#libShelf").innerHTML=LIB_BOOKS.map(b=>{const t=b[c],u=b.url[c];const inner=`<span class="cv"><img${b.rd?' class="rd"':""} src="${b.img}" alt="" loading="lazy"><span class="k"><span class="ln">${t[0]}</span></span><span class="nm"><span class="ln">${t[1]}</span><span class="ln s">${t[2]}</span></span></span>`;
+  return `<div class="slot${u?"":" soon"}">`+(u?`<a class="book" href="${u}" aria-label="${t[0]} — ${t[1]} ${t[2]}">${inner}</a>`:`<span class="book">${inner}<span class="badge"><span class="ln">${L2.soon}</span></span></span>`)+`<div class="cap"><span class="ln">${L2.cap}</span></div></div>`;}).join("");}
+let want="uk";
+function setLang(c){
+  if(KD_LANGS.indexOf(c)<0) c="uk";
+  want=c;
+  if(!T[c]){kdLoad(c).then(()=>{if(want===c)setLang(c);},()=>{if(want===c)setLang("uk");});return;}
+  code=c; L=T[c];
+  try{localStorage.setItem("kd-lang",c)}catch(e){}
+  document.documentElement.lang=c; document.title=L.title;
+  document.querySelectorAll("[data-t]").forEach(el=>{if(L[el.dataset.t]!=null) el.innerHTML=L[el.dataset.t];});
+  $("#langs").value=c; document.querySelectorAll("#lflags button").forEach(b=>b.classList.toggle("active",b.dataset.l===c)); document.documentElement.dir=["ar","he"].includes(c)?"rtl":"ltr";
+  $("#dirs").innerHTML=L.dirs.map(([e,t])=>`<li><span>${e}</span><div>${t}</div></li>`).join("");
+  $("#powers").innerHTML=L.powers.map(([e,t])=>`<li><span>${e}</span><div>${t}</div></li>`).join("");
+  $("#awgrid").innerHTML=AW.map(a=>{const d=L.aw[a.k];return `<a class="aw" href="${a.p}"><img src="${a.img}" alt="" loading="lazy"><span class="tag">${d[0]}</span><span class="nm">${ln(d[1])}${d[2]?`<span class="ln s">${d[2]}</span>`:""}</span><p>${d[3]}</p><em>${L.open}</em></a>`}).join("");
+  $("#chips").innerHTML=[["all",L.all],["cd",L.kinds.cd],["credo",L.kinds.credo],["velich",L.kinds.velich],["hip",L.kinds.hip],["go",L.kinds.go]].map(([k,t])=>`<button class="chip${k===filter?" active":""}" data-k="${k}">${t} (${k==="all"?REG.length:REG.filter(r=>r.k===k).length})</button>`).join("");
+  $("#nLib").textContent=c==="uk"?"Бібліотека альманахів":"Library of Almanacs"; renderLib(c==="uk"?"uk":"en");
+  $("#q").placeholder=L.search;
+  $("#f-award").innerHTML=L.awOpts.map(o=>`<option>${o}</option>`).join("");
+  renderReg(); fit();
+}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filter=b.dataset.k;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));renderReg();});
+$("#q").addEventListener("input",renderReg);
+$("#langs").addEventListener("change",e=>setLang(e.target.value));
+$("#lflags").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.l);});
+$("#burger").addEventListener("click",()=>$("#menu").classList.toggle("open"));
+$("#menu").addEventListener("click",e=>{if(e.target.closest("a"))$("#menu").classList.remove("open");});
+$("#sLaur").textContent=new Set(REG.map(r=>r.s)).size;
+$("#sCountries").textContent=KD_LANGS.length;
+$("#form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const data={_subject:"Кандидатура — сайт ГО «Посольство культурної дипломатії»",name:$("#f-name").value,country:$("#f-country").value,award:$("#f-award").value,contact:$("#f-contact").value,about:$("#f-about").value,consent:"так",lang:code};
+  try{const r=await fetch("https://formsubmit.co/ajax/grin_baron@ukr.net",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});if(!r.ok)throw 0;}catch(err){}
+  $("#ok").hidden=false; e.target.reset();
+});
+addEventListener("resize",fit); if(document.fonts) document.fonts.ready.then(fit);
+setLang(KD_START);
