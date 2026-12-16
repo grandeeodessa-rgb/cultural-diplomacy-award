@@ -176,4 +176,41 @@
     if (document.fonts) document.fonts.ready.then(function () { fit(sec); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
+
+  /* Кнопка «Бібліотека альманахів» — лише там, де на головній сторінці сайту стоїть місце [data-snv-lib]
+     (сторінки лауреатів, альманахи й грамоти такого місця не мають). */
+  var LIBT = { uk: "Бібліотека альманахів", en: "Library of Almanacs", fr: "Bibliothèque des almanachs", de: "Almanach-Bibliothek", ja: "年鑑ライブラリー" };
+  var LIBI = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg>';
+  function libMount() {
+    if (/\/(laureates|knyha|orden-knyha|planka)\//.test(location.pathname)) return;
+    var spots = document.querySelectorAll("[data-snv-lib]");
+    if (!spots.length) return;
+    var lcss = document.createElement("style");
+    lcss.textContent =
+      ".snv-libwrap{position:relative;z-index:6;display:flex;justify-content:center;padding:12px 12px 4px}" +
+      ".snv-libwrap[data-snv-lib=start]{justify-content:flex-start;padding:0 0 18px}" +
+      ".snv-lib{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;max-width:100%;padding:11px 20px 11px 14px;border-radius:999px;text-decoration:none;" +
+      "background:linear-gradient(180deg,#f3d995,#c99a3e);color:#1a1405;font:700 14px/1.2 Montserrat,'Segoe UI',Arial,sans-serif;letter-spacing:.01em;" +
+      "box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 2px rgba(255,255,255,.35) inset;transition:transform .2s,filter .2s}" +
+      ".snv-lib:hover{transform:translateY(-2px);filter:brightness(1.06)}" +
+      ".snv-lib:focus-visible{outline:3px solid #fff;outline-offset:3px}" +
+      ".snv-lib svg{flex:none}" +
+      ".snv-lib span{white-space:nowrap;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:keep-all}" +
+      ".snv-lib::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:snvLibGloss 5s ease-in-out infinite;pointer-events:none}" +
+      "@keyframes snvLibGloss{0%,62%{left:-60%}100%{left:130%}}";
+    document.head.appendChild(lcss);
+    var links = [];
+    [].forEach.call(spots, function (sp) {
+      sp.classList.add("snv-libwrap");
+      var a = document.createElement("a"); a.className = "snv-lib"; sp.appendChild(a); links.push(a);
+    });
+    function upd() {
+      var l = (document.documentElement.lang || "uk").slice(0, 2), t = LIBT[l] || (l === "ru" ? LIBT.uk : LIBT.en);
+      var q = (l === "uk" || l === "ru") ? "uk" : "en";
+      links.forEach(function (a) { a.href = ROOT + "embassy/biblioteka/?lang=" + q; a.innerHTML = LIBI + "<span>" + t + "</span>"; a.setAttribute("lang", LIBT[l] ? l : q); });
+    }
+    upd();
+    new MutationObserver(upd).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", libMount); else libMount();
 })();
