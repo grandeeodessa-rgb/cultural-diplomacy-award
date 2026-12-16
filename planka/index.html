@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Посольство культурної дипломатії — Орденська планка</title>
+<meta name="description" content="Орденська планка нагород ГО «Посольство культурної дипломатії»">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1433">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Посольство">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#050817 radial-gradient(ellipse 120% 70% at 50% -10%,#1d2c63 0,#0c1433 45%,#050817 85%) fixed;min-height:100%}
+body{font-family:Georgia,"Times New Roman",serif;color:#f3ead2;min-height:100vh;padding:calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+body,a,span,b,h1,h2,small{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-wrap:normal;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto}
+.lang{display:flex;justify-content:flex-end}
+.lang div{display:inline-flex;border:1px solid #d4af5f;border-radius:999px;overflow:hidden;background:rgba(7,11,26,.55)}
+.lang button{border:0;background:transparent;color:#d4af5f;font:700 .8rem/1 system-ui,sans-serif;letter-spacing:.08em;padding:9px 14px;cursor:pointer}
+.lang button.on{background:#d4af5f;color:#0b1433}
+header{text-align:center;margin:4px 0 22px}
+.emb{position:relative;display:inline-block;width:150px;max-width:44vw}
+.emb img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 18px rgba(212,175,95,.35))}
+h1{font-size:1.3rem;line-height:1.3;color:#f0d68f;margin-top:10px;font-weight:700;letter-spacing:.02em}
+.sub{margin-top:4px;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:#d4af5f;font-family:system-ui,sans-serif}
+.bar{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 10px;padding:16px 10px;border:1px solid rgba(212,175,95,.45);border-radius:18px;background:rgba(7,11,26,.45);box-shadow:inset 0 0 0 4px rgba(212,175,95,.06)}
+.aw{display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:12px;padding:4px 2px 6px;transition:transform .2s}
+.aw:active{transform:scale(.96)}
+.pic{position:relative;display:block;width:100%;aspect-ratio:1;max-width:120px}
+.pic img{display:block;width:100%;height:100%;object-fit:contain}
+.pic img.rd{border-radius:50%}
+.pic img.sq{border-radius:10px}
+.nm{display:block;margin-top:7px;font-size:.74rem;line-height:1.3;color:#f3ead2}
+.nm small{display:block;font-size:.92em;color:#d4af5f;font-family:system-ui,sans-serif;letter-spacing:.02em}
+h2{text-align:center;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:#d4af5f;font-family:system-ui,sans-serif;margin:26px 0 12px;font-weight:600}
+.btns{display:grid;grid-template-columns:1fr;gap:10px}
+.btn{display:block;padding:13px 16px;border:1px solid rgba(212,175,95,.6);border-radius:14px;background:rgba(212,175,95,.09);text-align:center;font-size:.92rem;line-height:1.35}
+.btn.main{background:linear-gradient(180deg,#e7c67a,#b88d3e);color:#0b1433;font-weight:700;border-color:#e7c67a}
+.btn small{display:block;font-size:.78em;color:#d4af5f;font-family:system-ui,sans-serif}
+@media (min-width:600px){.btns{grid-template-columns:1fr 1fr}.btn.main{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lang"><div role="group" aria-label="Мова / Language"><button type="button" data-l="uk">УКР</button><button type="button" data-l="en">ENG</button></div></div>
+  <header>
+    <a class="emb" href="../embassy/" data-href="../embassy/"><img src="i/logo.png" alt="" width="420" height="380"></a>
+    <h1 data-t="name"></h1>
+    <div class="sub" data-t="bar"></div>
+  </header>
+  <nav class="bar" id="bar"></nav>
+  <h2 data-t="more"></h2>
+  <nav class="btns" id="btns"></nav>
+</div>
+<script>
+(function(){
+var AW=[
+ {u:"../order-golden-star/",i:"i/order-golden-star/knyha/img/order-star.webp",uk:["Всесвітній орден Золотої Зірки","культурної дипломатії"],en:["World Order of the Golden Star","of Cultural Diplomacy"]},
+ {u:"../",i:"i/laureates/ivan-marchuk/emblem.jpg",c:"rd",uk:["Міжнародна премія","«Культурна дипломатія»"],en:["International Award","“Cultural Diplomacy”"]},
+ {u:"../cultural-diplomat/",i:"i/cultural-diplomat/medal.png",uk:["Почесний знак","«Культурний дипломат»"],en:["Badge of Honour","“Cultural Diplomat”"]},
+ {u:"../velich-zhinky-ukrainy/",i:"i/velich-zhinky-ukrainy/medal.jpg",c:"rd",uk:["Міжнародна премія","«Велич Жінки України»"],en:["International Award","“Greatness of the Woman of Ukraine”"]},
+ {u:"../velich-zhinky-ukrainy/orden-knyha/",i:"i/velich-zhinky-ukrainy/orden-knyha/img/order-star.webp",uk:["Всесвітній орден Зірки","«Велич Жінки України»"],en:["World Order of the Star","“Greatness of the Woman of Ukraine”"],lang:1},
+ {u:"../order-credo/",i:"i/order-credo/star.jpg",c:"sq",uk:["Всесвітній Орден Золотої Зірки","«Кредо»"],en:["World Order of the Golden Star","“Credo”"]},
+ {u:"../order-hippocrates/",i:"i/order-hippocrates/order-square.jpg",c:"sq",uk:["Всесвітній орден Гіппократа","«Гранд Доктор»"],en:["World Order of Hippocrates","“Grand Doctor”"]},
+ {u:"../grandy-odesy/",i:"i/grandy-odesy/order-square.jpg",c:"sq",uk:["Всесвітній орден","«Гранди Одеси»"],en:["World Order","“Grandees of Odessa”"]},
+ {u:"../order-nine-muses/",i:"i/order-nine-muses/order-square.jpg",c:"sq",uk:["Орден Дев'яти Муз","PRO CULTURA"],en:["Order of the Nine Muses","PRO CULTURA"]}
+];
+var BK=[
+ {u:{uk:"../order-golden-star/knyha/?lang=uk",en:"../order-golden-star/knyha/?lang=en"},uk:["Альманах кавалерів","Всесвітній орден Золотої Зірки культурної дипломатії"],en:["Almanac of the Holders","World Order of the Golden Star of Cultural Diplomacy"]},
+ {u:{uk:"../velich-zhinky-ukrainy/knyha/?lang=uk",en:"../velich-zhinky-ukrainy/knyha/?lang=en"},uk:["Альманах лауреаток","Міжнародна премія «Велич Жінки України»"],en:["Almanac of the Laureates","International Award “Greatness of the Woman of Ukraine”"]},
+ {u:{uk:"../velich-zhinky-ukrainy/orden-knyha/?lang=uk",en:"../velich-zhinky-ukrainy/orden-knyha/?lang=en"},uk:["Альманах кавалерок","Всесвітній орден Зірки «Велич Жінки України»"],en:["Almanac of the Holders","World Order of the Star “Greatness of the Woman of Ukraine”"]},
+ {u:{uk:"../order-credo/knyha/?lang=uk",en:"../order-credo/knyha/?lang=en"},uk:["Альманах кавалерів","Всесвітній Орден Золотої Зірки «Кредо»"],en:["Almanac of the Holders","World Order of the Golden Star “Credo”"]},
+ {u:{uk:"../order-nine-muses/knyha/?lang=uk",en:"../order-nine-muses/knyha/?lang=en"},uk:["Альманах ордена","Орден Дев'яти Муз"],en:["Almanac of the Order","Order of the Nine Muses"]}
+];
+var T={
+ uk:{name:"Посольство культурної дипломатії",bar:"Орденська планка",more:"Сайти й альманахи",site:["Головний сайт","Посольство культурної дипломатії"],title:"Посольство культурної дипломатії — Орденська планка"},
+ en:{name:"Embassy of Cultural Diplomacy",bar:"Ribbon Bar of Honours",more:"Websites and Almanacs",site:["Main website","Embassy of Cultural Diplomacy"],title:"Embassy of Cultural Diplomacy — Ribbon Bar of Honours"}
+};
+function q(s){return document.querySelector(s)}
+function set(l){
+  if(!T[l])l="uk";
+  try{localStorage.setItem("planka-lang",l)}catch(e){}
+  var t=T[l];document.documentElement.lang=l;document.title=t.title;
+  [].forEach.call(document.querySelectorAll("[data-t]"),function(e){e.textContent=t[e.dataset.t]});
+  [].forEach.call(document.querySelectorAll(".lang button"),function(b){b.classList.toggle("on",b.dataset.l===l);b.setAttribute("aria-pressed",b.dataset.l===l)});
+  var ql=l==="en"?"?lang=en":"";
+  q(".emb").href="../embassy/"+ql;
+  if(!q("#bar").children.length){
+    q("#bar").innerHTML=AW.map(function(a,k){return '<a class="aw" data-k="'+k+'"><span class="pic"><img'+(a.c?' class="'+a.c+'"':'')+' src="'+a.i+'" alt="" width="360" height="360"></span><span class="nm"><small></small><b></b></span></a>'}).join("");
+  }
+  [].forEach.call(document.querySelectorAll(".aw"),function(e){var a=AW[+e.dataset.k];e.href=a.u+(a.lang?(l==="en"?"?lang=en":"?lang=uk"):ql);e.querySelector("small").textContent=a[l][0];e.querySelector("b").textContent=a[l][1];e.setAttribute("aria-label",a[l].join(" "))});
+  q("#btns").innerHTML='<a class="btn main" href="../embassy/'+ql+'">'+t.site[0]+'<br>'+t.site[1]+'</a>'+BK.map(function(b){return '<a class="btn" href="'+b.u[l]+'"><small>'+b[l][0]+'</small>'+b[l][1]+'</a>'}).join("");
+}
+[].forEach.call(document.querySelectorAll(".lang button"),function(b){b.addEventListener("click",function(){set(b.dataset.l)})});
+var l0="uk";try{l0=new URLSearchParams(location.search).get("lang")||localStorage.getItem("planka-lang")||"uk"}catch(e){}
+set(l0);
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+})();
+</script>
+<script src="../assets/starsky.js" data-mode="page"></script>
+<script src="../assets/stone-sparkle.js"></script>
+</body>
+</html>
