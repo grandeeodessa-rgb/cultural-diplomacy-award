@@ -19,14 +19,13 @@
     "order-golden-star/knyha/img/order-photo.jpg": [[50,22.8,1.1],[49.9,75.7,1.1]],
     "order-golden-star/knyha/img/order-star.webp": [[50,13.3,1.3],[50,86,1.3],[50,1.6,1,"g"],[98,50,1,"g"],[2,50,1,"g"]],
     "velich-zhinky-ukrainy/orden-knyha/img/order-star.webp": [[50,27,2.1],[49.5,3,1.1],[93.5,47,1.1],[6,46,1.1],[50,95,1.1]],
-    "velich-zhinky-ukrainy/orden-knyha-3d/img/order-star.webp": [[50,27,2.1],[49.5,3,1.1],[93.5,47,1.1],[6,46,1.1],[50,95,1.1]],
     "velich-zhinky-ukrainy/knyha/img/medal.jpg": [[50,26,2.4,"g"]],
     "laureates/oleh-pinchuk/credo-star.jpg": [[46.3,33.3,1.1],[57.7,38.3,1.1],[31.6,42.8,1.1],[35.8,43.7,1.1],[43.9,48.4,1.1],[56.9,49.6,1.1],[45.7,53.1,1.1],[62.7,53,1.1],[67.1,56.2,1.1],[43.7,60.1,1.1],[60.5,63.6,1.1],[36.9,62.7,1.3,"r"]],
     "laureates/oleh-pinchuk/order-full.jpg": [[50,23,1.1],[50,76,1.1]],
     "order-nine-muses/order-square.jpg": [[49,9.1,1.8],[75.4,18.4,1.8],[89.6,42.8,1.8],[84.1,69.8,1.8],[64.2,87.6,1.8],[35.8,87.6,1.8],[15.2,69.8,1.8],[10.6,42.8,1.8],[24.1,19.3,1.8],[49.6,49.3,1.2,"g"]]
   };
   // найменший розмір зображення (px), з якого камені мерехтять: дрібні копії знака лишаються спокійними
-  var MIN = { "laureates/oleh-pinchuk/credo-star.jpg": 90, "order-golden-star/knyha/img/order-star.webp": 80, "velich-zhinky-ukrainy/orden-knyha/img/order-star.webp": 80, "velich-zhinky-ukrainy/orden-knyha-3d/img/order-star.webp": 80, "order-credo/star.jpg": 90, "order-credo/knyha/img/order-photo.jpg": 90, "order-credo/knyha/img/order-star.webp": 96 };
+  var MIN = { "laureates/oleh-pinchuk/credo-star.jpg": 90, "order-golden-star/knyha/img/order-star.webp": 80, "velich-zhinky-ukrainy/orden-knyha/img/order-star.webp": 80, "order-credo/star.jpg": 90, "order-credo/knyha/img/order-photo.jpg": 90, "order-credo/knyha/img/order-star.webp": 96 };
   if (false) return;
 
   var css =
