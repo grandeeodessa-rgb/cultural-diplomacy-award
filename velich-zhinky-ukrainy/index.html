@@ -213,7 +213,7 @@ p{margin:0 0 14px}a{color:inherit}
       <div class="alm-t">
         <div class="alm-k">📖 Альманах</div>
         <b>Альманах лауреаток Міжнародної премії «Велич Жінки України»</b>
-        <small>18 лауреаток і кавалерок ордена · грамоти, ордени, підстави нагородження</small>
+        <small>19 лауреаток і кавалерок ордена · грамоти, ордени, підстави нагородження</small>
         <span class="alm-btn">Відкрити альманах →</span>
       </div>
     </a>
@@ -584,7 +584,7 @@ if(document.fonts)document.fonts.ready.then(fitAll);
 <script>
 /* мова сторінки: УКР (основна) | ENG — словник i18n-en.js вантажиться лише після вибору англійської */
 (function(){
-const V='202612161600';let L='uk',DICT=null,loading=null;
+const V='202612180030';let L='uk',DICT=null,loading=null;
 try{const q=new URLSearchParams(location.search).get('lang');if(q)L=q==='uk'?'uk':'en';else if(localStorage.getItem('vzu-lang')==='en')L='en'}catch(e){}
 const TITLE_UK=document.title;
 const load=()=>loading||(loading=new Promise(r=>{if(window.VZU_EN){DICT=window.VZU_EN;r();return}const sc=document.createElement('script');sc.src='i18n-en.js?v='+V;sc.onload=()=>{DICT=window.VZU_EN||{};r()};sc.onerror=()=>{DICT={};r()};document.head.appendChild(sc)}));
