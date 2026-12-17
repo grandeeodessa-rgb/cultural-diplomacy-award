@@ -64,49 +64,49 @@ KD_T["fi"]={
    "Palkinto ja kunniamerkki",
    "Kansainvälinen palkinto",
    "”Kulttuuridiplomatia”",
-   "Palkinto ja Kulttuuridiplomatian Kultaisen tähden maailmanritarikunta."
+   "Korkea kunnianosoitus niille, jotka taiteella ja teoilla rakentavat siltoja kansojen välille ja vievät maailmaan ukrainalaisen kulttuurin suuruuden."
   ],
   "gs": [
    "Kunniamerkki",
    "Kulttuuridiplomatian",
    "Kultaisen tähden maailmanritarikunta",
-   "Korkein kunnianosoitus, joka kruunaa ”Kulttuuridiplomatia”-palkinnon saajan tien."
+   "Kulttuuridiplomatian korkein kunniamerkki — kultainen tähti, joka kruunaa palkitun jalon tien."
   ],
   "credo": [
    "Kunniamerkki",
    "Kultaisen tähden maailmanritarikunta",
    "”Credo”",
-   "Kunniamerkki ”Credo-ad-Astra”, patentti nro 25764."
+   "”Uskon. Kohti tähtiä!” — ritarikunta niille, joiden valo johdattaa ihmiskuntaa korkeimpia ihanteita kohti."
   ],
   "velich": [
    "Palkinto ja kunniamerkki",
    "Kansainvälinen palkinto",
    "”Ukrainan naisen suuruus”",
-   "Palkinto ja ”Ukrainan naisen suuruus” -tähden maailmanritarikunta."
+   "Kunnianosoitus ukrainalaisille naisille, joiden lahjakkuus, viisaus ja murtumaton henki kasvattavat Ukrainan suuruutta maailmassa."
   ],
   "hip": [
    "Kunniamerkki",
    "Hippokrateen maailmanritarikunta",
    "”Grand Doctor”",
-   "Kunnianosoitus lääkäreille ja lääketieteen tutkijoille."
+   "”Primum non nocere” — ritarikunta lääkäreille ja tutkijoille, jotka palvelevat korkeinta arvoa: ihmiselämää."
   ],
   "go": [
    "Palkinto ja kunniamerkki",
    "Maailmanritarikunta",
    "”Grandees of Odessa”",
-   "Erinomaisesta panoksesta Odessan hyvinvointiin."
+   "Kunnianosoitus niille, jotka kasvattavat Odessan suuruutta, kauneutta ja hyvinvointia — kotikaupungissa ja kaikkialla maailmassa."
   ],
   "sign": [
    "Kunniamerkki",
    "Kunniamerkki",
    "”Kulttuuridiplomaatti”",
-   "Osa ”Kulttuuridiplomatia”-palkintoa, todistuksen kera."
+   "”Kulttuuridiplomatian” palkitun kunniamerkki Hermeksen kuvalla — kulttuurin sanansaattajan symboli kansojen välillä."
   ],
   "muses": [
    "Kunniamerkki",
    "Yhdeksän muusan",
    "heraldinen ritarikunta",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Taiteilijoiden ja ajattelijoiden veljeskunta, joka herättää henkiin pariisilaisen ”Yhdeksän sisaren” perinteen."
   ]
  },
  "lEb": "Rekisteri",
@@ -164,14 +164,7 @@ KD_T["fi"]={
  "fConsent": "Hyväksyn tietojen ja kuvien käsittelyn ja julkaisun järjestön sivustolla.",
  "fSend": "Lähetä",
  "fOk": "Kiitos! Ehdotus on lähetetty.",
- "awOpts": [
-  "Palkinto ”Kulttuuridiplomatia”",
-  "Ritarikunta ”Credo”",
-  "Palkinto ”Ukrainan naisen suuruus”",
-  "Hippokrateen ritarikunta",
-  "Maailmanritarikunta ”Grandees of Odessa”",
-  "Merkki ”Kulttuuridiplomaatti”"
- ],
+ "awOpts": [ "Palkinto ”Kulttuuridiplomatia”", "Kulttuuridiplomatian Kultaisen tähden maailmanritarikunta", "Ritarikunta ”Credo”", "Palkinto ”Ukrainan naisen suuruus”", "Hippokrateen ritarikunta", "Maailmanritarikunta ”Grandees of Odessa”", "Yhdeksän muusan heraldinen ritarikunta", "Merkki ”Kulttuuridiplomaatti”" ],
  "brand": "<span class=\"ln\">Kulttuuridiplomatian</span><span class=\"ln\">suurlähetystö</span>",
  "h1": "<span class=\"ln\">Kulttuuridiplomatian</span><span class=\"ln\">suurlähetystö</span>",
  "foot": "<span class=\"ln\">Kansalaisjärjestö</span><span class=\"ln\">”Kulttuuridiplomatian suurlähetystö”</span>",

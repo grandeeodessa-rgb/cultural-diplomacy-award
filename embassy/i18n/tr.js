@@ -64,49 +64,49 @@ KD_T["tr"]={
    "Ödül ve nişan",
    "Uluslararası Ödül",
    "“Kültürel Diplomasi”",
-   "Ödül ve Kültürel Diplomasi Altın Yıldız Dünya Nişanı."
+   "Sanatla ve eylemle halklar arasında köprüler kuran ve Ukrayna kültürünün büyüklüğünü dünyaya taşıyanlara yüce bir onur."
   ],
   "gs": [
    "Nişan",
    "Kültürel Diplomasi",
    "Altın Yıldız Dünya Nişanı",
-   "“Kültürel Diplomasi” ödülü sahibinin yolunu taçlandıran en yüksek nişan."
+   "Kültürel diplomasinin en yüksek nişanı — bir ödül sahibinin soylu yolunu taçlandıran altın bir yıldız."
   ],
   "credo": [
    "Nişan",
    "Altın Yıldız Dünya Nişanı",
    "“Credo”",
-   "“Credo-ad-Astra” nişanı, patent No. 25764."
+   "“İnanıyorum. Yıldızlara!” — ışığı insanlığı en yüce ideallere yönelten kişiler için bir nişan."
   ],
   "velich": [
    "Ödül ve nişan",
    "Uluslararası Ödül",
    "“Ukrayna Kadınının Büyüklüğü”",
-   "Ödül ve “Ukrayna Kadınının Büyüklüğü” Yıldız Dünya Nişanı."
+   "Yeteneği, bilgeliği ve kırılmaz ruhuyla Ukrayna’nın dünyadaki büyüklüğünü artıran Ukraynalı kadınlara saygı."
   ],
   "hip": [
    "Nişan",
    "Hipokrat Dünya Nişanı",
    "“Grand Doctor”",
-   "Hekimler ve tıp bilim insanları için bir onur."
+   "“Primum non nocere” — en yüce değere, insan hayatına hizmet eden hekimler ve bilim insanları için bir nişan."
   ],
   "go": [
    "Ödül ve nişan",
    "Dünya Nişanı",
    "“Grandees of Odessa”",
-   "Odessa’nın refahına olağanüstü katkı için."
+   "Odesa’nın büyüklüğünü, güzelliğini ve refahını artıranlara saygı — doğdukları şehirde ve tüm dünyada."
   ],
   "sign": [
    "Onur rozeti",
    "Onur Rozeti",
    "“Kültür Diplomatı”",
-   "“Kültürel Diplomasi” ödülünün parçası, belgeli."
+   "“Kültürel Diplomasi” ödül sahibinin Hermes figürlü onur nişanı — halklar arasındaki kültür elçisinin simgesi."
   ],
   "muses": [
    "Nişan",
    "Heraldik Nişan",
    "Dokuz Müz",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Paris’in “Dokuz Kız Kardeş” geleneğini yeniden canlandıran sanatçı ve düşünürlerin kardeşliği."
   ]
  },
  "lEb": "Kayıt",
@@ -164,14 +164,7 @@ KD_T["tr"]={
  "fConsent": "Verilerin ve fotoğrafların işlenmesini ve kuruluşun sitesinde yayımlanmasını kabul ediyorum.",
  "fSend": "Gönder",
  "fOk": "Teşekkürler! Öneri gönderildi.",
- "awOpts": [
-  "“Kültürel Diplomasi” Ödülü",
-  "“Credo” Nişanı",
-  "“Ukrayna Kadınının Büyüklüğü” Ödülü",
-  "Hipokrat Nişanı",
-  "Dünya Nişanı “Grandees of Odessa”",
-  "“Kültür Diplomatı” Rozeti"
- ],
+ "awOpts": [ "“Kültürel Diplomasi” Ödülü", "Kültürel Diplomasi Altın Yıldız Dünya Nişanı", "“Credo” Nişanı", "“Ukrayna Kadınının Büyüklüğü” Ödülü", "Hipokrat Nişanı", "Dünya Nişanı “Grandees of Odessa”", "Heraldik Nişan Dokuz Müz", "“Kültür Diplomatı” Rozeti" ],
  "brand": "<span class=\"ln\">Kültürel Diplomasi</span><span class=\"ln\">Elçiliği</span>",
  "h1": "<span class=\"ln\">Kültürel Diplomasi</span><span class=\"ln\">Elçiliği</span>",
  "foot": "<span class=\"ln\">Sivil toplum kuruluşu</span><span class=\"ln\">“Kültürel Diplomasi Elçiliği”</span>",

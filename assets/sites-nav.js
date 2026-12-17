@@ -8,31 +8,31 @@
   var FBT = { uk: ["Ми у Facebook", "Підписуйтеся →"], en: ["Follow us on Facebook", "Follow →"], de: ["Wir auf Facebook", "Folgen →"], fr: ["Suivez-nous sur Facebook", "Suivre →"], ja: ["Facebook", "フォロー →"] };
   var FBI = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M14 8.5V6.8c0-.8.5-1 1-1h2.4V2.2L14.1 2C10.9 2 10 4.3 10 6.3v2.2H7.6v3.7H10V22h4v-9.8h3l.5-3.7H14z"/></svg>';
   var SITES = [
-    { p: "embassy/", img: "logo.png", n: {
+    { p: "embassy/", img: "assets/nav/embassy.webp", n: {
       uk: ["Громадська організація", "«Посольство культурної дипломатії»"], en: ["Public organization", "“Embassy of Cultural Diplomacy”"],
       de: ["Gemeinnützige Organisation", "„Botschaft der kulturellen Diplomatie“"], fr: ["Organisation publique", "« Ambassade de la diplomatie culturelle »"], ja: ["公益団体", "「文化外交大使館」"] } },
-    { p: "", img: "laureates/ivan-marchuk/emblem.jpg", n: {
+    { p: "", img: "assets/nav/cd.webp", n: {
       uk: ["Міжнародна премія", "«Культурна дипломатія»"], en: ["International Award", "“Cultural Diplomacy”"],
       de: ["Internationaler Preis", "„Kulturdiplomatie“"], fr: ["Prix international", "« Diplomatie culturelle »"], ja: ["国際賞", "「文化外交」"] } },
-    { p: "order-golden-star/", img: "order-golden-star/knyha/img/order-photo.jpg", n: {
+    { p: "order-golden-star/", img: "assets/nav/gs.webp", n: {
       uk: ["Всесвітній орден Золотої Зірки", "культурної дипломатії"], en: ["World Order of the Golden Star", "of Cultural Diplomacy"],
       de: ["Weltorden des Goldenen Sterns", "der kulturellen Diplomatie"], fr: ["Ordre mondial de l’Étoile d’or", "de la diplomatie culturelle"], ja: ["文化外交", "黄金の星世界勲章"] } },
-    { p: "order-credo/", img: "order-credo/star.jpg", n: {
+    { p: "order-credo/", img: "assets/nav/credo.webp", n: {
       uk: ["Всесвітній орден Золотої Зірки", "«Кредо»"], en: ["World Order of the Golden Star", "“Credo”"],
       de: ["Weltorden des Goldenen Sterns", "„Credo“"], fr: ["Ordre mondial de l’Étoile d’or", "« Credo »"], ja: ["黄金の星世界勲章", "「クレド」"] } },
-    { p: "velich-zhinky-ukrainy/", img: "velich-zhinky-ukrainy/medal.jpg", n: {
-      uk: ["Міжнародна премія", "«Велич жінки України»"], en: ["International Award", "“Greatness of the Woman of Ukraine”"],
+    { p: "velich-zhinky-ukrainy/", img: "assets/nav/velich.webp", n: {
+      uk: ["Міжнародна премія", "«Велич Жінки України»"], en: ["International Award", "“Greatness of the Woman of Ukraine”"],
       de: ["Internationaler Preis", "„Größe der Frau der Ukraine“"], fr: ["Prix international", "« Grandeur de la femme d’Ukraine »"], ja: ["国際賞", "「ウクライナ女性の偉大さ」"] } },
-    { p: "order-hippocrates/", img: "order-hippocrates/order-square.jpg", n: {
+    { p: "order-hippocrates/", img: "assets/nav/hip.webp", n: {
       uk: ["Всесвітній орден Гіппократа", "«Гранд Доктор»"], en: ["World Order of Hippocrates", "“Grand Doctor”"],
       de: ["Weltorden des Hippokrates", "„Grand Doctor“"], fr: ["Ordre mondial d’Hippocrate", "« Grand Doctor »"], ja: ["ヒポクラテス世界勲章", "「グランドドクター」"] } },
-    { p: "grandy-odesy/", img: "grandy-odesy/order-square.jpg", n: {
+    { p: "grandy-odesy/", img: "assets/nav/go.webp", n: {
       uk: ["Всесвітній орден", "«Гранди Одеси»"], en: ["World Order", "“Grandees of Odessa”"],
       de: ["Weltorden", "„Grandees of Odessa“"], fr: ["Ordre mondial", "« Grandees of Odessa »"], ja: ["世界勲章", "「オデッサのグランディ」"] } },
-    { p: "order-nine-muses/", img: "order-nine-muses/order-square.jpg", n: {
+    { p: "order-nine-muses/", img: "assets/nav/muses.webp", n: {
       uk: ["Геральдичний орден", "Дев'яти Муз"], en: ["Heraldic Order", "of the Nine Muses"],
       de: ["Heraldischer Orden", "der Neun Musen"], fr: ["Ordre héraldique", "des Neuf Muses"], ja: ["九人のミューズ", "紋章勲章"] } },
-    { p: "cultural-diplomat/", img: "cultural-diplomat/medal.png", n: {
+    { p: "cultural-diplomat/", img: "assets/nav/sign.webp", n: {
       uk: ["Почесний знак", "«Культурний дипломат»"], en: ["Badge of Honour", "“Cultural Diplomat”"],
       de: ["Ehrenzeichen", "„Kulturdiplomat“"], fr: ["Insigne d’honneur", "« Diplomate culturel »"], ja: ["名誉章", "「文化外交官」"] } }
   ];
@@ -104,16 +104,20 @@
     ".snv-fbbtn{position:fixed;left:14px;bottom:72px;z-index:9989;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#1877f2;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 3px rgba(255,255,255,.85)}" +
     ".snv-chip.fbc{background:#1877f2;border-color:#5e9ef7}.snv-chip.fbc .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}.snv-chip.fbc .snv-l.s{color:#fff}" +
     ".snv-item.fbi{background:#1877f2}.snv-item.fbi .ic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}.snv-item.fbi small,.snv-item.fbi .snv-l.s{color:#fff}" +
-    ".snv-card em{font:600 12px/1 Montserrat,Arial,sans-serif;font-style:normal;color:#c9d0da}";
+    ".snv-card em{font:600 12px/1 Montserrat,Arial,sans-serif;font-style:normal;color:#c9d0da}" +
+    /* комп'ютер: плаваючі кнопки теж з'являються лише після першого екрана, щоб не закривати головний екран */
+    ".snv-btn,.snv-fbbtn{transition:opacity .35s ease,transform .35s ease}html.snv-top .snv-btn,html.snv-top .snv-fbbtn{opacity:0;transform:translateY(24px);pointer-events:none}";
   document.head.appendChild(css);
 
   function lang() { var l = (document.documentElement.lang || "uk").slice(0, 2); return TX[l] ? l : (l === "ru" ? "uk" : "en"); }
+  function q(lg) { return lg === "uk" ? "" : "?lang=" + (document.documentElement.lang || lg); } /* сайт відкривається тією ж мовою */
   function names(s, lg) { var n = s.n[lg] || s.n.uk; return '<span class="snv-l">' + n[0] + '</span><span class="snv-l s">' + n[1] + "</span>"; }
   function fit(root) {
     root.querySelectorAll(".snv-l").forEach(function (el) {
-      el.style.fontSize = ""; if (!el.offsetParent) return;
+      el.style.fontSize = ""; el.style.whiteSpace = ""; if (!el.offsetParent) return;
       var fs = parseFloat(getComputedStyle(el).fontSize), k = 0;
-      while (el.scrollWidth > el.clientWidth + 1 && fs > 8 && k++ < 60) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+      while (el.scrollWidth > el.clientWidth + 1 && fs > 11 && k++ < 60) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+      if (el.scrollWidth > el.clientWidth + 1) el.style.whiteSpace = "normal"; /* цілі слова, перенос лише між словами */
     });
   }
   var btn = document.createElement("button"), pop = document.createElement("div"), sec = document.createElement("section");
@@ -122,8 +126,8 @@
   sec.className = "snv-sec"; sec.id = "our-sites";
   var strips = [];
   function stripHTML(lg, t) {
-    return '<div class="w"><div class="hd">🌐 ' + t.btn + '</div><div class="snv-row">' + '<a class="snv-chip fbc" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="snv-l">📘 ' + FBT[lg][0] + '</span><span class="snv-l s">' + FBN[0] + '</span></span></a>' + SITES.map(function (s, i) {
-      return '<a class="snv-chip' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + '"><img src="' + ROOT + s.img + '" alt="" loading="lazy"><span class="nm">' + names(s, lg) + "</span></a>";
+    return '<div class="w"><div class="hd">🌐 ' + t.btn + '</div><div class="snv-row">' + '<a class="snv-chip fbc" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="snv-l">📘 ' + FBT[lg][0] + '</span><span class="snv-l s">' + (lg === "uk" ? FBN[0] : FBN[1]) + '</span></span></a>' + SITES.map(function (s, i) {
+      return '<a class="snv-chip' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + q(lg) + '"><img src="' + ROOT + s.img + '" alt="" loading="lazy"><span class="nm">' + names(s, lg) + "</span></a>";
     }).join("") + '</div><div class="snv-hint">' + t.sw + "</div></div>";
   }
   function fbNames() { return '<span class="snv-l">' + FBN[0] + '</span><span class="snv-l s">' + FBN[1] + "</span>"; }
@@ -131,11 +135,11 @@
     var lg = lang(), t = TX[lg];
     btn.innerHTML = '<img src="' + ROOT + SITES[cur < 0 ? 0 : cur].img + '" alt=""><span>' + t.btn + "</span>"; btn.setAttribute("aria-label", t.btn);
     pop.innerHTML = '<div class="t"><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + "</span></div>" + '<a class="snv-item fbi" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm">' + fbNames() + "<small>📘 " + FBT[lg][0] + " · " + FBT[lg][1] + "</small></span></a>" + SITES.map(function (s, i) {
-      return '<a class="snv-item' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + '"><img src="' + ROOT + s.img + '" alt=""><span class="nm">' + names(s, lg) +
+      return '<a class="snv-item' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + q(lg) + '"><img src="' + ROOT + s.img + '" alt=""><span class="nm">' + names(s, lg) +
         "<small>" + (i === cur ? "✓ " + t.here : t.go) + "</small></span></a>";
     }).join("");
     sec.innerHTML = '<div class="w"><div class="eb">' + t.eb + '</div><h2><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + '</span></h2>' + '<a class="snv-fb" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="t1">📘 ' + FBT[lg][0] + "</span>" + fbNames() + '</span><span class="go">' + FBT[lg][1] + '</span></a><div class="snv-grid">' + SITES.map(function (s, i) {
-      return '<a class="snv-card' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + '"><img src="' + ROOT + s.img + '" alt="" loading="lazy"><span class="nm">' + names(s, lg) +
+      return '<a class="snv-card' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + q(lg) + '"><img src="' + ROOT + s.img + '" alt="" loading="lazy"><span class="nm">' + names(s, lg) +
         "</span><em>" + (i === cur ? "✓ " + t.here : t.go) + "</em></a>";
     }).join("") + "</div></div>";
     strips.forEach(function (st) { st.innerHTML = stripHTML(lg, t); fit(st); });

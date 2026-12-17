@@ -63,7 +63,8 @@ p{margin:0 0 14px}a{color:inherit}
 .nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
 .nav a{flex:none;padding:10px 12px;font-size:14px;text-decoration:none;color:var(--ink);border-radius:8px}
 .nav a:hover{color:var(--gold)}
-@media(max-width:760px){.top .wrap{flex-wrap:wrap;gap:4px}.nav{margin-left:0;width:100%}}
+.slang{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}.slang button{border:0;background:none;font:700 12px/1 Montserrat,Arial,sans-serif;letter-spacing:.06em;color:var(--blue);padding:10px 12px;min-width:48px;min-height:38px;border-radius:999px;cursor:pointer;white-space:nowrap}.slang button[aria-pressed=true]{background:linear-gradient(135deg,#e7c77d,#c9973f);color:#1b2240}
+@media(max-width:760px){.top .wrap{flex-wrap:wrap;gap:4px}.brand{flex:1 1 0;min-width:0;white-space:normal;font-size:clamp(16px,4.6vw,20px);line-height:1.1}.slang{margin-left:auto}.nav{margin-left:0;width:100%;order:3;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}}
 </style>
 <style>
 .twk{position:absolute;z-index:3;width:var(--tw,26%);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen}
@@ -83,6 +84,7 @@ p{margin:0 0 14px}a{color:inherit}
     <nav class="nav" aria-label="Розділи">
       <a href="#about">Про премію</a><a href="#award">Відзнака</a><a href="#laureates">Лауреатки</a><a href="#nominations">Номінації</a><a href="#special">Спеціальні</a><a href="#goals">Цілі</a><a href="#ode">Гімн-Ода</a><a href="#apply">Подати кандидатуру</a>
     </nav>
+    <div class="slang" role="group" aria-label="Мова / Language"><button type="button" data-l="uk" aria-pressed="true">УКР</button><button type="button" data-l="en" aria-pressed="false">ENG</button></div>
   </div>
 </header>
 <div data-snv-lib></div>
@@ -230,7 +232,7 @@ p{margin:0 0 14px}a{color:inherit}
 .noms li::before{content:counter(n);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 13px Montserrat,sans-serif;color:var(--gold);border:1px solid var(--gold)}
 .noms b{display:block;font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.15;margin-bottom:4px}
 .noms span{color:var(--mute);font-size:15px}
-.noms .tag{display:inline-block;margin-top:8px;font-size:12px;color:var(--gold)}
+.noms .tag{display:block;width:max-content;margin-top:8px;font-size:12px;color:var(--gold)}
 .empty{padding:30px;text-align:center;color:var(--mute)}
 @media(max-width:400px){.noms{grid-template-columns:1fr}}
 </style>
@@ -447,7 +449,7 @@ footer b{color:var(--blue);font:600 20px "Cormorant Garamond",serif;display:bloc
 
 <script>
 {
-const C=[
+const C_UK=[
 {id:"general",t:"Загальні",n:[
 ["Жінка року","за видатні досягнення у суспільстві"],["Лідерка змін","за активну участь у суспільних змінах"],["Громадська діячка","за служіння громаді та суспільству"],["Суспільна активістка","за боротьбу за права меншин і соціальну справедливість"],["Міжнародна активістка","за діяльність на міжнародному рівні"],["Миротвориця","за зусилля у встановленні миру та примирення"],["Благодійниця","за самовіддану працю в благодійності"],["Екологічна активістка","за захист навколишнього середовища"],["Публічна спікерка","за активну участь у публічних дебатах і просвіті"],["Журналістка","за внесок у журналістику та висвітлення важливих тем"],["Організаторка подій","за успішну організацію культурних і соціальних заходів"],["Наставниця","за внесок у професійне навчання"]]},
 {id:"culture",t:"Культура і мистецтво",n:[
@@ -464,7 +466,7 @@ const C=[
 {id:"tourism",t:"Туризм",n:[
 ["Туристична амбасадорка","за популяризацію України як туристичного напрямку"],["Інноваторка туристичних послуг","за впровадження новітніх технологій у подорожі"],["Підприємиця туристичного бізнесу","за успішне ведення туристичної компанії"],["Зберігачка культурної спадщини в туризмі","за інтеграцію локальних традицій, ремесел, музеїв та історичних пам’яток"]]}
 ];
-const S=[
+const S_UK=[
 ["Медицина",["Українська практична медицина та хірургічна майстерність","Медична наука, клінічні дослідження та новаторство","Медичний менеджмент, стратегічне управління та розбудова охорони здоров’я","Педіатрія, акушерство та збереження генофонду нації","Фізична реабілітація, протезування та відновлювальна медицина","Психосоматика, ментальне здоров’я та психологічна реабілітація","Медсестринська справа, гуманізм та паліативна допомога","Екстрена медична допомога та медицина катастроф","Українська медицина"]],
 ["Наука та освіта",["Українська академічна наука та професорська майстерність","Педагогічні інновації у вищій школі та доцентська практика","Українська докторська школа та фундаментальні дослідження","Фундаментальні та прикладні наукові дослідження","Наукове керівництво та розбудова наукових шкіл","Управління науковими проєктами та академічний менеджмент","Управління вищою освітою та деканське лідерство","Міжнародна академічна співпраця та інтеграція в європейський науковий простір","Трансфер технологій, патентування та наукові інновації","Молодіжні наукові ініціативи та STEM","Підготовка науково-педагогічних кадрів та академічний патронаж","Українська освіта та просвітництво"]],
 ["Література, музика та сцена",["Українська поезія","Українське письменство","Українське книговидання та поліграфія","Українська музика","Українське оперне та вокальне мистецтво","Український балет та хореографічна пластика","Український театр та кіно","Український драматичний театр та акторська майстерність","Український академічний театр та сценографія","Український ляльковий театр та анімація","Український перформанс та візуальний театр","Український театральний менеджмент та продюсування","Український кінематограф та режисерське бачення","Українське циркове мистецтво та карнавал","Український стендап та розмовний жанр","Український гумор та сатира"]],
@@ -472,42 +474,49 @@ const S=[
 ["Право, бізнес та дипломатія",["Українська юриспруденція та правовий захист","Український нотаріат та правова безпека","Українське міжнародне право та дипломатія","Українська правова наука та законодавчі ініціативи","Українське корпоративне право та бізнес-консалтинг","Українське бізнес-партнерство та комерція"]],
 ["Медіа та спорт",["Українські медіа, журналістика та інформаційний простір","Українське радіомовлення і ефірний простір","Українська аудіовізуальна індустрія та звукорежисура","Український спорт та здоров’я","Український професійний спорт та тренерська майстерність"]]
 ];
+let C=C_UK,S=S_UK,EN=false;
+const U=()=>EN?window.VZU_EN_UI:{all:"Усі",none:"Нічого не знайдено. Спробуйте інше слово.",special:"Спеціальна міжнародна номінація",errName:"Вкажіть ім’я та прізвище кандидатки.",errContact:"Вкажіть телефон або email для зв’язку.",errConsent:"Щоб надіслати заявку, підтвердьте згоду на публікацію даних і фото."};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tabs=document.getElementById('tabs'),list=document.getElementById('list'),q=document.getElementById('q'),count=document.getElementById('count');
 let cur="all";
-const all=[{id:"all",t:"Усі"},...C];
-tabs.innerHTML=all.map(c=>`<button role="tab" data-id="${c.id}" aria-selected="${c.id===cur}">${esc(c.t)}</button>`).join('');
-const word=n=>n%10===1&&n%100!==11?'номінація':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'номінації':'номінацій');
+const buildTabs=()=>{const all=[{id:"all",t:U().all},...C];
+tabs.innerHTML=all.map(c=>`<button role="tab" data-id="${c.id}" aria-selected="${c.id===cur}">${esc(c.t)}</button>`).join('');};
+buildTabs();
+const word=n=>EN?(n===1?U().one:U().many):n%10===1&&n%100!==11?'номінація':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'номінації':'номінацій');
 function render(){
   const term=q.value.trim().toLowerCase();
   const items=C.filter(c=>cur==="all"||c.id===cur).flatMap(c=>c.n.map(x=>({n:x[0],d:x[1],c:c.t})))
     .filter(x=>!term||(x.n+' '+x.d+' '+x.c).toLowerCase().includes(term));
-  list.innerHTML=items.length?items.map(x=>`<li><b>${esc(x.n)}</b><span>${esc(x.d)}</span>${cur==="all"?`<div class="tag">${esc(x.c)}</div>`:''}</li>`).join(''):`<li class="empty" style="grid-column:1/-1;padding-left:18px">Нічого не знайдено. Спробуйте інше слово.</li>`;
+  list.innerHTML=items.length?items.map(x=>`<li><b>${esc(x.n)}</b><span>${esc(x.d)}</span>${cur==="all"?`<div class="tag">${esc(x.c)}</div>`:''}</li>`).join(''):`<li class="empty" style="grid-column:1/-1;padding-left:18px">${esc(U().none)}</li>`;
   if(!items.length)list.firstChild.style.counterIncrement='none';
   count.textContent=`${items.length} ${word(items.length)}`;
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.id;for(const t of tabs.children)t.setAttribute('aria-selected',t===b);render()});
 q.addEventListener('input',render);
 render();
-document.getElementById('groups').innerHTML=S.map(g=>`<div class="group"><h3>${esc(g[0])}</h3><ul>${g[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+const buildGroups=()=>{document.getElementById('groups').innerHTML=S.map(g=>`<div class="group"><h3>${esc(g[0])}</h3><ul>${g[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');};
+buildGroups();
 
 const fc=document.getElementById('f-cat'),fn=document.getElementById('f-nom');
-fc.innerHTML=C.map(c=>`<option value="${c.id}">${esc(c.t)}</option>`).join('')+`<option value="special">Спеціальна міжнародна номінація</option>`;
+const buildCats=()=>{const v=fc.value;fc.innerHTML=C.map(c=>`<option value="${c.id}">${esc(c.t)}</option>`).join('')+`<option value="special">${esc(U().special)}</option>`;if(v)fc.value=v;};
+buildCats();
 function fillNoms(){
   const v=fc.value;
   const opts=v==="special"?S.flatMap(g=>g[1]):C.find(c=>c.id===v).n.map(x=>x[0]);
   fn.innerHTML=opts.map(o=>`<option>${esc(o)}</option>`).join('');
 }
 fc.addEventListener('change',fillNoms);fillNoms();
+/* мова: УКР | ENG — номінації перебудовуються, решту тексту перекладає словник i18n-en.js */
+window.__vzuData=en=>{EN=en&&!!window.VZU_EN_C;C=EN?window.VZU_EN_C:C_UK;S=EN?window.VZU_EN_S:S_UK;const ni=fn.selectedIndex;buildTabs();render();buildGroups();buildCats();fillNoms();if(ni>0&&ni<fn.options.length)fn.selectedIndex=ni;};
 const out=document.getElementById('out'),ot=document.getElementById('out-text'),cp=document.getElementById('copied');
 const err=document.getElementById('f-err'),ok=document.getElementById('ok'),send=document.getElementById('send'),form=document.getElementById('form');
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
   err.textContent='';
-  if(!v('f-name')){err.textContent='Вкажіть ім’я та прізвище кандидатки.';document.getElementById('f-name').focus();return}
-  if(!v('f-contact')){err.textContent='Вкажіть телефон або email для зв’язку.';document.getElementById('f-contact').focus();return}
-  if(!document.getElementById('f-consent').checked){err.textContent='Щоб надіслати заявку, підтвердьте згоду на публікацію даних і фото.';return}
+  if(!v('f-name')){err.textContent=U().errName;document.getElementById('f-name').focus();return}
+  if(!v('f-contact')){err.textContent=U().errContact;document.getElementById('f-contact').focus();return}
+  if(!document.getElementById('f-consent').checked){err.textContent=U().errConsent;return}
   const data={"_subject":"Заявка на премію «Велич Жінки України»: "+v('f-name'),"_template":"table","_captcha":"false",
     "Кандидатка":v('f-name'),"Місто, країна":v('f-city')||'—',"Сфера":fc.options[fc.selectedIndex].text,"Номінація":fn.value,
     "Досягнення":v('f-about')||'—',"Контакт":v('f-contact'),"Згода на публікацію даних і фото":"Так, надано "+new Date().toLocaleString('uk-UA')};
@@ -537,7 +546,7 @@ document.getElementById('copy').addEventListener('click',async()=>{
 <script>
 /* назви цілими: без переносу; якщо не влазить — зменшуємо шрифт */
 (function(){
-const NAME_RE=/((?:ГО|NGO|ONG)\s)?(«[^«»]{1,60}»|“[^“”]{1,60}”|„[^„“”]{1,60}[“”])/g;
+const NAME_RE=/((?<![А-Яа-яІіЇїЄєҐґA-Za-z])(?:ГО|NGO|ONG)\s)?(«[^«»]{1,60}»)/g;
 function wrapNames(root){
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
     (!n.parentElement||n.parentElement.closest("script,style,option,select,textarea,.nw,.ln,head,title"))?NodeFilter.FILTER_REJECT:
@@ -571,6 +580,31 @@ if(document.fonts)document.fonts.ready.then(fitAll);
 <script src="../assets/hymn.js"></script>
 <script src="../assets/jewel.js?v=202612151900"></script>
 <script src="../assets/stone-sparkle.js?v=202612151900"></script>
-<script src="../assets/sites-nav.js?v=202612162345"></script>
+<script src="../assets/sites-nav.js?v=202612171320"></script>
+<script>
+/* мова сторінки: УКР (основна) | ENG — словник i18n-en.js вантажиться лише після вибору англійської */
+(function(){
+const V='202612161600';let L='uk',DICT=null,loading=null;
+try{const q=new URLSearchParams(location.search).get('lang');if(q)L=q==='uk'?'uk':'en';else if(localStorage.getItem('vzu-lang')==='en')L='en'}catch(e){}
+const TITLE_UK=document.title;
+const load=()=>loading||(loading=new Promise(r=>{if(window.VZU_EN){DICT=window.VZU_EN;r();return}const sc=document.createElement('script');sc.src='i18n-en.js?v='+V;sc.onload=()=>{DICT=window.VZU_EN||{};r()};sc.onerror=()=>{DICT={};r()};document.head.appendChild(sc)}));
+const O=new WeakMap(),OA=new WeakMap(),AT=['alt','title','aria-label','placeholder'];
+const SKIP='script,style,[class*=snv]:not(html),#hymn,#list,#groups,#tabs,#f-cat,#f-nom,#count';
+const key=t=>t.replace(/\u00a0/g,' ').trim();
+const tr=n=>{if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest(SKIP))return;let o=O.get(n);if(o===undefined){o=n.nodeValue;O.set(n,o)}
+  if(L==='en'&&DICT){const v=DICT[key(o)];n.nodeValue=v?o.match(/^\s*/)[0]+v+o.match(/\s*$/)[0]:o}else n.nodeValue=o}
+ else if(n.nodeType===1){if(n.matches(SKIP))return;
+  if(AT.some(a=>n.hasAttribute(a))){let o=OA.get(n);if(!o){o={};AT.forEach(a=>{if(n.hasAttribute(a))o[a]=n.getAttribute(a)});OA.set(n,o)}for(const a in o){const v=L==='en'&&DICT&&DICT[key(o[a])];n.setAttribute(a,v||o[a])}}
+  n.childNodes.forEach(tr)}};
+const apply=()=>{document.documentElement.lang=L;document.title=L==='en'&&window.VZU_EN_UI?VZU_EN_UI.title:TITLE_UK;
+ if(window.__vzuData)__vzuData(L==='en');tr(document.body);
+ document.querySelectorAll('.slang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
+ try{const u=new URL(location.href);if(L==='en')u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}};
+const set=l=>{L=l;try{localStorage.setItem('vzu-lang',l)}catch(e){}if(l==='en'&&!DICT){load().then(apply)}else apply()};
+document.querySelectorAll('.slang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
+new MutationObserver(ms=>{if(L==='en')ms.forEach(m=>m.addedNodes.forEach(tr))}).observe(document.body,{childList:true,subtree:true});
+if(L==='en')load().then(apply);
+})();
+</script>
 </body>
 </html>

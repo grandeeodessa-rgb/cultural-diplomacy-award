@@ -66,49 +66,49 @@ KD_T["fr"]={
    "Prix et ordre",
    "Prix international",
    "« Diplomatie culturelle »",
-   "Le prix et l’Ordre mondial de l’Étoile d’or de la diplomatie culturelle."
+   "Un hommage éminent à ceux qui, par l’art et par les actes, jettent des ponts entre les peuples et portent au monde la grandeur de la culture ukrainienne."
   ],
   "gs": [
    "Ordre",
    "Ordre mondial de l’Étoile d’or",
    "de la diplomatie culturelle",
-   "La plus haute distinction, couronnant le parcours d’un lauréat du prix « Diplomatie culturelle »."
+   "La plus haute distinction de la diplomatie culturelle — une étoile d’or qui couronne le noble parcours d’un lauréat."
   ],
   "credo": [
    "Ordre",
    "Ordre mondial de l’Étoile d’or",
    "« Credo »",
-   "L’ordre « Credo-ad-Astra », brevet n° 25764."
+   "« Je crois. Vers les étoiles ! » — un ordre pour ceux dont la lumière guide l’humanité vers ses plus hauts idéaux."
   ],
   "velich": [
    "Prix et ordre",
    "Prix international",
    "« Grandeur de la femme d’Ukraine »",
-   "Le prix et l’Ordre mondial de l’Étoile « Grandeur de la femme d’Ukraine »."
+   "Un hommage aux femmes ukrainiennes dont le talent, la sagesse et l’esprit invincible accroissent la grandeur de l’Ukraine dans le monde."
   ],
   "hip": [
    "Ordre",
    "Ordre mondial d’Hippocrate",
    "« Grand Doctor »",
-   "Distinction pour les médecins et chercheurs en médecine."
+   "« Primum non nocere » — un ordre pour les médecins et les savants qui servent la valeur suprême : la vie humaine."
   ],
   "go": [
    "Prix et Ordre",
    "Ordre mondial",
    "« Grandees of Odessa »",
-   "Pour une contribution remarquable à la prospérité d’Odessa."
+   "Un hommage à ceux qui accroissent la grandeur, la beauté et la prospérité d’Odessa — dans leur ville et dans le monde entier."
   ],
   "sign": [
    "Insigne d’honneur",
    "Insigne d’honneur",
    "« Diplomate culturel »",
-   "Volet du prix « Diplomatie culturelle », avec certificat."
+   "L’insigne d’honneur du lauréat de la « Diplomatie culturelle », à l’effigie d’Hermès — emblème du messager de la culture entre les peuples."
   ],
   "muses": [
    "Ordre",
    "Ordre héraldique",
    "des Neuf Muses",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Une confrérie d’artistes et de penseurs qui fait renaître la tradition parisienne des « Neuf Sœurs »."
   ]
  },
  "lEb": "Registre",
@@ -166,14 +166,7 @@ KD_T["fr"]={
  "fConsent": "J’accepte le traitement et la publication des données et photos sur le site de l’organisation.",
  "fSend": "Envoyer",
  "fOk": "Merci ! La candidature a été envoyée.",
- "awOpts": [
-  "Prix « Diplomatie culturelle »",
-  "Ordre « Credo »",
-  "Prix « Grandeur de la femme d’Ukraine »",
-  "Ordre d’Hippocrate",
-  "Ordre mondial « Grandees of Odessa »",
-  "Insigne « Diplomate culturel »"
- ],
+ "awOpts": [ "Prix « Diplomatie culturelle »", "Ordre mondial de l’Étoile d’or de la diplomatie culturelle", "Ordre « Credo »", "Prix « Grandeur de la femme d’Ukraine »", "Ordre d’Hippocrate", "Ordre mondial « Grandees of Odessa »", "Ordre héraldique des Neuf Muses", "Insigne « Diplomate culturel »" ],
  "foot": "<span class=\"ln\">Organisation publique</span><span class=\"ln\">« Ambassade de la diplomatie culturelle »</span>",
  "foName": "<span class=\"ln\">Roman Volodymyrovytch</span><span class=\"ln\">Kachyrine</span>"
 };

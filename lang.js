@@ -22,13 +22,13 @@ uk: {
   "goal.h": "II. Мета премії", "goal.t": "Підвищення престижу та ролі культурної дипломатії як ефективного інструменту формування позитивного міжнародного іміджу, розбудови довіри, взаєморозуміння та партнерства між країнами.",
   "mission.h": "Місія", "mission.t": "Надихати та відзначати тих, хто своїми зусиллями сприяє мирному співіснуванню та діалогу між культурами.",
   "values.h": "Цінності", "values.t": "Відкритість, співпраця, повага до культурної самобутності та підтримка майбутніх поколінь видатних діячів.",
-  "tasks.eyebrow": "III. Завдання премії", "tasks.h": "Що ми робимо", "tasks.p": "Премія об'єднує людей навколо спільних цінностей і поширює ідеї культурної дипломатії у світі.",
-  "t1.h": "Виявлення та відзначення", "t1.t": "Виявляти та вшановувати видатних особистостей і організації з різних країн, чия діяльність у сфері культурної дипломатії є прикладом.",
-  "t2.h": "Інновації", "t2.t": "Заохочувати інноваційні та креативні підходи в культурній дипломатії, що сприяють ефективнішому вирішенню глобальних викликів.",
-  "t3.h": "Кращі практики", "t3.t": "Розповсюджувати успішний досвід культурної дипломатії задля його впровадження та масштабування у світовій спільноті.",
-  "t4.h": "Формування мережі", "t4.t": "Посилювати міжнародну мережу фахівців, інституцій та партнерів, об'єднаних ідеєю культури як інструменту миру.",
+  "tasks.eyebrow": "III. Завдання премії", "tasks.h": "Наше покликання", "tasks.p": "Премія єднає людей довкола вічних цінностей і несе світові ідею культури як мови миру.",
+  "t1.h": "Відкривати й шанувати", "t1.t": "Знаходити й підносити на п’єдестал пошани видатних особистостей та інституції з усього світу, чиє служіння культурній дипломатії стає взірцем.",
+  "t2.h": "Надихати на новаторство", "t2.t": "Підтримувати сміливі творчі задуми, що дають культурі силу відповідати на великі виклики нашого часу.",
+  "t3.h": "Примножувати досвід", "t3.t": "Передавати світовій спільноті найкращі приклади культурної дипломатії, щоб вони множилися в нових країнах і серцях.",
+  "t4.h": "Єднати світ", "t4.t": "Плекати міжнародне братерство митців, науковців, інституцій і партнерів, яких об’єднує віра в культуру як шлях до миру.",
   "laur.eyebrow": "🎭 Хто стає лауреатом", "laur.h": "Лауреати з усіх куточків світу", "laur.p": "Премія відзначає видатних особистостей у різних сферах — тих, хто несе світові культуру, знання та гармонію.",
-  "noms.eyebrow": "👇 Номінації премії", "noms.h": "Основні номінації", "noms.p": "Міжнародна премія «Культурна дипломатія» присуджується у дев'ятнадцяти номінаціях — від народної до медіа дипломатії.",
+  "noms.eyebrow": "👇 Номінації премії", "noms.h": "Основні номінації", "noms.p": "Міжнародна премія «Культурна дипломатія» присуджується у дев'ятнадцяти номінаціях — від народної до медіадипломатії.",
   "spec.eyebrow": "🔥 Спеціальні номінації", "spec.h": "Посли української культури",
   "spec.p": "Спеціальні номінації для тих, хто представляє українську культуру, науку, право, спорт і ремесла у світі. Скористайтеся пошуком або фільтром за сферою.",
   "spec.search": "🔍 Пошук номінації, напр. «театр», «право», «живопис»…", "spec.empty": "Нічого не знайдено. Спробуйте інший запит.", "spec.shown": "Показано: {n} з {t}",
@@ -85,7 +85,7 @@ uk: {
     ["Міжнародні організації","представники, які працюють над глобальними культурними програмами"],
     ["Державні діячі","які своєю політикою підтримують та розвивають культурну дипломатію"]
   ],
-  noms: ["Народна дипломатія","Гуманітарна дипломатія","Духовна дипломатія","Екологічна дипломатія","Міграційна дипломатія","Громадська дипломатія","Діаспоральна дипломатія","Публічна дипломатія","Спортивна дипломатія","Юридична дипломатія","Економічна дипломатія","Інвестиційна дипломатія","Аграрна дипломатія","Наукова дипломатія","Кулінарна дипломатія","Медична дипломатія","Туристична дипломатія","Освітня дипломатія","Медіа дипломатія"],
+  noms: ["Народна дипломатія","Гуманітарна дипломатія","Духовна дипломатія","Екологічна дипломатія","Міграційна дипломатія","Громадська дипломатія","Діаспорна дипломатія","Публічна дипломатія","Спортивна дипломатія","Юридична дипломатія","Економічна дипломатія","Інвестиційна дипломатія","Аграрна дипломатія","Наукова дипломатія","Кулінарна дипломатія","Медична дипломатія","Туристична дипломатія","Освітня дипломатія","Медіадипломатія"],
   specials: [
     "Посол української поезії","Посол українського письменства","Посол українського книговидання та поліграфії",
     "Посол української музики","Посол українського оперного та вокального мистецтва","Посол української аудіовізуальної індустрії та звукорежисури",
@@ -103,10 +103,10 @@ uk: {
     "Посол українського бізнес-партнерства та комерційної співпраці","Посол українського корпоративного права та бізнес-консалтингу"
   ],
   specialDesc: {
-    18: "Майстер, чий пензель структурує простір за законами золотого перетину, перетворюючи полотно на гармонійний біоенергетичний вулик кольору, світла та сенсів.",
-    19: "Творець масштабних форм і глибоких візуальних когнітивних потоків, що закарбовують вічність у матеріалі.",
-    20: "Архітектор естетичного простору, який резонує з найкращими світовими стандартами культурної дипломатії.",
-    21: "Віртуоз лінії та контуру, чиї роботи нагадують найтонші стільники духовної пам'яті та вивірені математичні структури Всесвіту."
+    18: "Майстер пензля, чиї полотна, сповнені світла й барв, відкривають світові душу України.",
+    19: "Творець величних форм, що закарбовує на стінах і полотнах вічну пам’ять народу.",
+    20: "Хранитель мистецьких скарбів, що відчиняє двері до української краси на найкращих виставкових сценах світу.",
+    21: "Віртуоз лінії та контуру, чия графіка дарує книгам і образам витонченість і глибину."
   }
 },
 
@@ -131,11 +131,11 @@ en: {
   "goal.h": "II. Purpose of the Award", "goal.t": "To raise the prestige and role of cultural diplomacy as an effective tool for shaping a positive international image and building trust, mutual understanding and partnership between countries.",
   "mission.h": "Mission", "mission.t": "To inspire and honour those whose efforts foster peaceful coexistence and dialogue between cultures.",
   "values.h": "Values", "values.t": "Openness, cooperation, respect for cultural identity and support for future generations of outstanding people.",
-  "tasks.eyebrow": "III. Objectives of the Award", "tasks.h": "What we do", "tasks.p": "The Award unites people around shared values and spreads the ideas of cultural diplomacy worldwide.",
-  "t1.h": "Discovery & recognition", "t1.t": "Identify and honour outstanding individuals and organisations from different countries whose work in cultural diplomacy sets an example.",
-  "t2.h": "Innovation", "t2.t": "Encourage innovative and creative approaches in cultural diplomacy that help address global challenges more effectively.",
-  "t3.h": "Best practices", "t3.t": "Share successful experience in cultural diplomacy so it can be adopted and scaled across the world community.",
-  "t4.h": "Building a network", "t4.t": "Strengthen the international network of experts, institutions and partners united by the idea of culture as an instrument of peace.",
+  "tasks.eyebrow": "III. Objectives of the Award", "tasks.h": "Our calling", "tasks.p": "The Award unites people around timeless values and carries to the world the idea of culture as the language of peace.",
+  "t1.h": "To discover and to honour", "t1.t": "To find and raise onto the pedestal of honour outstanding individuals and institutions from all over the world whose service to cultural diplomacy sets an example.",
+  "t2.h": "To inspire innovation", "t2.t": "To support bold creative visions that give culture the strength to answer the great challenges of our time.",
+  "t3.h": "To multiply experience", "t3.t": "To share the finest examples of cultural diplomacy with the world community so that they flourish in new countries and new hearts.",
+  "t4.h": "To unite the world", "t4.t": "To nurture an international fellowship of artists, scholars, institutions and partners united by faith in culture as the path to peace.",
   "laur.eyebrow": "🎭 Who becomes a laureate", "laur.h": "Laureates from all corners of the world", "laur.p": "The Award honours outstanding people in many fields — those who bring culture, knowledge and harmony to the world.",
   "noms.eyebrow": "👇 Award nominations", "noms.h": "Main nominations", "noms.p": "The International Award “Cultural Diplomacy” is presented in nineteen nominations — from people's diplomacy to media diplomacy.",
   "spec.eyebrow": "🔥 Special nominations", "spec.h": "Ambassadors of Ukrainian culture",
@@ -212,10 +212,10 @@ en: {
     "Ambassador of Ukrainian Business Partnership and Commercial Cooperation","Ambassador of Ukrainian Corporate Law and Business Consulting"
   ],
   specialDesc: {
-    18: "A master whose brush structures space by the laws of the golden ratio, turning the canvas into a harmonious, living hive of colour, light and meaning.",
-    19: "A creator of large-scale forms and deep visual currents of thought that imprint eternity into matter.",
-    20: "An architect of aesthetic space that resonates with the finest world standards of cultural diplomacy.",
-    21: "A virtuoso of line and contour whose works recall the finest honeycombs of spiritual memory and the precise mathematical structures of the Universe."
+    18: "A master of the brush whose canvases, filled with light and colour, reveal the soul of Ukraine to the world.",
+    19: "A creator of majestic forms who inscribes the eternal memory of the nation on walls and canvases.",
+    20: "A keeper of artistic treasures who opens the doors to Ukrainian beauty on the world’s finest exhibition stages.",
+    21: "A virtuoso of line and contour whose graphic art lends books and images refinement and depth."
   }
 },
 
@@ -240,11 +240,11 @@ de: {
   "goal.h": "II. Ziel des Preises", "goal.t": "Das Ansehen und die Rolle der Kulturdiplomatie als wirksames Instrument zu stärken – für ein positives internationales Image sowie für Vertrauen, Verständigung und Partnerschaft zwischen Ländern.",
   "mission.h": "Mission", "mission.t": "Menschen zu inspirieren und zu ehren, deren Einsatz das friedliche Zusammenleben und den Dialog der Kulturen fördert.",
   "values.h": "Werte", "values.t": "Offenheit, Zusammenarbeit, Respekt vor kultureller Identität und Förderung künftiger Generationen herausragender Persönlichkeiten.",
-  "tasks.eyebrow": "III. Aufgaben des Preises", "tasks.h": "Was wir tun", "tasks.p": "Der Preis vereint Menschen um gemeinsame Werte und verbreitet die Ideen der Kulturdiplomatie in der Welt.",
-  "t1.h": "Entdecken & würdigen", "t1.t": "Herausragende Persönlichkeiten und Organisationen aus verschiedenen Ländern finden und ehren, deren Wirken in der Kulturdiplomatie Vorbild ist.",
-  "t2.h": "Innovation", "t2.t": "Innovative und kreative Ansätze in der Kulturdiplomatie fördern, die helfen, globale Herausforderungen wirksamer zu bewältigen.",
-  "t3.h": "Best Practices", "t3.t": "Erfolgreiche Erfahrungen der Kulturdiplomatie verbreiten, damit sie weltweit übernommen und ausgebaut werden.",
-  "t4.h": "Netzwerk aufbauen", "t4.t": "Das internationale Netzwerk von Fachleuten, Institutionen und Partnern stärken, die Kultur als Instrument des Friedens verstehen.",
+  "tasks.eyebrow": "III. Aufgaben des Preises", "tasks.h": "Unsere Berufung", "tasks.p": "Der Preis vereint Menschen um zeitlose Werte und trägt die Idee der Kultur als Sprache des Friedens in die Welt.",
+  "t1.h": "Entdecken und ehren", "t1.t": "Herausragende Persönlichkeiten und Institutionen aus aller Welt, deren Dienst an der Kulturdiplomatie Vorbild ist, finden und auf das Podest der Ehre erheben.",
+  "t2.h": "Zur Innovation inspirieren", "t2.t": "Kühne schöpferische Visionen fördern, die der Kultur die Kraft geben, den großen Herausforderungen unserer Zeit zu begegnen.",
+  "t3.h": "Erfahrung vermehren", "t3.t": "Die schönsten Beispiele der Kulturdiplomatie mit der Weltgemeinschaft teilen, damit sie in neuen Ländern und Herzen aufblühen.",
+  "t4.h": "Die Welt vereinen", "t4.t": "Eine internationale Gemeinschaft von Künstlern, Wissenschaftlern, Institutionen und Partnern pflegen, die der Glaube an die Kultur als Weg zum Frieden verbindet.",
   "laur.eyebrow": "🎭 Wer Preisträger wird", "laur.h": "Preisträger aus aller Welt", "laur.p": "Der Preis würdigt herausragende Persönlichkeiten aus vielen Bereichen – Menschen, die der Welt Kultur, Wissen und Harmonie schenken.",
   "noms.eyebrow": "👇 Kategorien des Preises", "noms.h": "Hauptkategorien", "noms.p": "Der Internationale Preis „Kulturdiplomatie“ wird in neunzehn Kategorien verliehen – von der Volksdiplomatie bis zur Mediendiplomatie.",
   "spec.eyebrow": "🔥 Sonderkategorien", "spec.h": "Botschafter der ukrainischen Kultur",
@@ -321,10 +321,10 @@ de: {
     "Botschafter der ukrainischen Geschäftspartnerschaft und Handelskooperation","Botschafter des ukrainischen Gesellschaftsrechts und der Unternehmensberatung"
   ],
   specialDesc: {
-    18: "Ein Meister, dessen Pinsel den Raum nach den Gesetzen des Goldenen Schnitts ordnet und die Leinwand in einen harmonischen, lebendigen Bienenstock aus Farbe, Licht und Bedeutung verwandelt.",
-    19: "Ein Schöpfer großer Formen und tiefer visueller Gedankenströme, die die Ewigkeit im Material festhalten.",
-    20: "Ein Architekt des ästhetischen Raumes, der mit den besten Weltstandards der Kulturdiplomatie in Resonanz steht.",
-    21: "Ein Virtuose von Linie und Kontur, dessen Werke an feinste Waben geistigen Gedächtnisses und die präzisen mathematischen Strukturen des Universums erinnern."
+    18: "Ein Meister des Pinsels, dessen Gemälde voller Licht und Farbe der Welt die Seele der Ukraine offenbaren.",
+    19: "Ein Schöpfer erhabener Formen, der das ewige Gedächtnis des Volkes in Wände und Leinwände einschreibt.",
+    20: "Ein Hüter künstlerischer Schätze, der auf den schönsten Ausstellungsbühnen der Welt die Tür zur ukrainischen Schönheit öffnet.",
+    21: "Ein Virtuose von Linie und Kontur, dessen Grafik Büchern und Bildern Eleganz und Tiefe verleiht."
   }
 },
 
@@ -349,11 +349,11 @@ fr: {
   "goal.h": "II. Objectif du Prix", "goal.t": "Renforcer le prestige et le rôle de la diplomatie culturelle en tant qu'outil efficace pour façonner une image internationale positive et bâtir la confiance, la compréhension et le partenariat entre les pays.",
   "mission.h": "Mission", "mission.t": "Inspirer et honorer celles et ceux dont les efforts favorisent la coexistence pacifique et le dialogue entre les cultures.",
   "values.h": "Valeurs", "values.t": "Ouverture, coopération, respect de l'identité culturelle et soutien aux futures générations de personnalités remarquables.",
-  "tasks.eyebrow": "III. Missions du Prix", "tasks.h": "Ce que nous faisons", "tasks.p": "Le Prix rassemble autour de valeurs communes et diffuse les idées de la diplomatie culturelle dans le monde.",
-  "t1.h": "Révéler et distinguer", "t1.t": "Identifier et honorer des personnalités et organisations de différents pays dont l'action en diplomatie culturelle fait figure d'exemple.",
-  "t2.h": "Innovation", "t2.t": "Encourager les approches innovantes et créatives de la diplomatie culturelle pour mieux répondre aux défis mondiaux.",
-  "t3.h": "Bonnes pratiques", "t3.t": "Diffuser les expériences réussies de diplomatie culturelle afin qu'elles soient adoptées et développées à travers le monde.",
-  "t4.h": "Créer un réseau", "t4.t": "Renforcer le réseau international d'experts, d'institutions et de partenaires unis par l'idée de la culture comme instrument de paix.",
+  "tasks.eyebrow": "III. Missions du Prix", "tasks.h": "Notre vocation", "tasks.p": "Le Prix rassemble les hommes autour de valeurs intemporelles et porte au monde l’idée de la culture comme langue de la paix.",
+  "t1.h": "Découvrir et honorer", "t1.t": "Trouver et élever sur le piédestal de l’honneur des personnalités et des institutions du monde entier dont le service à la diplomatie culturelle fait exemple.",
+  "t2.h": "Inspirer l’innovation", "t2.t": "Soutenir les visions créatrices audacieuses qui donnent à la culture la force de répondre aux grands défis de notre temps.",
+  "t3.h": "Multiplier l’expérience", "t3.t": "Partager avec la communauté mondiale les plus beaux exemples de diplomatie culturelle, afin qu’ils fleurissent dans de nouveaux pays et de nouveaux cœurs.",
+  "t4.h": "Unir le monde", "t4.t": "Faire grandir une fraternité internationale d’artistes, de savants, d’institutions et de partenaires unis par la foi en la culture comme chemin vers la paix.",
   "laur.eyebrow": "🎭 Qui devient lauréat", "laur.h": "Des lauréats du monde entier", "laur.p": "Le Prix distingue des personnalités remarquables dans de nombreux domaines — celles et ceux qui apportent au monde culture, savoir et harmonie.",
   "noms.eyebrow": "👇 Catégories du Prix", "noms.h": "Catégories principales", "noms.p": "Le Prix international « Diplomatie culturelle » est décerné dans dix-neuf catégories — de la diplomatie populaire à la diplomatie médiatique.",
   "spec.eyebrow": "🔥 Prix spéciaux", "spec.h": "Ambassadeurs de la culture ukrainienne",
@@ -430,10 +430,10 @@ fr: {
     "Ambassadeur du partenariat d'affaires et de la coopération commerciale ukrainiens","Ambassadeur du droit des sociétés et du conseil aux entreprises ukrainiens"
   ],
   specialDesc: {
-    18: "Un maître dont le pinceau structure l'espace selon les lois du nombre d'or, transformant la toile en une ruche harmonieuse et vivante de couleur, de lumière et de sens.",
-    19: "Un créateur de formes monumentales et de profonds courants visuels qui gravent l'éternité dans la matière.",
-    20: "Un architecte de l'espace esthétique en résonance avec les meilleurs standards mondiaux de la diplomatie culturelle.",
-    21: "Un virtuose de la ligne et du contour dont les œuvres évoquent les plus fins rayons de la mémoire spirituelle et les structures mathématiques précises de l'Univers."
+    18: "Un maître du pinceau dont les toiles, pleines de lumière et de couleur, révèlent au monde l’âme de l’Ukraine.",
+    19: "Un créateur de formes majestueuses qui inscrit sur les murs et les toiles la mémoire éternelle du peuple.",
+    20: "Un gardien des trésors artistiques qui ouvre les portes de la beauté ukrainienne sur les plus belles scènes d’exposition du monde.",
+    21: "Un virtuose de la ligne et du contour dont l’art graphique confère aux livres et aux images raffinement et profondeur."
   }
 },
 
@@ -458,11 +458,11 @@ ja: {
   "goal.h": "II. 賞の目的", "goal.t": "肯定的な国際イメージの形成、そして国家間の信頼・相互理解・パートナーシップの構築に有効な手段として、文化外交の権威と役割を高めること。",
   "mission.h": "使命", "mission.t": "文化間の平和的共存と対話に尽力する人々に感銘を与え、その功績を称えること。",
   "values.h": "価値観", "values.t": "開かれた心、協力、文化的アイデンティティへの敬意、そして次世代の優れた人材への支援。",
-  "tasks.eyebrow": "III. 賞の役割", "tasks.h": "私たちの取り組み", "tasks.p": "本賞は共通の価値観のもとに人々を結び、文化外交の理念を世界に広めます。",
-  "t1.h": "発掘と顕彰", "t1.t": "文化外交の分野で模範となる活動をしている各国の個人・団体を見いだし、称えます。",
-  "t2.h": "イノベーション", "t2.t": "地球規模の課題により効果的に取り組むための、革新的で創造的な文化外交の手法を奨励します。",
-  "t3.h": "優れた実践の普及", "t3.t": "文化外交の成功事例を広め、世界中での導入と発展を促します。",
-  "t4.h": "ネットワークの構築", "t4.t": "文化を平和の手段とする理念で結ばれた専門家・機関・パートナーの国際ネットワークを強化します。",
+  "tasks.eyebrow": "III. 賞の役割", "tasks.h": "私たちの使命", "tasks.p": "本賞は普遍の価値のもとに人々を結び、平和の言葉としての文化の理念を世界へ届けます。",
+  "t1.h": "見いだし、讃える", "t1.t": "文化外交への奉仕が模範となる世界中の傑出した人物と機関を見いだし、栄誉の台座へと高めること。",
+  "t2.h": "革新を鼓舞する", "t2.t": "現代の大きな課題に応える力を文化に与える、大胆な創造の構想を支えること。",
+  "t3.h": "経験を広げる", "t3.t": "文化外交の最も優れた実例を世界と分かち合い、新たな国々と人々の心に花開かせること。",
+  "t4.h": "世界を結ぶ", "t4.t": "平和への道としての文化を信じる芸術家、学者、機関、パートナーの国際的な友愛を育むこと。",
   "laur.eyebrow": "🎭 受賞対象者", "laur.h": "世界各地からの受賞者", "laur.p": "本賞は、世界に文化・知識・調和をもたらす、さまざまな分野の卓越した人々を称えます。",
   "noms.eyebrow": "👇 賞の部門", "noms.h": "主要部門", "noms.p": "国際賞「文化外交」は、民間外交からメディア外交まで19の部門で授与されます。",
   "spec.eyebrow": "🔥 特別部門", "spec.h": "ウクライナ文化の大使",
@@ -539,10 +539,10 @@ ja: {
     "ウクライナ・ビジネスパートナーシップと商業協力の大使","ウクライナ企業法務とビジネスコンサルティングの大使"
   ],
   specialDesc: {
-    18: "黄金比の法則で空間を構成し、キャンバスを色・光・意味が調和して息づく蜂の巣へと変える筆の名手。",
-    19: "壮大なフォルムと深い視覚的思考の流れを生み出し、素材に永遠を刻む創造者。",
-    20: "文化外交の世界最高水準と共鳴する美的空間の建築家。",
-    21: "線と輪郭の名手。その作品は精神の記憶の繊細な蜂の巣と、宇宙の精緻な数学的構造を思わせる。"
+    18: "光と色に満ちた作品でウクライナの魂を世界に伝える絵筆の名手。",
+    19: "民族の永遠の記憶を壁とキャンバスに刻む、荘厳なフォルムの創造者。",
+    20: "世界最高の展示の舞台でウクライナの美への扉を開く、芸術の宝の守り手。",
+    21: "書物とイメージに気品と深みを与える、線と輪郭の名手。"
   }
 }
 };

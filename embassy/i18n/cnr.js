@@ -64,49 +64,49 @@ KD_T["cnr"]={
    "Nagrada i orden",
    "Međunarodna nagrada",
    "„Kulturna diplomatija”",
-   "Nagrada i Svjetski orden Zlatne zvijezde kulturne diplomatije."
+   "Visoka počast onima koji umjetnošću i djelima grade mostove među narodima i svijetu nose veličinu ukrajinske kulture."
   ],
   "gs": [
    "Orden",
    "Svjetski orden Zlatne zvijezde",
    "kulturne diplomatije",
-   "Najviše odlikovanje, koje kruniše put laureata nagrade „Kulturna diplomatija”."
+   "Najviše odlikovanje kulturne diplomatije — zlatna zvijezda koja okrunjuje plemeniti put laureata."
   ],
   "credo": [
    "Orden",
    "Svjetski orden Zlatne zvijezde",
    "„Credo”",
-   "Orden „Credo-ad-Astra”, patent br. 25764."
+   "„Vjerujem. Ka zvijezdama!” — orden za one čija svjetlost vodi čovječanstvo ka najvišim idealima."
   ],
   "velich": [
    "Nagrada i orden",
    "Međunarodna nagrada",
    "„Veličina žene Ukrajine”",
-   "Nagrada i Svjetski orden zvijezde „Veličina žene Ukrajine”."
+   "Počast Ukrajinkama čiji talenat, mudrost i neslomljivi duh uvećavaju veličinu Ukrajine u svijetu."
   ],
   "hip": [
    "Orden",
    "Svjetski orden Hipokrata",
    "„Grand Doctor”",
-   "Priznanje za ljekare i naučnike u medicini."
+   "„Primum non nocere” — orden za ljekare i naučnike koji služe najvišoj vrijednosti: ljudskom životu."
   ],
   "go": [
    "Nagrada i orden",
    "Svjetski orden",
    "„Grandees of Odessa”",
-   "Za izuzetan doprinos prosperitetu Odese."
+   "Počast onima koji uvećavaju veličinu, ljepotu i blagostanje Odese — u rodnom gradu i širom svijeta."
   ],
   "sign": [
    "Počasni znak",
    "Počasni znak",
    "„Kulturni diplomata”",
-   "Dio nagrade „Kulturna diplomatija”, s legitimacijom."
+   "Počasni znak laureata „Kulturne diplomatije” s Hermesom — simbol glasnika kulture među narodima."
   ],
   "muses": [
    "Orden",
    "Heraldički orden",
    "Devet muza",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Bratstvo umjetnika i mislilaca koje oživljava parišku tradiciju „Devet sestara”."
   ]
  },
  "lEb": "Registar",
@@ -164,14 +164,7 @@ KD_T["cnr"]={
  "fConsent": "Saglasan/saglasna sam s obradom i objavom podataka i fotografija na sajtu organizacije.",
  "fSend": "Pošalji",
  "fOk": "Hvala! Prijedlog je poslat.",
- "awOpts": [
-  "Nagrada „Kulturna diplomatija”",
-  "Orden „Credo”",
-  "Nagrada „Veličina žene Ukrajine”",
-  "Orden Hipokrata",
-  "Svjetski orden „Grandees of Odessa”",
-  "Znak „Kulturni diplomata”"
- ],
+ "awOpts": [ "Nagrada „Kulturna diplomatija”", "Svjetski orden Zlatne zvijezde kulturne diplomatije", "Orden „Credo”", "Nagrada „Veličina žene Ukrajine”", "Orden Hipokrata", "Svjetski orden „Grandees of Odessa”", "Heraldički orden Devet muza", "Znak „Kulturni diplomata”" ],
  "brand": "<span class=\"ln\">Ambasada</span><span class=\"ln\">kulturne diplomatije</span>",
  "h1": "<span class=\"ln\">Ambasada</span><span class=\"ln\">kulturne diplomatije</span>",
  "foot": "<span class=\"ln\">Nevladina organizacija</span><span class=\"ln\">„Ambasada kulturne diplomatije”</span>",

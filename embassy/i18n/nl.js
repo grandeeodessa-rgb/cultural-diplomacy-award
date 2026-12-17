@@ -64,49 +64,49 @@ KD_T["nl"]={
    "Prijs en orde",
    "Internationale Prijs",
    "„Culturele Diplomatie”",
-   "De prijs en de Wereldorde van de Gouden Ster van Culturele Diplomatie."
+   "Een hoge eer voor wie met kunst en daden bruggen slaat tussen volkeren en de grootheid van de Oekraïense cultuur in de wereld uitdraagt."
   ],
   "gs": [
    "Orde",
    "Wereldorde van de Gouden Ster",
    "van Culturele Diplomatie",
-   "De hoogste onderscheiding, die de weg van een laureaat van de prijs „Culturele Diplomatie” bekroont."
+   "De hoogste onderscheiding van de culturele diplomatie — een gouden ster die de edele weg van een laureaat bekroont."
   ],
   "credo": [
    "Orde",
    "Wereldorde van de Gouden Ster",
    "„Credo”",
-   "De orde „Credo-ad-Astra”, octrooi nr. 25764."
+   "„Ik geloof. Naar de sterren!” — een orde voor hen wier licht de mensheid naar haar hoogste idealen leidt."
   ],
   "velich": [
    "Prijs en orde",
    "Internationale Prijs",
    "„Grootheid van de Vrouw van Oekraïne”",
-   "De prijs en de Wereldorde van de Ster „Grootheid van de Vrouw van Oekraïne”."
+   "Een eerbetoon aan Oekraïense vrouwen wier talent, wijsheid en onbreekbare geest de grootheid van Oekraïne in de wereld vergroten."
   ],
   "hip": [
    "Orde",
    "Wereldorde van Hippocrates",
    "„Grand Doctor”",
-   "Een onderscheiding voor artsen en medische wetenschappers."
+   "„Primum non nocere” — een orde voor artsen en wetenschappers die de hoogste waarde dienen: het menselijk leven."
   ],
   "go": [
    "Prijs en orde",
    "Wereldorde",
    "„Grandees of Odessa”",
-   "Voor een uitzonderlijke bijdrage aan de welvaart van Odesa."
+   "Een eerbetoon aan wie de grootheid, schoonheid en welvaart van Odesa vergroot — in de eigen stad en over de hele wereld."
   ],
   "sign": [
    "Ereteken",
    "Ereteken",
    "„Cultureel Diplomaat”",
-   "Onderdeel van de prijs „Culturele Diplomatie”, met certificaat."
+   "Het ereteken van de laureaat van „Culturele Diplomatie” met Hermes — symbool van een boodschapper van cultuur tussen volkeren."
   ],
   "muses": [
    "Orde",
    "Heraldische orde",
    "van de Negen Muzen",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Een broederschap van kunstenaars en denkers die de Parijse traditie van „Les Neuf Sœurs” doet herleven."
   ]
  },
  "lEb": "Register",
@@ -164,14 +164,7 @@ KD_T["nl"]={
  "fConsent": "Ik ga akkoord met de verwerking en publicatie van de gegevens en foto’s op de site van de organisatie.",
  "fSend": "Verzenden",
  "fOk": "Dank u! De voordracht is verzonden.",
- "awOpts": [
-  "Prijs „Culturele Diplomatie”",
-  "Orde „Credo”",
-  "Prijs „Grootheid van de Vrouw van Oekraïne”",
-  "Orde van Hippocrates",
-  "Wereldorde „Grandees of Odessa”",
-  "Ereteken „Cultureel Diplomaat”"
- ],
+ "awOpts": [ "Prijs „Culturele Diplomatie”", "Wereldorde van de Gouden Ster van Culturele Diplomatie", "Orde „Credo”", "Prijs „Grootheid van de Vrouw van Oekraïne”", "Orde van Hippocrates", "Wereldorde „Grandees of Odessa”", "Heraldische orde van de Negen Muzen", "Ereteken „Cultureel Diplomaat”" ],
  "brand": "<span class=\"ln\">Ambassade van</span><span class=\"ln\">Culturele Diplomatie</span>",
  "h1": "<span class=\"ln\">Ambassade van</span><span class=\"ln\">Culturele Diplomatie</span>",
  "foot": "<span class=\"ln\">Maatschappelijke organisatie</span><span class=\"ln\">„Ambassade van Culturele Diplomatie”</span>",

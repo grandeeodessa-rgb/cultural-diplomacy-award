@@ -64,49 +64,49 @@ KD_T["sq"]={
    "Çmim dhe urdhër",
    "Çmimi Ndërkombëtar",
    "“Diplomacia Kulturore”",
-   "Çmimi dhe Urdhri Botëror i Yllit të Artë të Diplomacisë Kulturore."
+   "Nder i lartë për ata që, me art dhe vepra, ndërtojnë ura mes popujve dhe i çojnë botës madhështinë e kulturës ukrainase."
   ],
   "gs": [
    "Urdhër",
    "Urdhri Botëror i Yllit të Artë",
    "të Diplomacisë Kulturore",
-   "Nderimi më i lartë, që kurorëzon rrugën e laureatit të çmimit “Diplomacia Kulturore”."
+   "Dekorata më e lartë e diplomacisë kulturore — një yll i artë që kurorëzon udhën fisnike të një laureati."
   ],
   "credo": [
    "Urdhër",
    "Urdhri Botëror i Yllit të Artë",
    "“Credo”",
-   "Urdhri “Credo-ad-Astra”, patenta nr. 25764."
+   "“Besoj. Drejt yjeve!” — një urdhër për ata, drita e të cilëve e udhëheq njerëzimin drejt idealeve më të larta."
   ],
   "velich": [
    "Çmim dhe urdhër",
    "Çmimi Ndërkombëtar",
    "“Madhështia e Gruas së Ukrainës”",
-   "Çmimi dhe Urdhri Botëror i Yllit “Madhështia e Gruas së Ukrainës”."
+   "Nderim për gratë ukrainase, talenti, mençuria dhe shpirti i pathyeshëm i të cilave shtojnë madhështinë e Ukrainës në botë."
   ],
   "hip": [
    "Urdhër",
    "Urdhri Botëror i Hipokratit",
    "“Grand Doctor”",
-   "Nderim për mjekët dhe shkencëtarët e mjekësisë."
+   "“Primum non nocere” — një urdhër për mjekët dhe shkencëtarët që i shërbejnë vlerës më të lartë: jetës së njeriut."
   ],
   "go": [
    "Çmim dhe urdhër",
    "Urdhri Botëror",
    "“Grandees of Odessa”",
-   "Për kontribut të jashtëzakonshëm në mirëqenien e Odesës."
+   "Nderim për ata që shtojnë madhështinë, bukurinë dhe begatinë e Odesës — në qytetin e lindjes dhe në mbarë botën."
   ],
   "sign": [
    "Shenjë nderi",
    "Shenjë Nderi",
    "“Diplomat Kulturor”",
-   "Pjesë e çmimit “Diplomacia Kulturore”, me certifikatë."
+   "Shenja e nderit e laureatit të “Diplomacisë Kulturore”, me Hermesin — simbol i lajmëtarit të kulturës mes popujve."
   ],
   "muses": [
    "Urdhër",
    "Urdhri heraldik",
    "i Nëntë Muzave",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Një vëllazëri artistësh dhe mendimtarësh që ringjall traditën pariziane të “Nëntë Motrave”."
   ]
  },
  "lEb": "Regjistri",
@@ -164,14 +164,7 @@ KD_T["sq"]={
  "fConsent": "Pajtohem me përpunimin dhe publikimin e të dhënave dhe fotove në faqen e organizatës.",
  "fSend": "Dërgo",
  "fOk": "Faleminderit! Propozimi u dërgua.",
- "awOpts": [
-  "Çmimi “Diplomacia Kulturore”",
-  "Urdhri “Credo”",
-  "Çmimi “Madhështia e Gruas së Ukrainës”",
-  "Urdhri i Hipokratit",
-  "Urdhri Botëror “Grandees of Odessa”",
-  "Shenja “Diplomat Kulturor”"
- ],
+ "awOpts": [ "Çmimi “Diplomacia Kulturore”", "Urdhri Botëror i Yllit të Artë të Diplomacisë Kulturore", "Urdhri “Credo”", "Çmimi “Madhështia e Gruas së Ukrainës”", "Urdhri i Hipokratit", "Urdhri Botëror “Grandees of Odessa”", "Urdhri heraldik i Nëntë Muzave", "Shenja “Diplomat Kulturor”" ],
  "brand": "<span class=\"ln\">Ambasada e</span><span class=\"ln\">Diplomacisë Kulturore</span>",
  "h1": "<span class=\"ln\">Ambasada e</span><span class=\"ln\">Diplomacisë Kulturore</span>",
  "foot": "<span class=\"ln\">Organizatë shoqërore</span><span class=\"ln\">“Ambasada e Diplomacisë Kulturore”</span>",

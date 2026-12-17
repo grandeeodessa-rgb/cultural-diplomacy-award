@@ -64,49 +64,49 @@ KD_T["lv"]={
    "Balva un ordenis",
    "Starptautiskā balva",
    "“Kultūras diplomātija”",
-   "Balva un Kultūras diplomātijas Zelta zvaigznes pasaules ordenis."
+   "Augsta godināšana tiem, kas ar mākslu un darbiem ceļ tiltus starp tautām un nes pasaulei ukraiņu kultūras diženumu."
   ],
   "gs": [
    "Ordenis",
    "Kultūras diplomātijas",
    "Zelta zvaigznes pasaules ordenis",
-   "Augstākais apbalvojums, kas vainago “Kultūras diplomātija” balvas laureāta ceļu."
+   "Kultūras diplomātijas augstākais apbalvojums — zelta zvaigzne, kas vainago laureāta cēlo ceļu."
   ],
   "credo": [
    "Ordenis",
    "Zelta zvaigznes pasaules ordenis",
    "“Credo”",
-   "Ordenis “Credo-ad-Astra”, patents Nr. 25764."
+   "“Es ticu. Uz zvaigznēm!” — ordenis tiem, kuru gaisma ved cilvēci uz augstākajiem ideāliem."
   ],
   "velich": [
    "Balva un ordenis",
    "Starptautiskā balva",
    "“Ukrainas sievietes diženums”",
-   "Balva un Zvaigznes pasaules ordenis “Ukrainas sievietes diženums”."
+   "Godinājums ukrainietēm, kuru talants, gudrība un nesalaužamais gars vairo Ukrainas diženumu pasaulē."
   ],
   "hip": [
    "Ordenis",
    "Hipokrāta pasaules ordenis",
    "“Grand Doctor”",
-   "Apbalvojums ārstiem un medicīnas zinātniekiem."
+   "“Primum non nocere” — ordenis ārstiem un zinātniekiem, kas kalpo augstākajai vērtībai — cilvēka dzīvībai."
   ],
   "go": [
    "Balva un ordenis",
    "Pasaules ordenis",
    "“Grandees of Odessa”",
-   "Par izcilu ieguldījumu Odesas labklājībā."
+   "Godinājums tiem, kas vairo Odesas diženumu, skaistumu un labklājību — dzimtajā pilsētā un visā pasaulē."
   ],
   "sign": [
    "Goda zīme",
    "Goda zīme",
    "“Kultūras diplomāts”",
-   "Balvas “Kultūras diplomātija” daļa, ar apliecību."
+   "“Kultūras diplomātijas” laureāta goda zīme ar Hermeju — kultūras vēstneša starp tautām simbols."
   ],
   "muses": [
    "Ordenis",
    "Deviņu mūzu",
    "heraldiskais ordenis",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Mākslinieku un domātāju brālība, kas atdzīvina Parīzes “Deviņu māsu” tradīciju."
   ]
  },
  "lEb": "Reģistrs",
@@ -164,14 +164,7 @@ KD_T["lv"]={
  "fConsent": "Piekrītu datu un fotoattēlu apstrādei un publicēšanai organizācijas vietnē.",
  "fSend": "Sūtīt",
  "fOk": "Paldies! Pieteikums nosūtīts.",
- "awOpts": [
-  "Balva “Kultūras diplomātija”",
-  "Ordenis “Credo”",
-  "Balva “Ukrainas sievietes diženums”",
-  "Hipokrāta ordenis",
-  "Pasaules ordenis “Grandees of Odessa”",
-  "Zīme “Kultūras diplomāts”"
- ],
+ "awOpts": [ "Balva “Kultūras diplomātija”", "Kultūras diplomātijas Zelta zvaigznes pasaules ordenis", "Ordenis “Credo”", "Balva “Ukrainas sievietes diženums”", "Hipokrāta ordenis", "Pasaules ordenis “Grandees of Odessa”", "Deviņu mūzu heraldiskais ordenis", "Zīme “Kultūras diplomāts”" ],
  "brand": "<span class=\"ln\">Kultūras diplomātijas</span><span class=\"ln\">vēstniecība</span>",
  "h1": "<span class=\"ln\">Kultūras diplomātijas</span><span class=\"ln\">vēstniecība</span>",
  "foot": "<span class=\"ln\">Sabiedriskā organizācija</span><span class=\"ln\">“Kultūras diplomātijas vēstniecība”</span>",

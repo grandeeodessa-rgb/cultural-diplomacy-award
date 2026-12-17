@@ -64,49 +64,49 @@ KD_T["crh"]={
    "Mükâfat ve orden",
    "Halqara mükâfat",
    "«Medeniy Diplomatiya»",
-   "Mükâfat ve Medeniy Diplomatiyanıñ Altın Yıldız Dünya Ordeni."
+   "Sanat ve amelinen halqlar arasında köpürler qurğan ve Ukraina medeniyetiniñ büyükligini dünyağa taşığanlarğa yüksek hürmet."
   ],
   "gs": [
    "Orden",
    "Medeniy Diplomatiyanıñ",
    "Altın Yıldız Dünya Ordeni",
-   "«Medeniy Diplomatiya» mükâfatı laureatınıñ yolunı taclandırğan eñ yüksek nişan."
+   "Medeniy diplomatiyanıñ eñ yüksek mükâfatı — laureatnıñ asil yolunı taclandırğan altın yıldız."
   ],
   "credo": [
    "Orden",
    "Altın Yıldız Dünya Ordeni",
    "«Credo»",
-   "«Credo-ad-Astra» ordeni, 25764 nomeralı patent."
+   "«İnanam. Yıldızlarğa!» — nurı insaniyetni eñ yüksek ideallarğa alıp barğanlar içün orden."
   ],
   "velich": [
    "Mükâfat ve orden",
    "Halqara mükâfat",
    "«Ukraina Qadınınıñ Büyükligi»",
-   "Mükâfat ve «Ukraina Qadınınıñ Büyükligi» Yıldız Dünya Ordeni."
+   "İstidadı, aqılı ve sınmaz ruhunen Ukrainanıñ dünyadaki büyükligini arttırğan ukrainalı qadınlarğa hürmet."
   ],
   "hip": [
    "Orden",
    "Gippokrat Dünya Ordeni",
    "«Grand Doctor»",
-   "Ekimler ve tibbiyat alimleri içün mükâfat."
+   "«Primum non nocere» — eñ yüksek qıymetke, insan ömürine hızmet etken ekimler ve alimler içün orden."
   ],
   "go": [
    "Mükâfat ve orden",
    "Dünya Ordeni",
    "«Grandees of Odessa»",
-   "Odessanıñ refahına büyük isse içün."
+   "Odessanıñ büyükligini, güzelligini ve refahını arttırğanlarğa hürmet — tuvğan şeherde ve bütün dünyada."
   ],
   "sign": [
    "Fahriy nişan",
    "Fahriy nişan",
    "«Medeniy diplomat»",
-   "«Medeniy Diplomatiya» mükâfatınıñ bir parçası, vesiqanen."
+   "«Medeniy Diplomatiya» laureatınıñ Germes tasvirli şeref nişanı — halqlar arasında medeniyet elçisiniñ timsali."
   ],
   "muses": [
    "Orden",
    "Doquz Muza",
    "Geraldik Ordeni",
-   "Ordo Pro Cultura · Vitae Musae"
+   "Parijniñ «Doquz Qız Qardaş» an'anesini canlandırğan sanatkârlar ve tüşünceciler qardaşlığı."
   ]
  },
  "lEb": "Reyestr",
@@ -164,14 +164,7 @@ KD_T["crh"]={
  "fConsent": "Malümatlar ve fotoresimlerniñ teşkilât saytında işlenmesine ve derc etilmesine razıman.",
  "fSend": "Yiber",
  "fOk": "Sağ oluñız! Teqdim yiberildi.",
- "awOpts": [
-  "«Medeniy Diplomatiya» mükâfatı",
-  "«Credo» ordeni",
-  "«Ukraina Qadınınıñ Büyükligi» mükâfatı",
-  "Gippokrat ordeni",
-  "Dünya Ordeni «Grandees of Odessa»",
-  "«Medeniy diplomat» nişanı"
- ],
+ "awOpts": [ "«Medeniy Diplomatiya» mükâfatı", "Medeniy Diplomatiyanıñ Altın Yıldız Dünya Ordeni", "«Credo» ordeni", "«Ukraina Qadınınıñ Büyükligi» mükâfatı", "Gippokrat ordeni", "Dünya Ordeni «Grandees of Odessa»", "Doquz Muza Geraldik Ordeni", "«Medeniy diplomat» nişanı" ],
  "brand": "<span class=\"ln\">Medeniy Diplomatiya</span><span class=\"ln\">Elçihanesi</span>",
  "h1": "<span class=\"ln\">Medeniy Diplomatiya</span><span class=\"ln\">Elçihanesi</span>",
  "foot": "<span class=\"ln\">İçtimaiy teşkilât</span><span class=\"ln\">«Medeniy Diplomatiya Elçihanesi»</span>",
