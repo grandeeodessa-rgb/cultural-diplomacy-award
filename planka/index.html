@@ -45,7 +45,9 @@ h1{font-size:1.3rem;line-height:1.3;color:#f0d68f;margin-top:10px;font-weight:70
 @keyframes lgm{0%,62%,100%{opacity:.55;transform:scale(.7)}74%{opacity:1;transform:scale(1.9)}84%{opacity:.8;transform:scale(1)}}
 .lib .glow{animation:lgw 5s ease-in-out infinite}
 @keyframes lgw{0%,100%{opacity:.55}50%{opacity:1}}
-
+/* знак бібліотеки гойдається разом з орденами */
+.pic svg.lib{animation:lsw 8.05s ease-in-out infinite}
+@keyframes lsw{0%,100%{transform:perspective(500px) rotateY(-40deg)}50%{transform:perspective(500px) rotateY(40deg)}}
 .nm{display:block;margin-top:7px;font-size:.74rem;line-height:1.3;color:#f3ead2}
 .nm small{display:block;font-size:.92em;color:#d4af5f;font-family:system-ui,sans-serif;letter-spacing:.02em}
 h2{text-align:center;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:#d4af5f;font-family:system-ui,sans-serif;margin:26px 0 12px;font-weight:600}
@@ -60,7 +62,7 @@ h2{text-align:center;font-size:.8rem;letter-spacing:.22em;text-transform:upperca
 <div class="wrap">
   <div class="lang"><div role="group" aria-label="Мова / Language"><button type="button" data-l="uk">УКР</button><button type="button" data-l="en">ENG</button></div></div>
   <header>
-    <a class="emb" href="../embassy/" data-href="../embassy/"><img src="i/logo.png" alt="" width="420" height="380"></a>
+    <a class="emb" href="../embassy/" data-href="../embassy/" data-jewel3d="../assets/3d-embassy/"><img src="i/logo.png" alt="" width="420" height="380"></a>
     <h1 data-t="name"></h1>
     <div class="sub" data-t="bar"></div>
   </header>
@@ -71,16 +73,16 @@ h2{text-align:center;font-size:.8rem;letter-spacing:.22em;text-transform:upperca
 <script>
 (function(){
 var AW=[
- {u:"../order-golden-star/",i:"i/order-golden-star/knyha/img/order-star.webp",uk:["Всесвітній орден Золотої Зірки","культурної дипломатії"],en:["World Order of the Golden Star","of Cultural Diplomacy"]},
- {u:"../",i:"i/cut-cd.webp",a:"i/laureates/ivan-marchuk/emblem.jpg",z:1.22,uk:["Міжнародна премія","«Культурна дипломатія»"],en:["International Award","“Cultural Diplomacy”"]},
- {u:"../cultural-diplomat/",i:"i/cultural-diplomat/medal.png",uk:["Почесний знак","«Культурний дипломат»"],en:["Badge of Honour","“Cultural Diplomat”"]},
- {u:"../velich-zhinky-ukrainy/",i:"i/cut-velich.webp",a:"i/velich-zhinky-ukrainy/medal.jpg",uk:["Міжнародна премія","«Велич Жінки України»"],en:["International Award","“Greatness of the Woman of Ukraine”"]},
- {u:"../velich-zhinky-ukrainy/orden-knyha/",i:"i/velich-zhinky-ukrainy/orden-knyha/img/order-star.webp",uk:["Всесвітній орден Зірки","«Велич Жінки України»"],en:["World Order of the Star","“Greatness of the Woman of Ukraine”"],lang:1},
- {u:"../order-credo/",i:"i/order-credo/knyha/img/order-star.webp",uk:["Всесвітній Орден Золотої Зірки","«Кредо»"],en:["World Order of the Golden Star","“Credo”"]},
- {u:"../order-hippocrates/",i:"i/cut-hip.webp",a:"i/order-hippocrates/order.jpg",uk:["Всесвітній орден Гіппократа","«Гранд Доктор»"],en:["World Order of Hippocrates","“Grand Doctor”"]},
- {u:"../grandy-odesy/",i:"i/cut-go.webp",a:"i/grandy-odesy/order.jpg",uk:["Всесвітній орден","«Гранди Одеси»"],en:["World Order","“Grandees of Odessa”"]},
- {u:"../order-ecoart/",i:"i/cut-eco.webp",uk:["Всесвітній орден","EcoArt"],en:["World Order","of EcoArt"]},
- {u:"../order-nine-muses/",i:"i/cut-muses.webp",a:"i/order-nine-muses/order-square.jpg",k:.96,uk:["Орден Дев'яти Муз","PRO CULTURA"],en:["Order of the Nine Muses","PRO CULTURA"]},
+ {u:"../order-golden-star/",d:"../order-golden-star/3d/",i:"i/order-golden-star/knyha/img/order-star.webp",uk:["Всесвітній орден Золотої Зірки","культурної дипломатії"],en:["World Order of the Golden Star","of Cultural Diplomacy"]},
+ {u:"../",d:"../assets/3d-embassy/",i:"i/cut-cd.webp",a:"i/laureates/ivan-marchuk/emblem.jpg",z:1.22,uk:["Міжнародна премія","«Культурна дипломатія»"],en:["International Award","“Cultural Diplomacy”"]},
+ {u:"../cultural-diplomat/",d:"../cultural-diplomat/3d/",i:"i/cultural-diplomat/medal.png",uk:["Почесний знак","«Культурний дипломат»"],en:["Badge of Honour","“Cultural Diplomat”"]},
+ {u:"../velich-zhinky-ukrainy/",d:"../velich-zhinky-ukrainy/3d/",i:"i/cut-velich.webp",a:"i/velich-zhinky-ukrainy/medal.jpg",uk:["Міжнародна премія","«Велич Жінки України»"],en:["International Award","“Greatness of the Woman of Ukraine”"]},
+ {u:"../velich-zhinky-ukrainy/orden-knyha/",d:"../velich-zhinky-ukrainy/orden-3d/",i:"i/velich-zhinky-ukrainy/orden-knyha/img/order-star.webp",uk:["Всесвітній орден Зірки","«Велич Жінки України»"],en:["World Order of the Star","“Greatness of the Woman of Ukraine”"],lang:1},
+ {u:"../order-credo/",d:"../order-credo/3d/",i:"i/order-credo/knyha/img/order-star.webp",uk:["Всесвітній Орден Золотої Зірки","«Кредо»"],en:["World Order of the Golden Star","“Credo”"]},
+ {u:"../order-hippocrates/",d:"../order-hippocrates/3d/",i:"i/cut-hip.webp",a:"i/order-hippocrates/order.jpg",uk:["Всесвітній орден Гіппократа","«Гранд Доктор»"],en:["World Order of Hippocrates","“Grand Doctor”"]},
+ {u:"../grandy-odesy/",d:"../grandy-odesy/3d/",i:"i/cut-go.webp",a:"i/grandy-odesy/order.jpg",uk:["Всесвітній орден","«Гранди Одеси»"],en:["World Order","“Grandees of Odessa”"]},
+ {u:"../order-ecoart/",d:"../order-ecoart/3d/",i:"i/cut-eco.webp",uk:["Всесвітній орден","EcoArt"],en:["World Order","of EcoArt"]},
+ {u:"../order-nine-muses/",d:"../order-nine-muses/3d/",i:"i/cut-muses.webp",a:"i/order-nine-muses/order-square.jpg",k:.96,uk:["Орден Дев'яти Муз","PRO CULTURA"],en:["Order of the Nine Muses","PRO CULTURA"]},
  {u:"../embassy/biblioteka/",s:1,lang:1,uk:["Сайти-книги","Бібліотека альманахів"],en:["Book-Websites","Library of Almanacs"],ring:{uk:["БІБЛІОТЕКА","АЛЬМАНАХІВ"],en:["LIBRARY","OF ALMANACS"]}}
 ];
 var BK=[
@@ -127,7 +129,7 @@ function set(l){
   var ql=l==="en"?"?lang=en":"";
   q(".emb").href="../embassy/"+ql;
   if(!q("#bar").children.length){
-    q("#bar").innerHTML=AW.map(function(a,k){return '<a class="aw" data-k="'+k+'"><span class="pic">'+(a.s?LIBSVG:'<span class="z"'+(a.z?' style="transform:scale('+a.z+')"':'')+'><img class="v" src="'+a.i+'" alt=""'+(a.k?' style="transform:scale('+a.k+')"':'')+'>'+(a.a?'<img class="an" src="'+a.a+'" alt="">':'')+'</span>')+'</span><span class="nm"><small></small><b></b></span></a>'}).join("");
+    q("#bar").innerHTML=AW.map(function(a,k){return '<a class="aw" data-k="'+k+'"><span class="pic">'+(a.s?LIBSVG:'<span class="z" data-jewel3d="'+a.d+'"'+(a.z?' style="transform:scale('+a.z+')"':'')+'><img class="v" src="'+a.i+'" alt=""'+(a.k?' style="transform:scale('+a.k+')"':'')+'>'+(a.a?'<img class="an" src="'+a.a+'" alt="">':'')+'</span>')+'</span><span class="nm"><small></small><b></b></span></a>'}).join("");
   }
   [].forEach.call(document.querySelectorAll(".aw"),function(e){var a=AW[+e.dataset.k];e.href=a.u+(a.lang?(l==="en"?"?lang=en":"?lang=uk"):ql);e.querySelector("small").textContent=a[l][0];e.querySelector("b").textContent=a[l][1];e.setAttribute("aria-label",a[l].join(" "));if(a.ring){e.querySelector(".r1").textContent=a.ring[l][0];e.querySelector(".r2").textContent=a.ring[l][1]}});
   q("#btns").innerHTML='<a class="btn main" href="../embassy/'+ql+'">'+t.site[0]+'<br>'+t.site[1]+'</a>'+BK.map(function(b){return '<a class="btn" href="'+b.u[l]+'"><small>'+TWS+'<span class="al">'+b[l][0]+'</span>'+TWS.replace('tw"','tw r"')+'</small>'+b[l][1]+'</a>'}).join("");
@@ -142,5 +144,6 @@ if("serviceWorker" in navigator)window.addEventListener("load",function(){naviga
 </script>
 <script src="../assets/starsky.js" data-mode="page"></script>
 <script src="../assets/stone-sparkle.js"></script>
+<script src="../assets/jewel3d.js?v=202612212100"></script>
 </body>
 </html>

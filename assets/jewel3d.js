@@ -130,7 +130,8 @@ function make(host) {
     var cv = document.createElement("canvas"); cv.className = "j3d"; cv.setAttribute("aria-hidden", "true");
     var it = { host: host, box: box, img: img, cv: cv, c: cv.getContext("2d"), set: set, small: small, vis: false, off: 0, vel: 0, mix: 1, moved: 0, ph: small ? items.length * 1.1 : 0, amp: +host.getAttribute("data-jewel3d-amp") || .85, fit: +host.getAttribute("data-jewel3d-fit") || 1 };
     if (getComputedStyle(box).position === "static") box.style.position = "relative";
-    box.style.touchAction = "pan-y"; img.draggable = false;
+    var free = host.getAttribute("data-jewel3d-touch") === "off"; // знак у стрічці, яку гортають пальцем: лише крутиться сам
+    if (!free) box.style.touchAction = "pan-y"; img.draggable = false;
     box.appendChild(cv);
     it.place = function () { // знак вписано в місце картинки, навколо — запас на поворот
       var w = img.offsetWidth, h = img.offsetHeight, s = set.cfg.size; if (!w || !h) return;
@@ -144,7 +145,7 @@ function make(host) {
     it.down = function (e) { if (e.button) return; act = it; it.x = e.clientX; it.moved = 0; it.vel = 0; };
     it.click = function (e) { if (it.moved > 7) { e.stopImmediatePropagation(); e.preventDefault(); it.moved = 0; } };
     it.nodrag = function (e) { e.preventDefault(); };
-    box.addEventListener("pointerdown", it.down); box.addEventListener("click", it.click, true); box.addEventListener("dragstart", it.nodrag);
+    if (!free) box.addEventListener("pointerdown", it.down); box.addEventListener("click", it.click, true); box.addEventListener("dragstart", it.nodrag);
     draw(it, performance.now() / 1000);
     if (GL.g.getError()) throw Error("gl");
     items.push(it); box.classList.add("j3d-on"); host.classList.add("j3d-host"); host.__j3dItem = it;
