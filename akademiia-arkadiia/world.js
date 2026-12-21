@@ -26,6 +26,8 @@ W.init=()=>{const M=window.MODELS;m=W.m={};for(const k in M)m[k]=E.model(M[k]);m
  m.torus=E.grid((u,v)=>{const a=u*PI*2,b=v*PI*2,r=1+.06*Math.cos(b);return[Math.sin(a)*r,.06*Math.sin(b),Math.cos(a)*r]},56,8);
  m.arch=E.grid((u,v)=>{const a=(u-.5)*PI,s=[[.0,-.5],[.0,.5],[.10,.5],[.12,.36],[.22,.36],[.24,.5],[.34,.5],[.34,-.5],[.24,-.5],[.22,-.36],[.12,-.36],[.1,-.5],[0,-.5]],x=v*12,i=Math.min(11,Math.floor(x)),t=x-i,r=1+s[i][0]+(s[i+1][0]-s[i][0])*t,z=s[i][1]+(s[i+1][1]-s[i][1])*t;return[Math.sin(a)*r,Math.cos(a)*r,z*.9]},28,12);
  m.ring=E.grid((u,v)=>{const a=u*PI*2,s=[[-.5,0],[.5,0],[.5,.3],[.55,.3],[.55,.62],[.62,.66],[.8,.8],[.8,.95],[-.5,.95],[-.5,0]],x=v*9,i=Math.min(8,Math.floor(x)),t=x-i,r=10+s[i][0]+(s[i+1][0]-s[i][0])*t,y=s[i][1]+(s[i+1][1]-s[i][1])*t;return[Math.sin(a)*r,y,Math.cos(a)*r,.85]},96,9);
+ /* Квітка Життя: сітка кіл радіуса 1/3, обрізана ободом радіуса 1; кожна лінія — опуклий золотий валик */
+ {const p=[],N=[],a=[],I=[],r=1/3,w=.021,S=60,K=4;for(let q=-6;q<=6;q++)for(let e=-6;e<=6;e++){const cx=r*(q+e/2),cy=r*e*.8660254;if(Math.hypot(cx,cy)>1.32)continue;let pr=-1;for(let i=0;i<=S;i++){const t=i*2*PI/S,c=Math.cos(t),d=Math.sin(t);if(Math.hypot(cx+c*r,cy+d*r)>1.004){pr=-1;continue}const o=p.length/3;for(let k=0;k<=K;k++){const b=k*PI/K,u=Math.cos(b),h=Math.sin(b);p.push(cx+c*(r+u*w),cy+d*(r+u*w),h*w*1.5);N.push(c*u,d*u,h);a.push(.7+.3*h,0)}if(pr>=0)for(let k=0;k<K;k++)I.push(pr+k,o+k,o+k+1,pr+k,o+k+1,pr+k+1);pr=o}}m.flower=E.mesh(p,N,a,I)}
  m.cone=E.lathe([[1,0],[.0001,1]],28);
  const w=3,h=2.4;m.ped=E.flat([[[-1,0,.5],[1,0,.5],[0,1,.5]],[[1,0,-.5],[-1,0,-.5],[0,1,-.5]],[[-1.06,-.0,.62],[0,1.1,.62],[0,1.1,-.62],[-1.06,0,-.62]],[[0,1.1,.62],[1.06,0,.62],[1.06,0,-.62],[0,1.1,-.62]],[[-1.06,0,.62],[-1,0,.62],[0,1.03,.62],[0,1.1,.62]],[[1,0,.62],[1.06,0,.62],[0,1.1,.62],[0,1.03,.62]],[[-1,0,.62],[-1,0,.5],[0,1.03,.5],[0,1.03,.62]],[[0,1.03,.62],[0,1.03,.5],[1,0,.5],[1,0,.62]]]);
  m.cyp=E.grid((u,v)=>{const a=u*PI*2,r=.62*Math.pow(Math.sin(Math.min(1,v*1.02+.06)*PI),.62)*(1-.55*v)*(1+.14*Math.sin(a*5+v*17)+.1*Math.sin(a*9-v*31)+.07*Math.sin(v*70+a*3));return[Math.sin(a)*r,.25+v*5.6,Math.cos(a)*r,.55+.45*v]},26,34);
@@ -83,7 +85,8 @@ W.hub={sky:{top:[.022,.06,.19],mid:[.13,.21,.38],hor:[.78,.42,.2],sun:[-.62,.34,
   box(0,7.95,16.7,19.6,.8,5.2);box(0,8.62,16.7,19.9,.55,5.5);box(0,9.02,16.7,20.6,.26,6.2);for(let i=0;i<25;i++){box(-9.6+i*.8,8.62,19.5,.3,.5,.1,[.12,.2,.5]);}
   for(let i=0;i<41;i++)box(-10+i*.5,8.84,19.62,.22,.14,.22,[1,.75,.35],5);
   E.fix(m.ped,T(0,9.14,16.7,0,[10.1,3.3,5]),MB,0,0,0,0,JT);E.fix(m.quad,T(0,8.0,19.33,0,[7.6,.46,1]),GOLD,11);
-  E.fix(m.torus,T(0,10.5,19.3,0,[.98,2,.98],PI/2),GOLD,5);E.fix(m.sph,T(0,10.5,19.25,0,[.5,.5,.2]),GOLD,5);for(let i=0;i<16;i++)E.fix(m.shard,T(Math.sin(i*PI/8)*.62,10.5+Math.cos(i*PI/8)*.62,19.3,0,[.7,.5,.7],0,-i*PI/8),GOLD,5);
+  /* Квітка Життя на фронтоні, як на дипломі Ордена Дев'яти Муз */
+  E.fix(m.disc,T(0,10.6,19.215,0,[1.19,1,1.19],PI/2),[.07,.12,.34],0);E.fix(m.torus,T(0,10.6,19.25,0,[1.18,2.2,1.18],PI/2),GOLD,5);E.fix(m.flower,T(0,10.6,19.23,0,1.13),GOLD,5);
   for(const s of[-1,1]){for(let i=0;i<5;i++)E.fix(m.shard,T(s*(3+i*1.1),9.72-i*.12,19.3,0,[.6,.75-i*.1,.6],0,-s*(1.1)),GOLD,5);E.fix(m.wing,T(s*10.4,9.3,19.5,s>0?0:PI,2.6),GOLD,5)}E.fix(m.wing,T(.05,12.7,19.4,0,2.8),GOLD,5);E.fix(m.wing,T(-.05,12.7,19.4,PI,2.8),GOLD,5);E.fix(m.sph,T(0,12.9,19.4,0,.32),GOLD,5);
   E.fix(m.ring,T(0,7.2,CZ),MB,0,0,0,0,JT);for(let i=0;i<72;i++){const a=i*PI/36;E.fix(m.box,T(Math.sin(a)*10.66,7.98,CZ+Math.cos(a)*10.66,a,[.26,.16,.22]),GOLD,5)}
   for(let i=0;i<24;i++){const a=(i+.5)*PI/12;E.fix(m.shard,T(Math.sin(a)*10.2,8.35,CZ+Math.cos(a)*10.2,a,[1.6,.75,1.6]),GOLD,5)}
