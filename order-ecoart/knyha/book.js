@@ -57,7 +57,6 @@ mark("kvitka",E.flo.h[N]);drawn("kvitka",E.flo.t[N],KVITKA(),A("Кожне ко�
 mark("strichka",E.rib.h[N]);photo("strichka","strichka",E.rib.t[N]);text(E.rib,"strichka");
 mark("chyslo",E.hex.h[N]);drawn("chyslo",E.hex.t[N],`<div class="hx">${STIL()}${KRYST(A("Гармонія","Harmony"),2.6)}</div>`,A("Стільник і сніжинка: одна симетрія","Honeycomb and snowflake: one symmetry"));text(E.hex,"chyslo");
 mark("mystetstvo",E.art.h[N]);
-drawn("mystetstvo",A("Сад, що росте з любові","A garden grown of love"),SAD(),A("Дерево життя за мотивами народного розпису","The tree of life, after motifs of folk painting"));
 text(E.art,"mystetstvo");
 mark("premiia",E.awd.h[N]);
 paper("prose sym",hd(E.awd.h[N])+ps(E.awd.p)+list(E.awd),"premiia");
@@ -71,6 +70,8 @@ mark("oda",E.ode.h[N]);
 paper("fin ode",`${medal}<h3><span class="ln">${E.ode.h[N]}</span></h3><i class="orn"></i><div class="poem">${E.ode.v[N].map(st=>`<div class="st">${st.map(x=>`<span class="ln">${x}</span>`).join("")}</div>`).join("")}</div>`,"oda");
 mark("zaproshennia",A("Сторінка для нового імені","A page for a new name"));
 paper("title you",`${medal}<h2 class="serif"><span class="ln">${A("Ця сторінка","This page")}</span><span class="ln">${A("чекає на Вас","awaits you")}</span></h2><div class="aw"><span class="ln">${A("Земля ще пише","The Earth is still writing")}</span><span class="ln">${A("нові імена","new names")}</span></div><p class="pt">${A("Подати кандидатуру:","To nominate a candidate:")}<br><span class="nw">grin_baron@ukr.net</span></p>`,"zaproshennia");
+/* порожня ліва сторінка форзаца: кількість сторінок має бути парна */
+P.push({cls:"endp back",t:A("Форзац","Endpaper"),html:""});
 P.push({cls:"endp front",t:"Ars et Natura",html:`<div class="ex">${medal}<b>Ars et Natura</b><small>${A("Мистецтво і Природа","Art and Nature")}</small></div>`});
 P.push({cls:"cover back",html:`<i class="spine"></i><div class="cf"></div><div class="bcv">${medal}<b class="goldt">${ORDER}</b><small>${ORG}</small></div>`});
 P[TOC]={cls:"paper front",t:A("Зміст","Contents"),html:`<div class="pg toc many"><i class="frame"></i><h3>${A("Зміст","Contents")}</h3><i class="orn"></i><ol>${L.map(l=>`<li><a href="#" data-go="${l.slug}"><span class="nm">${l.name}</span><span class="dots"></span><span class="n">${l.page}</span></a></li>`).join("")}</ol><div class="folio">${TOC}</div></div>`};
