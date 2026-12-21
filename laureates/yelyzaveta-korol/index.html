@@ -206,8 +206,8 @@
       <div class="eyebrow" data-t="dipEb"></div>
       <h2 data-t="dipH"></h2>
     </div>
-    <a class="dip-frame" href="diploma.jpg" id="dipOpen">
-      <img src="diploma-web.jpg" width="1200" height="1697" loading="lazy" data-t-alt="dipAlt" alt="Грамота лауреатки Єлизавети Король">
+    <a class="dip-frame" href="diploma.jpg?v=202612211130" id="dipOpen">
+      <img src="diploma-web.jpg?v=202612211130" width="1200" height="1697" loading="lazy" data-t-alt="dipAlt" alt="Грамота лауреатки Єлизавети Король">
       <span class="zoom" data-t="zoom">🔍 Збільшити</span>
     </a>
         <div class="dip-meta">
@@ -216,7 +216,7 @@
       <div><span data-t="mCity">Місто</span><b data-t="city">Київ</b></div>
     </div>
     <div class="actions" style="margin-top:22px">
-      <a class="btn btn-gold" href="diploma.jpg" download="Hramota-Yelyzaveta-Korol-176.jpg" data-t="download">⬇️ Завантажити диплом</a>
+      <a class="btn btn-gold" href="diploma.jpg?v=202612211130" download="Hramota-Yelyzaveta-Korol-176.jpg" data-t="download">⬇️ Завантажити диплом</a>
     </div>
 
     <div class="tags"><span>#ВеличЖінкиУкраїни</span><span>#ЄлизаветаКороль</span><span>#KorolTeam</span><span>#Хореографія</span><span>#CIDUNESCO</span><span>#НаціональнаСпілкаХореографів</span><span>#ПосольствоКультурноїДипломатії</span><span>#GreatnessOfTheWomanOfUkraine</span><span>#YelyzavetaKorol</span><span>#CulturalDiplomacy</span></div>
@@ -351,7 +351,7 @@ document.getElementById("share").addEventListener("click", async () => {
   const t = document.getElementById("toast"); t.textContent = L.copied; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200);
 });
 const lb = document.getElementById("lightbox");
-document.getElementById("dipOpen").addEventListener("click", e => { e.preventDefault(); lb.querySelector("img").src = "diploma.jpg"; lb.querySelector("img").alt = L.dipAlt; lb.classList.add("open"); });
+document.getElementById("dipOpen").addEventListener("click", e => { e.preventDefault(); lb.querySelector("img").src = "diploma.jpg?v=202612211130"; lb.querySelector("img").alt = L.dipAlt; lb.classList.add("open"); });
 lb.addEventListener("click", () => lb.classList.remove("open"));
 addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
 let start = new URLSearchParams(location.search).get("lang");

@@ -114,7 +114,7 @@ L.forEach((l,i)=>{
    <div class="pic"><button type="button" data-zoom="${i}" data-kind="photo" aria-label="${TX.zoomPh}" style="aspect-ratio:${l.pw}/${l.ph};--ar:${(l.pw/l.ph).toFixed(4)}"><img data-src="${l.photo}" alt="${esc(TX.altPh(l))}"><span class="zoom">⤢</span></button></div>${gal}
    <div class="cap">${TX.cap(l)}<button type="button" class="gr" data-zoom="${i}">${TX.grBtn}</button></div><div class="folio">${n}</div></div>`});
   else P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip"><i class="frame"></i><div class="eb">${TX.ebCert(l)}</div>
-   <div class="pic"><button type="button" data-zoom="${i}" aria-label="${TX.zoomCert}"><img data-src="img/${l.slug}.jpg" alt="${esc(TX.altCert(l))}"><span class="zoom">⤢</span></button></div>${gal}
+   <div class="pic"><button type="button" data-zoom="${i}" aria-label="${TX.zoomCert}"><img data-src="img/${l.slug}.jpg?v=202612211130" alt="${esc(TX.altCert(l))}"><span class="zoom">⤢</span></button></div>${gal}
    <div class="cap">${TX.cap(l)}</div><div class="folio">${n}</div></div>`});
   P.push({cls:"paper front",slug:l.slug,html:`<div class="pg lau"><i class="frame"></i>${medal}
    <div class="eb">${TX.eyeb}</div>
@@ -542,7 +542,7 @@ book.addEventListener("click",e=>{
 });
 // перегляд грамоти
 const lb=$(".lb");
-function openLb(i,k){const l=L[i],p=k==="photo"&&l.photo; if(p&&window.KGAL&&(B.laureates[i].photos||[]).length){KGAL.open(B.laureates[i],0);return;}lb.querySelector("img").src=p? l.photo : `img/${l.slug}.jpg`;lb.querySelector("img").alt=`${p?TX.lbPh:TX.lbCert}: ${l.given} ${l.surname}`;lb.classList.add("on");}
+function openLb(i,k){const l=L[i],p=k==="photo"&&l.photo; if(p&&window.KGAL&&(B.laureates[i].photos||[]).length){KGAL.open(B.laureates[i],0);return;}lb.querySelector("img").src=p? l.photo : `img/${l.slug}.jpg?v=202612211130`;lb.querySelector("img").alt=`${p?TX.lbPh:TX.lbCert}: ${l.given} ${l.surname}`;lb.classList.add("on");}
 function closeLb(){lb.classList.remove("on");}
 lb.addEventListener("click",closeLb);
 

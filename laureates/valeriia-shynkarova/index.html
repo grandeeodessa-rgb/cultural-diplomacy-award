@@ -203,8 +203,8 @@
       <div class="eyebrow" data-t="dipEb"></div>
       <h2 data-t="dipH"></h2>
     </div>
-    <a class="dip-frame" href="diploma.jpg" id="dipOpen">
-      <img src="diploma-web.jpg" width="1200" height="1698" loading="lazy" data-t-alt="dipAlt" alt="Грамота лауреатки Валерії Шинкарьової">
+    <a class="dip-frame" href="diploma.jpg?v=202612211130" id="dipOpen">
+      <img src="diploma-web.jpg?v=202612211130" width="1200" height="1698" loading="lazy" data-t-alt="dipAlt" alt="Грамота лауреатки Валерії Шинкарьової">
       <span class="zoom" data-t="zoom">🔍 Збільшити</span>
     </a>
     <a class="lphoto" href="photo.jpg" target="_blank" rel="noopener"><img src="photo.jpg" width="1100" height="1261" loading="lazy" alt="Валерія Шинкарьова з грамотою"></a>
@@ -214,7 +214,7 @@
       <div><span data-t="mCity">Місто</span><b data-t="city">Київ</b></div>
     </div>
     <div class="actions" style="margin-top:22px">
-      <a class="btn btn-gold" href="diploma.jpg" download="Hramota-Valeriia-Shynkarova-178.jpg" data-t="download">⬇️ Завантажити диплом</a>
+      <a class="btn btn-gold" href="diploma.jpg?v=202612211130" download="Hramota-Valeriia-Shynkarova-178.jpg" data-t="download">⬇️ Завантажити диплом</a>
     </div>
 
     <div class="tags"><span>#ВеличЖінкиУкраїни</span><span>#ВалеріяШинкарьова</span><span>#Крила</span><span>#БагатодітніРодини</span><span>#Черкаси</span><span>#HibukiTherapy</span><span>#ПосольствоКультурноїДипломатії</span><span>#GreatnessOfTheWomanOfUkraine</span><span>#ValeriiaShynkarova</span><span>#CulturalDiplomacy</span></div>
@@ -337,7 +337,7 @@ document.getElementById("share").addEventListener("click", async () => {
   const t = document.getElementById("toast"); t.textContent = L.copied; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200);
 });
 const lb = document.getElementById("lightbox");
-document.getElementById("dipOpen").addEventListener("click", e => { e.preventDefault(); lb.querySelector("img").src = "diploma.jpg"; lb.querySelector("img").alt = L.dipAlt; lb.classList.add("open"); });
+document.getElementById("dipOpen").addEventListener("click", e => { e.preventDefault(); lb.querySelector("img").src = "diploma.jpg?v=202612211130"; lb.querySelector("img").alt = L.dipAlt; lb.classList.add("open"); });
 lb.addEventListener("click", () => lb.classList.remove("open"));
 addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
 let start = new URLSearchParams(location.search).get("lang");

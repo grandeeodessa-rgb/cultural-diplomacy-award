@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "velich-zh
 SRC = os.path.join(ROOT, "knyha")
 DST_NAME = sys.argv[1] if len(sys.argv) > 1 else "knyha-3d"
 DST = os.path.join(ROOT, DST_NAME)
-V = "202612180030"
+V = "202612211130"
 URL = "https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/velich-zhinky-ukrainy/"
 
 def read(p): return open(p, encoding="utf8").read()
@@ -31,7 +31,7 @@ NOSCRIPT = {"uk": '<noscript><p style="padding:90px 20px;text-align:center">Дл
 def scripts(lang, slug):
     st = ('window.LANG="en";' if lang == "en" else "") + ("window.START=%s;" % ('"%s"' % slug if slug else "null"))
     return ("<script>%s</script>\n"
-            '<script src="data.js?v=202612180030"></script>\n'
+            '<script src="data.js?v=202612211130"></script>\n'
             '<script src="../../assets/almanakh/gal.js?v=202612151300"></script>\n'
             '<script src="book.js?v=%s"></script>\n'
             '<script src="chrome.js?v=202612151300"></script>\n'
