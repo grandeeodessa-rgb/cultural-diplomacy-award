@@ -35,41 +35,57 @@ paper("title",`${medal}<div class="org">${ORG}</div><h2 class="serif"><span clas
 paper("prose",A(`<h3>Слово до альманаху</h3><i class="orn"></i><p class="first">Ця книга є бортовим журналом вічності. На її сторінках зібрано світло людей, чиє життя стало окрасою Одеси, чия праця примножила її красу, силу й добре ім'я у світі.</p><p>Кожна сторінка тут мов хвиля: вона здіймається, осяяна сонцем, і лягає до ніг великого Міста. Гортайте її поволі. Прислухайтеся, і між рядками озветься море.</p><p>Ми прагнемо, щоб слово вдячності звучало за життя, доки воно ще може зігріти серце. Нехай імена Грандів сяють, як вогні маяка, і ведуть за собою нові покоління до краси, милосердя та великих звершень.</p><p>Цю книгу ще не дописано. Вона чекає на тих, чиї долі море ще тільки пише.</p>`,
 `<h3>Foreword</h3><i class="orn"></i><p class="first">This book is a ship's log of eternity. Its pages gather the light of people whose lives have adorned Odesa and whose labour has multiplied its beauty, its strength and its good name in the world.</p><p>Every page here is like a wave: it rises, lit by the sun, and lies down at the feet of the great City. Turn it slowly. Listen, and the sea will answer between the lines.</p><p>We want words of gratitude to be spoken in a person's lifetime, while they can still warm the heart. May the names of the Grandees shine like the lights of a beacon and lead new generations towards beauty, mercy and great deeds.</p><p>This book is not yet complete. It awaits those whose destinies the sea is still writing.</p>`)+`<div class="sign">${A("Роман Каширін","Roman Kashyrin")}<small>${A("Засновник ГО «Посольство культурної дипломатії»","Founder of the NGO “Embassy of Cultural Diplomacy”")}</small></div>`,null,A("Слово до альманаху","Foreword"));
 const TOC=P.length;P.push(null);
+/* картина в золотій рамі: завжди ліва сторінка розвороту, на телефоні — сторінка перед своїм текстом */
+const KP=(k,slug,top)=>{const q=KART[k],c=q[EN?"en":"uk"],w=Math.min(81,90*q.ar);
+ paper("kart",`<div class="kt"><span class="ln">${top}</span></div><button type="button" class="kf" data-kart="${k}" style="width:calc(var(--u)*${w.toFixed(2)});aspect-ratio:${q.ar.toFixed(4)}" aria-label="${A("Збільшити картину","Enlarge the picture")}: ${esc(c[1])}"><img data-src="${q.src}" data-k="${k}" alt="${esc(c.join(". "))}"><span class="zoom">⤢</span></button><div class="kc"><b>${c[0]}</b><em>${c[1]}</em><small>${nw(c[2])} · ${nw(c[3])}</small></div>`,slug);};
+const VB=(src,post,ar,cls,lb)=>`<div class="vw ${cls}" data-vid="${src}" role="button" tabindex="0" aria-label="${A("Дивитися відео","Play the video")}: ${lb}" style="width:calc(var(--u)*${Math.min(81,86*ar).toFixed(2)});aspect-ratio:${ar.toFixed(4)}"><img data-src="${post}" alt=""><i class="vp"></i></div>`;
+const KTX=window.KNT, TP=(o,slug)=>paper("prose",pr(o.h[N],o.p.map(q=>q[N]),o.f?`<p class="mx">${o.f[N]}</p>`:""),slug);
 mark("odesa",A("Слово про Одесу","A word about Odesa"));
 const X=G.x,pr=(h,a,x="")=>`<h3>${h}</h3><i class="orn"></i>${a.map((q,i)=>`<p${i?"":' class="first"'}>${q}</p>`).join("")}${x}`,ul=a=>`<ul class="xl">${a.map(q=>`<li>${q[N]}</li>`).join("")}</ul>`;
+KP("moon","odesa",A("Перлина біля моря","The pearl by the sea"));
 paper("prose",pr(A("Слово про Одесу","A word about Odesa"),X.ci.map(q=>q[N])),"odesa");
-paper("plate harb",`<div class="sea"><img class="fimg" src="moon.jpg" alt=""><b><span class="ln">${A("Одеса, перлина біля моря","Odesa, the pearl by the sea")}</span></b></div>`,"odesa");
-const AR=G.arc.t[N];
+const AR=G.arc.t[N], two=t=>t.split(/(?<=\.) /).map(q=>`<span class="fl ln">${q}</span>`).join("");
 mark("arkadiia",AR.h);
-paper("plate pic1",`<div class="sea"><img class="fimg" src="pous.jpg" alt=""><b><span class="ln">${AR.a}</span></b></div>`,"arkadiia");
-paper("prose",`<h3>${AR.h}</h3><i class="orn"></i>${AR.p.map((x,i)=>`<p${i?"":' class="first"'}>${x}</p>`).join("")}<p class="mx">${AR.fin}</p>`,"arkadiia");
-paper("prose cmpb",`<h3>${A("Еллада і Одеса","Hellas and Odesa")}</h3><i class="orn"></i><dl><div class="hd"><span>${AR.a}</span><span>${AR.b}</span></div>${G.arc.row.map(w=>`<dt>${w[N][0]}</dt><dd><span>${w[N][1]}</span><span>${w[N][2]}</span></dd>`).join("")}</dl>`,"arkadiia");
-paper("plate pic1",`<div class="sea"><img class="fimg" src="coast.jpg" alt=""><b><span class="ln">${AR.b}</span></b></div>`,"arkadiia");
+KP("pous","arkadiia",AR.a);
+paper("prose",`<h3>${AR.h}</h3><i class="orn"></i>${AR.p.map((x,i)=>`<p${i?"":' class="first"'}>${x}</p>`).join("")}<p class="mx">${two(AR.fin)}</p>`,"arkadiia");
+mark("film",KTX.film.h[N]);
+paper("kart vid",`<div class="kt"><span class="ln">${KTX.film.h[N]}</span></div>${VB("../arkadiia-m.mp4","../film-m.jpg",480/864,"vm",KTX.film.h[N])}${VB("../arkadiia-w.mp4","../film-w.jpg",1440/864,"vd",KTX.film.h[N])}<div class="kc"><small>${nw(KTX.film.c[N])}</small></div>`,"film");
+TP(KTX.film,"film");
+mark("ellada",A("Еллада і Одеса","Hellas and Odesa"));
+KP("coast","ellada",AR.b);
+paper("prose cmpb",`<h3>${A("Еллада і Одеса","Hellas and Odesa")}</h3><i class="orn"></i><dl><div class="hd"><span>${AR.a}</span><span>${AR.b}</span></div>${G.arc.row.map(w=>`<dt>${w[N][0]}</dt><dd><span>${w[N][1]}</span><span>${w[N][2]}</span></dd>`).join("")}</dl>`,"ellada");
+mark("hermes",KTX.hermes.h[N]);TP(KTX.hermes,"hermes");
+mark("muzy",KTX.muzy.h[N]);TP(KTX.muzy,"muzy");
+mark("hai",KTX.hai.h[N]);
+KP("mos","hai",AR.cap);TP(KTX.hai,"hai");
 mark("akademiia",A("Академія Платона й «Аркадія»","The Academy of Plato and “Arcadia”"));
-paper("plate pic1 pac",`<div class="sea"><img class="fimg" src="mos.jpg" alt=""><b><span class="ln">${AR.cap}</span></b></div>`,"akademiia");
+KP("ath","akademiia",A("Академія Платона","Plato’s Academy"));
 paper("prose",pr(AR.ah,AR.ap.slice(0,3)),"akademiia");
 paper("prose",pr(A("Одеська Академія «Аркадія»","The Odesa Academy “Arcadia”"),AR.ap.slice(3),`<p class="mx">${AR.af}</p>`),"akademiia");
 mark("grand",A("Хто такий Гранд","Who is a Grandee"));
 paper("prose",pr(A("Хто такий Гранд","Who is a Grandee"),X.gr.map(q=>q[N])),"grand");
-mark("misiia",X.mis.h[N]);
+mark("dzvin",KTX.dzvin.h[N]);
+paper("kart vid",`<div class="kt"><span class="ln">${KTX.dzvin.h[N]}</span></div>${VB("../assol.mp4","../assol.jpg",1280/720,"",KTX.dzvin.h[N])}<div class="kc"><small>${nw(KTX.film.c[N])}</small></div>`,"dzvin");
+TP(KTX.dzvin,"dzvin");
+mark("misiia",X.mis.h[N]);KP("thea","misiia",A("Храм мистецтва","A temple of art"));
 paper("prose",pr(X.mis.h[N],[X.mis.p[N]],`<p>${X.mis.w[N]}</p>`+ul(X.mis.l)),"misiia");
-mark("chesnoty",A("П'ять чеснот Гранда","Five virtues of a Grandee"));
+mark("chesnoty",A("П'ять чеснот Гранда","Five virtues of a Grandee"));KP("stair","chesnoty",A("Сходи до величі","The stairs to greatness"));
 paper("prose sym vv",`<h3>${A("П'ять чеснот Гранда","Five virtues of a Grandee")}</h3><i class="orn"></i><p class="first">${X.vi[N]}</p><dl>${G.virt.map(s=>`<dt><i></i>${s[N][0]}</dt><dd>${s[N][1]}</dd>`).join("")}</dl>`,"chesnoty");
-mark("vidznaky",X.aw.h[N]);
-paper("prose sym",`<h3>${X.aw.h[N]}</h3><i class="orn"></i><div class="aw2">${medal}<img src="diplom.jpg" alt=""></div><p class="first">${X.aw.p[N]}</p><dl>${X.aw.l.map(q=>`<dt>${q[N][0]}</dt><dd>${q[N][1]}</dd>`).join("")}</dl>`,"vidznaky");
-mark("koho",X.who.h[N]);
+mark("koho",X.who.h[N]);KP("n9f","koho",A("Гавань, відкрита світові","A harbour open to the world"));
 paper("prose",pr(X.who.h[N],[X.who.p[N]],ul(X.who.l)),"koho");
 mark("orden",A("Символіка Ордена","Symbols of the Order"));
 paper("plate ordp",`<div class="sea oo"><span class="ln">${A("Одеса, відлита в металі","Odesa cast in metal")}</span>${medal}<b>${ORDER}</b></div>`,"orden");
 paper("prose sym",`<h3>${A("Символіка Ордена","Symbols of the Order")}</h3><i class="orn"></i><p class="first">${X.sy[N]}</p><dl>${G.sym.slice(0,4).map(s=>`<dt>${s[2+N][0]}</dt><dd>${s[2+N][1]}</dd>`).join("")}</dl>`,"orden");
 paper("prose sym",`<h3>${A("Серце знака","The heart of the insignia")}</h3><i class="orn"></i><dl>${G.sym.slice(4).map(s=>`<dt>${s[2+N][0]}</dt><dd>${s[2+N][1]}</dd>`).join("")}</dl><p class="mx">${X.sf[N]}</p>`,"orden");
+mark("vidznaky",X.aw.h[N]);
+paper("prose sym",`<h3>${X.aw.h[N]}</h3><i class="orn"></i><div class="aw2">${medal}<button type="button" class="dpl" data-pic="diplom.jpg" data-cap="${A("Диплом лауреата","The Laureate's Diploma")}"><img data-src="diplom.jpg" width="1240" height="1754" alt="${A("Диплом лауреата","The Laureate's Diploma")}"></button></div><p class="first">${X.aw.p[N]}</p><dl>${X.aw.l.map(q=>`<dt>${q[N][0]}</dt><dd>${q[N][1]}</dd>`).join("")}</dl>`,"vidznaky");
 mark("nominatsii",A("Двадцять номінацій","Twenty nominations"));
-for(let i=0;i<20;i+=2) paper("nom",[i,i+1].map(j=>`<div class="nn"><img class="npx" src="n${j}.jpg" alt=""><h3 class="ln">${G.noms[j][1+N][0]}</h3><p>${G.noms[j][1+N][1]}</p><p class="v">${G.noms[j][1+N][2]}</p></div>`).join('<i class="orn"></i>'),"nominatsii");
-mark("medyky",A("Люди в білих халатах","The people in white coats"));
+for(let i=0;i<20;i+=2) paper("nom",[i,i+1].map(j=>`<div class="nn">${KART_NOMS[j]?`<button type="button" class="npb" data-pic="n${j}.jpg" data-cap="${KART_NOMS[j][N]}" aria-label="${A("Збільшити картину","Enlarge the picture")}"><img class="npx" data-src="n${j}.jpg" alt="${KART_NOMS[j][N]}"></button><small class="npc">${KART_NOMS[j][N]}</small>`:`<div class="ph">${GO.icon(j)}</div>`}<h3 class="ln">${G.noms[j][1+N][0]}</h3><p>${G.noms[j][1+N][1]}</p><p class="v">${G.noms[j][1+N][2]}</p></div>`).join('<i class="orn"></i>'),"nominatsii");
+mark("medyky",A("Люди в білих халатах","The people in white coats"));KP("doc","medyky",A("Руки, що рятують","Healing hands"));
 paper("prose",pr(X.me.h[N],X.me.p.map(q=>q[N])),"medyky");
-mark("zasluhy",X.cr.h[N]);
+mark("zasluhy",X.cr.h[N]);KP("lib","zasluhy",A("Скарбниця мудрості","A treasury of wisdom"));
 paper("prose",pr(X.cr.h[N],[X.cr.p[N]],ul(G.crit)),"zasluhy");
-mark("shliakh",A("Шлях до титулу","The voyage to the title"));
+mark("shliakh",A("Шлях до титулу","The voyage to the title"));KP("harb","shliakh",A("Під повними вітрилами","Under full sail"));
 paper("prose sym",`<h3>${A("Шлях до титулу","The voyage to the title")}</h3><i class="orn"></i><dl>${G.path.map((q,i)=>`<dt>${i+1}. ${q[N][0]}</dt><dd>${q[N][1]}</dd>`).join("")}</dl>`,"shliakh");
 mark("kuznetsov",A("Валерій Кузнецов","Valerii Kuznetsov"),"gramota.jpg");
 const kz=L.length-1;
@@ -88,6 +104,7 @@ paper("title you",`${medal}<h2 class="serif"><span class="ln">${A("Ця стор
 P.push({cls:"endp front",t:"Urbi et Mari",html:`<div class="ex">${medal}<b>Urbi et Mari</b><small>${A("Місту і Морю","For the City and the Sea")}</small></div>`});
 P.push({cls:"cover back",html:`<i class="spine"></i><div class="cf"></div><div class="bcv">${medal}<b class="goldt">${ORDER}</b><small>${ORG}</small></div>`});
 P[TOC]={cls:"paper front",t:A("Зміст","Contents"),html:`<div class="pg toc many"><i class="frame"></i><h3>${A("Зміст","Contents")}</h3><i class="orn"></i><ol>${L.map(l=>`<li><a href="#" data-go="${l.slug}"><span class="nm">${l.name}</span><span class="dots"></span><span class="n">${l.page}</span></a></li>`).join("")}</ol>${wave}<div class="folio">${TOC}</div></div>`};
+P.forEach((p,i)=>{if(/pg (kart|dip)/.test(p.html)&&!(i%2)) throw new Error("картина має стояти на лівій сторінці: "+i);});
 if(P.length%2) throw new Error("непарна кількість сторінок");
 const M=P.length, NL=M/2;
 
@@ -245,6 +262,16 @@ function flipSound(kind){
 const unlock=()=>{ if(soundOn) ctx(); };
 addEventListener("pointerdown",unlock,true); addEventListener("keydown",unlock,true);
 
+/* ---------- відео: запуск дотиком, зупинка під час гортання ---------- */
+function stopVid(){ book.querySelectorAll(".vw.on").forEach(w=>{const v=w.querySelector("video");if(v){try{v.pause();}catch(e){}v.removeAttribute("src");v.load();v.remove();}w.classList.remove("on");}); }
+function playVid(w){
+  if(w.classList.contains("on")||busy) return; stopVid();
+  const v=document.createElement("video"); v.controls=true; v.playsInline=true; v.setAttribute("playsinline",""); v.preload="auto"; v.poster=w.querySelector("img").src; v.src=w.dataset.vid;
+  v.addEventListener("ended",()=>{ if(!document.fullscreenElement) stopVid(); });
+  w.appendChild(v); w.classList.add("on"); const p=v.play(); p&&p.catch(()=>{}); hideHint();
+}
+book.addEventListener("keydown",e=>{const w=e.target.closest(".vw");if(w&&e.target===w&&(e.key==="Enter"||e.key===" ")){e.preventDefault();playVid(w);}});
+
 /* ---------- аркуш, що гортається: сегменти з копіями обох сторін ---------- */
 const isCover=i=> single? i===0 : (i===0||i===NL-1);
 function makeTurner(i){
@@ -260,7 +287,7 @@ function makeTurner(i){
     sg.style.width=w+"px"; sg.style.left=(j===0?0:prevW)+"px";
     const cw=w+(last?0:1.5);
     const mk=(face,cls,off)=>{const c=document.createElement("div");c.className="sf "+cls;c.style.width=cw+"px";
-      const cl=face.cloneNode(true);cl.style.width=pw+"px";cl.style.left=off+"px";c.appendChild(cl);
+      const cl=face.cloneNode(true);const c0=face.querySelector(".kvc"),c1=cl.querySelector(".kvc");if(c0&&c1){try{c1.getContext("2d").drawImage(c0,0,0);}catch(e){c1.remove();}}cl.style.width=pw+"px";cl.style.left=off+"px";c.appendChild(cl);
       const sh=document.createElement("i");sh.className="sh";c.appendChild(sh);sg.appendChild(c);return sh;};
     const shF=mk(fF,"f",-a*pw), shB=mk(fB,"b",-(1-b)*pw-(cw-w));
     if(hard){const e=document.createElement("div");e.className="edge";sg.appendChild(e);const e2=document.createElement("div");e2.className="edge top";sg.appendChild(e2);const e3=document.createElement("div");e3.className="edge bot";sg.appendChild(e3);}
@@ -319,6 +346,7 @@ function underFlags(fromK,fwd){
   uwL.style.display=lHas?"":"none"; uwR.style.display=rHas?"":"none";
 }
 function prepTurn(fwd){
+  stopVid();
   const i= fwd? k : k-1;
   const extra=new Set(); if(fwd){extra.add(k+1);} else {extra.add(k-2);}
   sheets.forEach((lf,j)=>{ if(j===i) return; });
@@ -387,7 +415,7 @@ function ui(){
   let label; const Q=TX.pos;
   if(single?k===0:s===0) label=Q.cover; else if(single?k===M-1:s===NL) label=Q.backc;
   else {const a=single?P[k]:P[2*k-1],c=single?null:P[2*k];label=(a&&a.t)||(c&&c.t)||(l?l.name:"");}
-  posEl.innerHTML=`<b>${esc(label)}</b>${single?Q.page(k+1,M):Q.spread(k+1,NL+1)}`;
+  posEl.innerHTML=`<b>${esc(label)}</b>${single?(k===0||k===M-1?"":Q.page(k,M-2)):Q.spread(k+1,NL+1)}`;
   const nb=posEl.querySelector("b"); if(nb){ let f=16; nb.style.fontSize=f+"px"; while(nb.clientWidth&&nb.scrollWidth>nb.clientWidth&&f>9){ f-=.25; nb.style.fontSize=f+"px"; } }
   bPrev.disabled = k<=0; bNext.disabled = k>=maxK();
   const sb=$("#snd"); if(sb){sb.innerHTML=soundOn?ICON.on:ICON.off; sb.setAttribute("aria-label",soundOn?TX.sndOn:TX.sndOff); sb.setAttribute("aria-pressed",soundOn?"true":"false");}
@@ -418,8 +446,8 @@ $("#share")&&$("#share").addEventListener("click",async()=>{
   try{ await navigator.clipboard.writeText(url); toast(TX.copied); }catch(e){ toast(url); }
 });
 document.addEventListener("keydown",e=>{
-  if($(".lb.on")||$(".kgal.on")){ if(e.key==="Escape") closeLb(); return; }
-  if(e.target.closest&&e.target.closest("input,select,textarea")) return;
+  if($(".kgal.on")){ if(e.key==="Escape") closeLb(); return; }
+  if(e.target.closest&&e.target.closest("input,select,textarea,video")) return;
   if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();next();}
   else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();prev();}
   else if(e.key==="Home"){goK(0);} else if(e.key==="End"){goK(maxK());}
@@ -428,8 +456,8 @@ document.addEventListener("keydown",e=>{
 /* ---------- палець і миша: свайп, дотик до краю, перетягування кутика ---------- */
 let pd=null, drag=null, suppressClick=false;
 stage.addEventListener("pointerdown",e=>{
-  if(e.button>0||$(".lb.on")) return;
-  if(e.target.closest(".bar,.nav")) return;
+  if(e.button>0||KV.isOn()) return;
+  if(e.target.closest(".bar,.nav,video")) return;
   pd={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,hist:[[e.clientX,performance.now()]],target:e.target};
 },{passive:true});
 stage.addEventListener("pointermove",e=>{
@@ -461,7 +489,7 @@ async function endDrag(e,cancel){
   if(!d){
     if(cancel) return;
     const dx=e.clientX-P0.x, dy=e.clientY-P0.y;
-    if(e.target.closest("a,button,[data-zoom]")) return;
+    if(e.target.closest("a,button,[data-zoom],[data-vid]")) return;
     if(Math.abs(dx)<8&&Math.abs(dy)<8&&performance.now()-P0.t<500){
       const r=vp.getBoundingClientRect(), x=e.clientX-r.left;
       if(!single&&k===0){ next(); return; }
@@ -490,13 +518,16 @@ stage.addEventListener("pointercancel",e=>endDrag(e,true));
 addEventListener("click",e=>{ if(suppressClick){e.stopPropagation();e.preventDefault();} },true);
 book.addEventListener("click",e=>{
   const a=e.target.closest("a[data-go]"); if(a){e.preventDefault();goSlug(a.dataset.go);return;}
-  const z=e.target.closest("[data-zoom]"); if(z){openLb(+z.dataset.zoom);}
+  const w=e.target.closest("[data-vid]"); if(w){playVid(w);return;}
+  const c=e.target.closest("[data-kart]"); if(c){KV.show(KART[c.dataset.kart].src,KV.cap(c.dataset.kart));return;}
+  const d=e.target.closest("[data-pic]"); if(d){KV.show(d.dataset.pic,d.dataset.cap);return;}
+  const z=e.target.closest("[data-zoom]"); if(z){const l=L[+z.dataset.zoom];KV.show(l.img,TX.award(l));}
 });
-// перегляд грамоти
-const lb=$(".lb");
-function openLb(i){const l=L[i]; lb.querySelector("img").src=l.img;lb.querySelector("img").alt=TX.award(l);lb.classList.add("on");}
-function closeLb(){lb.classList.remove("on");}
-lb.addEventListener("click",closeLb);
+const closeLb=()=>KV.close();
+__S.signal.addEventListener("abort",()=>{stopVid();closeLb();});
+/* оживлення: лише картина на відкритій сторінці */
+KV.run(()=>{ if(busy||drag) return undefined; const f=single?[sheets[k]&&sheets[k].children[0]]:[sheets[k-1]&&sheets[k-1].children[1],sheets[k]&&sheets[k].children[0]];
+  for(const x of f){const im=x&&x.querySelector(".kf img[src]"); if(im) return im;} return null; });
 
 /* ---------- зображення поблизу ---------- */
 function loadNear(){
