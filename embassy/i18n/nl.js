@@ -96,6 +96,7 @@ KD_T["nl"]={
    "„Grandees of Odessa”",
    "Een eerbetoon aan wie de grootheid, schoonheid en welvaart van Odesa vergroot — in de eigen stad en over de hele wereld."
   ],
+  "eco": ["Prijs en orde", "Wereldorde", "EcoArt", "Een eerbetoon aan hen wier creativiteit in harmonie met de natuur klinkt: ecologie en kunst verenigd in één edele gelofte."],
   "sign": [
    "Ereteken",
    "Ereteken",
@@ -164,7 +165,7 @@ KD_T["nl"]={
  "fConsent": "Ik ga akkoord met de verwerking en publicatie van de gegevens en foto’s op de site van de organisatie.",
  "fSend": "Verzenden",
  "fOk": "Dank u! De voordracht is verzonden.",
- "awOpts": [ "Prijs „Culturele Diplomatie”", "Wereldorde van de Gouden Ster van Culturele Diplomatie", "Orde „Credo”", "Prijs „Grootheid van de Vrouw van Oekraïne”", "Orde van Hippocrates", "Wereldorde „Grandees of Odessa”", "Heraldische orde van de Negen Muzen", "Ereteken „Cultureel Diplomaat”" ],
+ "awOpts": [ "Prijs „Culturele Diplomatie”", "Wereldorde van de Gouden Ster van Culturele Diplomatie", "Orde „Credo”", "Prijs „Grootheid van de Vrouw van Oekraïne”", "Orde van Hippocrates", "Wereldorde „Grandees of Odessa”", "Wereldorde EcoArt", "Heraldische orde van de Negen Muzen", "Ereteken „Cultureel Diplomaat”" ],
  "brand": "<span class=\"ln\">Ambassade van</span><span class=\"ln\">Culturele Diplomatie</span>",
  "h1": "<span class=\"ln\">Ambassade van</span><span class=\"ln\">Culturele Diplomatie</span>",
  "foot": "<span class=\"ln\">Maatschappelijke organisatie</span><span class=\"ln\">„Ambassade van Culturele Diplomatie”</span>",

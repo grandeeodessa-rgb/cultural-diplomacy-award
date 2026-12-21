@@ -96,6 +96,7 @@ KD_T["hu"]={
    "„Grandees of Odessa”",
    "Tisztelgés azok előtt, akik gyarapítják Odessza nagyságát, szépségét és jólétét — szülővárosukban és szerte a világon."
   ],
+  "eco": ["Díj és rendjel", "Világrend", "EcoArt", "Tisztelgés azok előtt, akiknek alkotása összhangban cseng a természettel: ökológia és művészet egyetlen nemes fogadalomban egyesülve."],
   "sign": [
    "Díszjelvény",
    "Díszjelvény",
@@ -164,7 +165,7 @@ KD_T["hu"]={
  "fConsent": "Hozzájárulok az adatok és fotók kezeléséhez és közzétételéhez a szervezet oldalán.",
  "fSend": "Küldés",
  "fOk": "Köszönjük! A jelölést elküldtük.",
- "awOpts": [ "„Kulturális Diplomácia” díj", "A Kulturális Diplomácia Aranycsillag Világrendje", "„Credo” rendjel", "„Az ukrán nő nagysága” díj", "Hippokratész-rend", "Világrend „Grandees of Odessa”", "A Kilenc Múzsa heraldikai rendje", "„Kulturális diplomata” jelvény" ],
+ "awOpts": [ "„Kulturális Diplomácia” díj", "A Kulturális Diplomácia Aranycsillag Világrendje", "„Credo” rendjel", "„Az ukrán nő nagysága” díj", "Hippokratész-rend", "Világrend „Grandees of Odessa”", "Világrend EcoArt", "A Kilenc Múzsa heraldikai rendje", "„Kulturális diplomata” jelvény" ],
  "brand": "<span class=\"ln\">A Kulturális Diplomácia</span><span class=\"ln\">Nagykövetsége</span>",
  "h1": "<span class=\"ln\">A Kulturális Diplomácia</span><span class=\"ln\">Nagykövetsége</span>",
  "foot": "<span class=\"ln\">Társadalmi szervezet</span><span class=\"ln\">„A Kulturális Diplomácia Nagykövetsége”</span>",

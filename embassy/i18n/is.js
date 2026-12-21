@@ -96,6 +96,7 @@ KD_T["is"]={
    "„Grandees of Odessa“",
    "Heiður þeim sem auka mikilfengleika, fegurð og velsæld Odessu — í heimaborginni og um allan heim."
   ],
+  "eco": ["Verðlaun og orða", "Heimsorða", "EcoArt", "Heiður þeim sem skapa í samhljómi við náttúruna: vistfræði og list sameinuð í einu göfugu heiti."],
   "sign": [
    "Heiðursmerki",
    "Heiðursmerki",
@@ -164,7 +165,7 @@ KD_T["is"]={
  "fConsent": "Ég samþykki vinnslu og birtingu gagna og mynda á síðu samtakanna.",
  "fSend": "Senda",
  "fOk": "Takk! Tilnefningin hefur verið send.",
- "awOpts": [ "Verðlaunin „Menningarerindrekstur“", "Heimsorða Gullstjörnu menningarerindrekstrar", "Orðan „Credo“", "Verðlaunin „Mikilfengleiki úkraínsku konunnar“", "Hippókratesarorðan", "Heimsorða „Grandees of Odessa“", "Heraldísk orða níu músanna", "Merkið „Menningarerindreki“" ],
+ "awOpts": [ "Verðlaunin „Menningarerindrekstur“", "Heimsorða Gullstjörnu menningarerindrekstrar", "Orðan „Credo“", "Verðlaunin „Mikilfengleiki úkraínsku konunnar“", "Hippókratesarorðan", "Heimsorða „Grandees of Odessa“", "Heimsorða EcoArt", "Heraldísk orða níu músanna", "Merkið „Menningarerindreki“" ],
  "brand": "<span class=\"ln\">Sendiráð</span><span class=\"ln\">menningarerindrekstrar</span>",
  "h1": "<span class=\"ln\">Sendiráð</span><span class=\"ln\">menningarerindrekstrar</span>",
  "foot": "<span class=\"ln\">Félagasamtök</span><span class=\"ln\">„Sendiráð menningarerindrekstrar“</span>",

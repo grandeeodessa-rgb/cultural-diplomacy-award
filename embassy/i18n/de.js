@@ -98,6 +98,7 @@ KD_T["de"]={
    "„Grandees of Odessa“",
    "Eine Ehrung für alle, die Größe, Schönheit und Wohlstand Odesas mehren — in der Heimatstadt und in aller Welt."
   ],
+  "eco": ["Preis und Orden", "Weltorden", "EcoArt", "Eine Ehrung für alle, deren Schaffen im Einklang mit der Natur erklingt: Ökologie und Kunst, vereint in einem edlen Gelöbnis."],
   "sign": [
    "Ehrenzeichen",
    "Ehrenzeichen",
@@ -166,7 +167,7 @@ KD_T["de"]={
  "fConsent": "Ich stimme der Verarbeitung und Veröffentlichung der Daten und Fotos auf der Website zu.",
  "fSend": "Senden",
  "fOk": "Danke! Der Vorschlag wurde gesendet.",
- "awOpts": [ "Preis „Kulturdiplomatie“", "Weltorden des Goldenen Sterns der kulturellen Diplomatie", "Orden „Credo“", "Preis „Größe der Frau der Ukraine“", "Hippokrates-Orden", "Weltorden „Grandees of Odessa“", "Heraldischer Orden der Neun Musen", "Ehrenzeichen „Kulturdiplomat“" ],
+ "awOpts": [ "Preis „Kulturdiplomatie“", "Weltorden des Goldenen Sterns der kulturellen Diplomatie", "Orden „Credo“", "Preis „Größe der Frau der Ukraine“", "Hippokrates-Orden", "Weltorden „Grandees of Odessa“", "Weltorden EcoArt", "Heraldischer Orden der Neun Musen", "Ehrenzeichen „Kulturdiplomat“" ],
  "foot": "<span class=\"ln\">Gemeinnützige Organisation</span><span class=\"ln\">„Botschaft der kulturellen Diplomatie“</span>",
  "foName": "<span class=\"ln\">Roman Wolodymyrowytsch</span><span class=\"ln\">Kaschyrin</span>"
 };

@@ -96,6 +96,7 @@ KD_T["da"]={
    "»Grandees of Odessa«",
    "En hyldest til dem, der øger Odesas storhed, skønhed og velstand — i hjembyen og i hele verden."
   ],
+  "eco": ["Pris og orden", "Verdensorden", "EcoArt", "En hyldest til dem, hvis skaberkraft klinger i samklang med naturen: økologi og kunst forenet i ét ædelt løfte."],
   "sign": [
    "Hædersmærke",
    "Hædersmærke",
@@ -164,7 +165,7 @@ KD_T["da"]={
  "fConsent": "Jeg accepterer behandling og offentliggørelse af oplysninger og billeder på organisationens side.",
  "fSend": "Send",
  "fOk": "Tak! Indstillingen er sendt.",
- "awOpts": [ "Prisen »Kulturdiplomati«", "Verdensordenen af Guldstjernen for kulturdiplomati", "Ordenen »Credo«", "Prisen »Den ukrainske kvindes storhed«", "Hippokrates-ordenen", "Verdensorden »Grandees of Odessa«", "De ni musers heraldiske orden", "Mærket »Kulturdiplomat«" ],
+ "awOpts": [ "Prisen »Kulturdiplomati«", "Verdensordenen af Guldstjernen for kulturdiplomati", "Ordenen »Credo«", "Prisen »Den ukrainske kvindes storhed«", "Hippokrates-ordenen", "Verdensorden »Grandees of Odessa«", "Verdensorden EcoArt", "De ni musers heraldiske orden", "Mærket »Kulturdiplomat«" ],
  "brand": "<span class=\"ln\">Ambassaden for</span><span class=\"ln\">kulturdiplomati</span>",
  "h1": "<span class=\"ln\">Ambassaden for</span><span class=\"ln\">kulturdiplomati</span>",
  "foot": "<span class=\"ln\">Almennyttig organisation</span><span class=\"ln\">»Ambassaden for kulturdiplomati«</span>",

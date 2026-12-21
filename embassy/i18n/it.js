@@ -96,6 +96,7 @@ KD_T["it"]={
    "«Grandees of Odessa»",
    "Un omaggio a chi accresce la grandezza, la bellezza e la prosperità di Odessa, nella propria città e nel mondo intero."
   ],
+  "eco": ["Premio e ordine", "Ordine Mondiale", "EcoArt", "Un omaggio a coloro la cui creatività risuona all’unisono con la natura: ecologia e arte unite in un unico nobile voto."],
   "sign": [
    "Distintivo d’onore",
    "Distintivo d’Onore",
@@ -164,7 +165,7 @@ KD_T["it"]={
  "fConsent": "Acconsento al trattamento e alla pubblicazione dei dati e delle foto sul sito dell’organizzazione.",
  "fSend": "Invia",
  "fOk": "Grazie! La candidatura è stata inviata.",
- "awOpts": [ "Premio «Diplomazia Culturale»", "Ordine Mondiale della Stella d’Oro della Diplomazia Culturale", "Ordine «Credo»", "Premio «Grandezza della Donna d’Ucraina»", "Ordine di Ippocrate", "Ordine Mondiale «Grandees of Odessa»", "Ordine araldico delle Nove Muse", "Distintivo «Diplomatico Culturale»" ],
+ "awOpts": [ "Premio «Diplomazia Culturale»", "Ordine Mondiale della Stella d’Oro della Diplomazia Culturale", "Ordine «Credo»", "Premio «Grandezza della Donna d’Ucraina»", "Ordine di Ippocrate", "Ordine Mondiale «Grandees of Odessa»", "Ordine Mondiale EcoArt", "Ordine araldico delle Nove Muse", "Distintivo «Diplomatico Culturale»" ],
  "brand": "<span class=\"ln\">Ambasciata della</span><span class=\"ln\">Diplomazia Culturale</span>",
  "h1": "<span class=\"ln\">Ambasciata della</span><span class=\"ln\">Diplomazia Culturale</span>",
  "foot": "<span class=\"ln\">Organizzazione pubblica</span><span class=\"ln\">«Ambasciata della Diplomazia Culturale»</span>",

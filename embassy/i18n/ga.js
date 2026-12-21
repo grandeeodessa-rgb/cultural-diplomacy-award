@@ -96,6 +96,7 @@ KD_T["ga"]={
    "“Grandees of Odessa”",
    "Ómós dóibh siúd a mhéadaíonn mórgacht, áilleacht agus rathúnas Odesa — ina gcathair dhúchais agus ar fud an domhain."
   ],
+  "eco": ["Gradam agus ord", "Ord Domhanda", "EcoArt", "Ómós dóibh siúd a bhfuil a gcuid cruthaitheachta ar aon ghuth leis an dúlra: an éiceolaíocht agus an ealaín aontaithe in aon mhóid uasal amháin."],
   "sign": [
    "Suaitheantas onóra",
    "Suaitheantas Onóra",
@@ -164,7 +165,7 @@ KD_T["ga"]={
  "fConsent": "Aontaím le próiseáil agus foilsiú na sonraí agus na ngrianghraf ar shuíomh na heagraíochta.",
  "fSend": "Seol",
  "fOk": "Go raibh maith agat! Seoladh an t-ainmniúchán.",
- "awOpts": [ "Gradam “Taidhleoireacht Chultúrtha”", "Ord Domhanda Réalta Óir na Taidhleoireachta Cultúrtha", "Ord “Credo”", "Gradam “Mórgacht Bhean na hÚcráine”", "Ord Hippocrates", "Ord Domhanda “Grandees of Odessa”", "Ord Araltach na Naoi Múis", "Suaitheantas “Taidhleoir Cultúrtha”" ],
+ "awOpts": [ "Gradam “Taidhleoireacht Chultúrtha”", "Ord Domhanda Réalta Óir na Taidhleoireachta Cultúrtha", "Ord “Credo”", "Gradam “Mórgacht Bhean na hÚcráine”", "Ord Hippocrates", "Ord Domhanda “Grandees of Odessa”", "Ord Domhanda EcoArt", "Ord Araltach na Naoi Múis", "Suaitheantas “Taidhleoir Cultúrtha”" ],
  "brand": "<span class=\"ln\">Ambasáid na</span><span class=\"ln\">Taidhleoireachta Cultúrtha</span>",
  "h1": "<span class=\"ln\">Ambasáid na</span><span class=\"ln\">Taidhleoireachta Cultúrtha</span>",
  "foot": "<span class=\"ln\">Eagraíocht phobail</span><span class=\"ln\">“Ambasáid na Taidhleoireachta Cultúrtha”</span>",

@@ -7,6 +7,7 @@ const AW = [
   {k:"velich", p:"../velich-zhinky-ukrainy/", img:"../velich-zhinky-ukrainy/medal.jpg"},
   {k:"hip", p:"../order-hippocrates/", img:"../order-hippocrates/order-square.jpg"},
   {k:"go", p:"../grandy-odesy/", img:"../grandy-odesy/order-square.jpg"},
+  {k:"eco", p:"../order-ecoart/", img:"../order-ecoart/order-square.jpg"},
   {k:"muses", p:"../order-nine-muses/", img:"../order-nine-muses/order-square.jpg"},
   {k:"sign", p:"../cultural-diplomat/", img:"../media/cultural-diplomat-badge.png"}
 ];

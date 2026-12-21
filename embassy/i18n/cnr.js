@@ -96,6 +96,7 @@ KD_T["cnr"]={
    "„Grandees of Odessa”",
    "Počast onima koji uvećavaju veličinu, ljepotu i blagostanje Odese — u rodnom gradu i širom svijeta."
   ],
+  "eco": ["Nagrada i orden", "Svjetski orden", "EcoArt", "Počast onima čije stvaralaštvo zvuči u skladu s prirodom: ekologija i umjetnost sjedinjene u jednom plemenitom zavjetu."],
   "sign": [
    "Počasni znak",
    "Počasni znak",
@@ -164,7 +165,7 @@ KD_T["cnr"]={
  "fConsent": "Saglasan/saglasna sam s obradom i objavom podataka i fotografija na sajtu organizacije.",
  "fSend": "Pošalji",
  "fOk": "Hvala! Prijedlog je poslat.",
- "awOpts": [ "Nagrada „Kulturna diplomatija”", "Svjetski orden Zlatne zvijezde kulturne diplomatije", "Orden „Credo”", "Nagrada „Veličina žene Ukrajine”", "Orden Hipokrata", "Svjetski orden „Grandees of Odessa”", "Heraldički orden Devet muza", "Znak „Kulturni diplomata”" ],
+ "awOpts": [ "Nagrada „Kulturna diplomatija”", "Svjetski orden Zlatne zvijezde kulturne diplomatije", "Orden „Credo”", "Nagrada „Veličina žene Ukrajine”", "Orden Hipokrata", "Svjetski orden „Grandees of Odessa”", "Svjetski orden EcoArt", "Heraldički orden Devet muza", "Znak „Kulturni diplomata”" ],
  "brand": "<span class=\"ln\">Ambasada</span><span class=\"ln\">kulturne diplomatije</span>",
  "h1": "<span class=\"ln\">Ambasada</span><span class=\"ln\">kulturne diplomatije</span>",
  "foot": "<span class=\"ln\">Nevladina organizacija</span><span class=\"ln\">„Ambasada kulturne diplomatije”</span>",

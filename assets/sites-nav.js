@@ -29,6 +29,9 @@
     { p: "grandy-odesy/", img: "assets/nav/go.webp", d3: "grandy-odesy/3d/", n: {
       uk: ["Всесвітній орден", "«Гранди Одеси»"], en: ["World Order", "“Grandees of Odessa”"],
       de: ["Weltorden", "„Grandees of Odessa“"], fr: ["Ordre mondial", "« Grandees of Odessa »"], ja: ["世界勲章", "「オデッサのグランディ」"] } },
+    { p: "order-ecoart/", img: "assets/nav/eco.webp", d3: "order-ecoart/3d/", n: {
+      uk: ["Всесвітній орден", "EcoArt"], en: ["World Order", "of EcoArt"],
+      de: ["Weltorden", "EcoArt"], fr: ["Ordre mondial", "EcoArt"], ja: ["世界勲章", "EcoArt"] } },
     { p: "order-nine-muses/", img: "assets/nav/muses.webp", d3: "order-nine-muses/3d/", bg: "s", n: {
       uk: ["Геральдичний орден", "Дев'яти Муз"], en: ["Heraldic Order", "of the Nine Muses"],
       de: ["Heraldischer Orden", "der Neun Musen"], fr: ["Ordre héraldique", "des Neuf Muses"], ja: ["九人のミューズ", "紋章勲章"] } },

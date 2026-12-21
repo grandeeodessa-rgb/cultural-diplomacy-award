@@ -96,6 +96,7 @@ KD_T["tr"]={
    "“Grandees of Odessa”",
    "Odesa’nın büyüklüğünü, güzelliğini ve refahını artıranlara saygı — doğdukları şehirde ve tüm dünyada."
   ],
+  "eco": ["Ödül ve nişan", "Dünya Nişanı", "EcoArt", "Yaratıcılığı doğayla uyum içinde yankılananlara bir saygı: ekoloji ve sanat tek bir asil yeminde birleşiyor."],
   "sign": [
    "Onur rozeti",
    "Onur Rozeti",
@@ -164,7 +165,7 @@ KD_T["tr"]={
  "fConsent": "Verilerin ve fotoğrafların işlenmesini ve kuruluşun sitesinde yayımlanmasını kabul ediyorum.",
  "fSend": "Gönder",
  "fOk": "Teşekkürler! Öneri gönderildi.",
- "awOpts": [ "“Kültürel Diplomasi” Ödülü", "Kültürel Diplomasi Altın Yıldız Dünya Nişanı", "“Credo” Nişanı", "“Ukrayna Kadınının Büyüklüğü” Ödülü", "Hipokrat Nişanı", "Dünya Nişanı “Grandees of Odessa”", "Heraldik Nişan Dokuz Müz", "“Kültür Diplomatı” Rozeti" ],
+ "awOpts": [ "“Kültürel Diplomasi” Ödülü", "Kültürel Diplomasi Altın Yıldız Dünya Nişanı", "“Credo” Nişanı", "“Ukrayna Kadınının Büyüklüğü” Ödülü", "Hipokrat Nişanı", "Dünya Nişanı “Grandees of Odessa”", "Dünya Nişanı EcoArt", "Heraldik Nişan Dokuz Müz", "“Kültür Diplomatı” Rozeti" ],
  "brand": "<span class=\"ln\">Kültürel Diplomasi</span><span class=\"ln\">Elçiliği</span>",
  "h1": "<span class=\"ln\">Kültürel Diplomasi</span><span class=\"ln\">Elçiliği</span>",
  "foot": "<span class=\"ln\">Sivil toplum kuruluşu</span><span class=\"ln\">“Kültürel Diplomasi Elçiliği”</span>",

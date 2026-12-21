@@ -96,6 +96,7 @@ KD_T["lv"]={
    "“Grandees of Odessa”",
    "Godinājums tiem, kas vairo Odesas diženumu, skaistumu un labklājību — dzimtajā pilsētā un visā pasaulē."
   ],
+  "eco": ["Balva un ordenis", "Pasaules ordenis", "EcoArt", "Gods tiem, kuru radošums skan saskaņā ar dabu: ekoloģija un māksla, vienotas vienā cildenā solījumā."],
   "sign": [
    "Goda zīme",
    "Goda zīme",
@@ -164,7 +165,7 @@ KD_T["lv"]={
  "fConsent": "Piekrītu datu un fotoattēlu apstrādei un publicēšanai organizācijas vietnē.",
  "fSend": "Sūtīt",
  "fOk": "Paldies! Pieteikums nosūtīts.",
- "awOpts": [ "Balva “Kultūras diplomātija”", "Kultūras diplomātijas Zelta zvaigznes pasaules ordenis", "Ordenis “Credo”", "Balva “Ukrainas sievietes diženums”", "Hipokrāta ordenis", "Pasaules ordenis “Grandees of Odessa”", "Deviņu mūzu heraldiskais ordenis", "Zīme “Kultūras diplomāts”" ],
+ "awOpts": [ "Balva “Kultūras diplomātija”", "Kultūras diplomātijas Zelta zvaigznes pasaules ordenis", "Ordenis “Credo”", "Balva “Ukrainas sievietes diženums”", "Hipokrāta ordenis", "Pasaules ordenis “Grandees of Odessa”", "Pasaules ordenis EcoArt", "Deviņu mūzu heraldiskais ordenis", "Zīme “Kultūras diplomāts”" ],
  "brand": "<span class=\"ln\">Kultūras diplomātijas</span><span class=\"ln\">vēstniecība</span>",
  "h1": "<span class=\"ln\">Kultūras diplomātijas</span><span class=\"ln\">vēstniecība</span>",
  "foot": "<span class=\"ln\">Sabiedriskā organizācija</span><span class=\"ln\">“Kultūras diplomātijas vēstniecība”</span>",

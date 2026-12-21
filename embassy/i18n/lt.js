@@ -96,6 +96,7 @@ KD_T["lt"]={
    "„Grandees of Odessa“",
    "Pagarba tiems, kurie didina Odesos didybę, grožį ir gerovę — gimtajame mieste ir visame pasaulyje."
   ],
+  "eco": ["Premija ir ordinas", "Pasaulinis ordinas", "EcoArt", "Pagarba tiems, kurių kūryba skamba darnoje su gamta: ekologija ir menas, sujungti į vieną kilnų pažadą."],
   "sign": [
    "Garbės ženklas",
    "Garbės ženklas",
@@ -164,7 +165,7 @@ KD_T["lt"]={
  "fConsent": "Sutinku, kad duomenys ir nuotraukos būtų tvarkomi ir skelbiami organizacijos svetainėje.",
  "fSend": "Siųsti",
  "fOk": "Ačiū! Pasiūlymas išsiųstas.",
- "awOpts": [ "Premija „Kultūrinė diplomatija“", "Kultūrinės diplomatijos Aukso žvaigždės pasaulinis ordinas", "Ordinas „Credo“", "Premija „Ukrainos moters didybė“", "Hipokrato ordinas", "Pasaulinis ordinas „Grandees of Odessa“", "Devynių mūzų heraldinis ordinas", "Ženklas „Kultūros diplomatas“" ],
+ "awOpts": [ "Premija „Kultūrinė diplomatija“", "Kultūrinės diplomatijos Aukso žvaigždės pasaulinis ordinas", "Ordinas „Credo“", "Premija „Ukrainos moters didybė“", "Hipokrato ordinas", "Pasaulinis ordinas „Grandees of Odessa“", "Pasaulinis ordinas EcoArt", "Devynių mūzų heraldinis ordinas", "Ženklas „Kultūros diplomatas“" ],
  "brand": "<span class=\"ln\">Kultūrinės diplomatijos</span><span class=\"ln\">ambasada</span>",
  "h1": "<span class=\"ln\">Kultūrinės diplomatijos</span><span class=\"ln\">ambasada</span>",
  "foot": "<span class=\"ln\">Visuomeninė organizacija</span><span class=\"ln\">„Kultūrinės diplomatijos ambasada“</span>",

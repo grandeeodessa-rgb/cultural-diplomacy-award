@@ -98,6 +98,7 @@ KD_T["fr"]={
    "« Grandees of Odessa »",
    "Un hommage à ceux qui accroissent la grandeur, la beauté et la prospérité d’Odessa — dans leur ville et dans le monde entier."
   ],
+  "eco": ["Prix et Ordre", "Ordre mondial", "EcoArt", "Un hommage à ceux dont la création résonne à l’unisson de la nature : l’écologie et l’art unis en un seul et noble serment."],
   "sign": [
    "Insigne d’honneur",
    "Insigne d’honneur",
@@ -166,7 +167,7 @@ KD_T["fr"]={
  "fConsent": "J’accepte le traitement et la publication des données et photos sur le site de l’organisation.",
  "fSend": "Envoyer",
  "fOk": "Merci ! La candidature a été envoyée.",
- "awOpts": [ "Prix « Diplomatie culturelle »", "Ordre mondial de l’Étoile d’or de la diplomatie culturelle", "Ordre « Credo »", "Prix « Grandeur de la femme d’Ukraine »", "Ordre d’Hippocrate", "Ordre mondial « Grandees of Odessa »", "Ordre héraldique des Neuf Muses", "Insigne « Diplomate culturel »" ],
+ "awOpts": [ "Prix « Diplomatie culturelle »", "Ordre mondial de l’Étoile d’or de la diplomatie culturelle", "Ordre « Credo »", "Prix « Grandeur de la femme d’Ukraine »", "Ordre d’Hippocrate", "Ordre mondial « Grandees of Odessa »", "Ordre mondial EcoArt", "Ordre héraldique des Neuf Muses", "Insigne « Diplomate culturel »" ],
  "foot": "<span class=\"ln\">Organisation publique</span><span class=\"ln\">« Ambassade de la diplomatie culturelle »</span>",
  "foName": "<span class=\"ln\">Roman Volodymyrovytch</span><span class=\"ln\">Kachyrine</span>"
 };

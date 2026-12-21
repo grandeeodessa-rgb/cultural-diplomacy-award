@@ -96,6 +96,7 @@ KD_T["sk"]={
    "„Grandees of Odessa“",
    "Pocta tým, ktorí rozmnožujú veľkosť, krásu a prosperitu Odesy — v rodnom meste aj na celom svete."
   ],
+  "eco": ["Cena a rád", "Svetový rád", "EcoArt", "Pocta tým, ktorých tvorba znie v súlade s prírodou: ekológia a umenie spojené v jedinom vznešenom sľube."],
   "sign": [
    "Čestný odznak",
    "Čestný odznak",
@@ -164,7 +165,7 @@ KD_T["sk"]={
  "fConsent": "Súhlasím so spracovaním a zverejnením údajov a fotografií na stránke organizácie.",
  "fSend": "Odoslať",
  "fOk": "Ďakujeme! Návrh bol odoslaný.",
- "awOpts": [ "Cena „Kultúrna diplomacia“", "Svetový rád Zlatej hviezdy kultúrnej diplomacie", "Rád „Credo“", "Cena „Veľkosť ženy Ukrajiny“", "Rád Hippokrata", "Svetový rád „Grandees of Odessa“", "Heraldický rád Deviatich múz", "Odznak „Kultúrny diplomat“" ],
+ "awOpts": [ "Cena „Kultúrna diplomacia“", "Svetový rád Zlatej hviezdy kultúrnej diplomacie", "Rád „Credo“", "Cena „Veľkosť ženy Ukrajiny“", "Rád Hippokrata", "Svetový rád „Grandees of Odessa“", "Svetový rád EcoArt", "Heraldický rád Deviatich múz", "Odznak „Kultúrny diplomat“" ],
  "brand": "<span class=\"ln\">Veľvyslanectvo</span><span class=\"ln\">kultúrnej diplomacie</span>",
  "h1": "<span class=\"ln\">Veľvyslanectvo</span><span class=\"ln\">kultúrnej diplomacie</span>",
  "foot": "<span class=\"ln\">Občianske združenie</span><span class=\"ln\">„Veľvyslanectvo kultúrnej diplomacie“</span>",

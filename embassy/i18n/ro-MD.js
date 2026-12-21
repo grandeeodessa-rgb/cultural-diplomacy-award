@@ -96,6 +96,7 @@ KD_T["ro-MD"]={
    "„Grandees of Odessa”",
    "Un omagiu adus celor care sporesc măreția, frumusețea și prosperitatea Odesei — în orașul natal și în întreaga lume."
   ],
+  "eco": ["Premiu și ordin", "Ordinul Mondial", "EcoArt", "Un omagiu adus celor a căror creație răsună la unison cu natura: ecologia și arta unite într-un singur jurământ nobil."],
   "sign": [
    "Insignă de onoare",
    "Insigna de Onoare",
@@ -164,7 +165,7 @@ KD_T["ro-MD"]={
  "fConsent": "Sunt de acord cu prelucrarea și publicarea datelor și fotografiilor pe site-ul organizației.",
  "fSend": "Trimite",
  "fOk": "Mulțumim! Propunerea a fost trimisă.",
- "awOpts": [ "Premiul „Diplomație Culturală”", "Ordinul Mondial al Stelei de Aur a Diplomației Culturale", "Ordinul „Credo”", "Premiul „Măreția Femeii Ucrainei”", "Ordinul lui Hipocrate", "Ordinul Mondial „Grandees of Odessa”", "Ordinul heraldic al celor Nouă Muze", "Insigna „Diplomat Cultural”" ],
+ "awOpts": [ "Premiul „Diplomație Culturală”", "Ordinul Mondial al Stelei de Aur a Diplomației Culturale", "Ordinul „Credo”", "Premiul „Măreția Femeii Ucrainei”", "Ordinul lui Hipocrate", "Ordinul Mondial „Grandees of Odessa”", "Ordinul Mondial EcoArt", "Ordinul heraldic al celor Nouă Muze", "Insigna „Diplomat Cultural”" ],
  "brand": "<span class=\"ln\">Ambasada</span><span class=\"ln\">Diplomației Culturale</span>",
  "h1": "<span class=\"ln\">Ambasada</span><span class=\"ln\">Diplomației Culturale</span>",
  "foot": "<span class=\"ln\">Organizație obștească</span><span class=\"ln\">„Ambasada Diplomației Culturale”</span>",

@@ -96,6 +96,7 @@ KD_T["crh"]={
    "«Grandees of Odessa»",
    "Odessanıñ büyükligini, güzelligini ve refahını arttırğanlarğa hürmet — tuvğan şeherde ve bütün dünyada."
   ],
+  "eco": ["Mükâfat ve orden", "Dünya Ordeni", "EcoArt", "İcadı tabiatnen aenk içinde yañğırağanlarğa ürmet: ekologiya ve sanat bir asil antta birleşti."],
   "sign": [
    "Fahriy nişan",
    "Fahriy nişan",
@@ -164,7 +165,7 @@ KD_T["crh"]={
  "fConsent": "Malümatlar ve fotoresimlerniñ teşkilât saytında işlenmesine ve derc etilmesine razıman.",
  "fSend": "Yiber",
  "fOk": "Sağ oluñız! Teqdim yiberildi.",
- "awOpts": [ "«Medeniy Diplomatiya» mükâfatı", "Medeniy Diplomatiyanıñ Altın Yıldız Dünya Ordeni", "«Credo» ordeni", "«Ukraina Qadınınıñ Büyükligi» mükâfatı", "Gippokrat ordeni", "Dünya Ordeni «Grandees of Odessa»", "Doquz Muza Geraldik Ordeni", "«Medeniy diplomat» nişanı" ],
+ "awOpts": [ "«Medeniy Diplomatiya» mükâfatı", "Medeniy Diplomatiyanıñ Altın Yıldız Dünya Ordeni", "«Credo» ordeni", "«Ukraina Qadınınıñ Büyükligi» mükâfatı", "Gippokrat ordeni", "Dünya Ordeni «Grandees of Odessa»", "Dünya Ordeni EcoArt", "Doquz Muza Geraldik Ordeni", "«Medeniy diplomat» nişanı" ],
  "brand": "<span class=\"ln\">Medeniy Diplomatiya</span><span class=\"ln\">Elçihanesi</span>",
  "h1": "<span class=\"ln\">Medeniy Diplomatiya</span><span class=\"ln\">Elçihanesi</span>",
  "foot": "<span class=\"ln\">İçtimaiy teşkilât</span><span class=\"ln\">«Medeniy Diplomatiya Elçihanesi»</span>",

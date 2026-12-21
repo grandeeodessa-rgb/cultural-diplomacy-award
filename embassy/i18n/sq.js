@@ -96,6 +96,7 @@ KD_T["sq"]={
    "“Grandees of Odessa”",
    "Nderim për ata që shtojnë madhështinë, bukurinë dhe begatinë e Odesës — në qytetin e lindjes dhe në mbarë botën."
   ],
+  "eco": ["Çmim dhe urdhër", "Urdhri Botëror", "EcoArt", "Nderim për ata, krijimtaria e të cilëve tingëllon në harmoni me natyrën: ekologjia dhe arti të bashkuara në një betim të vetëm fisnik."],
   "sign": [
    "Shenjë nderi",
    "Shenjë Nderi",
@@ -164,7 +165,7 @@ KD_T["sq"]={
  "fConsent": "Pajtohem me përpunimin dhe publikimin e të dhënave dhe fotove në faqen e organizatës.",
  "fSend": "Dërgo",
  "fOk": "Faleminderit! Propozimi u dërgua.",
- "awOpts": [ "Çmimi “Diplomacia Kulturore”", "Urdhri Botëror i Yllit të Artë të Diplomacisë Kulturore", "Urdhri “Credo”", "Çmimi “Madhështia e Gruas së Ukrainës”", "Urdhri i Hipokratit", "Urdhri Botëror “Grandees of Odessa”", "Urdhri heraldik i Nëntë Muzave", "Shenja “Diplomat Kulturor”" ],
+ "awOpts": [ "Çmimi “Diplomacia Kulturore”", "Urdhri Botëror i Yllit të Artë të Diplomacisë Kulturore", "Urdhri “Credo”", "Çmimi “Madhështia e Gruas së Ukrainës”", "Urdhri i Hipokratit", "Urdhri Botëror “Grandees of Odessa”", "Urdhri Botëror EcoArt", "Urdhri heraldik i Nëntë Muzave", "Shenja “Diplomat Kulturor”" ],
  "brand": "<span class=\"ln\">Ambasada e</span><span class=\"ln\">Diplomacisë Kulturore</span>",
  "h1": "<span class=\"ln\">Ambasada e</span><span class=\"ln\">Diplomacisë Kulturore</span>",
  "foot": "<span class=\"ln\">Organizatë shoqërore</span><span class=\"ln\">“Ambasada e Diplomacisë Kulturore”</span>",

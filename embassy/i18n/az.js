@@ -96,6 +96,7 @@ KD_T["az"]={
    "“Grandees of Odessa”",
    "Odessanın əzəmətini, gözəlliyini və firavanlığını artıranlara ehtiram — doğma şəhərdə və bütün dünyada."
   ],
+  "eco": ["Mükafat və orden", "Dünya Ordeni", "EcoArt", "Yaradıcılığı təbiətlə həmahəng səslənənlərə ehtiram: ekologiya və sənət vahid nəcib andda birləşir."],
   "sign": [
    "Fəxri nişan",
    "Fəxri nişan",
@@ -164,7 +165,7 @@ KD_T["az"]={
  "fConsent": "Məlumatların və fotoların təşkilatın saytında emalına və dərcinə razıyam.",
  "fSend": "Göndər",
  "fOk": "Təşəkkür edirik! Təklif göndərildi.",
- "awOpts": [ "“Mədəni Diplomatiya” mükafatı", "Mədəni Diplomatiyanın Qızıl Ulduz Dünya Ordeni", "“Kredo” ordeni", "“Ukrayna Qadınının Əzəməti” mükafatı", "Hippokrat ordeni", "Dünya Ordeni “Grandees of Odessa”", "Doqquz Muza Heraldik Ordeni", "“Mədəni diplomat” nişanı" ],
+ "awOpts": [ "“Mədəni Diplomatiya” mükafatı", "Mədəni Diplomatiyanın Qızıl Ulduz Dünya Ordeni", "“Kredo” ordeni", "“Ukrayna Qadınının Əzəməti” mükafatı", "Hippokrat ordeni", "Dünya Ordeni “Grandees of Odessa”", "Dünya Ordeni EcoArt", "Doqquz Muza Heraldik Ordeni", "“Mədəni diplomat” nişanı" ],
  "brand": "<span class=\"ln\">Mədəni Diplomatiya</span><span class=\"ln\">Səfirliyi</span>",
  "h1": "<span class=\"ln\">Mədəni Diplomatiya</span><span class=\"ln\">Səfirliyi</span>",
  "foot": "<span class=\"ln\">İctimai təşkilat</span><span class=\"ln\">“Mədəni Diplomatiya Səfirliyi”</span>",

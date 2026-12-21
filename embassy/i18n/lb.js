@@ -96,6 +96,7 @@ KD_T["lb"]={
    "„Grandees of Odessa“",
    "Eng Éierung fir déi, déi d’Gréisst, d’Schéinheet an de Wuelstand vun Odessa méieren — doheem an op der ganzer Welt."
   ],
+  "eco": ["Präis an Uerden", "Weltuerden", "EcoArt", "Eng Éierung fir all déi, deenen hir Kreativitéit am Aklang mat der Natur kléngt: Ökologie a Konscht vereent an engem eenzegen noble Verspriechen."],
   "sign": [
    "Éierenzeechen",
    "Éierenzeechen",
@@ -164,7 +165,7 @@ KD_T["lb"]={
  "fConsent": "Ech sinn d’accord mat der Veraarbechtung an der Publikatioun vun den Donnéeën a Fotoen op der Säit vun der Organisatioun.",
  "fSend": "Schécken",
  "fOk": "Merci! D’Propos gouf geschéckt.",
- "awOpts": [ "Präis „Kulturell Diplomatie“", "Weltuerden vum Gëllene Stär vun der kultureller Diplomatie", "Uerden „Credo“", "Präis „Gréisst vun der Fra vun der Ukrain“", "Hippokrates-Uerden", "Weltuerden „Grandees of Odessa“", "Heraldeschen Orden vun den Néng Musen", "Zeechen „Kulturellen Diplomat“" ],
+ "awOpts": [ "Präis „Kulturell Diplomatie“", "Weltuerden vum Gëllene Stär vun der kultureller Diplomatie", "Uerden „Credo“", "Präis „Gréisst vun der Fra vun der Ukrain“", "Hippokrates-Uerden", "Weltuerden „Grandees of Odessa“", "Weltuerden EcoArt", "Heraldeschen Orden vun den Néng Musen", "Zeechen „Kulturellen Diplomat“" ],
  "brand": "<span class=\"ln\">Ambassade vun der</span><span class=\"ln\">kultureller Diplomatie</span>",
  "h1": "<span class=\"ln\">Ambassade vun der</span><span class=\"ln\">kultureller Diplomatie</span>",
  "foot": "<span class=\"ln\">Gemengnëtzeg Organisatioun</span><span class=\"ln\">„Ambassade vun der kultureller Diplomatie“</span>",

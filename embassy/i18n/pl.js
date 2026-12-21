@@ -96,6 +96,7 @@ KD_T["pl"]={
    "„Grandees of Odessa”",
    "Hołd dla tych, którzy pomnażają wielkość, piękno i pomyślność Odessy — w rodzinnym mieście i na całym świecie."
   ],
+  "eco": ["Nagroda i order", "Światowy Order", "EcoArt", "Hołd dla tych, których twórczość brzmi w zgodzie z naturą: ekologia i sztuka połączone w jednym szlachetnym ślubowaniu."],
   "sign": [
    "Odznaka honorowa",
    "Odznaka Honorowa",
@@ -164,7 +165,7 @@ KD_T["pl"]={
  "fConsent": "Wyrażam zgodę na przetwarzanie i publikację danych i zdjęć na stronie organizacji.",
  "fSend": "Wyślij",
  "fOk": "Dziękujemy! Zgłoszenie zostało wysłane.",
- "awOpts": [ "Nagroda „Dyplomacja Kulturalna”", "Światowy Order Złotej Gwiazdy Dyplomacji Kulturalnej", "Order „Credo”", "Nagroda „Wielkość Kobiety Ukrainy”", "Order Hipokratesa", "Światowy Order „Grandees of Odessa”", "Order heraldyczny Dziewięciu Muz", "Odznaka „Dyplomata Kulturalny”" ],
+ "awOpts": [ "Nagroda „Dyplomacja Kulturalna”", "Światowy Order Złotej Gwiazdy Dyplomacji Kulturalnej", "Order „Credo”", "Nagroda „Wielkość Kobiety Ukrainy”", "Order Hipokratesa", "Światowy Order „Grandees of Odessa”", "Światowy Order EcoArt", "Order heraldyczny Dziewięciu Muz", "Odznaka „Dyplomata Kulturalny”" ],
  "brand": "<span class=\"ln\">Ambasada</span><span class=\"ln\">Dyplomacji Kulturalnej</span>",
  "h1": "<span class=\"ln\">Ambasada</span><span class=\"ln\">Dyplomacji Kulturalnej</span>",
  "foot": "<span class=\"ln\">Organizacja społeczna</span><span class=\"ln\">„Ambasada Dyplomacji Kulturalnej”</span>",

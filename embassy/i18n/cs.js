@@ -96,6 +96,7 @@ KD_T["cs"]={
    "„Grandees of Odessa“",
    "Pocta těm, kdo rozmnožují velikost, krásu a prosperitu Oděsy — v rodném městě i po celém světě."
   ],
+  "eco": ["Cena a řád", "Světový řád", "EcoArt", "Pocta těm, jejichž tvorba zní v souladu s přírodou: ekologie a umění spojené v jediném vznešeném slibu."],
   "sign": [
    "Čestný odznak",
    "Čestný odznak",
@@ -164,7 +165,7 @@ KD_T["cs"]={
  "fConsent": "Souhlasím se zpracováním a zveřejněním údajů a fotografií na webu organizace.",
  "fSend": "Odeslat",
  "fOk": "Děkujeme! Návrh byl odeslán.",
- "awOpts": [ "Cena „Kulturní diplomacie“", "Světový řád Zlaté hvězdy kulturní diplomacie", "Řád „Credo“", "Cena „Velikost ženy Ukrajiny“", "Řád Hippokrata", "Světový řád „Grandees of Odessa“", "Heraldický řád Devíti múz", "Odznak „Kulturní diplomat“" ],
+ "awOpts": [ "Cena „Kulturní diplomacie“", "Světový řád Zlaté hvězdy kulturní diplomacie", "Řád „Credo“", "Cena „Velikost ženy Ukrajiny“", "Řád Hippokrata", "Světový řád „Grandees of Odessa“", "Světový řád EcoArt", "Heraldický řád Devíti múz", "Odznak „Kulturní diplomat“" ],
  "brand": "<span class=\"ln\">Velvyslanectví</span><span class=\"ln\">kulturní diplomacie</span>",
  "h1": "<span class=\"ln\">Velvyslanectví</span><span class=\"ln\">kulturní diplomacie</span>",
  "foot": "<span class=\"ln\">Veřejná organizace</span><span class=\"ln\">„Velvyslanectví kulturní diplomacie“</span>",

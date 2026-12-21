@@ -96,6 +96,7 @@ KD_T["fi"]={
    "”Grandees of Odessa”",
    "Kunnianosoitus niille, jotka kasvattavat Odessan suuruutta, kauneutta ja hyvinvointia — kotikaupungissa ja kaikkialla maailmassa."
   ],
+  "eco": ["Palkinto ja kunniamerkki", "Maailmanritarikunta", "EcoArt", "Kunnianosoitus niille, joiden luovuus soi sopusoinnussa luonnon kanssa: ekologia ja taide yhdistyneinä yhteen jaloon lupaukseen."],
   "sign": [
    "Kunniamerkki",
    "Kunniamerkki",
@@ -164,7 +165,7 @@ KD_T["fi"]={
  "fConsent": "Hyväksyn tietojen ja kuvien käsittelyn ja julkaisun järjestön sivustolla.",
  "fSend": "Lähetä",
  "fOk": "Kiitos! Ehdotus on lähetetty.",
- "awOpts": [ "Palkinto ”Kulttuuridiplomatia”", "Kulttuuridiplomatian Kultaisen tähden maailmanritarikunta", "Ritarikunta ”Credo”", "Palkinto ”Ukrainan naisen suuruus”", "Hippokrateen ritarikunta", "Maailmanritarikunta ”Grandees of Odessa”", "Yhdeksän muusan heraldinen ritarikunta", "Merkki ”Kulttuuridiplomaatti”" ],
+ "awOpts": [ "Palkinto ”Kulttuuridiplomatia”", "Kulttuuridiplomatian Kultaisen tähden maailmanritarikunta", "Ritarikunta ”Credo”", "Palkinto ”Ukrainan naisen suuruus”", "Hippokrateen ritarikunta", "Maailmanritarikunta ”Grandees of Odessa”", "Maailmanritarikunta EcoArt", "Yhdeksän muusan heraldinen ritarikunta", "Merkki ”Kulttuuridiplomaatti”" ],
  "brand": "<span class=\"ln\">Kulttuuridiplomatian</span><span class=\"ln\">suurlähetystö</span>",
  "h1": "<span class=\"ln\">Kulttuuridiplomatian</span><span class=\"ln\">suurlähetystö</span>",
  "foot": "<span class=\"ln\">Kansalaisjärjestö</span><span class=\"ln\">”Kulttuuridiplomatian suurlähetystö”</span>",

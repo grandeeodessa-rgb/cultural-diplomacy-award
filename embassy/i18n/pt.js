@@ -96,6 +96,7 @@ KD_T["pt"]={
    "«Grandees of Odessa»",
    "Uma homenagem a quem engrandece a beleza e a prosperidade de Odessa, na sua cidade e em todo o mundo."
   ],
+  "eco": ["Prêmio e ordem", "Ordem Mundial", "EcoArt", "Uma homenagem àqueles cuja criação soa em uníssono com a natureza: ecologia e arte unidas em um único e nobre voto."],
   "sign": [
    "Insígnia de honra",
    "Insígnia de Honra",
@@ -164,7 +165,7 @@ KD_T["pt"]={
  "fConsent": "Concordo com o tratamento e a publicação dos dados e fotos no site da organização.",
  "fSend": "Enviar",
  "fOk": "Obrigado! A indicação foi enviada.",
- "awOpts": [ "Prêmio «Diplomacia Cultural»", "Ordem Mundial da Estrela de Ouro da Diplomacia Cultural", "Ordem «Credo»", "Prêmio «Grandeza da Mulher da Ucrânia»", "Ordem de Hipócrates", "Ordem Mundial «Grandees of Odessa»", "Ordem heráldica das Nove Musas", "Insígnia «Diplomata Cultural»" ],
+ "awOpts": [ "Prêmio «Diplomacia Cultural»", "Ordem Mundial da Estrela de Ouro da Diplomacia Cultural", "Ordem «Credo»", "Prêmio «Grandeza da Mulher da Ucrânia»", "Ordem de Hipócrates", "Ordem Mundial «Grandees of Odessa»", "Ordem Mundial EcoArt", "Ordem heráldica das Nove Musas", "Insígnia «Diplomata Cultural»" ],
  "brand": "<span class=\"ln\">Embaixada da</span><span class=\"ln\">Diplomacia Cultural</span>",
  "h1": "<span class=\"ln\">Embaixada da</span><span class=\"ln\">Diplomacia Cultural</span>",
  "foot": "<span class=\"ln\">Organização pública</span><span class=\"ln\">«Embaixada da Diplomacia Cultural»</span>",

@@ -1,0 +1,116 @@
+/* Світлини деталей ордена EcoArt: підписи двома мовами, м'яке оживлення світлом і водою (WebGL поверх
+   незміненої картини) та перегляд на весь екран зі збільшенням. Нова картина: файл ≤1600 px + запис у KART. */
+(function(){
+"use strict";
+/* ar = ширина/висота; uk/en = [назва, підпис]; fx: f — точка наближення, b — промінь світла */
+window.KART={
+promin:{src:"promin.jpg",ar:.85,uk:["Золотисті промені","Рельєф, що грає зі світлом"],en:["The golden rays","A relief that plays with light"],fx:{f:[.4,.45],b:.22}},
+krystal:{src:"krystal.jpg",ar:.85,uk:["Кристал води","Шестигранне осердя з прозорим каменем"],en:["The crystal of water","A hexagonal core with a clear stone"],fx:{f:[.45,.4],b:.24}},
+kiltse:{src:"kiltse.jpg",ar:1.5,uk:["Смарагдова емаль","Урочистий напис навколо серця ордена"],en:["The emerald enamel","The solemn legend around the heart of the Order"],fx:{f:[.5,.4],b:.2}},
+strichka:{src:"strichka.jpg",ar:1.5,uk:["Пурпурова емаль","Ім'я ордена у світлих літерах"],en:["The crimson enamel","The name of the Order in bright letters"],fx:{f:[.5,.5],b:.2}}
+};
+
+/* ---------- оживлення: одне полотно на сторінку, малює лише відкриту картину ---------- */
+const VS="attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}";
+const FS=`precision highp float;varying vec2 v;uniform sampler2D T;uniform float t,g,s,b,m,ar;uniform vec2 f;uniform vec3 w;uniform vec4 e[2],l[2],lamp;
+float h(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
+float vn(vec2 q){vec2 i=floor(q),r=fract(q);r=r*r*(3.-2.*r);return mix(mix(h(i),h(i+vec2(1.,0.)),r.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),r.x),r.y);}
+float el(vec2 u,vec4 q){return q.z>0.?1.-smoothstep(.8,1.15,length((u-q.xy)/q.zw)):0.;}
+void main(){float k=min(1.,t/2.);vec2 u=f+(v-f)/(1.+.045*(1.-cos(t*.2)));
+float hold=1.-max(el(u,e[0]),el(u,e[1])),W=0.,d=0.;
+if(w.z>0.){W=smoothstep(w.x,w.x+.05,u.y)*(1.-smoothstep(w.z,w.z+.04,u.x))*hold;d=clamp((u.y-w.x)/(1.-w.x),0.,1.);}
+float S=s>0.?(1.-smoothstep(s-.18,s,u.y))*hold:0.,F=max(el(u,l[0]),el(u,l[1]));vec2 q=u;
+q.x+=W*k*(.0012+.003*d)*(sin(u.y*150./(.5+d)+t*1.7)+.6*sin(u.x*38.-t*1.1+u.y*60.));
+q.y+=W*k*(.0008+.0022*d)*sin(u.x*52.+t*1.4+sin(u.y*70.-t));
+q.x+=S*k*.007*sin(t*.22+u.y*6.+u.x*2.5);q.y+=S*k*.003*sin(t*.17+u.x*7.);
+q+=F*k*.0022*vec2(sin(t*1.1+u.y*24.+u.x*16.),.6*sin(t*.8+u.x*30.));
+vec3 c=texture2D(T,clamp(q,.001,.999)).rgb;float L=dot(c,vec3(.3,.59,.11));
+vec2 z=vec2(u.x*ar*26.,(u.y-w.x)*170.)/(.55+d);float n=smoothstep(.34,.72,vn(z+vec2(t*.5,-t*.8))*vn(z*vec2(1.7,1.3)+vec2(-t*.7,t*.45)+19.)*1.5);
+c+=W*k*g*max(L-.2,0.)*n*vec3(1.,.9,.62);
+float B=exp(-pow((u.x+u.y*.45-mod(t*.11,2.3)+.4)/.2,2.));c*=1.+k*b*B*vec3(1.15,1.,.72);
+float D=lamp.w>0.?1.-smoothstep(0.,lamp.z,length((u-lamp.xy)*vec2(ar,1.))):0.;c*=1.+k*lamp.w*D*(.55+.3*sin(t*1.3)+.15*sin(t*3.1));
+if(m>0.){vec2 G=u*vec2(ar,1.)*64.,i=floor(G),r=fract(G)-.5;float a=h(i);c+=k*m*step(.94,a)*pow(max(sin(t*1.2+a*400.),0.),30.)*smoothstep(.4,0.,length(r))*.8*vec3(1.,.86,.5);}
+gl_FragColor=vec4(c,1.);}`;
+let cv=null,gl=null,U={},cur=null,t0=0,last=0,dead=false,get=null;
+function init(){
+  cv=document.createElement("canvas");cv.className="kvc";cv.setAttribute("aria-hidden","true");
+  gl=cv.getContext("webgl",{alpha:false,antialias:false,preserveDrawingBuffer:true,powerPreference:"low-power"});
+  if(!gl){dead=true;return;}
+  const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o));return o;};
+  const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS)){dead=true;return;}
+  gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const a=gl.getAttribLocation(p,"p");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  ["t","g","s","b","m","ar","f","w","e","l","lamp"].forEach(n=>U[n]=gl.getUniformLocation(p,n));
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,...q));
+  cv.addEventListener("webglcontextlost",()=>{dead=true;cv.remove();});
+}
+function take(im){
+  const K=KART[im.dataset.k],x=K.fx,pad=(a,n)=>{const r=[];for(let i=0;i<n;i++) r.push(...((a||[])[i]||[0,0,0,0]));return r;};
+  cur=im;t0=performance.now();
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+  gl.uniform1f(U.g,x.g||0);gl.uniform1f(U.s,x.s||0);gl.uniform1f(U.b,x.b||0);gl.uniform1f(U.m,x.m||0);gl.uniform1f(U.ar,K.ar);
+  gl.uniform2fv(U.f,x.f);gl.uniform3fv(U.w,x.w?[x.w[0],x.w[1],x.w[2]]:[0,0,0]);gl.uniform4fv(U.e,pad(x.e,2));gl.uniform4fv(U.l,pad(x.l,2));gl.uniform4fv(U.lamp,x.lamp||[0,0,0,0]);
+  const d=Math.min(2,window.devicePixelRatio||1),W=Math.max(2,Math.min(im.naturalWidth,Math.round(im.clientWidth*d)));
+  cv.width=W;cv.height=Math.round(W/K.ar);gl.viewport(0,0,cv.width,cv.height);
+  draw(t0);im.after(cv);
+}
+const draw=now=>{gl.uniform1f(U.t,(now-t0)/1000);gl.drawArrays(gl.TRIANGLES,0,3);};
+function loop(now){
+  if(dead) return; requestAnimationFrame(loop);
+  if(now-last<30||document.hidden||(box&&box.classList.contains("on"))) return; last=now;
+  const im=get&&get(); if(im===undefined) return;              /* undefined — аркуш гортається, null — картини немає */
+  if(!im){ if(cur){cur=null;cv.remove();} return; }
+  if(!im.complete||!im.naturalWidth) return;
+  if(im!==cur||!cv.isConnected) take(im); else draw(now);
+}
+function run(fn){ const first=!get; get=fn; if(first){ try{init();}catch(e){dead=true;} if(!dead) requestAnimationFrame(loop); } }
+
+/* ---------- перегляд на весь екран: щипок, подвійний дотик, коліщатко, перетягування ---------- */
+let box=null,pic,S=1,X=0,Y=0,pts=new Map(),g0=null,mv=0,tapT=0,back=null;
+const en=()=>document.documentElement.lang==="en";
+const css=`.kvb{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;background:rgba(2,12,30,.97);touch-action:none;user-select:none;-webkit-user-select:none}.kvb.on{display:flex}.kvb .kvs{position:relative;flex:1;min-height:0;overflow:hidden;margin:58px 10px 6px;display:flex;align-items:center;justify-content:center}.kvb .kvs img{max-width:100%;max-height:100%;width:auto;height:auto;flex:none;transform-origin:50% 50%;cursor:zoom-in;-webkit-user-drag:none;-webkit-touch-callout:none;box-shadow:0 0 0 3px #c9973f,0 20px 60px rgba(0,0,0,.6);will-change:transform}.kvb.z .kvs img{cursor:grab}.kvb .kvt{padding:8px 16px max(16px,env(safe-area-inset-bottom));text-align:center;font:600 19px/1.3 "Cormorant Garamond",Georgia,serif;color:#f8e3a6;text-wrap:balance;hyphens:none}.kvb .kvt small{display:block;margin-top:4px;font:500 13px/1.4 Montserrat,Arial,sans-serif;color:#c3dcea}.kvb .kvx{position:absolute;top:8px;right:10px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(240,211,138,.5);background:rgba(4,40,70,.8);color:#f8e3a6;font-size:20px;cursor:pointer;z-index:2}.kvb .kvx:focus-visible{outline:2px solid #f8e3a6;outline-offset:2px}.kvc{pointer-events:none}`;
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:css}));
+function put(an){
+  const st=pic.parentElement,mx=Math.max(0,(pic.offsetWidth*S-st.clientWidth)/2),my=Math.max(0,(pic.offsetHeight*S-st.clientHeight)/2);
+  X=Math.max(-mx,Math.min(mx,X));Y=Math.max(-my,Math.min(my,Y));
+  pic.style.transition=an?"transform .25s ease-out":"none";pic.style.transform=`translate(${X}px,${Y}px) scale(${S})`;box.classList.toggle("z",S>1.01);
+}
+function zoomAt(ns,cx,cy,an){
+  const r=pic.parentElement.getBoundingClientRect(),ox=cx-r.left-r.width/2,oy=cy-r.top-r.height/2;ns=Math.max(1,Math.min(6,ns));
+  X=ox-(ox-X)*ns/S;Y=oy-(oy-Y)*ns/S;S=ns;put(an);
+}
+function build(){
+  box=document.createElement("div");box.className="lb-kv kvb";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");
+  box.innerHTML='<button class="kvx" type="button">✕</button><div class="kvs"><img alt="" draggable="false"></div><div class="kvt"><span></span><small></small></div>';
+  document.body.appendChild(box);pic=box.querySelector("img");const st=box.querySelector(".kvs");
+  box.querySelector(".kvx").onclick=close;
+  st.addEventListener("pointerdown",e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1) mv=0;g0=null;try{st.setPointerCapture(e.pointerId);}catch(_){}});
+  st.addEventListener("pointermove",e=>{
+    const p=pts.get(e.pointerId);if(!p) return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;mv+=Math.abs(dx)+Math.abs(dy);
+    if(pts.size===1){if(S>1){X+=dx;Y+=dy;put();}}
+    else{const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;if(g0){X+=cx-g0[1];Y+=cy-g0[2];zoomAt(S*d/g0[0],cx,cy);}g0=[d,cx,cy];mv=99;}
+  });
+  const up=e=>{if(!pts.delete(e.pointerId)) return;g0=null;if(e.type!=="pointerup"||pts.size||mv>10) return;
+    const r=pic.getBoundingClientRect(),on=e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom,n=performance.now();
+    if(!on) return close();
+    if(e.pointerType==="mouse"||n-tapT<330){tapT=0;zoomAt(S>1.01?1:2.6,e.clientX,e.clientY,true);}else tapT=n;};
+  st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
+  st.addEventListener("wheel",e=>{e.preventDefault();zoomAt(S*Math.exp(-e.deltaY*.0016),e.clientX,e.clientY);},{passive:false});
+  window.addEventListener("keydown",e=>{if(!isOn()) return;if(e.key==="Tab"){e.preventDefault();return;}
+    if(e.key==="Escape") close();else if(e.key==="+"||e.key==="=") zoomAt(S*1.4,innerWidth/2,innerHeight/2,true);else if(e.key==="-") zoomAt(S/1.4,innerWidth/2,innerHeight/2,true);else if(!/^(Arrow|Page|Home|End)/.test(e.key)) return;
+    e.stopImmediatePropagation();e.preventDefault();},true);
+  window.addEventListener("resize",()=>{if(isOn()){S=1;X=Y=0;put();}});
+}
+const isOn=()=>!!box&&box.classList.contains("on");
+function show(src,cap){
+  if(!box) build();back=document.activeElement;S=1;X=Y=0;pts.clear();pic.src=src;pic.alt=cap;pic.style.transform="";
+  box.querySelector(".kvt span").textContent=cap;box.querySelector("small").textContent=matchMedia("(pointer:coarse)").matches?(en()?"Pinch or double-tap to zoom":"Наближайте двома пальцями або подвійним дотиком"):(en()?"Click or scroll to zoom":"Натисніть або прокрутіть коліщатко, щоб наблизити");
+  box.querySelector(".kvx").setAttribute("aria-label",en()?"Close":"Закрити");
+  box.classList.remove("z");box.classList.add("on");box.querySelector(".kvx").focus({preventScroll:true});
+}
+function close(){if(!isOn()) return;box.classList.remove("on");if(back&&back.focus) back.focus({preventScroll:true});}
+const cap=k=>{const q=KART[k][en()?"en":"uk"];return q.join(". ");};
+window.KV={run,show,close,isOn,cap,frame(t){if(cur){gl.uniform1f(U.t,t);gl.drawArrays(gl.TRIANGLES,0,3);}return !!cur;},get dead(){return dead;}};
+})();

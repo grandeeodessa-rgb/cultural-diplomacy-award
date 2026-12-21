@@ -96,6 +96,7 @@ KD_T["mt"]={
    "“Grandees of Odessa”",
    "Ġieħ lil dawk li jkabbru l-kobor, is-sbuħija u l-prosperità ta’ Odessa — f’belthom u madwar id-dinja kollha."
   ],
+  "eco": ["Premju u ordni", "Ordni Dinji", "EcoArt", "Ġieħ lil dawk li l-kreattività tagħhom iddoqq f’armonija man-natura: l-ekoloġija u l-arti magħquda f’wegħda nobbli waħda."],
   "sign": [
    "Badge ta’ unur",
    "Badge ta’ Unur",
@@ -164,7 +165,7 @@ KD_T["mt"]={
  "fConsent": "Naqbel mal-ipproċessar u l-pubblikazzjoni tad-data u r-ritratti fuq is-sit tal-għaqda.",
  "fSend": "Ibgħat",
  "fOk": "Grazzi! In-nominazzjoni ntbagħtet.",
- "awOpts": [ "Premju “Diplomazija Kulturali”", "Ordni Dinji tal-Kewkba tad-Deheb tad-Diplomazija Kulturali", "Ordni “Credo”", "Premju “Il-Kobor tal-Mara tal-Ukrajna”", "Ordni ta’ Ippokrate", "Ordni Dinji “Grandees of Odessa”", "Ordni Araldiku tad-Disa' Mużi", "Badge “Diplomatiku Kulturali”" ],
+ "awOpts": [ "Premju “Diplomazija Kulturali”", "Ordni Dinji tal-Kewkba tad-Deheb tad-Diplomazija Kulturali", "Ordni “Credo”", "Premju “Il-Kobor tal-Mara tal-Ukrajna”", "Ordni ta’ Ippokrate", "Ordni Dinji “Grandees of Odessa”", "Ordni Dinji EcoArt", "Ordni Araldiku tad-Disa' Mużi", "Badge “Diplomatiku Kulturali”" ],
  "brand": "<span class=\"ln\">Ambaxxata tad-</span><span class=\"ln\">Diplomazija Kulturali</span>",
  "h1": "<span class=\"ln\">Ambaxxata tad-</span><span class=\"ln\">Diplomazija Kulturali</span>",
  "foot": "<span class=\"ln\">Għaqda mhux governattiva</span><span class=\"ln\">“Ambaxxata tad-Diplomazija Kulturali”</span>",

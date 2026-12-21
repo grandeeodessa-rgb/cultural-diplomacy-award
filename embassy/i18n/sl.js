@@ -96,6 +96,7 @@ KD_T["sl"]={
    "»Grandees of Odessa«",
    "Poklon tistim, ki množijo veličino, lepoto in blaginjo Odese — v domačem mestu in po vsem svetu."
   ],
+  "eco": ["Nagrada in red", "Svetovni red", "EcoArt", "Poklon tistim, katerih ustvarjanje zveni v sozvočju z naravo: ekologija in umetnost, združeni v eni plemeniti zaobljubi."],
   "sign": [
    "Častni znak",
    "Častni znak",
@@ -164,7 +165,7 @@ KD_T["sl"]={
  "fConsent": "Strinjam se z obdelavo in objavo podatkov in fotografij na strani organizacije.",
  "fSend": "Pošlji",
  "fOk": "Hvala! Predlog je poslan.",
- "awOpts": [ "Nagrada »Kulturna diplomacija«", "Svetovni red zlate zvezde kulturne diplomacije", "Red »Credo«", "Nagrada »Veličina ukrajinske ženske«", "Hipokratov red", "Svetovni red »Grandees of Odessa«", "Heraldični red Devetih muz", "Znak »Kulturni diplomat«" ],
+ "awOpts": [ "Nagrada »Kulturna diplomacija«", "Svetovni red zlate zvezde kulturne diplomacije", "Red »Credo«", "Nagrada »Veličina ukrajinske ženske«", "Hipokratov red", "Svetovni red »Grandees of Odessa«", "Svetovni red EcoArt", "Heraldični red Devetih muz", "Znak »Kulturni diplomat«" ],
  "brand": "<span class=\"ln\">Veleposlaništvo</span><span class=\"ln\">kulturne diplomacije</span>",
  "h1": "<span class=\"ln\">Veleposlaništvo</span><span class=\"ln\">kulturne diplomacije</span>",
  "foot": "<span class=\"ln\">Nevladna organizacija</span><span class=\"ln\">»Veleposlaništvo kulturne diplomacije«</span>",

@@ -96,6 +96,7 @@ KD_T["et"]={
    "„Grandees of Odessa“",
    "Austusavaldus neile, kes suurendavad Odessa suurust, ilu ja heaolu — kodulinnas ja kogu maailmas."
   ],
+  "eco": ["Auhind ja orden", "Maailmaorden", "EcoArt", "Austusavaldus neile, kelle looming kõlab kooskõlas loodusega: ökoloogia ja kunst ühendatud ühte õilsasse tõotusse."],
   "sign": [
    "Aumärk",
    "Aumärk",
@@ -164,7 +165,7 @@ KD_T["et"]={
  "fConsent": "Nõustun andmete ja fotode töötlemise ning avaldamisega organisatsiooni lehel.",
  "fSend": "Saada",
  "fOk": "Aitäh! Ettepanek on saadetud.",
- "awOpts": [ "Auhind „Kultuuridiplomaatia“", "Kultuuridiplomaatia Kuldtähe maailmaorden", "Orden „Credo“", "Auhind „Ukraina naise suurus“", "Hippokratese orden", "Maailmaorden „Grandees of Odessa“", "Üheksa muusa heraldiline orden", "Märk „Kultuuridiplomaat“" ],
+ "awOpts": [ "Auhind „Kultuuridiplomaatia“", "Kultuuridiplomaatia Kuldtähe maailmaorden", "Orden „Credo“", "Auhind „Ukraina naise suurus“", "Hippokratese orden", "Maailmaorden „Grandees of Odessa“", "Maailmaorden EcoArt", "Üheksa muusa heraldiline orden", "Märk „Kultuuridiplomaat“" ],
  "brand": "<span class=\"ln\">Kultuuridiplomaatia</span><span class=\"ln\">saatkond</span>",
  "h1": "<span class=\"ln\">Kultuuridiplomaatia</span><span class=\"ln\">saatkond</span>",
  "foot": "<span class=\"ln\">Mittetulundusühing</span><span class=\"ln\">„Kultuuridiplomaatia saatkond“</span>",

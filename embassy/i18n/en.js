@@ -98,6 +98,7 @@ KD_T["en"]={
    "“Grandees of Odessa”",
    "A tribute to those who add to the greatness, beauty and prosperity of Odesa — at home and all over the world."
   ],
+  "eco": ["Award and Order", "World Order", "of EcoArt", "A tribute to those whose art sounds in unison with nature: ecology and art united in a single noble vow."],
   "sign": [
    "Badge of honour",
    "Badge of Honour",
@@ -166,7 +167,7 @@ KD_T["en"]={
  "fConsent": "I agree to the processing and publication of the data and photos on the organization’s website.",
  "fSend": "Send",
  "fOk": "Thank you! The nomination has been sent.",
- "awOpts": [ "“Cultural Diplomacy” Award", "World Order of the Golden Star of Cultural Diplomacy", "Order “Credo”", "“Greatness of the Woman of Ukraine” Award", "Order of Hippocrates", "World Order “Grandees of Odessa”", "Heraldic Order of the Nine Muses", "Badge “Cultural Diplomat”" ],
+ "awOpts": [ "“Cultural Diplomacy” Award", "World Order of the Golden Star of Cultural Diplomacy", "Order “Credo”", "“Greatness of the Woman of Ukraine” Award", "Order of Hippocrates", "World Order “Grandees of Odessa”", "World Order of EcoArt", "Heraldic Order of the Nine Muses", "Badge “Cultural Diplomat”" ],
  "foot": "<span class=\"ln\">Public organization</span><span class=\"ln\">“Embassy of Cultural Diplomacy”</span>",
  "foName": "<span class=\"ln\">Roman Volodymyrovych</span><span class=\"ln\">Kashyrin</span>"
 };
