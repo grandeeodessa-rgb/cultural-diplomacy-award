@@ -247,10 +247,10 @@ em,i:not(.stairs i):not(.stairgo i){font-style:normal}
 </style>
 <section class="film" id="film">
   <div class="screen">
-    <video src="film.mp4" poster="film-poster.jpg" controls muted playsinline loop preload="metadata"></video>
+    <video src="film.mp4" poster="film-poster.jpg" data-auto data-full autoplay muted loop playsinline preload="auto"></video>
   </div>
-  <div class="screen" style="margin-top:22px"><video src="../media/award-2022-report.mp4" poster="../media/award-2022-report.jpg" controls playsinline preload="none"></video></div>
-  <div class="screen" style="margin-top:22px"><video src="../media/solovianenko-interview.mp4" poster="../media/solovianenko-interview.jpg" controls playsinline preload="none"></video></div>
+  <div class="screen" style="margin-top:22px"><video src="../media/award-2022-report.mp4" poster="../media/award-2022-report.jpg" data-auto data-snd data-full muted loop playsinline preload="metadata"></video></div>
+  <div class="screen" style="margin-top:22px"><video src="../media/solovianenko-interview.mp4" poster="../media/solovianenko-interview.jpg" data-auto data-snd data-full muted loop playsinline preload="metadata"></video></div>
 </section>
 
 <style>
@@ -271,7 +271,7 @@ em,i:not(.stairs i):not(.stairgo i){font-style:normal}
   <h2>Міжнародна премія «PRO CULTURA»</h2>
   <div class="zgrid">
     <div class="dipcol"><figure class="dip"><img src="diploma.jpg" alt="Диплом DIPLOMA PRO INGENIO, PRAEMIUM PRO CULTURA"></figure>
-    <figure class="dip dipv"><video src="diploma-muses.mp4" poster="diploma-muses.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Гай муз оживає: дев'ять сестер вітають лауреата біля порталу храму"></video><figcaption>Гай муз оживає: дев'ять сестер вітають лауреата біля порталу храму</figcaption></figure></div>
+    <figure class="dip dipv"><video src="diploma-muses.mp4" poster="diploma-muses.jpg" data-auto data-snd muted loop playsinline preload="metadata" aria-label="Гай муз оживає: дев'ять сестер вітають лауреата біля порталу храму"></video><figcaption>Гай муз оживає: дев'ять сестер вітають лауреата біля порталу храму</figcaption></figure></div>
     <div class="ztext">
       <h3><span class="nw">DIPLOMA PRO INGENIO</span><br><span class="nw">PRAEMIUM PRO CULTURA</span></h3>
       <p>Диплом «За талант» вручається лауреатам Міжнародної премії «PRO CULTURA». Його вінчає знак ордена, а саме тло постає як вхід до античного храму: величні колони, фронтон зі священним орнаментом і сходи, що ведуть угору, до світла.</p>
@@ -716,7 +716,6 @@ document.querySelectorAll('#llist .item').forEach((li,i)=>li.insertAdjacentHTML(
 
 document.querySelectorAll('#llist .item:not(:last-child),#list .item:not(:last-child)').forEach(li=>li.insertAdjacentHTML('beforeend','<span class="stairgo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'));
 
-for(const v of document.querySelectorAll('#film .screen:first-child video,.dipv video')){if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{threshold:v.closest('.dipv')?.2:.5});io.observe(v)}}
 /* шлях до світла */
 const P=[
  {l:"Німби",t:"Небо зоряних німбів",r:46,d:"Подорож починається на самому краю знака, де над головами муз сяють дев'ять зірок із каменями. Це небо, звідки сходить натхнення: недосяжне, але видиме кожному, хто підводить погляд."},
@@ -969,6 +968,7 @@ addEventListener('pagehide',()=>ss.cancel())}}
 }
 </script>
 
+<script src="../assets/autovideo.js?v=202612212310"></script>
 <script src="../assets/jewel.js?v=202612211900"></script>
 <script src="../assets/jewel3d.js?v=202612212230"></script>
 <script src="../assets/sites-nav.js?v=202612212300"></script>
