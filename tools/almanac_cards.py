@@ -1,6 +1,7 @@
 # Картки-прев’ю (Open Graph) для всіх альманахів: обкладинки книг і картки розворотів.
 # Запуск з кореня репозиторію (потрібен локальний сервер: python3 -m http.server 8765):
-#   python3 tools/almanac_cards.py [covers] [cards] [meta]
+#   python3 tools/almanac_cards.py [covers] [cards] [meta] [only=<тека альманаху>/]
+# Альманах премії «Культурна дипломатія» (knyha/): мета-теги пише tools/cd_book.py, тут лише картинки (covers cards only=knyha/)
 # Обкладинки рендеряться самими книгами (?og); обкладинка ордена Золотої Зірки — у синій шкірі
 # (стилі книги «Кредо»). Картки розворотів: світлина кавалера/лауреатки + «АЛЬМАНАХ …» + ім’я.
 import asyncio, json, os, re, shutil, sys, html
@@ -11,7 +12,7 @@ V = '202612151500'
 NOPH = []
 
 def load(p):
-    t = open(p, encoding='utf8').read(); return json.loads(t[t.index('=') + 1:t.rindex('}') + 1])
+    t = open(p, encoding='utf8').read(); return json.loads(t[t.index('window.BOOK=') + 12:t.rindex('}') + 1])
 def ex(p): return p if p and os.path.exists(p) else None
 def lau_photo(slug):
     for n in ('ceremony.jpg', 'photo.jpg'):
@@ -42,6 +43,13 @@ def photo_vel(l):
     return lau_photo(l['slug'])
 
 ALM = [
+ dict(d='knyha/', photo=lambda l: ('knyha/' + l['img']).replace('knyha/../', '') if l['kind'] == 'photo' else None, doc=lambda l: None,
+      medal='logo.png', fallback='laureates/ivan-marchuk/emblem.jpg', cover=True,
+      kind={'uk': 'лауреатів', 'en': 'of the Laureates'},
+      award={'uk': ['Міжнародної премії', '«Культурна дипломатія»'], 'en': ['of the International Award', '“Cultural Diplomacy”']},
+      spread={'uk': 'Альманах лауреатів премії «Культурна дипломатія» · {n}', 'en': 'Almanac of the Laureates of the “Cultural Diplomacy” Award · {n}'},
+      title={'uk': 'Альманах лауреатів Міжнародної премії «Культурна дипломатія»', 'en': 'Almanac of the Laureates of the International Award “Cultural Diplomacy”'},
+      desc={'uk': '', 'en': ''}),
  dict(d='order-credo/knyha/', photo=photo_credo, doc=doc_credo, medal='order-credo/knyha/img/order-star.webp', fallback='order-credo/star.jpg',
       kind={'uk': 'кавалерів', 'en': 'of the Holders'},
       award={'uk': ['Всесвітнього Ордена', 'Золотої Зірки «Кредо»'], 'en': ['of the World Order', 'of the Golden Star “Credo”']},
@@ -190,10 +198,12 @@ def set_meta(path, url, title, desc, img, alt, lang):
 def main(steps):
     cards, urls, routes = [], [], []
     log = []
+    only = next((s[5:] for s in steps if s.startswith('only=')), None)
     for a in ALM:
+        if only and a['d'] != only or not only and a['d'] == 'knyha/': continue
         d = a['d']; B = load(d + 'data.js'); L = B['laureates']
         os.makedirs(d + 'og/en', exist_ok=True)
-        if 'covers' in steps and d.startswith(('order-golden-star', 'velich-zhinky-ukrainy/orden')):
+        if 'covers' in steps and (a.get('cover') or d.startswith(('order-golden-star', 'velich-zhinky-ukrainy/orden'))):
             urls.append((LOC + d + 'index.html?og', d + 'og/book.jpg'))
             urls.append((LOC + d + 'en/index.html?og', d + 'og/en/book.jpg'))
             if d.startswith('order-golden-star'):
@@ -221,9 +231,9 @@ def main(steps):
                 else:
                     print('НЕМАЄ сторінки', page)
     # окремий лендінг альманаху «Велич Жінки України»
-    a = ALM[2]
-    if 'covers' in steps: shutil.copy('velich-zhinky-ukrainy/knyha/og/book.jpg', 'velich-zhinky-ukrainy/almanakh/og-book.jpg')
-    if 'meta' in steps:
+    a = next(x for x in ALM if x['d'] == 'velich-zhinky-ukrainy/knyha/')
+    if 'covers' in steps and not only: shutil.copy('velich-zhinky-ukrainy/knyha/og/book.jpg', 'velich-zhinky-ukrainy/almanakh/og-book.jpg')
+    if 'meta' in steps and not only:
         set_meta('velich-zhinky-ukrainy/almanakh/index.html', SITE + 'velich-zhinky-ukrainy/almanakh/', a['title']['uk'], a['desc']['uk'],
                  SITE + 'velich-zhinky-ukrainy/almanakh/og-book.jpg', a['title']['uk'], 'uk')
     log.append((SITE + 'velich-zhinky-ukrainy/almanakh/', SITE + f'velich-zhinky-ukrainy/almanakh/og-book.jpg?v={V}'))

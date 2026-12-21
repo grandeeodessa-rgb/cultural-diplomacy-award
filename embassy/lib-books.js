@@ -1,7 +1,7 @@
 // Полиця альманахів на фасаді (#library). cv — обкладинка biblioteka/covers/<cv>-uk|en.webp. Новий альманах — додати рядок у LIB_BOOKS
 // (і в масив BOOKS у embassy/biblioteka/index.html). url: null → «Готується до видання».
 const LIB_BOOKS=[
-  {cv:"cd",url:{uk:null,en:null},uk:["Альманах лауреатів","Міжнародна премія","«Культурна дипломатія»"],en:["Almanac of the Laureates","International Award","“Cultural Diplomacy”"]},
+  {cv:"cd",url:{uk:"../knyha/?lang=uk",en:"../knyha/en/"},uk:["Альманах лауреатів","Міжнародна премія","«Культурна дипломатія»"],en:["Almanac of the Laureates","International Award","“Cultural Diplomacy”"]},
   {cv:"golden-star",url:{uk:"../order-golden-star/knyha/",en:"../order-golden-star/knyha/en/"},uk:["Альманах кавалерів","Всесвітній орден Золотої Зірки","культурної дипломатії"],en:["Almanac of the Holders","World Order of the Golden Star","of Cultural Diplomacy"]},
   {cv:"credo",v:"?v=2",url:{uk:"../order-credo/knyha/",en:"../order-credo/knyha/en/"},uk:["Альманах кавалерів","Всесвітній Орден Золотої Зірки","«Кредо»"],en:["Almanac of the Holders","World Order of the Golden Star","“Credo”"]},
   {cv:"velich",url:{uk:"../velich-zhinky-ukrainy/knyha/",en:"../velich-zhinky-ukrainy/knyha/en/"},uk:["Альманах лауреаток","Міжнародна премія","«Велич Жінки України»"],en:["Almanac of the Laureates","International Award","“Greatness of the Woman of Ukraine”"]},

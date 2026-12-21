@@ -320,6 +320,7 @@
         <p class="lead" data-i18n="hero.lead"></p>
         <div class="hero-actions">
           <a href="#apply" class="btn btn-gold" data-i18n="hero.cta1"></a>
+          <a href="knyha/" class="btn btn-gold" data-alm data-i18n="hero.alm"></a>
           <a href="#nominations" class="btn btn-ghost" data-i18n="hero.cta2"></a>
           <a href="embassy/" class="btn btn-ghost" data-i18n="hero.cta3"></a>
         </div>
@@ -441,6 +442,7 @@
       <div class="eyebrow" data-i18n="lw.eyebrow"></div>
       <h2 data-i18n="lw.h"></h2>
       <p data-i18n="lw.p"></p>
+      <div style="margin-top:20px"><a href="knyha/" class="btn btn-gold" data-alm data-i18n="hero.alm"></a></div>
     </div>
     <div class="winners">
       <a class="winner reveal" href="laureates/mariia-kyrychenko/">
@@ -667,7 +669,7 @@
   </div>
 </footer>
 
-<script src="lang.js?v=202612161600"></script>
+<script src="lang.js?v=202612212130"></script>
 <script>
 /* ===== НАЛАШТУВАННЯ: вкажіть email, на який надходитимуть заявки ===== */
 const CONTACT_EMAIL = ""; // напр. "info@your-domain.org"
@@ -715,6 +717,7 @@ function setLang(code){
   document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = L[el.dataset.i18nPh]);
   document.querySelectorAll("[data-i18n-alt]").forEach(el => el.alt = L[el.dataset.i18nAlt]);
   document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("active", b.dataset.lang === code));
+  document.querySelectorAll("[data-alm]").forEach(a => a.href = "knyha/?lang=" + (code === "uk" ? "uk" : "en"));   // Альманах лауреатів
   renderLists();
   keepWhole();
 }
