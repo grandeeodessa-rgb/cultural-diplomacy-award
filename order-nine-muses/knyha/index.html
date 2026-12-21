@@ -715,6 +715,55 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!a.paus
 @media(max-width:900px){.fbar a.embl>span{display:none}.fbar a.embl{padding:4px 8px}}
 @media(max-width:640px){.fbar{gap:6px;flex-wrap:wrap}.fbar .sp{display:none}.fbar a.tosite{font-size:13.5px;padding:3px 11px 3px 4px}.fbar a.tosite img{width:30px;height:30px}.fbar select{max-width:none;flex:1 1 140px;order:5}.fbar .fib,.fbar #lyre{order:4}.fbar a.embl{order:3}.fhint{top:112px}}
 </style>
+<style>
+/* 3D-ГОРТАННЯ, як в альманаху ордена «Кредо» */
+@media screen{
+  .fstage{perspective:2400px;perspective-origin:50% 42%;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+  .fvp{z-index:1;transition:transform 1.15s cubic-bezier(.45,.05,.25,1)}
+  .fbook{perspective:2576px;perspective-origin:50% 38%;transition:transform 1s cubic-bezier(.45,.05,.25,1)}
+  .single .fbook{perspective:1932px;perspective-origin:65% 38%}
+  .leaf{transition:none}
+  /* закрита книга лежить під кутом, із тінню */
+  .fvp.tilt{transform:translateY(calc(var(--u)*2)) rotateX(26deg) rotateZ(-9deg) scale(.86)}
+  .single .fvp.tilt{transform:translateY(calc(var(--u)*1)) rotateX(22deg) rotateZ(-6deg) scale(.8)}
+  /* промені за знаком сяють на всю обкладинку */
+  .fb .page.cover .pc{overflow:visible}
+  .fblock .base{transition:box-shadow 1.1s}
+  .tilt .fblock.r .base{box-shadow:28px 46px 55px rgba(0,0,8,.62),9px 14px 18px rgba(0,0,8,.45)}
+  /* дошки палітурки під блоком сторінок */
+  .fboard{position:absolute;top:0;height:100%;width:50%;transition:opacity .4s;background:linear-gradient(180deg,#16236a,#0c1548);box-shadow:0 9px 23px rgba(0,0,0,.5)}
+  .fboard.r{left:50%;transform:translate(calc(var(--tr) + 4px),calc(var(--tr)*.55 + 4px));border-radius:0 7px 7px 0}
+  .fboard.l{left:0;transform:translate(calc(var(--tl)*-1 - 4px),calc(var(--tl)*.55 + 4px));border-radius:7px 0 0 7px}
+  /* аркуш, що гортається */
+  .fturner{--th:10px;position:absolute;top:0;left:50%;width:50%;height:100%;transform-style:preserve-3d;z-index:1000;pointer-events:none}
+  .fseg{position:absolute;top:0;height:100%;transform-style:preserve-3d;transform-origin:0 50%;will-change:transform}
+  .fsf{position:absolute;top:0;left:0;height:100%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .fsf.b{transform:rotateY(180deg)}
+  .fsf>.face{right:auto;height:100%;transform:none!important;backface-visibility:visible;-webkit-backface-visibility:visible}
+  .fsf>.face::after{display:none}
+  .fsh{position:absolute;inset:0;z-index:30;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(30,18,6,.55) 0%,rgba(30,18,6,.18) calc(var(--g,50%) - 18%),rgba(255,250,232,.32) var(--g,50%),rgba(30,18,6,.12) calc(var(--g,50%) + 14%),rgba(30,18,6,.38) 100%)}
+  .fsf.b .fsh{transform:scaleX(-1)}
+  /* тверда обкладинка: видно товщину дошки */
+  .fturner.hard .fsf.f{transform:translateZ(calc(var(--th)/2))}
+  .fturner.hard .fsf.b{transform:rotateY(180deg) translateZ(calc(var(--th)/2))}
+  .fturner.hard .fsh{background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.25) 50%,rgba(255,230,200,.12) 80%,rgba(0,0,0,.3))}
+  .fedge{position:absolute;top:0;height:100%;width:var(--th);left:calc(100% - var(--th)/2);transform:rotateY(90deg);background:linear-gradient(90deg,#060b2e,#17246a 30%,#c9973f 46%,#f0d38a 50%,#c9973f 54%,#17246a 70%,#060b2e);border-radius:2px}
+  .fedge.top,.fedge.bot{left:0;width:100%;height:var(--th);background:linear-gradient(180deg,#060b2e,#1b2b80 50%,#060b2e)}
+  .fedge.top{top:calc(var(--th)/-2);transform:rotateX(90deg)}
+  .fedge.bot{top:auto;bottom:calc(var(--th)/-2);transform:rotateX(90deg)}
+  /* тінь, що падає на сторінку під аркушем */
+  .fuw{position:absolute;top:0;height:100%;width:50%;overflow:hidden;pointer-events:none;z-index:999}
+  .fuw.l{left:0}.fuw.r{left:50%}
+  .fuw i{position:absolute;top:0;bottom:0;opacity:0}
+  .fuw.r i{background:linear-gradient(90deg,rgba(10,6,0,.6),rgba(10,6,0,.28) 30%,rgba(10,6,0,.08) 65%,rgba(10,6,0,0))}
+  .fuw.l i{background:linear-gradient(270deg,rgba(10,6,0,.6),rgba(10,6,0,.28) 30%,rgba(10,6,0,.08) 65%,rgba(10,6,0,0))}
+  .fvp.pgin{animation:pgin .3s ease-out}
+  @keyframes pgin{from{opacity:.35}to{opacity:1}}
+  /* золоті іскри над книгою */
+  .gdust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+}
+@media print{.starsky,.gdust{display:none!important}}
+</style>
 <div class="fb" id="fb" aria-label="Альманах, книга для гортання">
   <header class="fbar"><a class="tosite" href="../" data-site><img src="../order-square.jpg" alt=""><span>На сайт Ордена</span></a><b>Альманах</b><span class="sp"></span>
     <label for="fb-jump" style="position:absolute;left:-9999px">Перейти до розділу</label>
@@ -895,15 +944,19 @@ function build(){
   P.forEach((p,i)=>{if(p.kind==='flow'||p.kind==='blank'){p.el.insertAdjacentHTML('beforeend',`<div class="ffolio" aria-hidden="true">${i}</div>`)}});
 }
 
-/* ---------- книга ---------- */
-let M=0,NL=0,mode=null,s=0,k=1,leaves=[],busy=false;
-const blockL=document.createElement('div'),blockR=document.createElement('div'),rib=document.createElement('div');
-blockL.className='fblock l';blockR.className='fblock r';rib.className='fribbon';
-blockL.innerHTML=blockR.innerHTML='<div class="gilt"></div><div class="base"></div>';
+/* ---------- книга: 3D-ГОРТАННЯ (механіка альманаху ордена «Кредо», order-credo/knyha/book.js) ----------
+   Закрита книга лежить під кутом; тверда обкладинка відкривається довкола корінця й показує свою товщину;
+   кожен аркуш піднімається від краю, вигинається (три сегменти) і лягає на інший бік; тягнути можна пальцем або мишею.
+   s — скільки аркушів перегорнуто. */
+let M=0,NL=0,mode=null,s=0,k=1,leaves=[],busy=false,target=null,anims=[];
+const mkEl=(c,h)=>{const d=document.createElement('div');d.className=c;if(h)d.innerHTML=h;return d};
+const blockL=mkEl('fblock l','<div class="gilt"></div><div class="base"></div>'),blockR=mkEl('fblock r','<div class="gilt"></div><div class="base"></div>'),rib=mkEl('fribbon'),
+  boardL=mkEl('fboard l'),boardR=mkEl('fboard r'),uwL=mkEl('fuw l','<i></i>'),uwR=mkEl('fuw r','<i></i>'),shL=uwL.firstChild,shR=uwR.firstChild;
 const faceCls=p=>p.kind==='cover'||p.kind==='bcover'?'coverf':p.kind==='endp'?'':'paperf';
+const maxS=()=>mode==='single'?M-1:NL;
 
 function makeLeaves(){
-  fbook.innerHTML='';fbook.append(blockL,blockR,rib);leaves=[];
+  fbook.innerHTML='';fbook.append(boardL,boardR,blockL,blockR,rib,uwL,uwR);leaves=[];
   const isS=mode==='single';NL=isS?M:M/2;
   for(let i=0;i<NL;i++){
     const lf=document.createElement('div');lf.className='leaf';
@@ -912,10 +965,8 @@ function makeLeaves(){
     else{const p=P[2*i],q=P[2*i+1];f.className='face front '+faceCls(p);f.appendChild(p.el);b.className='face back '+faceCls(q);b.appendChild(q.el)}
     lf.append(f,b);fbook.appendChild(lf);leaves.push(lf)}
 }
-const zFor=(i,fl)=>fl?i+1:NL-i;
-function vis(lo,hi){leaves.forEach((lf,i)=>{lf.style.visibility=(lf._busy||(i>=lo&&i<=hi))?'':'hidden'})}
-function settle(){if(!leaves.some(l=>l._busy)){if(mode==='single')vis(s,s+1);else vis(s-1,s)}}
-function apply(){leaves.forEach((lf,i)=>{const f=i<s;lf.style.transition='none';lf.classList.toggle('flipped',f);lf.style.zIndex=zFor(i,f);void lf.offsetWidth;lf.style.transition=''});settle()}
+function vis(extra){const lo=mode==='single'?s:s-1;leaves.forEach((lf,i)=>{lf.style.visibility=!lf._hide&&((i>=lo&&i<=s)||i===extra)?'':'hidden'})}
+function apply(){leaves.forEach((lf,i)=>{const f=i<s;lf.classList.toggle('flipped',f);lf.style.zIndex=f?i+1:NL-i});vis()}
 
 function layout(){
   const vw=innerWidth,vh=innerHeight,top=62,bot=72;
@@ -925,58 +976,126 @@ function layout(){
   k=Math.max(.3,k);
   if(nm!==mode){
     const page=mode?curPage():startPage;
+    cancelTurns();
     mode=nm;document.body.classList.toggle('single',mode==='single');
     makeLeaves();s=toState(page);apply()}
   fvp.style.width=((mode==='single'?W:2*W)*k)+'px';fvp.style.height=(H*k)+'px';fvp.style.marginTop=(top-bot)+'px';
-  camera(true)}
-function camera(instant){
-  let x=0;
-  if(mode==='single')x=-W;else{if(s===0)x=-W/2;else if(s===NL)x=W/2}
-  if(instant)fbook.style.transition='none';
-  fbook.style.transform=`translateX(${x*k}px) scale(${k})`;
-  if(instant){void fbook.offsetWidth;fbook.style.transition=''}
-  const tot=mode==='single'?M-1:NL, T=14;
+  fvp.style.setProperty('--u',(W*k/100)+'px');
+  blocks();camera(s,true);ui()}
+function blocks(){
+  const tot=maxS(),T=18;
   fbook.style.setProperty('--tr',(T*(tot-s)/tot+1)+'px');fbook.style.setProperty('--tl',(T*s/tot+1)+'px');
-  if(mode==='single'){blockL.style.opacity=0;blockR.style.opacity=s<M-1?1:0;rib.style.opacity=s<M-1?1:0}
-  else{blockL.style.opacity=s>0?1:0;blockR.style.opacity=s<NL?1:0;rib.style.opacity=s<NL?1:0}
-  ui()}
+  if(mode==='single'){blockL.style.opacity=boardL.style.opacity=0;boardR.style.opacity=1;blockR.style.opacity=s<M-1?1:0;rib.style.opacity=s<M-1?1:0}
+  else{blockL.style.opacity=boardL.style.opacity=s>0?1:0;blockR.style.opacity=boardR.style.opacity=s<NL?1:0;rib.style.opacity=s<NL?1:0}}
+function camera(ks,instant){
+  let x=0;
+  if(mode==='single')x=-W;else{if(ks===0)x=-W/2;else if(ks===NL)x=W/2}
+  if(instant)fbook.style.transition=fvp.style.transition='none';
+  fbook.style.transform=`translateX(${x*k}px) scale(${k})`;
+  fvp.classList.toggle('tilt',ks===0);
+  if(instant){void fbook.offsetWidth;fbook.style.transition=fvp.style.transition=''}}
 const toState=p=>mode==='single'?Math.max(0,Math.min(M-1,p)):Math.ceil(p/2);
 function curPage(){return mode==='single'?s:(s===0?0:2*s-1)}
 
-/* ---------- звук гортання ---------- */
+/* ---------- звук: шелест сторінки й глухий удар твердої обкладинки ---------- */
 let ac=null,soundOn=true;
 try{soundOn=localStorage.getItem('almanakh-muz-sound')!=='off'}catch(e){}
-function ctx(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
+function ctx(){ if(!ac){ try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } if(ac&&ac.state==="suspended") ac.resume(); return ac; }
+function noiseBuf(a,dur,shape){const sr=a.sampleRate,n=Math.floor(sr*dur),buf=a.createBuffer(1,n,sr),d=buf.getChannelData(0);let c=0;for(let i=0;i<n;i++){c=c*.6+(Math.random()*2-1)*.4;d[i]=((Math.random()*2-1)*.55+c*.6)*shape(i/n);}return buf;}
 function flipSound(kind){
-  if(!soundOn)return;const a=ctx();if(!a)return;
-  const hard=kind==='cover',dur=hard?.55:.42+Math.random()*.16,sr=a.sampleRate,n=Math.floor(sr*dur);
-  const buf=a.createBuffer(1,n,sr),d=buf.getChannelData(0);let crk=0;const bumps=hard?3:6+Math.floor(Math.random()*5),pos=[];
-  for(let q=0;q<bumps;q++)pos.push(Math.random()*.8);
-  for(let i=0;i<n;i++){const t=i/n;let env=t<.08?t/.08:Math.pow(1-(t-.08)/.92,1.6);env*=.55+.45*Math.sin(Math.PI*Math.min(1,t*1.15));
-    let b=0;for(const p of pos){const q=(t-p)*60;if(q>0&&q<6)b+=Math.exp(-q)*.9}crk=crk*.6+(Math.random()*2-1)*.4;d[i]=((Math.random()*2-1)*.55+crk*.6)*(env*(.55+b))}
-  const src=a.createBufferSource();src.buffer=buf;const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=hard?220:480;
-  const lp=a.createBiquadFilter();lp.type='lowpass';lp.Q.value=.7;const t0=a.currentTime;
-  lp.frequency.setValueAtTime(hard?2600:5200+Math.random()*1500,t0);lp.frequency.exponentialRampToValueAtTime(hard?700:1700,t0+dur);
-  const g=a.createGain();g.gain.value=hard?.5:.38;src.connect(hp);hp.connect(lp);lp.connect(g);g.connect(a.destination);src.start(t0);
-  const th=a.createOscillator(),tg=a.createGain();th.type='sine';th.frequency.setValueAtTime(hard?95:150,t0+dur*.78);th.frequency.exponentialRampToValueAtTime(55,t0+dur);
-  tg.gain.setValueAtTime(0,t0);tg.gain.setValueAtTime(0,t0+dur*.78);tg.gain.linearRampToValueAtTime(hard?.32:.12,t0+dur*.8);tg.gain.exponentialRampToValueAtTime(.001,t0+dur+.12);
-  th.connect(tg);tg.connect(a.destination);th.start(t0);th.stop(t0+dur+.15)}
+  if(!soundOn) return; const a=ctx(); if(!a) return; const t0=a.currentTime+.01;
+  if(kind==="cover"){
+    /* тверда палітурка: глухий скрип шкіри, потім м'який удар дошки */
+    const src=a.createBufferSource(); src.buffer=noiseBuf(a,.75,t=>t<.1?t/.1:Math.pow(1-(t-.1)/.9,2.2));
+    const lp=a.createBiquadFilter(); lp.type="lowpass"; lp.frequency.setValueAtTime(1500,t0); lp.frequency.exponentialRampToValueAtTime(380,t0+.75);
+    const hp=a.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=90;
+    const g=a.createGain(); g.gain.value=.22; src.connect(hp);hp.connect(lp);lp.connect(g);g.connect(a.destination);src.start(t0);
+    const o=a.createOscillator(), og=a.createGain(); o.type="sine";
+    o.frequency.setValueAtTime(110,t0+.62); o.frequency.exponentialRampToValueAtTime(48,t0+.9);
+    og.gain.setValueAtTime(0,t0); og.gain.setValueAtTime(0,t0+.6); og.gain.linearRampToValueAtTime(.34,t0+.63); og.gain.exponentialRampToValueAtTime(.001,t0+1.05);
+    o.connect(og);og.connect(a.destination);o.start(t0);o.stop(t0+1.1);
+    const s2=a.createBufferSource(); s2.buffer=noiseBuf(a,.12,t=>Math.pow(1-t,3));
+    const l2=a.createBiquadFilter(); l2.type="lowpass"; l2.frequency.value=600; const g2=a.createGain(); g2.gain.value=.3;
+    s2.connect(l2);l2.connect(g2);g2.connect(a.destination);s2.start(t0+.62);
+    return;
+  }
+  /* папір: шелест із дрібними потріскуваннями */
+  const dur=.5+Math.random()*.18, pos=[];for(let j=0;j<7+Math.floor(Math.random()*5);j++)pos.push(Math.random()*.85);
+  const src=a.createBufferSource(); src.buffer=noiseBuf(a,dur,t=>{let e=t<.12?t/.12:Math.pow(1-(t-.12)/.88,1.5);e*=.5+.5*Math.sin(Math.PI*Math.min(1,t*1.1));let b=0;for(const p of pos){const q=(t-p)*55;if(q>0&&q<6)b+=Math.exp(-q)*.9;}return e*(.5+b);});
+  const hp=a.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=520;
+  const lp=a.createBiquadFilter(); lp.type="lowpass"; lp.Q.value=.7; lp.frequency.setValueAtTime(5600+Math.random()*1500,t0); lp.frequency.exponentialRampToValueAtTime(1800,t0+dur);
+  const g=a.createGain(); g.gain.value=.17; src.connect(hp);hp.connect(lp);lp.connect(g);g.connect(a.destination);src.start(t0);
+  const th=a.createOscillator(), tg=a.createGain(); th.type="sine"; th.frequency.setValueAtTime(150,t0+dur*.8); th.frequency.exponentialRampToValueAtTime(60,t0+dur);
+  tg.gain.setValueAtTime(0,t0); tg.gain.setValueAtTime(0,t0+dur*.8); tg.gain.linearRampToValueAtTime(.05,t0+dur*.82); tg.gain.exponentialRampToValueAtTime(.001,t0+dur+.12);
+  th.connect(tg);tg.connect(a.destination);th.start(t0);th.stop(t0+dur+.15);
+}
 
-/* ---------- гортання ---------- */
-function turnTo(ns){
-  const max=mode==='single'?M-1:NL;ns=Math.max(0,Math.min(max,ns));
-  if(ns===s){camera();return}
-  const fwd=ns>s,idx=[];if(fwd)for(let i=s;i<ns;i++)idx.push(i);else for(let i=s-1;i>=ns;i--)idx.push(i);
-  const many=idx.length>1,stag=many?Math.min(90,900/idx.length):0,dur=many?.7:.9;
-  idx.forEach(i=>leaves[i]._busy=true);
-  if(mode==='single')vis(Math.min(s,ns),Math.max(s,ns)+1);else vis(Math.min(s,ns)-1,Math.max(s,ns));
-  idx.forEach((i,q)=>{const lf=leaves[i];setTimeout(()=>{
-    lf.style.zIndex=1000+q;lf.style.setProperty('--dur',dur+'s');lf.classList.add('turning');lf.classList.toggle('flipped',fwd);
-    if(q===0||q===idx.length-1||q%4===0)flipSound((i===0||i===NL-1)?'cover':'page');
-    setTimeout(()=>lf.classList.remove('turning'),dur*600);
-    setTimeout(()=>{lf._busy=false;lf.style.zIndex=zFor(i,i<s);lf.style.removeProperty('--dur');settle()},dur*1000+40)},q*stag)});
-  s=ns;camera();mark()}
-const next=()=>turnTo(s+1),prev=()=>turnTo(s-1);
+/* ---------- аркуш, що гортається: сегменти з копіями обох сторін ---------- */
+/* живі ефекти в копії йдуть у ту саму мить, що й в оригіналі: полум'я, камені й промені не «стрибають» */
+function syncFx(from,to){try{const a=from.getAnimations({subtree:true}),b=to.getAnimations({subtree:true});if(a.length===b.length)a.forEach((x,i)=>{if(x.animationName===b[i].animationName)b[i].currentTime=x.currentTime})}catch(e){}}
+function makeTurner(i){
+  const lf=leaves[i],fF=lf.children[0],fB=lf.children[1],hard=mode==='single'?i===0:(i===0||i===NL-1);
+  const T=mkEl('fturner'+(hard?' hard':''));
+  const cuts=hard?[0,1]:[0,.5,.8,1],segs=[],pairs=[];let parent=T,prevW=0;
+  for(let j=0;j<cuts.length-1;j++){
+    const a=cuts[j],b=cuts[j+1],w=(b-a)*W,last=j===cuts.length-2,cw=w+(last?0:1.5);
+    const sg=mkEl('fseg');sg.style.width=w+'px';sg.style.left=(j===0?0:prevW)+'px';
+    const mk=(face,cls,off)=>{const c=mkEl('fsf '+cls);c.style.width=cw+'px';
+      const cl=face.cloneNode(true);cl.style.width=W+'px';cl.style.left=off+'px';c.appendChild(cl);pairs.push([face,cl]);
+      const sh=document.createElement('i');sh.className='fsh';c.appendChild(sh);sg.appendChild(c);return sh};
+    const shF=mk(fF,'f',-a*W),shB=mk(fB,'b',-(1-b)*W-(cw-w));
+    if(hard)sg.append(mkEl('fedge'),mkEl('fedge top'),mkEl('fedge bot'));
+    parent.appendChild(sg);segs.push({el:sg,shF,shB});parent=sg;prevW=w}
+  fbook.appendChild(T);pairs.forEach(p=>syncFx(p[0],p[1]));
+  lf._hide=true;
+  return{T,segs,i,hard}}
+/* кут і вигин: th — поворот біля корінця; b — наскільки край випереджає (+) або відстає (−) */
+function pose(tn,th,b){
+  let acc=0,x=0,z=0;const cuts=tn.hard?[1]:[.5,.3,.2];
+  tn.segs.forEach((sg,j)=>{
+    const rel=j===0?th:b*(j===1?30:26);sg.el.style.transform=`rotateY(${-rel}deg)`;acc+=rel;
+    const ang=Math.max(0,Math.min(180,acc)),r=ang*Math.PI/180,e=j>0?Math.abs(b)*.18:0,q=acc*Math.PI/180;
+    sg.shF.style.opacity=(.5*Math.sin(r)*(ang<90?1:.6)+e).toFixed(3);sg.shB.style.opacity=(.5*Math.sin(r)*(ang>90?1:.6)+e).toFixed(3);
+    sg.shF.style.setProperty('--g',(ang/180*100).toFixed(1)+'%');sg.shB.style.setProperty('--g',(100-ang/180*100).toFixed(1)+'%');
+    x+=cuts[j]*W*Math.cos(q);z+=cuts[j]*W*Math.sin(q)});
+  /* тінь на сторінці під аркушем */
+  const one=mode==='single',D=W*(one?4.2:5.6),ox=one?W*.3:0,px=ox+(x-ox)*D/Math.max(D*.2,D-Math.max(0,z));
+  const sn=Math.sin(th*Math.PI/180),op=(.8*Math.min(1,sn*1.6)).toFixed(3),w=(W*(.05+.32*sn))+'px';
+  if(px>=0){shR.style.left=Math.max(0,px-W*.012)+'px';shR.style.width=w;shR.style.opacity=op;shL.style.opacity=0}
+  else{shL.style.right=Math.max(0,-px-W*.012)+'px';shL.style.width=w;shL.style.opacity=op;shR.style.opacity=0}}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,easeOut=t=>1-Math.pow(1-t,3),leadOf=p=>Math.sin(Math.PI*p)*(.85-p);
+function cancelTurns(){anims.forEach(a=>a.cancel());anims=[];fbook.querySelectorAll('.fturner').forEach(t=>t.remove());leaves.forEach(l=>{l._hide=false});shL.style.opacity=shR.style.opacity=0;busy=false;target=null;drag=null;pd=null}
+function run(tn,from,to,dur,fwd,ez,bend0){
+  return new Promise(res=>{
+    const t0=performance.now();let stop=false;
+    const h={cancel(){stop=true;res(false)}};anims.push(h);
+    (function fr(now){
+      if(stop)return;
+      const p=Math.max(0,Math.min(1,(now-t0)/dur)),e=(ez||ease)(p),th=from+(to-from)*e,pr=fwd?th/180:1-th/180;
+      pose(tn,th,tn.hard?0:(bend0!=null?bend0*(1-e)+leadOf(pr)*e*.6:leadOf(pr))*(fwd?1:-1));
+      if(p<1)requestAnimationFrame(fr);else{anims=anims.filter(x=>x!==h);res(true)}
+    })(t0)})}
+function prepTurn(fwd){
+  const one=mode==='single',l=one?false:(fwd?s>0:s-1>0),r=one?true:(fwd?s+1<NL:s<NL);
+  uwL.style.display=l?'':'none';uwR.style.display=r?'':'none';shL.style.opacity=shR.style.opacity=0;
+  const tn=makeTurner(fwd?s:s-1);vis(fwd?s+1:(one?-1:s-2));return tn}
+function endTurn(tn,ns){s=ns;leaves[tn.i]._hide=false;apply();tn.T.remove();shL.style.opacity=shR.style.opacity=0;blocks()}
+async function step(fwd,fast){
+  const ns=s+(fwd?1:-1);if(ns<0||ns>maxS())return false;
+  busy=true;const tn=prepTurn(fwd);camera(ns);flipSound(tn.hard?'cover':'page');
+  if(!await run(tn,fwd?0:180,fwd?180:0,(tn.hard?1150:1000)*(fast?.62:1),fwd))return false;
+  endTurn(tn,ns);busy=false;ui();mark();return true}
+async function pump(){
+  if(busy)return;
+  while(target!=null&&target!==s){
+    const d=target-s,fwd=d>0;
+    if(Math.abs(d)>2){ /* далекий перехід: одразу до передостаннього розвороту, далі видимий поворот */
+      s=target-(fwd?1:-1);apply();blocks();camera(s,true);
+      fvp.classList.remove('pgin');void fvp.offsetWidth;fvp.classList.add('pgin')}
+    if(!await step(fwd,Math.abs(target-s)>1))return}
+  target=null;ui()}
+function turnTo(ns){target=Math.max(0,Math.min(maxS(),ns));pump()}
+const next=()=>turnTo((busy&&target!=null?target:s)+1),prev=()=>turnTo((busy&&target!=null?target:s)-1);
 function goPage(p){turnTo(toState(p))}
 
 /* ---------- інтерфейс ---------- */
@@ -1006,14 +1125,45 @@ document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('s
   if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next();hintOff()}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();hintOff()}
   else if(e.key==='Home')goPage(0);else if(e.key==='End')turnTo(1e6)});
-const stage=fb.querySelector('.fstage');let sx=0,sy=0,st=0;
-stage.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;st=Date.now()},{passive:true});
-stage.addEventListener('pointerup',e=>{
-  if(e.target.closest('button,select,a'))return;
-  const dx=e.clientX-sx,dy=e.clientY-sy;
-  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();hintOff();return}
-  if(Math.abs(dx)<8&&Math.abs(dy)<8&&Date.now()-st<500){const r=fvp.getBoundingClientRect(),x=e.clientX-r.left;
-    (mode==='single'?x>r.width*.35:x>r.width/2)?next():prev();hintOff()}});
+const stage=fb.querySelector('.fstage');
+/* палець і миша: перетягування аркуша, свайп, дотик до краю */
+let pd=null,drag=null,mute=false;
+stage.addEventListener('dragstart',e=>e.preventDefault());
+stage.addEventListener('pointerdown',e=>{if(e.button>0||!e.isPrimary)return;pd={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,hist:[[e.clientX,performance.now()]]}},{passive:true});
+stage.addEventListener('pointermove',e=>{
+  if(!pd||e.pointerId!==pd.id)return;
+  const dx=e.clientX-pd.x,dy=e.clientY-pd.y;
+  pd.hist.push([e.clientX,performance.now()]);if(pd.hist.length>6)pd.hist.shift();
+  if(!drag){
+    if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.2||busy)return;
+    const fwd=dx<0;if(fwd?s>=maxS():s<=0){pd=null;return}
+    busy=true;target=null;const tn=prepTurn(fwd);camera(s+(fwd?1:-1));drag={tn,fwd,th:fwd?0:180,b:0};
+    try{stage.setPointerCapture(e.pointerId)}catch(_){}hintOff()}
+  const span=W*k*(mode==='single'?.95:1.9),p=Math.max(0,Math.min(1,(drag.fwd?-dx:dx)/span));
+  drag.th=drag.fwd?180*p:180*(1-p);
+  const h=pd.hist,v=(h[h.length-1][0]-h[0][0])/Math.max(1,h[h.length-1][1]-h[0][1]);
+  drag.b=drag.tn.hard?0:(Math.max(-.5,Math.min(.8,(drag.fwd?-v:v)*.5))+.35)*Math.sin(Math.PI*p)*(drag.fwd?1:-1);
+  pose(drag.tn,drag.th,drag.b)});
+async function endDrag(e,cancel){
+  if(!pd||e.pointerId!==pd.id)return;
+  const d=drag,o=pd;pd=null;
+  if(!d){
+    if(cancel||e.target.closest('button,select,a'))return;
+    if(Math.abs(e.clientX-o.x)<8&&Math.abs(e.clientY-o.y)<8&&performance.now()-o.t<500){
+      const r=fvp.getBoundingClientRect(),x=e.clientX-r.left;hintOff();
+      if(mode!=='single'&&s===0)next();else if(mode!=='single'&&s===NL)prev();
+      else (mode==='single'?x>r.width*.35:x>r.width/2)?next():prev()}
+    return}
+  drag=null;mute=true;setTimeout(()=>{mute=false},350);
+  const now=performance.now(),h=now-o.hist[o.hist.length-1][1]>90?[[e.clientX,now-1],[e.clientX,now]]:[...o.hist,[e.clientX,now]];
+  const v=(h[h.length-1][0]-h[0][0])/Math.max(1,h[h.length-1][1]-h[0][1]),pr=d.fwd?d.th/180:1-d.th/180,vin=d.fwd?-v:v;
+  const done=!cancel&&(pr>.5||(vin>.35&&pr>.04)),to=done===d.fwd?180:0,ns=s+(done?(d.fwd?1:-1):0);
+  if(done)flipSound(d.tn.hard?'cover':'page');else camera(s);
+  if(!await run(d.tn,d.th,to,Math.max(260,(d.tn.hard?1150:1000)*Math.abs(to-d.th)/180*(vin>.8?.6:.9)),done?d.fwd:!d.fwd,easeOut,Math.abs(d.b)*(done?1:-1)))return;
+  endTurn(d.tn,ns);busy=false;ui();if(done)mark();if(target!=null)pump()}
+stage.addEventListener('pointerup',e=>endDrag(e,false));
+stage.addEventListener('pointercancel',e=>endDrag(e,true));
+addEventListener('click',e=>{if(mute&&stage.contains(e.target)){e.stopPropagation();e.preventDefault()}},true);
 fbook.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();const p=secStart[a.getAttribute('href').slice(1)];if(p!=null)goPage(p)}});
 
 /* ---------- старт ---------- */
@@ -1024,7 +1174,7 @@ function start(){
   const h=location.hash.slice(1);if(h&&secStart[h]!=null)startPage=secStart[h];
   try{const sp=sessionStorage.getItem('ndm-alm-page');if(sp){sessionStorage.removeItem('ndm-alm-page');const [id,off]=sp.split('|');if(secStart[id]!=null){const st=secStart[id];let nx=M;for(const k in secStart)if(secStart[k]>st&&secStart[k]<nx)nx=secStart[k];startPage=Math.max(0,Math.min(st+(+off||0),nx-1))}}}catch(e){}
   layout();root.classList.add('ready');
-  let rt=null;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,150)});
+  let rt=null;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(function go(){if(busy)rt=setTimeout(go,300);else layout()},150)});
   setTimeout(hintOff,6000);
   window.__fbPage=()=>{const p=curPage(),id=secAt(p);return id+'|'+Math.max(0,p-(secStart[id]||0))};window.__fb={get s(){return s},get M(){return M},get NL(){return NL},goPage,next,prev,P,secStart};
 }
@@ -1034,6 +1184,33 @@ Promise.race([Promise.all([fonts,...imgs]),new Promise(r=>setTimeout(r,4000))]).
 /* ліра до панелі */
 const ly=document.getElementById('lyre'),slot=document.getElementById('fb-lyre');if(ly&&slot)slot.replaceWith(ly);
 }
+}
+</script>
+<script src="../../assets/starsky.js" data-mode="page"></script>
+<script>
+{
+/* золоті іскри, що повільно здіймаються над книгою */
+function dust(){
+  const st=document.querySelector(".fstage"); if(!st||document.querySelector(".gdust")) return;
+  const c=document.createElement("canvas");c.className="gdust";c.setAttribute("aria-hidden","true");st.appendChild(c);
+  const x=c.getContext("2d");let W=0,H=0,P=[];
+  const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};
+  const mk=y=>({x:Math.random()*W,y:y==null?Math.random()*H:H+10,r:.6+Math.random()*1.6,v:.12+Math.random()*.35,w:Math.random()*6.28,a:.25+Math.random()*.6});
+  /* одна готова іскра-спрайт: малюється раз, далі лише копіюється (легко для телефона) */
+  const SPR=document.createElement("canvas");SPR.width=SPR.height=32;
+  {const s=SPR.getContext("2d"),g=s.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,"rgba(255,236,170,1)");g.addColorStop(1,"rgba(255,200,90,0)");s.fillStyle=g;s.fillRect(0,0,32,32);}
+  size();P=Array.from({length:Math.round(Math.min(70,W*H/16000))},()=>mk());
+  addEventListener("resize",size);
+  (function loop(t){
+    x.clearRect(0,0,W,H);
+    for(const p of P){p.y-=p.v;p.w+=.02;p.x+=Math.sin(p.w)*.25;if(p.y<-10)Object.assign(p,mk(1));
+      const f=p.a*(.55+.45*Math.sin(t/600+p.w*3));
+      x.globalAlpha=Math.max(0,f);const R=p.r*4;x.drawImage(SPR,p.x-R,p.y-R,R*2,R*2);}
+    x.globalAlpha=1;
+    if(!document.hidden) requestAnimationFrame(loop); else setTimeout(()=>requestAnimationFrame(loop),500);
+  })(0);
+}
+dust();
 }
 </script>
 </body>
