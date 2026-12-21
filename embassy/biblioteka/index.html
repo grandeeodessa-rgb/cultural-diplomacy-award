@@ -98,7 +98,7 @@ const BOOKS = [
   {cv:"golden-star", img:"../../assets/icons/star-cd.png", url:{uk:"../../order-golden-star/knyha/", en:"../../order-golden-star/knyha/en/"},
    uk:["Альманах кавалерів","Всесвітній орден Золотої Зірки","культурної дипломатії"],
    en:["Almanac of the Holders","World Order of the Golden Star","of Cultural Diplomacy"]},
-  {cv:"credo", img:"../../assets/icons/star-credo.png", url:{uk:"../../order-credo/knyha/", en:"../../order-credo/knyha/en/"},
+  {cv:"credo", v:"?v=2", img:"../../assets/icons/star-credo.png", url:{uk:"../../order-credo/knyha/", en:"../../order-credo/knyha/en/"},
    uk:["Альманах кавалерів","Всесвітній Орден Золотої Зірки","«Кредо»"],
    en:["Almanac of the Holders","World Order of the Golden Star","“Credo”"]},
   {cv:"velich", img:"../../velich-zhinky-ukrainy/medal.jpg", rd:1, url:{uk:"../../velich-zhinky-ukrainy/knyha/", en:"../../velich-zhinky-ukrainy/knyha/en/"},
@@ -135,7 +135,7 @@ function render(c){
   document.querySelectorAll(".lng a").forEach(a=>a.classList.toggle("on",a.dataset.l===c));
   const home="../?lang="+c; $("#home").href=home; $("#home2").href=home;
   $("#shelf").innerHTML=BOOKS.map(b=>{const t=b[c],u=b.url[c];
-    const inner=`<span class="bk"><img class="cv" src="covers/${b.cv}-${c}.webp" width="460" height="651" alt="${t[0]} — ${t[1]} ${t[2]}"><i class="gl"></i><i class="rib"></i></span>`;
+    const inner=`<span class="bk"><img class="cv" src="covers/${b.cv}-${c}.webp${b.v||""}" width="460" height="651" alt="${t[0]} — ${t[1]} ${t[2]}"><i class="gl"></i><i class="rib"></i></span>`;
     return `<div class="slot${u?"":" soon"}">`+(u?`<a class="book" href="${u}" aria-label="${t[0]} — ${t[1]} ${t[2]}">${inner}</a>`:`<span class="book">${inner}<span class="badge"><span class="ln">${L.soon}</span></span></span>`)+`<div class="cap">${L.cap.split(" · ").map(x=>`<span style="white-space:nowrap">${x}</span>`).join(" · ")}</div></div>`;}).join("");
   fit();
 }
