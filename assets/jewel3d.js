@@ -20,7 +20,7 @@ var VS = COMMON + "in vec3 q;uniform sampler2D uH;uniform float uShell,uN;out ve
 var FS = "#version 300 es\nprecision highp float;in vec2 v;in vec3 P;in float k;in float wl;in float zz;uniform sampler2D uC,uM,uH;uniform mat3 uR;uniform vec2 uCen;uniform vec4 uDim;uniform float uShell,uT;uniform vec3 uEdge,uBack;out vec4 o;\n" +
 "float env(vec3 r){float s=.5+.5*r.y;return .25+.55*s+.9*smoothstep(.10,.0,abs(r.x*.8+r.y*.35-.32))+.6*smoothstep(.16,.0,abs(r.x*.9-r.y*.3+.55))+.35*smoothstep(.3,.0,abs(r.y-.75));}\n" +
 "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}\n" +
-"void main(){vec4 hm=texture(uH,v);float a=hm.g;a=clamp((a-.5)/max(fwidth(a),.02)+.5,0.,1.);if((a<.04&&wl<.5)||(uShell>.5&&zz>1.6&&hm.b*63.75<zz-.5))discard;" +
+"void main(){if(v.x<0.||v.y<0.||v.x>1.||v.y>1.)discard;vec4 hm=texture(uH,v);float a=hm.g;a=clamp((a-.5)/max(fwidth(a),.02)+.5,0.,1.);if((a<.04&&wl<.5)||(uShell>.5&&zz>1.6&&hm.b*63.75<zz-.5))discard;" +
 "vec3 c=texture(uC,v).rgb,n=texture(uM,v).rgb*2.-1.;vec3 V=normalize(vec3(0,0," + DIST + ")-P);" +
 "if(uShell>.5){" +
  // зворот — гладкий метал

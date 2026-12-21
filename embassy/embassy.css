@@ -75,6 +75,8 @@ header .w{width:min(1600px,96%)}
 .aw{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:26px 18px;border-radius:22px;background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:transform .2s,border-color .2s;min-width:0}
 .aw:hover{transform:translateY(-5px);border-color:var(--gold)}
 .aw img{width:130px;height:130px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px var(--gold),0 18px 40px rgba(0,0,0,.55)}
+.aw .m3{position:relative;display:block;width:130px;height:130px;border-radius:50%}.aw .m3.j3d-on{background:radial-gradient(circle at 50% 40%,#5a0f1c,#22060d 75%);box-shadow:0 0 0 4px var(--gold),0 18px 40px rgba(0,0,0,.55)}
+.aw .m3.n.j3d-on{background:radial-gradient(circle at 50% 40%,#2a3f7d,#0c1534 75%)}.aw .m3.s.j3d-on{background:radial-gradient(circle at 50% 40%,#dff2ff,#6fb6ee 80%)}.aw .m3.e.j3d-on{background:radial-gradient(circle at 50% 40%,#12734b,#042a1c 80%)}
 .aw .nm{width:100%;min-width:0}.aw .nm .ln{font-family:var(--serif);font-size:1.35rem;color:#fff;font-weight:600}.aw .nm .ln.s{color:var(--gold2)}
 .aw p{color:var(--mute);font-size:.9rem}
 .aw .tag{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}

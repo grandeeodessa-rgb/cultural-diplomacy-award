@@ -1,15 +1,15 @@
 // Код сторінки Посольства. Тексти мов — embassy/i18n/<код>.js (KD_T), реєстр — registry.js, полиця — lib-books.js.
 const T = KD_T;
 const AW = [
-  {k:"cd", p:"../", img:"../laureates/ivan-marchuk/emblem.jpg"},
-  {k:"gs", p:"../order-golden-star/", img:"../order-golden-star/knyha/img/order-photo.jpg"},
-  {k:"credo", p:"../order-credo/", img:"../order-credo/star.jpg"},
-  {k:"velich", p:"../velich-zhinky-ukrainy/", img:"../velich-zhinky-ukrainy/medal.jpg"},
-  {k:"hip", p:"../order-hippocrates/", img:"../order-hippocrates/order-square.jpg"},
-  {k:"go", p:"../grandy-odesy/", img:"../grandy-odesy/order-square.jpg"},
-  {k:"eco", p:"../order-ecoart/", img:"../order-ecoart/order-square.jpg"},
-  {k:"muses", p:"../order-nine-muses/", img:"../order-nine-muses/order-square.jpg"},
-  {k:"sign", p:"../cultural-diplomat/", img:"../media/cultural-diplomat-badge.png"}
+  {k:"cd", p:"../", d3:"../assets/3d-embassy/", bg:"", img:"../laureates/ivan-marchuk/emblem.jpg"},
+  {k:"gs", p:"../order-golden-star/", d3:"../order-golden-star/3d/", bg:"", img:"../order-golden-star/knyha/img/order-photo.jpg"},
+  {k:"credo", p:"../order-credo/", d3:"../order-credo/3d/", bg:"", img:"../order-credo/star.jpg"},
+  {k:"velich", p:"../velich-zhinky-ukrainy/", d3:"../velich-zhinky-ukrainy/3d/", bg:"n", img:"../velich-zhinky-ukrainy/medal.jpg"},
+  {k:"hip", p:"../order-hippocrates/", d3:"../order-hippocrates/3d/", bg:"", img:"../order-hippocrates/order-square.jpg"},
+  {k:"go", p:"../grandy-odesy/", d3:"../grandy-odesy/3d/", bg:"", img:"../grandy-odesy/order-square.jpg"},
+  {k:"eco", p:"../order-ecoart/", d3:"../order-ecoart/3d/", bg:"e", img:"../order-ecoart/order-square.jpg"},
+  {k:"muses", p:"../order-nine-muses/", d3:"../order-nine-muses/3d/", bg:"s", img:"../order-nine-muses/order-square.jpg"},
+  {k:"sign", p:"../cultural-diplomat/", d3:"../cultural-diplomat/3d/", bg:"n", img:"../media/cultural-diplomat-badge.png"}
 ];
 const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}</span>`;
 let L, code="uk", filter="all";
@@ -36,7 +36,7 @@ function setLang(c){
   $("#langs").value=c; document.querySelectorAll("#lflags button").forEach(b=>b.classList.toggle("active",b.dataset.l===c)); document.documentElement.dir=["ar","he"].includes(c)?"rtl":"ltr";
   $("#dirs").innerHTML=L.dirs.map(([e,t])=>`<li><span>${e}</span><div>${t}</div></li>`).join("");
   $("#powers").innerHTML=L.powers.map(([e,t])=>`<li><span>${e}</span><div>${t}</div></li>`).join("");
-  $("#awgrid").innerHTML=AW.map(a=>{const d=L.aw[a.k];return `<a class="aw" href="${a.p}"><img src="${a.img}" alt="" loading="lazy"><span class="tag">${d[0]}</span><span class="nm">${ln(d[1])}${d[2]?`<span class="ln s">${d[2]}</span>`:""}</span><p>${d[3]}</p><em>${L.open}</em></a>`}).join("");
+  $("#awgrid").innerHTML=AW.map(a=>{const d=L.aw[a.k];return `<a class="aw" href="${a.p}"><span class="m3 ${a.bg||""}" data-jewel3d="${a.d3}"><img src="${a.img}" alt="" loading="lazy"></span><span class="tag">${d[0]}</span><span class="nm">${ln(d[1])}${d[2]?`<span class="ln s">${d[2]}</span>`:""}</span><p>${d[3]}</p><em>${L.open}</em></a>`}).join(""); window.jewel3d&&jewel3d.scan($("#awgrid"));
   $("#chips").innerHTML=[["all",L.all],["cd",L.kinds.cd],["credo",L.kinds.credo],["velich",L.kinds.velich],["hip",L.kinds.hip],["go",L.kinds.go]].map(([k,t])=>`<button class="chip${k===filter?" active":""}" data-k="${k}">${t} (${k==="all"?REG.length:REG.filter(r=>r.k===k).length})</button>`).join("");
   $("#nLib").textContent=c==="uk"?"Бібліотека альманахів":"Library of Almanacs"; renderLib(c==="uk"?"uk":"en");
   $("#q").placeholder=L.search;
