@@ -120,9 +120,9 @@ main::before{content:"";position:absolute;inset:0 0 auto;height:1500px;pointer-e
 .aca{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(28px,5vw,74px);align-items:center;margin-top:clamp(70px,9vw,120px)}.aca .por{border-radius:14px}.aca p{font-size:18px;margin-top:16px}.aca .big{margin-top:22px}
 @media(max-width:760px){.cmp li{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}.cmp h3{grid-column:1/-1;order:0}.cmp p:first-of-type{text-align:left}.cmp p{font-size:15.500px}.cmp .hd h3{display:none}.aca{grid-template-columns:minmax(0,1fr)}.aca .por{max-width:360px;margin:auto}.por{box-shadow:0 0 0 5px #c99a43,0 0 0 7px #7d5a1f}}
 </style>
-<section id="arcadia"><div class="w"><h2 style="text-align:center" id="arh"></h2><div class="arp" id="arp"></div><div class="duo doc"><figure><div class="por" id="pgr"></div><figcaption id="arca"></figcaption></figure><figure><div class="por" id="pod"></div><figcaption id="arcb"></figcaption></figure></div><p class="src" data-t="p_arc"></p><div class="vf" id="live"><div class="vbox"><video controls playsinline preload="none" poster="arkadiia-film.jpg" src="arkadiia-film.mp4"></video></div><div><h2 data-t="lvH"></h2><p class="big" data-t="lvB"></p><p data-t="lvP"></p><ol class="ch" id="chl"></ol></div></div>
+<section id="arcadia"><div class="w"><h2 style="text-align:center" id="arh"></h2><div class="arp" id="arp"></div><div class="duo doc"><figure><div class="por" id="pgr"></div><figcaption id="arca"></figcaption></figure><figure><div class="por" id="pod"></div><figcaption id="arcb"></figcaption></figure></div><p class="src" data-t="p_arc"></p><div class="vf" id="live"><div class="vbox"><video data-auto data-full muted loop playsinline preload="none" poster="arkadiia-film.jpg" src="arkadiia-film.mp4"></video></div><div><h2 data-t="lvH"></h2><p class="big" data-t="lvB"></p><p data-t="lvP"></p><ol class="ch" id="chl"></ol></div></div>
 <ul class="cmp" id="cmp"></ul><p class="afin" id="arf"></p>
-<div class="as" id="assol"><h2 data-t="asH"></h2><p class="big" data-t="asB"></p><div class="vwide"><video controls playsinline preload="none" poster="assol.jpg" src="assol.mp4"></video></div><p class="src" data-t="asC"></p></div>
+<div class="as" id="assol"><h2 data-t="asH"></h2><p class="big" data-t="asB"></p><div class="vwide"><video data-auto data-snd data-full muted loop playsinline preload="none" poster="assol.jpg" src="assol.mp4"></video></div><p class="src" data-t="asC"></p></div>
 <figure class="pic w"><img src="ath.jpg" loading="lazy" alt=""><figcaption data-t="p_academy"></figcaption></figure><div class="aca" id="academy"><figure class="mosf"><div class="por" id="pac"></div><figcaption class="src" data-t="p_mos"></figcaption></figure><div><h2 id="ach"></h2><div id="acp"></div></div></div></div></section>
 
 <style>
@@ -316,4 +316,5 @@ ac.resume();g.gain.setTargetAtTime(on?.7:0,ac.currentTime,.8)};
 KV.run(()=>{const t=performance.now();if(t<n)return c;n=t+250;return c=im().filter(i=>{const r=i.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight})});im();
 const go=e=>{const w=e.target.closest(".kvw");if(w){const i=w.querySelector("img"),k=i.dataset.k;KART[k]?KV.show(KART[k].src,KV.cap(k)):KV.show(i.getAttribute("src"),i.alt)}return w};
 document.addEventListener("click",go);document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".kvw")&&go(e))e.preventDefault()})}</script>
+<script src="../assets/autovideo.js?v=202612212330"></script>
 </body></html>

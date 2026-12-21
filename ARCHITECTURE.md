@@ -88,3 +88,7 @@
 - `akademiia-arkadiia/` — тривимірна гра-храм (WebGL2, без бібліотек), УКР | ENG, `?lang=uk|en`. `texts.js` — усі тексти (`TX`) і жіночі форми звертань (`FEM`); `engine.js` — рушій; `models.js` — скульптури; `world.js` — світи й герой (героїню `heroine` складає зі скульптур музи й героя); `game.js` — хід гри, вибір «Мандрівниця / Мандрівник» (`setSex`).
 - Ордени в кінці шляхів беруть карти з `order-golden-star/3d/`, `order-hippocrates/3d/`, `order-nine-muses/3d/`. Після зміни скриптів оновити `?v=` в `akademiia-arkadiia/index.html`.
 - У стрічці «Наші нагороди» — другий запис `SITES` в `assets/sites-nav.js`, картинка `assets/nav/arkadiia.webp`.
+
+## Відео на сайтах
+
+- Усі відео на сайтах (не в альманахах) рухаються самі: `assets/autovideo.js`, позначка `<video data-auto data-snd data-full muted loop playsinline …>` без `controls`; YouTube — `<iframe data-yt="ID" …>` без `src`. Нове відео додавати саме так; відео без звукової доріжки — без `data-snd`.
