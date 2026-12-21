@@ -106,7 +106,7 @@ P.push({cls:"paper front",html:`<div class="pg title"><i class="frame"></i>${med
  <div class="tm">${TX.tm}</div></div>`});
 P.push({cls:"paper back",html:`<div class="pg prose"><i class="frame"></i>${TX.prose}
  </div>`});
-P.push({cls:"paper front",html:`<div class="pg toc"><i class="frame"></i><h3>${TX.toc}</h3><i class="orn"></i><ol>${L.map((l,i)=>
+P.push({cls:"paper front",html:`<div class="pg toc"><i class="frame"></i><h3>${TX.toc}</h3><i class="orn"></i><ol style="--k:${Math.min(1,18.5/L.length).toFixed(3)}">${L.map((l,i)=>
  `<li><a href="${PFX}${l.slug}/" data-go="${l.slug}"><span class="nm fit">${esc(l.given)} ${esc(l.surname)}</span><span class="dots"></span><span class="n">${lauLeft(i)}</span></a></li>`).join("")}</ol><div class="folio">4</div></div>`});
 L.forEach((l,i)=>{
   const n=lauLeft(i), gal=window.KGAL?KGAL.strip(l):"";
