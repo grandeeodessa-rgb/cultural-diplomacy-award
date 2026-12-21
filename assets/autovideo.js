@@ -34,10 +34,13 @@ V.forEach(v=>{
 new MutationObserver(()=>paint.forEach(p=>p())).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 /* старт за третину екрана до появи: коли відео видно, воно вже рухається */
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){near.add(v);go(v)}else{near.delete(v);v.pause();if(!v.muted)v.muted=true}}),{rootMargin:'35% 0px'});V.forEach(v=>io.observe(v))}else V.forEach(v=>{near.add(v);go(v)});
-/* YouTube: завантажується перед появою й одразу рухається; поза екраном зупиняється */
+/* YouTube: завантажується, коли з'являється на екрані, й одразу рухається; поза екраном зупиняється */
 const yt=(f,c)=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:c,args:[]}),'*')}catch(e){}};
-const ytOn=f=>{if(!f.src){const i=f.dataset.yt;f.removeAttribute('loading');f.src='https://www.youtube-nocookie.com/embed/'+i+'?autoplay=1&mute=1&loop=1&playlist='+i+'&playsinline=1&rel=0&enablejsapi=1'}else yt(f,'playVideo')};
-if('IntersectionObserver' in window){const yo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ytOn(e.target);else if(e.target.src)yt(e.target,'pauseVideo')}),{rootMargin:'35% 0px'});Y.forEach(f=>yo.observe(f))}else Y.forEach(ytOn);
+/* команда «грати» повторюється, доки програвач не відповість, що рухається (стан 1) */
+const yOn=new Set(),ySt=new WeakMap(),kick=(f,n)=>{if(!yOn.has(f)||ySt.get(f)===1||n<=0)return;try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(e){}yt(f,'mute');yt(f,'playVideo');setTimeout(()=>kick(f,n-1),700)};
+addEventListener('message',e=>{if(!/youtube(-nocookie)?\.com$/.test(e.origin))return;const f=Y.find(x=>x.contentWindow===e.source);if(!f)return;try{const d=JSON.parse(e.data),st=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(typeof st==='number')ySt.set(f,st)}catch(_){}});
+const ytOn=f=>{yOn.add(f);if(!f.src){const i=f.dataset.yt;f.removeAttribute('loading');f.addEventListener('load',()=>kick(f,20));f.src='https://www.youtube-nocookie.com/embed/'+i+'?autoplay=1&mute=1&loop=1&playlist='+i+'&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)}else{ySt.delete(f);kick(f,20)}};
+if('IntersectionObserver' in window){const yo=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target;if(e.isIntersecting)ytOn(f);else{yOn.delete(f);if(f.src)yt(f,'pauseVideo')}}),{threshold:.15});Y.forEach(f=>yo.observe(f))}else Y.forEach(ytOn);
 const all=()=>V.forEach(go);document.addEventListener('visibilitychange',all);addEventListener('pageshow',all);
 /* режим економії заряду забороняє автозапуск: тоді відео оживають від першого дотику чи гортання */
 ['touchend','click','keydown'].forEach(e=>addEventListener(e,all,{passive:true}));setInterval(all,1500);
