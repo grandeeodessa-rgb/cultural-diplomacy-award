@@ -131,6 +131,11 @@ h3{font-size:clamp(23px,3.4vw,28px);margin:26px 0 8px}
 .mean{color:var(--alo)}
 .fig{margin:20px auto;text-align:center}
 .fig img{display:block;margin:0 auto;max-width:100%;border-radius:4px;box-shadow:0 0 0 1px var(--line),0 18px 40px -22px rgba(10,16,50,.6)}
+.figv .vbx{position:relative;width:min(300px,84%);margin:0 auto}
+.figv video,.figv canvas{display:block;width:100%;aspect-ratio:480/864;border-radius:4px;background:#0b1438;box-shadow:0 0 0 1px var(--line),0 18px 40px -22px rgba(10,16,50,.6)}
+.vsnd{position:absolute;right:8px;bottom:8px;width:40px;height:40px;padding:9px;border-radius:50%;border:1px solid #d8b56a;background:rgba(10,18,60,.72);color:#f1dca0;cursor:pointer}
+.vsnd svg{display:block;width:100%;height:100%}
+@media print{.vsnd{display:none}}
 .fig figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 .quote{border-left:2px solid var(--gold);padding:12px 18px;margin:18px 0;background:linear-gradient(90deg,rgba(180,138,58,.12),transparent)}
 .fin{text-align:center;font:500 clamp(21px,3vw,25px)/1.45 var(--disp);color:var(--por2);margin:22px auto 0;max-width:600px}
@@ -242,6 +247,7 @@ h3{font-size:clamp(23px,3.4vw,28px);margin:26px 0 8px}
   <p>У глибині, за колонадою, проступають постаті муз. Так кожен лауреат переступає поріг храму мистецтва і стає поруч із тими, хто віками надихав поетів, музикантів і майстрів сцени.</p>
   <h3>Гай муз</h3>
   <p>Постаті муз на тлі диплома зібралися в священному гаю, і цей образ не випадковий. На східних схилах гори Гелікон, у Долині муз поблизу Теспій, шумів гай, присвячений дев'яти сестрам: він тягнувся обабіч річки Пермес, а неподалік били джерела Аганіппа й Іпокрена, вода яких, за переказом, дарувала поетам натхнення. Саме тут, за словами Гесіода, музи явилися простому пастухові й вклали в його уста божественну пісню. Відтоді гай муз став символом усамітнення, тиші й творчого пошуку: місцем, куди митець приходить, щоб почути власний голос. Поети й музиканти з усієї Еллади сходилися сюди на свята Мусеї, щоб змагатися в мистецтві. Диплом <span class="nw">«PRO INGENIO»</span> відчиняє лауреатові ворота цього гаю.</p>
+  <figure class="fig keep figv"><div class="vbx"><video src="../diploma-muses.mp4" poster="../diploma-muses.jpg" muted loop playsinline preload="metadata"></video><button type="button" class="vsnd" aria-label="Увімкнути звук відео"></button></div><figcaption>Гай муз оживає: дев'ять сестер вітають лауреата біля порталу храму</figcaption></figure>
   <h3>Портал у гай муз</h3>
   <p>Диплом зображує вхід. Колони, фронтон, аркада й сходи складаються в портал: поріг, за яким буденний світ лишається позаду, а попереду відкривається гай муз. Кожна деталь цієї архітектури має свій сенс.</p>
   <div id="portal"></div>
@@ -786,7 +792,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!a.paus
 <script>
 /* Мова книги: ?lang → останній вибір (alm-lang) → українська. Підвантажується лише словник обраної мови (i18n-en.js або i18n-fr.js). */
 {let L='uk';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr'||q==='uk')L=q;else{const st=localStorage.getItem('alm-lang');if(st==='en'||st==='fr'||st==='uk')L=st}}catch(e){}
-window.__ALM_LANG=L;if(L!=='uk')document.write('<script src="../i18n-'+L+'.js?v='+(L==='fr'?'202612160100':'202612160100')+'"><\/script>')}
+window.__ALM_LANG=L;if(L!=='uk')document.write('<script src="../i18n-'+L+'.js?v='+'202612212250'+'"><\/script>')}
 </script>
 <script>
 /* Одна книга, три мови: УКР | ENG | FRA. Переклад накладається на текст до складання розворотів; перемикач перезбирає книгу на тому ж місці. */
@@ -1033,6 +1039,9 @@ function flipSound(kind){
 /* ---------- аркуш, що гортається: сегменти з копіями обох сторін ---------- */
 /* живі ефекти в копії йдуть у ту саму мить, що й в оригіналі: полум'я, камені й промені не «стрибають» */
 function syncFx(from,to){try{const a=from.getAnimations({subtree:true}),b=to.getAnimations({subtree:true});if(a.length===b.length)a.forEach((x,i)=>{if(x.animationName===b[i].animationName)b[i].currentTime=x.currentTime})}catch(e){}}
+/* відео в аркуші, що гортається: замість копії відео стоїть його поточний кадр */
+function stillVid(from,to){const a=from.querySelectorAll('video');to.querySelectorAll('video').forEach((v,j)=>{const o=a[j];if(o.readyState<2){v.preload='none';v.removeAttribute('src');return}
+  const c=document.createElement('canvas');c.width=o.videoWidth;c.height=o.videoHeight;c.getContext('2d').drawImage(o,0,0);v.replaceWith(c)})}
 function makeTurner(i){
   const lf=leaves[i],fF=lf.children[0],fB=lf.children[1],hard=mode==='single'?i===0:(i===0||i===NL-1);
   const T=mkEl('fturner'+(hard?' hard':''));
@@ -1041,7 +1050,7 @@ function makeTurner(i){
     const a=cuts[j],b=cuts[j+1],w=(b-a)*W,last=j===cuts.length-2,cw=w+(last?0:1.5);
     const sg=mkEl('fseg');sg.style.width=w+'px';sg.style.left=(j===0?0:prevW)+'px';
     const mk=(face,cls,off)=>{const c=mkEl('fsf '+cls);c.style.width=cw+'px';
-      const cl=face.cloneNode(true);cl.style.width=W+'px';cl.style.left=off+'px';c.appendChild(cl);pairs.push([face,cl]);
+      const cl=face.cloneNode(true);stillVid(face,cl);cl.style.width=W+'px';cl.style.left=off+'px';c.appendChild(cl);pairs.push([face,cl]);
       const sh=document.createElement('i');sh.className='fsh';c.appendChild(sh);sg.appendChild(c);return sh};
     const shF=mk(fF,'f',-a*W),shB=mk(fB,'b',-(1-b)*W-(cw-w));
     if(hard)sg.append(mkEl('fedge'),mkEl('fedge top'),mkEl('fedge bot'));
@@ -1166,6 +1175,15 @@ stage.addEventListener('pointercancel',e=>endDrag(e,true));
 addEventListener('click',e=>{if(mute&&stage.contains(e.target)){e.stopPropagation();e.preventDefault()}},true);
 fbook.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();const p=secStart[a.getAttribute('href').slice(1)];if(p!=null)goPage(p)}});
 
+/* відео на сторінці: само рухається по колу, коли сторінку відкрито; звук вмикає кнопка */
+function vids(){
+  const all=[...fbook.querySelectorAll('.figv video')].filter(v=>!v.closest('.fturner'));
+  const icon=v=>{const b=v.parentNode.querySelector('.vsnd');b.innerHTML=v.muted?ICON.off:ICON.on;b.setAttribute('aria-label',v.muted?T('Увімкнути звук відео'):T('Вимкнути звук відео'))};
+  all.forEach(v=>{v.muted=true;icon(v);v.parentNode.querySelector('.vsnd').addEventListener('click',()=>{v.muted=!v.muted;icon(v);v.play().catch(()=>{})})});
+  setInterval(()=>all.forEach(v=>{const on=!busy&&!document.hidden&&getComputedStyle(v).visibility!=='hidden'&&pageOpen(v);
+    if(on){if(v.paused)v.play().catch(()=>{})}else if(!busy&&!v.paused){v.pause();if(!v.muted){v.muted=true;icon(v)}}}),350)}
+const pageOpen=v=>{const i=P.findIndex(p=>p.el.contains(v));return mode==='single'?i===s:(i===2*s||i===2*s-1)};
+
 /* ---------- старт ---------- */
 let startPage=0;
 function start(){
@@ -1173,7 +1191,7 @@ function start(){
   build();M=P.length;
   const h=location.hash.slice(1);if(h&&secStart[h]!=null)startPage=secStart[h];
   try{const sp=sessionStorage.getItem('ndm-alm-page');if(sp){sessionStorage.removeItem('ndm-alm-page');const [id,off]=sp.split('|');if(secStart[id]!=null){const st=secStart[id];let nx=M;for(const k in secStart)if(secStart[k]>st&&secStart[k]<nx)nx=secStart[k];startPage=Math.max(0,Math.min(st+(+off||0),nx-1))}}}catch(e){}
-  layout();root.classList.add('ready');
+  layout();root.classList.add('ready');vids();
   let rt=null;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(function go(){if(busy)rt=setTimeout(go,300);else layout()},150)});
   setTimeout(hintOff,6000);
   window.__fbPage=()=>{const p=curPage(),id=secAt(p);return id+'|'+Math.max(0,p-(secStart[id]||0))};window.__fb={get s(){return s},get M(){return M},get NL(){return NL},goPage,next,prev,P,secStart};
