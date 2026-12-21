@@ -1,6 +1,6 @@
 /* Полиця альманахів: спільна для фасаду Посольства (embassy/) і бібліотеки (embassy/biblioteka/).
-   Усі книги видно одразу: телефон — 3 в ряд, комп'ютер — 4 в ряд. --off = висота екрана, зайнята шапкою й заголовком. */
-.shelf{--n:4;--rows:2;--off:250px;--bw:215px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));row-gap:46px;max-width:1040px;margin:0 auto 40px;direction:ltr;text-align:center}
+   Усі книги видно одразу: телефон — 3 в ряд, комп'ютер — 5 в ряд. --off = висота екрана, зайнята шапкою й заголовком. */
+.shelf{--n:5;--rows:2;--off:250px;--bw:215px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));row-gap:46px;max-width:1180px;margin:0 auto 40px;direction:ltr;text-align:center}
 .shelf .slot{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 10px}
 .shelf .slot::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;background:linear-gradient(180deg,#8a5a2b 0,#5f3a19 40%,#3b230e 100%);box-shadow:0 12px 22px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,160,.35)}
 .shelf .book{position:relative;z-index:1;display:block;width:min(100%,var(--bw));aspect-ratio:460/651;text-decoration:none;perspective:1100px;isolation:isolate;margin-bottom:2px}
@@ -27,4 +27,9 @@
   .shelf .hint:nth-child(3n) i{display:none}
   .shelf .hint:nth-child(3n) span{white-space:normal}
   .shelf .hint:nth-child(3n)::after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:13px;background:linear-gradient(180deg,#8a5a2b 0,#5f3a19 40%,#3b230e 100%);box-shadow:0 12px 22px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,160,.35)}
+}
+@media(min-width:821px){
+  .shelf .hint:nth-child(5n){grid-column:auto;position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .shelf .hint:nth-child(5n) i{display:none}
+  .shelf .hint:nth-child(5n)::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;background:linear-gradient(180deg,#8a5a2b 0,#5f3a19 40%,#3b230e 100%);box-shadow:0 12px 22px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,160,.35)}
 }

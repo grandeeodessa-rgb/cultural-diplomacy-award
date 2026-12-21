@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{width:690px;height:977px;overflow:hidden}
+#c{position:relative;width:690px;height:977px;background:radial-gradient(circle at 53% 40%,#523080 0,#371d62 38%,#221044 72%,#150830 100%);overflow:hidden;text-align:center}
+.ray{position:absolute;left:366px;top:395px;width:1500px;height:1500px;margin:-750px;background:repeating-conic-gradient(from 5deg,#f3cf8038 0 1.6deg,transparent 3.4deg 15deg);-webkit-mask:radial-gradient(#000 12%,transparent 36%)}
+.lt{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;opacity:.42}
+.sp{position:absolute;left:0;top:0;bottom:0;width:49px;background:linear-gradient(90deg,#160830,#5b3390 45%,#432171 65%,#180933);box-shadow:4px 0 9px #0009}
+.sp i{position:absolute;left:0;right:0;height:30px;background:linear-gradient(#4a3010,#f0d696 45%,#b98a3a 60%,#3b230e);opacity:.85}
+.fr{position:absolute;left:76px;right:36px;top:37px;bottom:37px;border:4px solid #d9b25f;box-shadow:0 1px 2px #0008}.fr2{position:absolute;left:91px;right:51px;top:50px;bottom:50px;border:1.5px solid #d9b25faa}
+svg.k{position:absolute;width:58px;height:58px}
+.org{position:absolute;left:49px;right:0;top:98px;font:600 22.5px/32px Montserrat;color:#f0dca4;text-shadow:0 1px 2px #0009}
+.win{position:absolute;left:141px;top:190px;width:450px;height:410px;border-radius:225px 225px 6px 6px/190px 190px 6px 6px;padding:7px;background:linear-gradient(135deg,#fff0bd,#c08a35 35%,#f6dc95 55%,#94641f 80%,#f0cf82);box-shadow:0 14px 26px #0009,0 0 46px #ffcf7055}
+.win div{width:100%;height:100%;border-radius:218px 218px 2px 2px/183px 183px 2px 2px;background:url(../../akademiia-arkadiia/og.jpg) 50% 100%/auto 100%;box-shadow:inset 0 0 0 3px #2c1454,inset 0 0 22px #1b0b38cc}
+.g{position:absolute;left:49px;right:0;font-family:"Liberation Serif","Times New Roman",serif;background:linear-gradient(#fbe9b0,#e2b863 50%,#b98431);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #0a0318b0);white-space:nowrap}
+.a{top:622px;font-weight:700;font-size:80px;line-height:88px;letter-spacing:6px;text-indent:6px}.b{top:706px}
+.s{top:812px;font-style:italic;font-weight:700;font-size:31px;line-height:39px}
+.en .a{font-size:82px}
+</style><div id="c"><div class="ray"></div>
+<svg class="lt"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="4" seed="7"/><feDiffuseLighting surfaceScale="1.6" lighting-color="#fff"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#f)"/></svg>
+<div class="sp"><i style="top:158px"></i><i style="top:334px"></i><i style="top:613px"></i><i style="top:789px"></i></div>
+<div class="fr"></div><div class="fr2"></div><div id="k"></div>
+<div class="org"></div><div class="win"><div></div></div><div class="g a"></div><div class="g a b"></div><div class="g s"></div></div>
+<script>
+const en=location.hash=="#en",T=en?["Embassy of<br>Cultural Diplomacy","ACADEMY","ARCADIA","A temple you enter<br>to become greater"]:["ГО «Посольство<br>культурної дипломатії»","АКАДЕМІЯ","АРКАДІЯ","Храм, у який входять,<br>щоб стати величнішими"];
+if(en)c.className="en";[".org",".a",".b",".s"].forEach((q,i)=>document.querySelector(q).innerHTML=T[i]);
+k.innerHTML=[["left:62px;top:20px",0],["right:20px;top:20px",90],["right:20px;bottom:20px",180],["left:62px;bottom:20px",270]].map(([p,r])=>`<svg class="k" viewBox="0 0 58 58" style="${p};transform:rotate(${r}deg)"><defs><linearGradient id="q" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset="1" stop-color="#b98431"/></linearGradient></defs><path d="M0 0H50L40 9H9V40L0 50Z" fill="url(#q)"/><path d="M18 18C36 16 54 28 55 55C30 54 16 38 18 18ZM18 18L44 44" fill="#3a1d68" stroke="#e2b863" stroke-width="2.4"/><circle cx="18" cy="18" r="5" fill="#f0d696"/></svg>`).join("");
+</script>
