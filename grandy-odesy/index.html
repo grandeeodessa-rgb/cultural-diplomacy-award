@@ -77,7 +77,7 @@ main>section:nth-of-type(even){background:#0a2340}
 .hero .org{font-weight:600;color:var(--foam);margin-bottom:16px;font-size:clamp(14px,1.5vw,17px)}
 .hero .lead{max-width:520px;margin:20px 0 26px;font-size:18px;text-shadow:0 2px 14px rgba(2,12,34,.9)}.cta{display:flex;flex-wrap:wrap;gap:12px}
 .medal{position:relative;width:min(100%,540px,58vh);min-width:260px;aspect-ratio:1;margin:0 auto;animation:float 7s ease-in-out infinite}@keyframes float{50%{transform:translateY(-14px) rotate(1.2deg)}}
-.medal>img{position:relative;z-index:2;width:100%;filter:drop-shadow(0 18px 24px rgba(1,10,30,.55))}
+#hm>img{cursor:pointer}#hm{-webkit-tap-highlight-color:transparent}.medal>img{position:relative;z-index:2;width:100%;filter:drop-shadow(0 18px 24px rgba(1,10,30,.55))}
 .ray{position:absolute;inset:-34%;border-radius:50%;background:repeating-conic-gradient(rgba(255,231,160,.34) 0 2.6deg,transparent 2.6deg 22.5deg);-webkit-mask:radial-gradient(circle,#000 20%,rgba(0,0,0,.45) 42%,transparent 68%);mask:radial-gradient(circle,#000 20%,rgba(0,0,0,.45) 42%,transparent 68%);animation:turn 90s linear infinite}.ray.b{background:repeating-conic-gradient(from 7deg,rgba(255,255,255,.2) 0 1.1deg,transparent 1.1deg 11.25deg);animation:turn 60s linear infinite reverse}@keyframes turn{to{transform:rotate(360deg)}}
 .gl{position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.5),transparent 68%);animation:br 5s ease-in-out infinite}@keyframes br{50%{opacity:.45}}
 .sp{position:absolute;z-index:3;width:13%;aspect-ratio:1;margin:-6.500%;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0 5%,rgba(255,244,200,.9) 9%,transparent 28%),linear-gradient(transparent 48.500%,#fff 50%,transparent 51.500%),linear-gradient(90deg,transparent 48.500%,#fff 50%,transparent 51.500%);-webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);mask:radial-gradient(circle,#000 10%,transparent 62%);animation:sp 4s ease-in-out infinite}.sp.st{width:20%;margin:-10%;animation-duration:2.800s}
@@ -198,6 +198,7 @@ footer{background:#052c4c;text-align:center;padding:34px 18px 44px;position:rela
 <dialog id="dlg"><button type="button" aria-label="Закрити / Close">✕</button><img src="gramota.jpg" alt=""></dialog>
 
 <script src="content.js?v=202612211540"></script>
+<script src="ru.js?v=202612212300"></script>
 <script>
 {
 const ALMANAC="knyha/";
@@ -257,8 +258,9 @@ $("#order").addEventListener("pointerover",e=>{const b=e.target.closest("[data-s
 const F="M0 9q10-9 22-4l7-5v18l-7-5q-12 5-22-4z";
 $("#sea").insertAdjacentHTML("beforeend",[[14,58,0],[31,74,1],[47,66,0],[63,90,1],[80,80,0]].map(([t,d,r],i)=>`<div class="fish${r?" r":""}" style="top:${t}%;animation-duration:${d}s;animation-delay:${-i*17}s"><svg viewBox="0 0 200 90" style="display:block"><g transform="translate(30 0) scale(-1 1) translate(-170 0)">${[[0,20],[44,4],[40,38],[88,22],[92,56],[130,10],[128,42]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="${F}"/>`).join("")}</g></svg></div>`).join(""));
 $("#pgr").innerHTML='<img src="pous.jpg" alt="">';$("#pod").innerHTML='<img src="coast.jpg" alt="">';$("#pac").innerHTML='<img src="mos.jpg" alt="">';
+T.ru=GO_RU.t;NP.forEach((q,i)=>q.push(GO_RU.np[i]));CH.forEach((q,i)=>q.push(GO_RU.ch[i]));
 let L="uk";
-const lang=l=>{L=l;const t=T[l],n=l==="en"?1:0;document.documentElement.lang=l;document.title=t.title;
+const lang=l=>{L=l;const t=T[l],n={uk:0,en:1,ru:2}[l];document.documentElement.lang=l;document.title=t.title;
 $$("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);$$("[data-alt]").forEach(e=>e.alt=t[e.dataset.alt]);$("#film").setAttribute("aria-label",t.phA);
 $("#menu").innerHTML=t.menu.map((m,i)=>`<a href="#${IDS[i]}">${m}</a>`).join("");
 $("#sl").innerHTML=GO.sym.map((s,i)=>`<li><button type="button" data-s="${i}"><h3>${s[2+n][0]}</h3><p>${s[2+n][1]}</p></button></li>`).join("");
@@ -274,10 +276,15 @@ $("#ce").innerHTML=GO.credo.map(c=>`<p>${c[n]}</p>`).join("");
 $("#snd").title=t.snd;$("#snd").setAttribute("aria-label",t.snd);
 $$("[data-alm]").forEach(a=>a.href=ALMANAC);
 $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));pick(4);
-try{localStorage.setItem("kd-lang",l)}catch(e){}};
+if(l!=="ru")try{localStorage.setItem("kd-lang",l)}catch(e){}};
 $(".lang").addEventListener("click",e=>e.target.dataset.l&&lang(e.target.dataset.l));
 let s0="uk";try{if(localStorage.getItem("kd-lang")==="en")s0="en"}catch(e){}
 if(/[?&]lang=en/.test(location.search))s0="en";lang(s0);
+/* дотик до верхнього ордена відкриває російську версію, другий дотик повертає попередню мову; обертання пальцем мову не перемикає */
+{const m=$("#hm");let bk="uk";const go=()=>{const y=m.getBoundingClientRect().top;if(L==="ru")lang(bk);else{bk=L;lang("ru")}scrollBy({top:m.getBoundingClientRect().top-y,behavior:"instant"})};
+m.tabIndex=0;m.setAttribute("role","button");m.setAttribute("aria-label","«Гранды Одессы»: русский язык");
+m.addEventListener("click",e=>{const r=m.getBoundingClientRect();if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<=r.width*.53)go()});
+m.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})}
 /* грамота */
 $("#zoom").onclick=()=>$("#dlg").showModal();$("#dlg").onclick=()=>$("#dlg").close();
 /* шапка, якір, бульбашки */
@@ -304,7 +311,7 @@ ac.resume();g.gain.setTargetAtTime(on?.7:0,ac.currentTime,.8)};
 <script src="../assets/sites-nav.js?v=202612212230"></script>
 <!-- картини: м'яке оживлення відкритої картини й збільшення дотиком (спільний файл з альманахом) -->
 <style>.kvw{position:relative;display:block;width:100%;height:100%;cursor:zoom-in}.kvw .kvc{position:absolute;left:0;top:0;width:100%;object-fit:cover;pointer-events:none}.pic .kvw .kvc{height:100%;object-position:50% 58%}.por .kvw .kvc{height:100%}.pic .kvw{height:auto}.kvn{height:auto}.kvn .kvc{height:100%}.kvw:focus-visible,.np:focus-visible{outline:2px solid #f8e3a6;outline-offset:4px}</style>
-<script src="knyha/kartyny.js?v=202612211710"></script>
+<script src="knyha/kartyny.js?v=202612212300"></script>
 <script>{let c=[],n=0;const im=()=>[...document.querySelectorAll(".pic img,.por img,.np")].filter(i=>{const k=(i.getAttribute("src")||"").replace(/\.jpg.*/,"");if(!KV.has(k)&&!i.matches(".np"))return false;if(!i.dataset.k){i.dataset.k=k;const w=document.createElement("span");w.className="kvw"+(i.matches(".np")?" kvn":"");w.tabIndex=0;w.setAttribute("role","button");i.before(w);w.append(i)}return KV.has(k)});
 KV.run(()=>{const t=performance.now();if(t<n)return c;n=t+250;return c=im().filter(i=>{const r=i.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight})});im();
 const go=e=>{const w=e.target.closest(".kvw");if(w){const i=w.querySelector("img"),k=i.dataset.k;KART[k]?KV.show(KART[k].src,KV.cap(k)):KV.show(i.getAttribute("src"),i.alt)}return w};

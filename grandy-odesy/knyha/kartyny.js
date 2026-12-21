@@ -95,7 +95,7 @@ function run(fn){ const first=!get; get=fn; if(first){ try{init();}catch(e){dead
 
 /* ---------- перегляд на весь екран: щипок, подвійний дотик, коліщатко, перетягування ---------- */
 let box=null,pic,S=1,X=0,Y=0,pts=new Map(),g0=null,mv=0,tapT=0,back=null;
-const en=()=>document.documentElement.lang==="en";
+const en=()=>document.documentElement.lang==="en",ru=()=>document.documentElement.lang==="ru"&&window.KART_RU; /* ru — лише сайт, тексти в ../ru.js */
 const css=`.kvb{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;background:rgba(2,12,30,.97);touch-action:none;user-select:none;-webkit-user-select:none}.kvb.on{display:flex}.kvb .kvs{position:relative;flex:1;min-height:0;overflow:hidden;margin:58px 10px 6px;display:flex;align-items:center;justify-content:center}.kvb .kvs img{max-width:100%;max-height:100%;width:auto;height:auto;flex:none;transform-origin:50% 50%;cursor:zoom-in;-webkit-user-drag:none;-webkit-touch-callout:none;box-shadow:0 0 0 3px #c9973f,0 20px 60px rgba(0,0,0,.6);will-change:transform}.kvb.z .kvs img{cursor:grab}.kvb .kvt{padding:8px 16px max(16px,env(safe-area-inset-bottom));text-align:center;font:600 19px/1.3 "Cormorant Garamond",Georgia,serif;color:#f8e3a6;text-wrap:balance;hyphens:none}.kvb .kvt small{display:block;margin-top:4px;font:500 13px/1.4 Montserrat,Arial,sans-serif;color:#c3dcea}.kvb .kvx{position:absolute;top:8px;right:10px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(240,211,138,.5);background:rgba(4,40,70,.8);color:#f8e3a6;font-size:20px;cursor:pointer;z-index:2}.kvb .kvx:focus-visible{outline:2px solid #f8e3a6;outline-offset:2px}.kvc{pointer-events:none}`;
 document.head.appendChild(Object.assign(document.createElement("style"),{textContent:css}));
 function put(an){
@@ -132,11 +132,11 @@ function build(){
 const isOn=()=>!!box&&box.classList.contains("on");
 function show(src,cap){
   if(!box) build();back=document.activeElement;S=1;X=Y=0;pts.clear();pic.src=src;pic.alt=cap;pic.style.transform="";
-  box.querySelector(".kvt span").textContent=cap;box.querySelector("small").textContent=matchMedia("(pointer:coarse)").matches?(en()?"Pinch or double-tap to zoom":"Наближайте двома пальцями або подвійним дотиком"):(en()?"Click or scroll to zoom":"Натисніть або прокрутіть коліщатко, щоб наблизити");
-  box.querySelector(".kvx").setAttribute("aria-label",en()?"Close":"Закрити");
+  box.querySelector(".kvt span").textContent=cap;box.querySelector("small").textContent=matchMedia("(pointer:coarse)").matches?(ru()?"Приближайте двумя пальцами или двойным касанием":en()?"Pinch or double-tap to zoom":"Наближайте двома пальцями або подвійним дотиком"):(ru()?"Нажмите или прокрутите колёсико, чтобы приблизить":en()?"Click or scroll to zoom":"Натисніть або прокрутіть коліщатко, щоб наблизити");
+  box.querySelector(".kvx").setAttribute("aria-label",ru()?"Закрыть":en()?"Close":"Закрити");
   box.classList.remove("z");box.classList.add("on");box.querySelector(".kvx").focus({preventScroll:true});
 }
 function close(){if(!isOn()) return;box.classList.remove("on");if(back&&back.focus) back.focus({preventScroll:true});}
-const cap=k=>{const q=KART[k][en()?"en":"uk"];return `${q[0]}. ${q[1]}. ${q[2]}. ${q[3][0].toUpperCase()+q[3].slice(1)}`;};
+const cap=k=>{const q=ru()&&KART_RU[k]||KART[k][en()?"en":"uk"];return `${q[0]}. ${q[1]}. ${q[2]}. ${q[3][0].toUpperCase()+q[3].slice(1)}`;};
 window.KV={run,show,close,isOn,cap,has:k=>!!spec(k),get live(){return on.size;},frame(t){on.forEach(o=>{o.t=t;draw(o);});return on.size;},get dead(){return dead;}};
 })();
