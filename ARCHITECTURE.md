@@ -82,3 +82,9 @@
 - Після зміни рушія або карт оновити `?v=` у `jewel3d.js` і `sites-nav.js` (ця ж версія додається до карт).
 - `order.json` також: `lift` — висота борту плаского знака, `side` — радіус гладкого боку круглої медалі до самого звороту.
 - Де що лежить: `order-credo/3d/`, `order-golden-star/3d/` (спільна з `en/`), `velich-zhinky-ukrainy/3d/` (знак премії, не ордена), `grandy-odesy/3d/`, `order-nine-muses/3d/`, `order-hippocrates/3d/` (знімок випрямлено анфас), `cultural-diplomat/3d/`, `order-ecoart/3d/`, `assets/3d-embassy/` (герб: головна, `embassy/`).
+
+## Академія Аркадія (гра)
+
+- `akademiia-arkadiia/` — тривимірна гра-храм (WebGL2, без бібліотек), УКР | ENG, `?lang=uk|en`. `texts.js` — усі тексти (`TX`) і жіночі форми звертань (`FEM`); `engine.js` — рушій; `models.js` — скульптури; `world.js` — світи й герой (героїню `heroine` складає зі скульптур музи й героя); `game.js` — хід гри, вибір «Мандрівниця / Мандрівник» (`setSex`).
+- Ордени в кінці шляхів беруть карти з `order-golden-star/3d/`, `order-hippocrates/3d/`, `order-nine-muses/3d/`. Після зміни скриптів оновити `?v=` в `akademiia-arkadiia/index.html`.
+- У стрічці «Наші нагороди» — другий запис `SITES` в `assets/sites-nav.js`, картинка `assets/nav/arkadiia.webp`.

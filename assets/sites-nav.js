@@ -11,6 +11,9 @@
     { p: "embassy/", img: "assets/nav/embassy.webp", d3: "assets/3d-embassy/", bg: "n", n: {
       uk: ["Громадська організація", "«Посольство культурної дипломатії»"], en: ["Public organization", "“Embassy of Cultural Diplomacy”"],
       de: ["Gemeinnützige Organisation", "„Botschaft der kulturellen Diplomatie“"], fr: ["Organisation publique", "« Ambassade de la diplomatie culturelle »"], ja: ["公益団体", "「文化外交大使館」"] } },
+    { p: "akademiia-arkadiia/", img: "assets/nav/arkadiia.webp", n: {
+      uk: ["Тривимірна гра", "«Академія Аркадія»"], en: ["A game in 3D", "“Academy Arcadia”"],
+      de: ["Spiel in 3D", "„Akademie Arkadien“"], fr: ["Jeu en 3D", "« Académie Arcadie »"], ja: ["3Dの冒険ゲーム", "「アカデミー・アルカディア」"] } },
     { p: "", img: "assets/nav/cd.webp", d3: "assets/3d-embassy/", n: {
       uk: ["Міжнародна премія", "«Культурна дипломатія»"], en: ["International Award", "“Cultural Diplomacy”"],
       de: ["Internationaler Preis", "„Kulturdiplomatie“"], fr: ["Prix international", "« Diplomatie culturelle »"], ja: ["国際賞", "「文化外交」"] } },

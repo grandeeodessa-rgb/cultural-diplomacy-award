@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Академія Аркадія</title>
+<meta name="description" content="Храм, у який входять, щоб стати величнішими. Тривимірна гра-подорож: Платон веде мандрівників шляхами Гермеса, Гіппократа й Дев’яти Муз до орденів."><link rel="canonical" href="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/akademiia-arkadiia/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ГО «Посольство культурної дипломатії»"><meta property="og:locale" content="uk_UA"><meta property="og:url" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/akademiia-arkadiia/"><meta property="og:title" content="Академія Аркадія"><meta property="og:description" content="Храм, у який входять, щоб стати величнішими. Тривимірна гра-подорож: Платон веде мандрівників шляхами Гермеса, Гіппократа й Дев’яти Муз до орденів."><meta property="og:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/akademiia-arkadiia/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/nav/arkadiia.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,500&family=Forum&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f7eed9;--gold:#f0c878;--deep:#0a1436;--line:#c99a4a}
+*{box-sizing:border-box;min-width:0;hyphens:none;overflow-wrap:normal;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--deep);color:var(--ink);font:500 17px/1.5 Alegreya,Georgia,serif;overscroll-behavior:none}
+h1,h2,h3,.f{font-family:Forum,"Palatino Linotype",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}[hidden]{display:none!important}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}a{color:var(--gold)}
+#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#vg{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 52%,#050a2080 110%)}
+#fade{position:fixed;inset:0;background:#fff3d6;opacity:0;pointer-events:none;transition:opacity .55s;z-index:6}#fade.on{opacity:1}
+.btn{min-height:50px;padding:10px 26px;border:1px solid #ffe9b5;border-radius:3px;background:linear-gradient(#f9dc97,#c98f35);color:#241503;font-family:Forum,Georgia,serif;font-size:20px;line-height:1.15;box-shadow:0 2px 0 #7c5314,0 10px 26px #0007,inset 0 1px 0 #fff8;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn:active{transform:translateY(2px);box-shadow:0 0 0 #7c5314,inset 0 1px 0 #fff8}
+.btn.q{background:#0c1a48e6;color:var(--ink);border-color:var(--line);box-shadow:inset 0 0 0 3px #0c1a48,inset 0 0 0 4px #c99a4a55}
+/* початок */
+#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(66px,9vh,90px) 20px clamp(20px,5vh,48px);text-align:center;z-index:5;background:linear-gradient(#081030b8,transparent 34%,transparent 62%,#081030d9);transition:opacity .7s}
+#start h1{font-size:clamp(42px,11vw,84px);color:#ffe3a3;text-shadow:0 2px 18px #000a}
+#start p{margin:8px auto 0;max-width:min(60ch,86vw);text-wrap:balance;font-size:19px;text-shadow:0 1px 8px #000}#start small{display:block;max-width:44ch;margin:14px auto 0;font-size:15px;opacity:.9;text-shadow:0 1px 6px #000}
+#who{display:flex;gap:12px;justify-content:center;margin:8px 0 14px;opacity:0;transition:opacity .6s}#who.rd{opacity:1}#ask{width:max-content;margin:0 auto;padding:5px 34px;font:400 21px/1.2 Forum,Georgia,serif;color:#ffe3a3;background:linear-gradient(90deg,transparent,#0b1740e0 18%,#0b1740e0 82%,transparent)}
+#who button{width:clamp(96px,18.5vh,170px);padding:0 0 8px;border:1px solid #c99a4a99;border-radius:90px 90px 3px 3px;overflow:hidden;background:#0b1740e6;font:400 18px/1.2 Forum,Georgia,serif;transition:border-color .25s,box-shadow .25s,color .25s}
+#who img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;margin-bottom:7px;filter:brightness(.72);transition:filter .25s}#who [aria-pressed=true]{border-color:#ffe3a3;color:#ffe3a3;box-shadow:0 0 0 2px #f0c878,0 0 34px #ffc65a88}#who [aria-pressed=true] img,#who button:hover img{filter:none}#go:disabled{filter:saturate(.35) brightness(.8);cursor:default}
+.sx{display:flex;gap:8px;flex-wrap:wrap}.sx [aria-pressed=true]{background:linear-gradient(#f9dc97,#c98f35);color:#241503;border-color:#ffe9b5}
+@media(max-height:520px){#start{padding:56px 16px 12px}#start h1{font-size:32px}#start p{font-size:16px;margin-top:2px}#start small,#ask{display:none}#who{margin:4px 0 8px}#who button{width:92px;font-size:15px}#start .btn{min-height:44px;font-size:18px}}
+/* рядок угорі */
+#top{position:fixed;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:10px 12px;z-index:4;pointer-events:none}
+#top>*{pointer-events:auto;flex:none}.ic{height:44px;min-width:44px;padding:0 12px;border:1px solid #c99a4a99;border-radius:3px;background:#0b1740d0;font-family:Forum,Georgia,serif;font-size:16px;white-space:nowrap}
+.ic.off{opacity:.55}#seals{margin-left:auto;display:flex;gap:4px;border:0;background:none;padding:0}#seals img{width:clamp(24px,7.6vw,42px);height:42px;object-fit:contain;filter:grayscale(1) brightness(.5);opacity:.75;transition:.8s}#seals img.on{filter:drop-shadow(0 0 7px #ffc65a);opacity:1}
+#goal{position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:3;padding:5px 16px;background:linear-gradient(90deg,transparent,#0b1740d9 18%,#0b1740d9 82%,transparent);font-size:16px;width:max-content;max-width:94vw;text-align:center;pointer-events:none}
+#msg{position:fixed;top:21%;left:50%;transform:translate(-50%,8px);opacity:0;transition:.35s;font:400 clamp(26px,7vw,42px)/1.1 Forum,Georgia,serif;color:#ffe3a3;text-shadow:0 2px 14px #000,0 0 4px #000;z-index:4;pointer-events:none;text-align:center;width:92vw}#msg.on{opacity:1;transform:translate(-50%,0)}
+.tag{position:fixed;left:0;top:0;padding:3px 11px;background:#0b1740c9;border:1px solid #c99a4a88;border-radius:2px;font:400 16px/1.25 Forum,Georgia,serif;white-space:nowrap;pointer-events:none;z-index:2;will-change:transform}.tag.on{background:#f3cd80;color:#241503}
+#act{position:fixed;left:0;right:0;bottom:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 14px;z-index:4;pointer-events:none}#act>*{pointer-events:auto}
+#joy{position:fixed;width:104px;height:104px;margin:-52px;border-radius:50%;border:1px solid #ffe3a388;background:#0b174055;pointer-events:none;z-index:3}#joy i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0c2,#c98f35)}
+/* мова */
+#say{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(700px,calc(100vw - 20px));max-height:64vh;overflow:auto;z-index:5;background:linear-gradient(#0f1f58f5,#081034fa);border:1px solid var(--line);box-shadow:inset 0 0 0 4px #0b1642,inset 0 0 0 5px #c99a4a66,0 18px 50px #000a;padding:16px 18px 18px 112px;border-radius:3px;min-height:132px}
+#say .por{position:absolute;left:14px;top:16px;width:84px;height:100px;object-fit:cover;border:1px solid var(--line);border-radius:42px 42px 3px 3px;background:#16296b}
+#say h2{font-size:23px;color:var(--gold)}#say p{margin:5px 0 12px;font-size:18px;line-height:1.42}#say .r{display:flex;justify-content:flex-end}
+#say .btn{min-height:46px}#ops{display:grid;gap:8px;margin-left:-94px}#ops button{min-height:50px;padding:9px 16px;text-align:left;border:1px solid #c99a4a99;border-radius:3px;background:#16296b;font-size:17px;line-height:1.3}#ops button:hover{background:#1f388c}#ops .ok{background:linear-gradient(#f9dc97,#c98f35);color:#241503}#ops .no{opacity:.45}
+/* нагорода */
+#aw{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 16px 18px;text-align:center;overflow:auto;background:radial-gradient(circle at 50% 34%,#ffc75a3d,#0a1436c7 58%,#070d28ee)}
+#aw .j{position:relative;width:min(74vw,42vh,430px);aspect-ratio:1;flex:none;margin:4px 0 6px}#aw .j img{width:100%;height:100%;object-fit:contain;display:block}
+#aw .ry{position:absolute;inset:-34%;border-radius:50%;background:repeating-conic-gradient(#ffd98033 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(#000 20%,transparent 68%);mask:radial-gradient(#000 20%,transparent 68%);animation:sp 50s linear infinite;pointer-events:none}@keyframes sp{to{transform:rotate(360deg)}}
+#aw h2{font-size:clamp(23px,6vw,36px);color:#ffe3a3;max-width:24ch;margin:0 auto}#aw .k{color:var(--gold);font-size:17px}#aw p{margin:4px auto;max-width:52ch;font-size:17.5px;line-height:1.4}#aw .n{font-size:15px;opacity:.88}.rw{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+/* вінець */
+#cr{position:fixed;inset:0;z-index:7;overflow:auto;background:#070d28e8;display:flex;padding:14px}#cr>div{margin:auto;width:min(620px,100%);background:linear-gradient(160deg,#fffaf0,#efe0c0);color:#2a1a08;border:1px solid #a87726;box-shadow:inset 0 0 0 7px #f8eed8,inset 0 0 0 9px #b98a35,0 20px 60px #000;padding:34px clamp(20px,6vw,48px) 26px;text-align:center}
+#cr h2{font-size:clamp(27px,7vw,42px);color:#7c4f0c}#cr input{width:100%;margin:14px 0 4px;padding:6px;border:0;border-bottom:1px solid #b98a35;background:none;text-align:center;font:400 clamp(25px,6.4vw,36px)/1.2 Forum,Georgia,serif;color:#1b2c74;border-radius:0}#cr input::placeholder{color:#1b2c7488}
+#cr .o{display:flex;justify-content:center;gap:10px;margin:16px 0 8px}#cr .o img{width:27%;max-width:118px;aspect-ratio:1;object-fit:contain}#cr small{display:block;font-size:14px;margin:8px 0 14px}
+/* план */
+#pl{position:fixed;inset:0;z-index:8;overflow:auto;background:linear-gradient(#0d1c52,#081034)}#pl>div{max-width:1040px;margin:auto;padding:18px 16px 40px}#pl header{display:flex;gap:12px;align-items:center;justify-content:space-between}#pl h2{font-size:34px;color:#ffe3a3}#pl h3{font-size:25px;color:var(--gold);margin:26px 0 12px}
+#pl .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}#pl .w>div{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;align-items:center;padding:14px;background:#12246a;border:1px solid #c99a4a77}#pl .w img{width:92px;height:92px;object-fit:contain;grid-row:1/3}#pl .w b{font:400 21px/1.12 Forum,Georgia,serif;align-self:end}#pl .w span{font-size:15.5px;line-height:1.3;align-self:start}#pl .w .rw{grid-column:1/3;justify-content:flex-start}#pl .w .btn{font-size:17px;min-height:44px;padding:6px 16px}
+#pl .c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 26px}#pl .c b{display:block;font:400 21px/1.2 Forum,Georgia,serif;color:#ffe3a3}#pl .c p{margin:2px 0 0;font-size:16.5px;line-height:1.42}
+@media(max-width:420px){#say{padding-left:94px}#say .por{width:70px;height:88px;left:12px}#ops{margin-left:-78px}#pl h2{font-size:29px}.ic{padding:0 8px;font-size:15px}#top{gap:5px;padding:10px 8px}#seals{gap:2px}}
+</style></head><body>
+<canvas id="gl" aria-label="Храм Академії Аркадія"></canvas><div id="vg"></div>
+<div id="start"><div><h1 data-t="title">Академія Аркадія</h1><p data-t="sub">Храм, у який входять, щоб стати величнішими</p></div><div><div id="ask" data-t="who">Хто вирушає в путь?</div><div id="who"><button data-s="f" aria-pressed="false"><img alt=""><span>Мандрівниця</span></button><button data-s="m" aria-pressed="false"><img alt=""><span>Мандрівник</span></button></div><button class="btn" id="go" disabled>Запалюємо світильники…</button><small data-t="how">Ведіть пальцем по екрану, щоб іти, або торкніться місця, куди прямувати. На комп’ютері працюють стрілки.</small></div></div>
+<div id="top"><button class="ic" id="bPlan" data-t="plan">План храму</button><button class="ic" id="bLang">УКР | ENG</button><button class="ic" id="bSnd" data-t="sound">Звук</button><button id="seals" aria-label="Печаті"><img src="o-h.webp" alt="" data-k="h"><img src="o-a.webp" alt="" data-k="a"><img src="o-m.webp" alt="" data-k="m"></button></div>
+<div id="goal" hidden></div><div id="msg" role="status"></div><div id="tags"></div><div id="joy" hidden><i></i></div><div id="act"></div>
+<div id="say" hidden><img class="por" alt=""><h2></h2><p></p><div id="ops"></div><div class="r"><button class="btn" id="nx"></button></div></div>
+<div id="aw" hidden></div><div id="cr" hidden></div><div id="pl" hidden></div><div id="fade"></div>
+<script src="texts.js?v=202612212300"></script><script src="jewel3d.js?v=202612212300"></script><script src="engine.js?v=202612212300"></script><script src="world.js?v=202612212300"></script><script src="models.js?v=202612212300"></script><script src="game.js?v=202612212300"></script>
+</body></html>
