@@ -475,3 +475,4 @@ html{background:linear-gradient(180deg,#0d5f80,#083f63 45%,#03142b)!important}bo
 .dpl{padding:0;cursor:zoom-in;flex:none}.dpl img{width:calc(var(--u)*21);height:auto;display:block;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .prose .mx .fl{font-size:.94em}.toc.many li a{font-size:calc(var(--u)*3.8)!important;line-height:1.08}.toc.many ol{margin-top:calc(var(--u)*1)}.toc.many li a{padding:0}
 .nom{padding-top:calc(var(--u)*6)!important}.nom .npx{width:calc(var(--u)*27)}.nom .ph{width:calc(var(--u)*19);height:calc(var(--u)*19);margin-bottom:calc(var(--u)*1)}.ode .medal{width:calc(var(--u)*14)!important;height:calc(var(--u)*14)!important}
+.npb{position:relative;padding:0}.npb .kvc{position:absolute;inset:0;width:100%;height:100%;border:1px solid var(--gold)}
