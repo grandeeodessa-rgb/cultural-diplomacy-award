@@ -8,31 +8,31 @@
   var FBT = { uk: ["Ми у Facebook", "Підписуйтеся →"], en: ["Follow us on Facebook", "Follow →"], de: ["Wir auf Facebook", "Folgen →"], fr: ["Suivez-nous sur Facebook", "Suivre →"], ja: ["Facebook", "フォロー →"] };
   var FBI = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M14 8.5V6.8c0-.8.5-1 1-1h2.4V2.2L14.1 2C10.9 2 10 4.3 10 6.3v2.2H7.6v3.7H10V22h4v-9.8h3l.5-3.7H14z"/></svg>';
   var SITES = [
-    { p: "embassy/", img: "assets/nav/embassy.webp", n: {
+    { p: "embassy/", img: "assets/nav/embassy.webp", d3: "assets/3d-embassy/", bg: "n", n: {
       uk: ["Громадська організація", "«Посольство культурної дипломатії»"], en: ["Public organization", "“Embassy of Cultural Diplomacy”"],
       de: ["Gemeinnützige Organisation", "„Botschaft der kulturellen Diplomatie“"], fr: ["Organisation publique", "« Ambassade de la diplomatie culturelle »"], ja: ["公益団体", "「文化外交大使館」"] } },
-    { p: "", img: "assets/nav/cd.webp", n: {
+    { p: "", img: "assets/nav/cd.webp", d3: "assets/3d-embassy/", n: {
       uk: ["Міжнародна премія", "«Культурна дипломатія»"], en: ["International Award", "“Cultural Diplomacy”"],
       de: ["Internationaler Preis", "„Kulturdiplomatie“"], fr: ["Prix international", "« Diplomatie culturelle »"], ja: ["国際賞", "「文化外交」"] } },
-    { p: "order-golden-star/", img: "assets/nav/gs.webp", n: {
+    { p: "order-golden-star/", img: "assets/nav/gs.webp", d3: "order-golden-star/3d/", n: {
       uk: ["Всесвітній орден Золотої Зірки", "культурної дипломатії"], en: ["World Order of the Golden Star", "of Cultural Diplomacy"],
       de: ["Weltorden des Goldenen Sterns", "der kulturellen Diplomatie"], fr: ["Ordre mondial de l’Étoile d’or", "de la diplomatie culturelle"], ja: ["文化外交", "黄金の星世界勲章"] } },
     { p: "order-credo/", img: "assets/nav/credo.webp", d3: "order-credo/3d/", n: {
       uk: ["Всесвітній орден Золотої Зірки", "«Кредо»"], en: ["World Order of the Golden Star", "“Credo”"],
       de: ["Weltorden des Goldenen Sterns", "„Credo“"], fr: ["Ordre mondial de l’Étoile d’or", "« Credo »"], ja: ["黄金の星世界勲章", "「クレド」"] } },
-    { p: "velich-zhinky-ukrainy/", img: "assets/nav/velich.webp", n: {
+    { p: "velich-zhinky-ukrainy/", img: "assets/nav/velich.webp", d3: "velich-zhinky-ukrainy/3d/", bg: "n", n: {
       uk: ["Міжнародна премія", "«Велич Жінки України»"], en: ["International Award", "“Greatness of the Woman of Ukraine”"],
       de: ["Internationaler Preis", "„Größe der Frau der Ukraine“"], fr: ["Prix international", "« Grandeur de la femme d’Ukraine »"], ja: ["国際賞", "「ウクライナ女性の偉大さ」"] } },
-    { p: "order-hippocrates/", img: "assets/nav/hip.webp", n: {
+    { p: "order-hippocrates/", img: "assets/nav/hip.webp", d3: "order-hippocrates/3d/", n: {
       uk: ["Всесвітній орден Гіппократа", "«Гранд Доктор»"], en: ["World Order of Hippocrates", "“Grand Doctor”"],
       de: ["Weltorden des Hippokrates", "„Grand Doctor“"], fr: ["Ordre mondial d’Hippocrate", "« Grand Doctor »"], ja: ["ヒポクラテス世界勲章", "「グランドドクター」"] } },
-    { p: "grandy-odesy/", img: "assets/nav/go.webp", n: {
+    { p: "grandy-odesy/", img: "assets/nav/go.webp", d3: "grandy-odesy/3d/", n: {
       uk: ["Всесвітній орден", "«Гранди Одеси»"], en: ["World Order", "“Grandees of Odessa”"],
       de: ["Weltorden", "„Grandees of Odessa“"], fr: ["Ordre mondial", "« Grandees of Odessa »"], ja: ["世界勲章", "「オデッサのグランディ」"] } },
-    { p: "order-nine-muses/", img: "assets/nav/muses.webp", n: {
+    { p: "order-nine-muses/", img: "assets/nav/muses.webp", d3: "order-nine-muses/3d/", bg: "s", n: {
       uk: ["Геральдичний орден", "Дев'яти Муз"], en: ["Heraldic Order", "of the Nine Muses"],
       de: ["Heraldischer Orden", "der Neun Musen"], fr: ["Ordre héraldique", "des Neuf Muses"], ja: ["九人のミューズ", "紋章勲章"] } },
-    { p: "cultural-diplomat/", img: "assets/nav/sign.webp", n: {
+    { p: "cultural-diplomat/", img: "assets/nav/sign.webp", d3: "cultural-diplomat/3d/", bg: "n", n: {
       uk: ["Почесний знак", "«Культурний дипломат»"], en: ["Badge of Honour", "“Cultural Diplomat”"],
       de: ["Ehrenzeichen", "„Kulturdiplomat“"], fr: ["Insigne d’honneur", "« Diplomate culturel »"], ja: ["名誉章", "「文化外交官」"] } }
   ];
@@ -78,6 +78,7 @@
     ".snv-card.cur{border-color:#d4af5f;background:rgba(212,175,95,.12)}" +
     ".snv-card img{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #d4af5f,0 12px 30px rgba(0,0,0,.5)}" +
     ".snv-m{position:relative;display:block;width:96px;height:96px;border-radius:50%}.snv-m.j3d-on{background:radial-gradient(circle at 50% 40%,#5a0f1c,#22060d 75%);box-shadow:0 0 0 3px #d4af5f,0 12px 30px rgba(0,0,0,.5)}" +
+    ".snv-m.n.j3d-on{background:radial-gradient(circle at 50% 40%,#2a3f7d,#0c1534 75%)}.snv-m.s.j3d-on{background:radial-gradient(circle at 50% 40%,#dff2ff,#6fb6ee 80%)}" +
     ".snv-card .nm{width:100%;min-width:0}" +
     ".snv-card .snv-l{font-size:14px}.snv-card .snv-l.s{font-size:15px;font-weight:700;color:#f0d696}" +
     ".snv-l.h{font:inherit;color:inherit;letter-spacing:inherit}" +
@@ -125,7 +126,7 @@
   var D3 = !/\/(laureates|knyha|orden-knyha|almanakh|biblioteka|planka)\//.test(path);
   function medal(s) {
     var im = '<img src="' + ROOT + s.img + '" alt="" loading="lazy">';
-    return D3 && s.d3 ? '<span class="snv-m" data-jewel3d="' + ROOT + s.d3 + '">' + im + "</span>" : im;
+    return D3 && s.d3 ? '<span class="snv-m ' + (s.bg || "") + '" data-jewel3d="' + ROOT + s.d3 + '">' + im + "</span>" : im;
   }
   function live() {
     if (!D3) return;

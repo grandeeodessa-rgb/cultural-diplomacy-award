@@ -11,16 +11,16 @@ if (window.jewel3d) return;
 var V = ((document.currentScript && document.currentScript.src) || "").split("?")[1] || "";
 var DIST = "3.2", HALF = ".6"; // відстань камери; пів ширини кадру в частках ширини знака
 
-var COMMON = "#version 300 es\nprecision highp float;uniform mat3 uR;uniform vec2 uCen;uniform vec4 uDim;uniform float uAsp;\n" + // uDim: h/w, ширина карти, товщина
+var COMMON = "#version 300 es\nprecision highp float;uniform mat3 uR;uniform vec2 uCen;uniform vec4 uDim;uniform float uAsp;\n" + // uDim: h/w, ширина карти, товщина, висота борту
 "vec4 cam(vec3 p,float n){float d=" + DIST + ";return vec4(p.x*d/" + HALF + ",p.y*d/" + HALF + "*uAsp,(-p.z-n)*1.2*d,d-p.z);}\n" +
 "vec3 pos(vec2 q,float z){return uR*vec3(q.x-uCen.x,(uCen.y-q.y)*uDim.x,z/uDim.y);}\n";
-var VS = COMMON + "in vec3 q;uniform sampler2D uH;uniform float uShell,uN;out vec2 v;out vec3 P;out float k;out float wl;" +
-"void main(){v=q.xy;wl=q.z;float z;if(uShell>.5){k=float(gl_InstanceID)/(uN-1.);z=mix(-uDim.z,1.5,k);}else{k=1.;z=textureLod(uH,q.xy,0.).b*63.75+1.;}" +
-"P=pos(q.xy,z);gl_Position=cam(P,0.);}";
-var FS = "#version 300 es\nprecision highp float;in vec2 v;in vec3 P;in float k;in float wl;uniform sampler2D uC,uM,uH;uniform mat3 uR;uniform vec2 uCen;uniform vec4 uDim;uniform float uShell,uT;uniform vec3 uEdge,uBack;out vec4 o;\n" +
+var VS = COMMON + "in vec3 q;uniform sampler2D uH;uniform float uShell,uN;out vec2 v;out vec3 P;out float k;out float wl;out float zz;" +
+"void main(){v=q.xy;wl=q.z;float z;if(uShell>.5){k=float(gl_InstanceID)/(uN-1.);z=mix(-uDim.z,uDim.w,k);}else{k=1.;z=textureLod(uH,q.xy,0.).b*63.75+1.;if(q.z>2.5)z=-uDim.z;}" +
+"zz=z;P=pos(q.xy,z);gl_Position=cam(P,0.);}";
+var FS = "#version 300 es\nprecision highp float;in vec2 v;in vec3 P;in float k;in float wl;in float zz;uniform sampler2D uC,uM,uH;uniform mat3 uR;uniform vec2 uCen;uniform vec4 uDim;uniform float uShell,uT;uniform vec3 uEdge,uBack;out vec4 o;\n" +
 "float env(vec3 r){float s=.5+.5*r.y;return .25+.55*s+.9*smoothstep(.10,.0,abs(r.x*.8+r.y*.35-.32))+.6*smoothstep(.16,.0,abs(r.x*.9-r.y*.3+.55))+.35*smoothstep(.3,.0,abs(r.y-.75));}\n" +
 "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}\n" +
-"void main(){vec4 hm=texture(uH,v);float a=hm.g;a=clamp((a-.5)/max(fwidth(a),.02)+.5,0.,1.);if(a<.04)discard;" +
+"void main(){vec4 hm=texture(uH,v);float a=hm.g;a=clamp((a-.5)/max(fwidth(a),.02)+.5,0.,1.);if((a<.04&&wl<.5)||(uShell>.5&&zz>1.6&&hm.b*63.75<zz-.5))discard;" +
 "vec3 c=texture(uC,v).rgb,n=texture(uM,v).rgb*2.-1.;vec3 V=normalize(vec3(0,0," + DIST + ")-P);" +
 "if(uShell>.5){" +
  // зворот — гладкий метал
@@ -47,7 +47,7 @@ var SF = "#version 300 es\nprecision highp float;in float b;in float r;out vec4 
 var css = document.createElement("style");
 css.textContent = ".j3d{position:absolute;pointer-events:none;z-index:3;max-width:none}" +
  ".j3d-on{animation:none!important;transform:none!important;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}" +
- ".j3d-on>img{visibility:hidden}.j3d-on>.jw-gloss,.j3d-on>.ss-ov{display:none!important}";
+ ".j3d-on>img{visibility:hidden}.j3d-on>.jw-gloss,.j3d-on>.ss-ov,.j3d-on>.fx,.j3d-on>.flame,.j3d-on>.gem,.j3d-on>.spk,.j3d-on>.sp,.j3d-host .twk{display:none!important}";
 document.head.appendChild(css);
 
 var GL = null, dead = false, lost = 0, items = [], raf = 0, q = 1, slow = 0, seen = 0, prev = 0, maps = {};
@@ -76,6 +76,7 @@ function grid(g, loc, cfg, small) {
   var far = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)), rs = [], cut = (cfg.rings || []).slice().sort(function (a, b) { return a - b; }), i, j;
   for (var r = .01; r < far + step; r += step) if (!cut.some(function (c) { return Math.abs(c - r) < step * .8; })) rs.push([r, 0]);
   cut.forEach(function (c) { rs.push([c - 2.2, 0], [c - 2.2, 1], [c + 1, 1], [c + 1, 0]); });
+  if (cfg.side) rs.push([cfg.side, 0], [cfg.side, 1], [cfg.side, 3], [cfg.side, 0]); // гладкий бік круглої медалі до самого звороту
   rs = rs.map(function (x, n) { return [x[0], x[1], n]; }).sort(function (a, b) { return a[0] - b[0] || a[2] - b[2]; });
   var vt = [], ix = [];
   rs.forEach(function (x) { for (i = 0; i <= S; i++) { var t = i / S * 6.2831853; vt.push((cx + x[0] * Math.cos(t)) / W, (cy + x[0] * Math.sin(t)) / H, x[1]); } });
@@ -146,7 +147,7 @@ function make(host) {
     box.addEventListener("pointerdown", it.down); box.addEventListener("click", it.click, true); box.addEventListener("dragstart", it.nodrag);
     draw(it, performance.now() / 1000);
     if (GL.g.getError()) throw Error("gl");
-    items.push(it); box.classList.add("j3d-on"); host.__j3dItem = it;
+    items.push(it); box.classList.add("j3d-on"); host.classList.add("j3d-host"); host.__j3dItem = it;
     it.io = new IntersectionObserver(function (es) { it.vis = es[es.length - 1].isIntersecting; if (it.vis && !raf) { prev = 0; raf = requestAnimationFrame(loop); } }, { rootMargin: "40px" });
     it.io.observe(host);
   }).catch(function (e) { if (window.console) console.info("jewel3d: звичайна картинка —", e && e.message); });
@@ -156,7 +157,7 @@ function drop(it) {
   if (act === it) act = null;
   if (it.io) it.io.disconnect(); if (it.ro) it.ro.disconnect();
   it.box.removeEventListener("pointerdown", it.down); it.box.removeEventListener("click", it.click, true); it.box.removeEventListener("dragstart", it.nodrag);
-  it.box.classList.remove("j3d-on"); it.cv.remove();
+  it.box.classList.remove("j3d-on"); it.host.classList.remove("j3d-host"); it.cv.remove();
 }
 var act = null;
 addEventListener("pointermove", function (e) {
@@ -184,7 +185,7 @@ function draw(it, t) {
   g.enable(g.DEPTH_TEST); g.depthMask(true); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
   g.disable(g.BLEND); g.enable(g.SAMPLE_ALPHA_TO_COVERAGE);
   it.set.tex.forEach(function (x, i) { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, x); });
-  function common(P) { g.useProgram(P.p); g.uniformMatrix3fv(P.u("uR"), false, R); g.uniform1f(P.u("uAsp"), w / h); g.uniform2f(P.u("uCen"), cfg.center[0], cfg.center[1]); g.uniform4f(P.u("uDim"), ar, cfg.size[0], cfg.depth || 26, 0); g.uniform1i(P.u("uH"), 2); g.uniform1f(P.u("uT"), t); }
+  function common(P) { g.useProgram(P.p); g.uniformMatrix3fv(P.u("uR"), false, R); g.uniform1f(P.u("uAsp"), w / h); g.uniform2f(P.u("uCen"), cfg.center[0], cfg.center[1]); g.uniform4f(P.u("uDim"), ar, cfg.size[0], cfg.depth || 26, cfg.lift || 1.5); g.uniform1i(P.u("uH"), 2); g.uniform1f(P.u("uT"), t); }
   var A = X.A; common(A); g.uniform1i(A.u("uC"), 0); g.uniform1i(A.u("uM"), 1); g.uniform1f(A.u("uN"), N);
   g.uniform3f(A.u("uEdge"), ed[0], ed[1], ed[2]); g.uniform3f(A.u("uBack"), bk[0], bk[1], bk[2]);
   g.uniform1f(A.u("uShell"), 0); g.bindVertexArray(mesh.o); g.drawElements(g.TRIANGLES, mesh.n, g.UNSIGNED_INT, 0);

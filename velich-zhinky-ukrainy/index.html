@@ -100,6 +100,7 @@ p{margin:0 0 14px}a{color:inherit}
 .medal{position:relative;aspect-ratio:1;display:grid;place-items:center}
 .medal::before{content:"";position:absolute;inset:-6%;background:repeating-conic-gradient(from 0deg,rgba(201,151,63,.28) 0 2deg,transparent 2deg 12deg);border-radius:50%;mask:radial-gradient(circle,transparent 38%,#000 46%,transparent 70%);animation:spin 90s linear infinite}
 .medal::after{content:"";position:absolute;inset:12%;border-radius:50%;box-shadow:0 24px 60px rgba(28,44,124,.25),0 0 90px rgba(240,206,128,.45)}
+.medal.j3d-host::after{box-shadow:none;background:radial-gradient(circle,rgba(240,206,128,.42),rgba(240,206,128,0) 70%);inset:-4%}
 .medal img{position:relative;z-index:1;width:86%;height:auto;clip-path:circle(46.5%)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.medal{order:-1;max-width:380px;width:100%;margin:0 auto}}
@@ -115,7 +116,7 @@ p{margin:0 0 14px}a{color:inherit}
         <a class="btn ghost" href="https://www.facebook.com/share/p/1ELuSigNn6/" target="_blank" rel="noopener">Відео нагородження</a>
       </div>
     </div>
-    <div class="medal" data-jewel="sweep tilt view" data-jewel-label="medal" data-jewel-btn="overlay" data-jewel-foil=".hero h1 em" data-jewel-foil-light><img src="medal.jpg" alt="Медаль Міжнародної премії «Велич Жінки України»: золота жіноча постать на тлі тризуба, пшеничних колосків і синьої емалі" width="900" height="900"><span class="twk" style="left:49.7%;top:30.4%;--tw:36%"><i></i></span></div>
+    <div class="medal" data-jewel3d="3d/" data-jewel3d-fit=".9" data-jewel="sweep tilt view" data-jewel-label="medal" data-jewel-btn="overlay" data-jewel-foil=".hero h1 em" data-jewel-foil-light><img src="medal.jpg" alt="Медаль Міжнародної премії «Велич Жінки України»: золота жіноча постать на тлі тризуба, пшеничних колосків і синьої емалі" width="900" height="900"><span class="twk" style="left:49.7%;top:30.4%;--tw:36%"><i></i></span></div>
   </div>
 </section>
 
@@ -578,9 +579,10 @@ if(document.fonts)document.fonts.ready.then(fitAll);
 })();
 </script>
 <script src="../assets/hymn.js"></script>
-<script src="../assets/jewel.js?v=202612151900"></script>
+<script src="../assets/jewel.js?v=202612211715"></script>
 <script src="../assets/stone-sparkle.js?v=202612151900"></script>
-<script src="../assets/sites-nav.js?v=202612171320"></script>
+<script src="../assets/jewel3d.js?v=202612211715"></script>
+<script src="../assets/sites-nav.js?v=202612211715"></script>
 <script>
 /* мова сторінки: УКР (основна) | ENG — словник i18n-en.js вантажиться лише після вибору англійської */
 (function(){
