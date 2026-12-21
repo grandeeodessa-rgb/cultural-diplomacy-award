@@ -43,10 +43,17 @@ float B=exp(-pow((u.x+u.y*.45-mod(t*.11,2.3)+.4)/.2,2.));c*=1.+k*b*B*vec3(1.15,1
 float D=lamp.w>0.?1.-smoothstep(0.,lamp.z,length((u-lamp.xy)*vec2(ar,1.))):0.;c*=1.+k*lamp.w*D*(.55+.3*sin(t*1.3)+.15*sin(t*3.1));
 if(m>0.){vec2 G=u*vec2(ar,1.)*64.,i=floor(G),r=fract(G)-.5;float a=h(i);c+=k*m*step(.94,a)*pow(max(sin(t*1.2+a*400.),0.),30.)*smoothstep(.4,0.,length(r))*.8*vec3(1.,.86,.5);}
 gl_FragColor=vec4(c,1.);}`;
-let cv=null,gl=null,U={},cur=null,t0=0,last=0,dead=false,get=null;
+/* рух малих картин номінацій (ті самі позначення, що й у KART) */
+const NFX={n0:{f:[.55,.3],b:.22},n1:{f:[.45,.42],b:.12,lamp:[.3,.3,.5,.22]},n2:{f:[.5,.5],b:.18,lamp:[.72,.5,.35,.16]},n3:{f:[.55,.4],b:.2,l:[[.1,.33,.12,.2]]},n4:{f:[.5,.5],b:.22},
+n5:{f:[.6,.45],s:.3,b:.2,e:[[.17,.3,.07,.34]],l:[[.24,.88,.2,.14]]},n6:{f:[.5,.42],b:.2},n8:{f:[.45,.42],b:.1,lamp:[.05,.28,.55,.32]},n11:{f:[.5,.42],b:.12,l:[[.12,.62,.17,.25],[.84,.2,.18,.22]]},
+n7:{f:[.42,.5],lamp:[.07,.36,.42,.55]},n9:{f:[.55,.42],b:.2},n10:{f:[.52,.66],w:[.8,1,1],g:1.7,s:.66,e:[[.33,.62,.12,.31],[.72,.86,.12,.07]],lamp:[.5,.6,.42,.26]},
+n12:{f:[.62,.42],w:[.35,1,.42],g:.5,s:.32,b:.1,l:[[.74,.8,.3,.24]]},n13:{f:[.55,.45],w:[.34,1,1],g:.7,e:[[.55,.45,.42,.13],[.02,.92,.09,.2]],b:.14},n14:{f:[.5,.4],b:.2},
+n15:{f:[.5,.45],b:.18,l:[[.45,.1,.3,.12]]},n16:{f:[.5,.5],b:.18},n17:{f:[.5,.4],b:.12},n18:{f:[.5,.62],b:.16,lamp:[.52,.42,.14,.3]},n19:{f:[.45,.42],b:.1,lamp:[.08,.32,.55,.32]}};
+const spec=k=>window.KART[k]||(NFX[k]&&{ar:4/3,fx:NFX[k]});
+let cv=null,gl=null,U={},dead=false,get=null,last=0,slow=0,skip=false;const on=new Map();
 function init(){
-  cv=document.createElement("canvas");cv.className="kvc";cv.setAttribute("aria-hidden","true");
-  gl=cv.getContext("webgl",{alpha:false,antialias:false,preserveDrawingBuffer:true,powerPreference:"low-power"});
+  cv=document.createElement("canvas");
+  gl=cv.getContext("webgl",{alpha:false,antialias:false,powerPreference:"low-power"});
   if(!gl){dead=true;return;}
   const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o));return o;};
   const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);
@@ -54,28 +61,35 @@ function init(){
   gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const a=gl.getAttribLocation(p,"p");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
   ["t","g","s","b","m","ar","f","w","e","l","lamp"].forEach(n=>U[n]=gl.getUniformLocation(p,n));
-  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
-  [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,...q));
-  cv.addEventListener("webglcontextlost",()=>{dead=true;cv.remove();});
+  cv.addEventListener("webglcontextlost",()=>{dead=true;on.forEach(o=>o.c.remove());on.clear();});
 }
+const pad=a=>{const r=[];for(let i=0;i<2;i++) r.push(...((a||[])[i]||[0,0,0,0]));return r;};
 function take(im){
-  const K=KART[im.dataset.k],x=K.fx,pad=(a,n)=>{const r=[];for(let i=0;i<n;i++) r.push(...((a||[])[i]||[0,0,0,0]));return r;};
-  cur=im;t0=performance.now();
+  const K=spec(im.dataset.k),d=Math.min(2,window.devicePixelRatio||1),c=document.createElement("canvas"),x=gl.createTexture();
+  c.className="kvc";c.setAttribute("aria-hidden","true");
+  c.width=Math.max(2,Math.min(im.naturalWidth,Math.round(im.clientWidth*d)));c.height=Math.round(c.width/K.ar);
+  gl.bindTexture(gl.TEXTURE_2D,x);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,...q));
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
-  gl.uniform1f(U.g,x.g||0);gl.uniform1f(U.s,x.s||0);gl.uniform1f(U.b,x.b||0);gl.uniform1f(U.m,x.m||0);gl.uniform1f(U.ar,K.ar);
-  gl.uniform2fv(U.f,x.f);gl.uniform3fv(U.w,x.w?[x.w[0],x.w[1],x.w[2]]:[0,0,0]);gl.uniform4fv(U.e,pad(x.e,2));gl.uniform4fv(U.l,pad(x.l,2));gl.uniform4fv(U.lamp,x.lamp||[0,0,0,0]);
-  const d=Math.min(2,window.devicePixelRatio||1),W=Math.max(2,Math.min(im.naturalWidth,Math.round(im.clientWidth*d)));
-  cv.width=W;cv.height=Math.round(W/K.ar);gl.viewport(0,0,cv.width,cv.height);
-  draw(t0);im.after(cv);
+  if(cv.width<c.width) cv.width=c.width;if(cv.height<c.height) cv.height=c.height;
+  const o={c,x,K,t:0,q:c.getContext("2d",{alpha:false})};on.set(im,o);draw(o);im.after(c);
 }
-const draw=now=>{gl.uniform1f(U.t,(now-t0)/1000);gl.drawArrays(gl.TRIANGLES,0,3);};
+function drop(im){const o=on.get(im);o.c.remove();gl.deleteTexture(o.x);on.delete(im);}
+function draw(o){
+  const x=o.K.fx,w=o.c.width,h=o.c.height;gl.viewport(0,0,w,h);gl.bindTexture(gl.TEXTURE_2D,o.x);
+  gl.uniform1f(U.t,o.t);gl.uniform1f(U.g,x.g||0);gl.uniform1f(U.s,x.s||0);gl.uniform1f(U.b,x.b||0);gl.uniform1f(U.m,x.m||0);gl.uniform1f(U.ar,o.K.ar);
+  gl.uniform2fv(U.f,x.f);gl.uniform3fv(U.w,x.w||[0,0,0]);gl.uniform4fv(U.e,pad(x.e));gl.uniform4fv(U.l,pad(x.l));gl.uniform4fv(U.lamp,x.lamp||[0,0,0,0]);
+  gl.drawArrays(gl.TRIANGLES,0,3);o.q.drawImage(cv,0,cv.height-h,w,h,0,0,w,h);
+}
+/* до 60 кадрів за секунду; якщо телефон не встигає, рівні 30 */
 function loop(now){
   if(dead) return; requestAnimationFrame(loop);
-  if(now-last<30||document.hidden||(box&&box.classList.contains("on"))) return; last=now;
-  const im=get&&get(); if(im===undefined) return;              /* undefined — аркуш гортається, null — картини немає */
-  if(!im){ if(cur){cur=null;cv.remove();} return; }
-  if(!im.complete||!im.naturalWidth) return;
-  if(im!==cur||!cv.isConnected) take(im); else draw(now);
+  const dt=now-last;if(slow>40){skip=!skip;if(skip) return;}
+  last=now;if(document.hidden||isOn()) return;
+  if(slow<=40) slow=dt>24&&dt<200?slow+1:Math.max(0,slow-1);
+  const ims=get(); if(ims===undefined) return;                 /* undefined — аркуш гортається */
+  for(const im of [...on.keys()]) if(!ims.includes(im)||!on.get(im).c.isConnected) drop(im);
+  for(const im of ims){ if(!im.complete||!im.naturalWidth||!spec(im.dataset.k)) continue;
+    const o=on.get(im); if(!o) take(im); else{o.t+=Math.min(dt,50)/1000;draw(o);} }
 }
 function run(fn){ const first=!get; get=fn; if(first){ try{init();}catch(e){dead=true;} if(!dead) requestAnimationFrame(loop); } }
 
@@ -124,5 +138,5 @@ function show(src,cap){
 }
 function close(){if(!isOn()) return;box.classList.remove("on");if(back&&back.focus) back.focus({preventScroll:true});}
 const cap=k=>{const q=KART[k][en()?"en":"uk"];return `${q[0]}. ${q[1]}. ${q[2]}. ${q[3][0].toUpperCase()+q[3].slice(1)}`;};
-window.KV={run,show,close,isOn,cap,frame(t){if(cur){gl.uniform1f(U.t,t);gl.drawArrays(gl.TRIANGLES,0,3);}return !!cur;},get dead(){return dead;}};
+window.KV={run,show,close,isOn,cap,has:k=>!!spec(k),get live(){return on.size;},frame(t){on.forEach(o=>{o.t=t;draw(o);});return on.size;},get dead(){return dead;}};
 })();

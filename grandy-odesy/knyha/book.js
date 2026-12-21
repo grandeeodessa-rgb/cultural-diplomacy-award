@@ -80,7 +80,7 @@ paper("prose sym",`<h3>${A("Серце знака","The heart of the insignia")}
 mark("vidznaky",X.aw.h[N]);
 paper("prose sym",`<h3>${X.aw.h[N]}</h3><i class="orn"></i><div class="aw2">${medal}<button type="button" class="dpl" data-pic="diplom.jpg" data-cap="${A("Диплом лауреата","The Laureate's Diploma")}"><img data-src="diplom.jpg" width="1240" height="1754" alt="${A("Диплом лауреата","The Laureate's Diploma")}"></button></div><p class="first">${X.aw.p[N]}</p><dl>${X.aw.l.map(q=>`<dt>${q[N][0]}</dt><dd>${q[N][1]}</dd>`).join("")}</dl>`,"vidznaky");
 mark("nominatsii",A("Двадцять номінацій","Twenty nominations"));
-for(let i=0;i<20;i+=2) paper("nom",[i,i+1].map(j=>`<div class="nn">${KART_NOMS[j]?`<button type="button" class="npb" data-pic="n${j}.jpg" data-cap="${KART_NOMS[j][N]}" aria-label="${A("Збільшити картину","Enlarge the picture")}"><img class="npx" data-src="n${j}.jpg" alt="${KART_NOMS[j][N]}"></button><small class="npc">${KART_NOMS[j][N]}</small>`:`<div class="ph">${GO.icon(j)}</div>`}<h3 class="ln">${G.noms[j][1+N][0]}</h3><p>${G.noms[j][1+N][1]}</p><p class="v">${G.noms[j][1+N][2]}</p></div>`).join('<i class="orn"></i>'),"nominatsii");
+for(let i=0;i<20;i+=2) paper("nom",[i,i+1].map(j=>`<div class="nn">${KART_NOMS[j]?`<button type="button" class="npb" data-pic="n${j}.jpg" data-cap="${KART_NOMS[j][N]}" aria-label="${A("Збільшити картину","Enlarge the picture")}"><img class="npx" data-k="n${j}" data-src="n${j}.jpg" alt="${KART_NOMS[j][N]}"></button><small class="npc">${KART_NOMS[j][N]}</small>`:`<div class="ph">${GO.icon(j)}</div>`}<h3 class="ln">${G.noms[j][1+N][0]}</h3><p>${G.noms[j][1+N][1]}</p><p class="v">${G.noms[j][1+N][2]}</p></div>`).join('<i class="orn"></i>'),"nominatsii");
 mark("medyky",A("Люди в білих халатах","The people in white coats"));KP("doc","medyky",A("Руки, що рятують","Healing hands"));
 paper("prose",pr(X.me.h[N],X.me.p.map(q=>q[N])),"medyky");
 mark("zasluhy",X.cr.h[N]);KP("lib","zasluhy",A("Скарбниця мудрості","A treasury of wisdom"));
@@ -287,7 +287,7 @@ function makeTurner(i){
     sg.style.width=w+"px"; sg.style.left=(j===0?0:prevW)+"px";
     const cw=w+(last?0:1.5);
     const mk=(face,cls,off)=>{const c=document.createElement("div");c.className="sf "+cls;c.style.width=cw+"px";
-      const cl=face.cloneNode(true);const c0=face.querySelector(".kvc"),c1=cl.querySelector(".kvc");if(c0&&c1){try{c1.getContext("2d").drawImage(c0,0,0);}catch(e){c1.remove();}}cl.style.width=pw+"px";cl.style.left=off+"px";c.appendChild(cl);
+      const cl=face.cloneNode(true);const c0=face.querySelectorAll(".kvc");cl.querySelectorAll(".kvc").forEach((q,n)=>{try{q.getContext("2d").drawImage(c0[n],0,0);}catch(e){q.remove();}});cl.style.width=pw+"px";cl.style.left=off+"px";c.appendChild(cl);
       const sh=document.createElement("i");sh.className="sh";c.appendChild(sh);sg.appendChild(c);return sh;};
     const shF=mk(fF,"f",-a*pw), shB=mk(fB,"b",-(1-b)*pw-(cw-w));
     if(hard){const e=document.createElement("div");e.className="edge";sg.appendChild(e);const e2=document.createElement("div");e2.className="edge top";sg.appendChild(e2);const e3=document.createElement("div");e3.className="edge bot";sg.appendChild(e3);}
@@ -527,7 +527,7 @@ const closeLb=()=>KV.close();
 __S.signal.addEventListener("abort",()=>{stopVid();closeLb();});
 /* оживлення: лише картина на відкритій сторінці */
 KV.run(()=>{ if(busy||drag) return undefined; const f=single?[sheets[k]&&sheets[k].children[0]]:[sheets[k-1]&&sheets[k-1].children[1],sheets[k]&&sheets[k].children[0]];
-  for(const x of f){const im=x&&x.querySelector(".kf img[src]"); if(im) return im;} return null; });
+  return f.flatMap(x=>x?[...x.querySelectorAll(".kf img[src],.npb img[src]")]:[]); });
 
 /* ---------- зображення поблизу ---------- */
 function loadNear(){

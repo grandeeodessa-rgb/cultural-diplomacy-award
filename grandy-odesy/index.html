@@ -302,10 +302,10 @@ ac.resume();g.gain.setTargetAtTime(on?.7:0,ac.currentTime,.8)};
 <script>document.addEventListener("click",e=>{const b=e.target.closest("#blank,#zoom");if(!b)return;const d=document.querySelector("#dlg");d.querySelector("img").src=b.id==="blank"?"diplom.jpg":"gramota.jpg";if(!d.open)d.showModal()},true)</script>
 <script src="../assets/sites-nav.js?v=202612171320"></script>
 <!-- картини: м'яке оживлення відкритої картини й збільшення дотиком (спільний файл з альманахом) -->
-<style>.kvw{position:relative;display:block;width:100%;height:100%;cursor:zoom-in}.kvw .kvc{position:absolute;left:0;top:0;width:100%;object-fit:cover;pointer-events:none}.pic .kvw .kvc{height:100%;object-position:50% 58%}.por .kvw .kvc{height:100%}.pic .kvw{height:auto}.np{cursor:zoom-in}.kvw:focus-visible,.np:focus-visible{outline:2px solid #f8e3a6;outline-offset:4px}</style>
-<script src="knyha/kartyny.js?v=202612211645"></script>
-<script>{const im=()=>[...document.querySelectorAll(".pic img,.por img")].filter(i=>{const k=(i.getAttribute("src")||"").replace(/\.jpg.*/,"");if(!window.KART[k])return false;if(!i.dataset.k){i.dataset.k=k;const w=document.createElement("span");w.className="kvw";w.tabIndex=0;w.setAttribute("role","button");i.before(w);w.append(i)}return true});
-let c=null,n=0;KV.run(()=>{const t=performance.now();if(t<n)return c;n=t+250;c=null;let b=1e9;for(const i of im()){const r=i.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight/2);if(r.width&&r.bottom>0&&r.top<innerHeight&&d<b){b=d;c=i}}return c});im();
-const go=e=>{const w=e.target.closest(".kvw"),p=e.target.closest(".np");if(w){const k=w.querySelector("img").dataset.k;KV.show(KART[k].src,KV.cap(k))}else if(p)KV.show(p.getAttribute("src"),p.alt);return w||p};
+<style>.kvw{position:relative;display:block;width:100%;height:100%;cursor:zoom-in}.kvw .kvc{position:absolute;left:0;top:0;width:100%;object-fit:cover;pointer-events:none}.pic .kvw .kvc{height:100%;object-position:50% 58%}.por .kvw .kvc{height:100%}.pic .kvw{height:auto}.kvn{height:auto}.kvn .kvc{height:100%}.kvw:focus-visible,.np:focus-visible{outline:2px solid #f8e3a6;outline-offset:4px}</style>
+<script src="knyha/kartyny.js?v=202612211710"></script>
+<script>{let c=[],n=0;const im=()=>[...document.querySelectorAll(".pic img,.por img,.np")].filter(i=>{const k=(i.getAttribute("src")||"").replace(/\.jpg.*/,"");if(!KV.has(k)&&!i.matches(".np"))return false;if(!i.dataset.k){i.dataset.k=k;const w=document.createElement("span");w.className="kvw"+(i.matches(".np")?" kvn":"");w.tabIndex=0;w.setAttribute("role","button");i.before(w);w.append(i)}return KV.has(k)});
+KV.run(()=>{const t=performance.now();if(t<n)return c;n=t+250;return c=im().filter(i=>{const r=i.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight})});im();
+const go=e=>{const w=e.target.closest(".kvw");if(w){const i=w.querySelector("img"),k=i.dataset.k;KART[k]?KV.show(KART[k].src,KV.cap(k)):KV.show(i.getAttribute("src"),i.alt)}return w};
 document.addEventListener("click",go);document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".kvw")&&go(e))e.preventDefault()})}</script>
 </body></html>
