@@ -102,6 +102,12 @@ KD_T["is"]={
    "„Menningarerindreki“",
    "Heiðursmerki verðlaunahafa „Menningarerindrekstrar“ með Hermesi — tákn sendiboða menningar milli þjóða."
   ],
+  "eco": [
+   "Orða",
+   "Heimsorða",
+   "EcoArt",
+   "Æðsti heiður þeim sem skapa list er hljómar í takt við hrynjandi náttúrunnar sjálfrar."
+  ],
   "muses": [
    "Orða",
    "Heraldísk orða",

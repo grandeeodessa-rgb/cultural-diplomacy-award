@@ -102,6 +102,12 @@ KD_T["cnr"]={
    "„Kulturni diplomata”",
    "Počasni znak laureata „Kulturne diplomatije” s Hermesom — simbol glasnika kulture među narodima."
   ],
+  "eco": [
+   "Orden",
+   "Svjetski orden",
+   "EcoArt",
+   "Najviša počast onima čije stvaralaštvo zvuči u suzvučju s ritmovima same prirode."
+  ],
   "muses": [
    "Orden",
    "Heraldički orden",

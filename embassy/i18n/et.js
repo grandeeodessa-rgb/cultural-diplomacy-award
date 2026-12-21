@@ -102,6 +102,12 @@ KD_T["et"]={
    "„Kultuuridiplomaat“",
    "„Kultuuridiplomaatia“ laureaadi aumärk Hermesega — rahvastevahelise kultuurisaadiku sümbol."
   ],
+  "eco": [
+   "Orden",
+   "Maailmaorden",
+   "EcoArt",
+   "Kõrgeim austus neile, kelle looming kõlab ühes looduse enda rütmidega."
+  ],
   "muses": [
    "Orden",
    "Üheksa muusa",

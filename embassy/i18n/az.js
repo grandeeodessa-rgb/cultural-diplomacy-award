@@ -102,6 +102,12 @@ KD_T["az"]={
    "“Mədəni diplomat”",
    "“Mədəni Diplomatiya” laureatının Hermes təsvirli fəxri nişanı — xalqlar arasında mədəniyyət elçisinin rəmzi."
   ],
+  "eco": [
+   "Orden",
+   "Dünya Ordeni",
+   "EcoArt",
+   "Yaradıcılığı təbiətin öz ritmləri ilə həmahəng səslənənlərə ən yüksək ehtiram."
+  ],
   "muses": [
    "Orden",
    "Doqquz Muza",

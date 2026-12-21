@@ -102,6 +102,12 @@ KD_T["mt"]={
    "“Diplomatiku Kulturali”",
    "Is-sinjal ta’ unur tar-rebbieħ tad-“Diplomazija Kulturali”, b’Ermes — emblema tal-messaġġier tal-kultura bejn il-popli."
   ],
+  "eco": [
+   "Ordni",
+   "Ordni Dinji",
+   "EcoArt",
+   "L-ogħla ġieħ lil dawk li l-arti tagħhom tidwi f’armonija mar-ritmi tan-natura nfisha."
+  ],
   "muses": [
    "Ordni",
    "Ordni Araldiku",

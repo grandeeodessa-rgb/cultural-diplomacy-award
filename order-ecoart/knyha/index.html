@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Альманах EcoArt</title>
+<meta property="og:title" content="Альманах EcoArt"><meta property="og:description" content="Книга-альманах Всесвітнього ордена EcoArt: сторінки гортаються зі звуком."><meta property="og:image" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-ecoart/og.jpg"><meta property="og:url" content="https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/order-ecoart/knyha/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icons/star-ecoart.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css?v=202612211900"></head><body>
+<div class="gy"></div><canvas class="bub" aria-hidden="true"></canvas>
+<header class="bar"></header>
+<main class="stage" aria-label="Альманах EcoArt"><div class="viewport"><div class="book"></div></div></main>
+<nav class="nav"></nav><div class="hint"></div><div class="toast"></div>
+<script src="content.js?v=202612211900"></script><script src="book.js?v=202612211900"></script>
+<script>
+{const SITE="../",$=s=>document.querySelector(s);let stop;
+const chrome=l=>{const e=l==="en";document.documentElement.lang=l;
+$(".bar").innerHTML=`<a class="back" href="${SITE}"><img src="order.webp" alt=""><span>${e?"Website of the Order":"Сайт ордена"}</span></a><a class="embl" href="../../embassy/?lang=${l}"><img src="../../logo.png" alt=""><span>${e?"Embassy of Cultural Diplomacy":"Посольство культурної дипломатії"}</span></a><div class="sp"></div><button class="ib" id="toc" type="button" aria-label="${e?"Contents":"Зміст"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl">${e?"Contents":"Зміст"}</span></button><button class="ib" id="snd" type="button"></button><button class="ib" id="share" type="button" aria-label="${e?"Copy link to this spread":"Копіювати посилання на розворот"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>`;
+$(".nav").innerHTML=`<button class="arrow" id="prev" type="button" aria-label="${e?"Back":"Назад"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><div class="pos" aria-live="polite"></div><button class="arrow" id="next" type="button" aria-label="${e?"Next":"Далі"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>`;
+$(".hint").textContent=e?"Swipe, use the arrows or tap the edge of a page":"Гортайте пальцем, стрілками або торкніться краю сторінки"};
+const fx=()=>{const n=$(".cover.front .nest");if(n&&!n.dataset.fx){n.dataset.fx=1;n.insertAdjacentHTML("afterbegin",'<i class="rays"></i><i class="rays b"></i><i class="halo"></i>')}
+document.querySelectorAll(".leaf .medal:not([data-fx])").forEach(m=>{m.dataset.fx=1;m.insertAdjacentHTML("beforeend",'<i class="gem"></i>'+[[35.5,20.6],[62.7,19.1],[22.9,47.6],[77.8,45.8],[38.3,74.8],[65.9,73.6]].map(([x,y],i)=>`<i class="spk" style="left:${x}%;top:${y}%;animation-delay:${-i*.9}s"></i>`).join(""))})};
+window.__fxRun=fx;
+const start=l=>{window.LANG=l;chrome(l);stop=__almBoot();fx()};
+window.BOOK={site:""};
+window.__almSwitch=l=>{if(l===LANG)return;START_C=__book.page;stop();$(".book").innerHTML="";start(l)};
+let l0="uk";try{if(localStorage.getItem("kd-lang")==="en")l0="en"}catch(e){}if(/[?&]lang=en/.test(location.search))l0="en";start(l0);
+const c=$(".bub"),x=c.getContext("2d");let W,H,B=[];const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);B=Array.from({length:Math.min(44,W/16)},()=>({x:Math.random()*W,y:Math.random()*H,r:1.5+Math.random()**3*10,v:.25+Math.random()*.7,p:Math.random()*7}))};size();addEventListener("resize",size);
+const f=t=>{x.clearRect(0,0,W,H);x.lineWidth=1.1;for(const p of B){p.y-=p.v*.6;if(p.y<-14){p.y=H+14;p.x=Math.random()*W}const X=p.x+Math.sin(t/1400+p.p)*12,g=.35+.65*Math.abs(Math.sin(t/900+p.p*3)),s=p.r*.34+.6;x.globalAlpha=g*.75;x.fillStyle=p.p>3.5?"#f8e3a6":"#dff3ea";x.beginPath();x.moveTo(X,p.y-s*2.2);x.lineTo(X+s*.5,p.y);x.lineTo(X,p.y+s*2.2);x.lineTo(X-s*.5,p.y);x.fill();x.beginPath();x.moveTo(X-s*2.2,p.y);x.lineTo(X,p.y-s*.5);x.lineTo(X+s*2.2,p.y);x.lineTo(X,p.y+s*.5);x.fill()}requestAnimationFrame(f)};requestAnimationFrame(f);}
+</script></body></html>

@@ -102,6 +102,12 @@ KD_T["nl"]={
    "„Cultureel Diplomaat”",
    "Het ereteken van de laureaat van „Culturele Diplomatie” met Hermes — symbool van een boodschapper van cultuur tussen volkeren."
   ],
+  "eco": [
+   "Orde",
+   "Wereldorde",
+   "EcoArt",
+   "Het hoogste eerbetoon aan hen wier kunst klinkt in harmonie met de ritmes van de natuur zelf."
+  ],
   "muses": [
    "Orde",
    "Heraldische orde",

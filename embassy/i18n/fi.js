@@ -102,6 +102,12 @@ KD_T["fi"]={
    "”Kulttuuridiplomaatti”",
    "”Kulttuuridiplomatian” palkitun kunniamerkki Hermeksen kuvalla — kulttuurin sanansaattajan symboli kansojen välillä."
   ],
+  "eco": [
+   "Kunniamerkki",
+   "Maailmanritarikunta",
+   "EcoArt",
+   "Korkein kunnianosoitus niille, joiden taide soi yhteen luonnon omien rytmien kanssa."
+  ],
   "muses": [
    "Kunniamerkki",
    "Yhdeksän muusan",

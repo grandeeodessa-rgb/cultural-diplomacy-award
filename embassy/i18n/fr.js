@@ -104,6 +104,12 @@ KD_T["fr"]={
    "« Diplomate culturel »",
    "L’insigne d’honneur du lauréat de la « Diplomatie culturelle », à l’effigie d’Hermès — emblème du messager de la culture entre les peuples."
   ],
+  "eco": [
+   "Ordre",
+   "Ordre mondial",
+   "EcoArt",
+   "Le plus haut hommage à ceux dont l’art résonne à l’unisson des rythmes de la nature elle-même."
+  ],
   "muses": [
    "Ordre",
    "Ordre héraldique",

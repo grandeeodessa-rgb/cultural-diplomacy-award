@@ -104,6 +104,12 @@ KD_T["en"]={
    "“Cultural Diplomat”",
    "The badge of honour of the “Cultural Diplomacy” laureate, bearing Hermes — the emblem of a messenger of culture between nations."
   ],
+  "eco": [
+   "Order",
+   "World Order",
+   "EcoArt",
+   "The highest tribute to those whose art sounds in unison with the rhythms of nature itself."
+  ],
   "muses": [
    "Order",
    "Heraldic Order",

@@ -29,6 +29,9 @@
     { p: "grandy-odesy/", img: "assets/nav/go.webp", d3: "grandy-odesy/3d/", n: {
       uk: ["Всесвітній орден", "«Гранди Одеси»"], en: ["World Order", "“Grandees of Odessa”"],
       de: ["Weltorden", "„Grandees of Odessa“"], fr: ["Ordre mondial", "« Grandees of Odessa »"], ja: ["世界勲章", "「オデッサのグランディ」"] } },
+    { p: "order-ecoart/", img: "assets/nav/ecoart.webp", d3: "order-ecoart/3d/", bg: "e", n: {
+      uk: ["Всесвітній орден", "EcoArt"], en: ["World Order of", "EcoArt"],
+      de: ["Weltorden", "EcoArt"], fr: ["Ordre mondial", "EcoArt"], ja: ["世界勲章", "EcoArt"] } },
     { p: "order-nine-muses/", img: "assets/nav/muses.webp", d3: "order-nine-muses/3d/", bg: "s", n: {
       uk: ["Геральдичний орден", "Дев'яти Муз"], en: ["Heraldic Order", "of the Nine Muses"],
       de: ["Heraldischer Orden", "der Neun Musen"], fr: ["Ordre héraldique", "des Neuf Muses"], ja: ["九人のミューズ", "紋章勲章"] } },
@@ -78,7 +81,7 @@
     ".snv-card.cur{border-color:#d4af5f;background:rgba(212,175,95,.12)}" +
     ".snv-card img{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #d4af5f,0 12px 30px rgba(0,0,0,.5)}" +
     ".snv-m{position:relative;display:block;width:96px;height:96px;border-radius:50%}.snv-m.j3d-on{background:radial-gradient(circle at 50% 40%,#5a0f1c,#22060d 75%);box-shadow:0 0 0 3px #d4af5f,0 12px 30px rgba(0,0,0,.5)}" +
-    ".snv-m.n.j3d-on{background:radial-gradient(circle at 50% 40%,#2a3f7d,#0c1534 75%)}.snv-m.s.j3d-on{background:radial-gradient(circle at 50% 40%,#dff2ff,#6fb6ee 80%)}" +
+    ".snv-m.e.j3d-on{background:radial-gradient(circle at 50% 40%,#12734b,#042a1c 80%)}.snv-m.n.j3d-on{background:radial-gradient(circle at 50% 40%,#2a3f7d,#0c1534 75%)}.snv-m.s.j3d-on{background:radial-gradient(circle at 50% 40%,#dff2ff,#6fb6ee 80%)}" +
     ".snv-card .nm{width:100%;min-width:0}" +
     ".snv-card .snv-l{font-size:14px}.snv-card .snv-l.s{font-size:15px;font-weight:700;color:#f0d696}" +
     ".snv-l.h{font:inherit;color:inherit;letter-spacing:inherit}" +

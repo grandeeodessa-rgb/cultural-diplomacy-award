@@ -102,6 +102,12 @@ KD_T["lb"]={
    "„Kulturellen Diplomat“",
    "D’Éierenzeechen vum Laureat vun der „Kultureller Diplomatie“ mam Hermes — Symbol vun engem Bot vun der Kultur tëscht de Vëlleker."
   ],
+  "eco": [
+   "Uerden",
+   "Weltuerden",
+   "EcoArt",
+   "Déi héchst Éierung fir déi, deenen hir Konscht am Aklang mat de Rhythme vun der Natur selwer kléngt."
+  ],
   "muses": [
    "Uerden",
    "Heraldeschen Orden",

@@ -6,7 +6,9 @@ const LIB_BOOKS=[
   {img:"../assets/icons/star-credo.png",url:{uk:"../order-credo/knyha/",en:"../order-credo/knyha/en/"},uk:["Альманах кавалерів","Всесвітній Орден Золотої Зірки","«Кредо»"],en:["Almanac of the Holders","World Order of the Golden Star","“Credo”"]},
   {img:"../velich-zhinky-ukrainy/medal.jpg",rd:1,url:{uk:"../velich-zhinky-ukrainy/knyha/",en:"../velich-zhinky-ukrainy/knyha/en/"},uk:["Альманах лауреаток","Міжнародна премія","«Велич Жінки України»"],en:["Almanac of the Laureates","International Award","“Greatness of the Woman of Ukraine”"]},
   {img:"../assets/icons/star-velich.png",url:{uk:"../velich-zhinky-ukrainy/orden-knyha/",en:"../velich-zhinky-ukrainy/orden-knyha/en/"},uk:["Альманах кавалерок","Всесвітній орден Зірки","«Велич Жінки України»"],en:["Almanac of the Holders","World Order of the Star","“Greatness of the Woman of Ukraine”"]},
-  {img:"../assets/icons/star-muses.png",url:{uk:"../order-nine-muses/knyha/?lang=uk",en:"../order-nine-muses/knyha/en/"},uk:["Альманах ордена","Геральдичний орден","Дев'яти Муз"],en:["Almanac of the Order","Heraldic Order","of the Nine Muses"]}
+  {img:"../assets/icons/star-muses.png",url:{uk:"../order-nine-muses/knyha/?lang=uk",en:"../order-nine-muses/knyha/en/"},uk:["Альманах ордена","Геральдичний орден","Дев'яти Муз"],en:["Almanac of the Order","Heraldic Order","of the Nine Muses"]},
+  {img:"../assets/icons/star-grandees.png",url:{uk:"../grandy-odesy/knyha/?lang=uk",en:"../grandy-odesy/knyha/?lang=en"},uk:["Альманах Грандів","Всесвітній Орден","«Гранди Одеси»"],en:["Almanac of the Grandees","World Order","“Grandees of Odessa”"]},
+  {img:"../assets/icons/star-ecoart.png",url:{uk:"../order-ecoart/knyha/?lang=uk",en:"../order-ecoart/knyha/?lang=en"},uk:["Альманах ордена","Всесвітній орден","EcoArt"],en:["Almanac of the Order","World Order of","EcoArt"]}
 ];
 
 // Підписи розділу: українська (uk) і решта мов (en)

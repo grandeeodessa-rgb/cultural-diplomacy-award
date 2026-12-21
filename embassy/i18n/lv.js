@@ -102,6 +102,12 @@ KD_T["lv"]={
    "“Kultūras diplomāts”",
    "“Kultūras diplomātijas” laureāta goda zīme ar Hermeju — kultūras vēstneša starp tautām simbols."
   ],
+  "eco": [
+   "Ordenis",
+   "Pasaules ordenis",
+   "EcoArt",
+   "Augstākais gods tiem, kuru daiļrade skan vienotā saskaņā ar pašas dabas ritmiem."
+  ],
   "muses": [
    "Ordenis",
    "Deviņu mūzu",

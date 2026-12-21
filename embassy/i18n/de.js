@@ -104,6 +104,12 @@ KD_T["de"]={
    "„Kulturdiplomat“",
    "Das Ehrenzeichen der Preisträger der „Kulturdiplomatie“ mit Hermes — Sinnbild eines Boten der Kultur zwischen den Völkern."
   ],
+  "eco": [
+   "Orden",
+   "Weltorden",
+   "EcoArt",
+   "Die höchste Ehrung für alle, deren Schaffen im Einklang mit den Rhythmen der Natur selbst erklingt."
+  ],
   "muses": [
    "Orden",
    "Heraldischer Orden",

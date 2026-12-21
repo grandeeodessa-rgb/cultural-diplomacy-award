@@ -102,6 +102,12 @@ KD_T["pl"]={
    "„Dyplomata Kulturalny”",
    "Odznaka honorowa laureata „Dyplomacji Kulturalnej” z Hermesem — symbol posłańca kultury między narodami."
   ],
+  "eco": [
+   "Order",
+   "Światowy Order",
+   "EcoArt",
+   "Najwyższy hołd dla tych, których twórczość brzmi unisono z rytmami samej natury."
+  ],
   "muses": [
    "Order",
    "Order heraldyczny",

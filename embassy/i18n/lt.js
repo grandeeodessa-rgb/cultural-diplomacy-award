@@ -102,6 +102,12 @@ KD_T["lt"]={
    "„Kultūros diplomatas“",
    "„Kultūrinės diplomatijos“ laureato garbės ženklas su Hermiu — kultūros pasiuntinio tarp tautų simbolis."
   ],
+  "eco": [
+   "Ordinas",
+   "Pasaulinis ordinas",
+   "EcoArt",
+   "Aukščiausia pagarba tiems, kurių kūryba skamba darniai su pačios gamtos ritmais."
+  ],
   "muses": [
    "Ordinas",
    "Devynių mūzų",

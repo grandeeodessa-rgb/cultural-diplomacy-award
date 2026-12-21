@@ -102,6 +102,12 @@ KD_T["it"]={
    "«Diplomatico Culturale»",
    "L’insegna d’onore del laureato della «Diplomazia Culturale», con Hermes: emblema del messaggero della cultura tra i popoli."
   ],
+  "eco": [
+   "Ordine",
+   "Ordine Mondiale",
+   "EcoArt",
+   "Il più alto omaggio a coloro la cui arte risuona all’unisono con i ritmi della natura stessa."
+  ],
   "muses": [
    "Ordine",
    "Ordine araldico",

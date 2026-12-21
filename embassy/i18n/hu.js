@@ -102,6 +102,12 @@ KD_T["hu"]={
    "„Kulturális diplomata”",
    "A „Kulturális Diplomácia” díjazottjának Hermész-alakos díszjelvénye — a népek közötti kulturális követ jelképe."
   ],
+  "eco": [
+   "Rendjel",
+   "Világrend",
+   "EcoArt",
+   "A legmagasabb tiszteletadás azoknak, akiknek művészete a természet ritmusaival egybehangzóan szól."
+  ],
   "muses": [
    "Rendjel",
    "A Kilenc Múzsa",

@@ -102,6 +102,12 @@ KD_T["cs"]={
    "„Kulturní diplomat“",
    "Čestný odznak laureáta „Kulturní diplomacie“ s Hermem — symbol posla kultury mezi národy."
   ],
+  "eco": [
+   "Řád",
+   "Světový řád",
+   "EcoArt",
+   "Nejvyšší pocta těm, jejichž tvorba zní v souzvuku s rytmy samotné přírody."
+  ],
   "muses": [
    "Řád",
    "Heraldický řád",

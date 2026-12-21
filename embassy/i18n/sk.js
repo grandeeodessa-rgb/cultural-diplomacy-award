@@ -102,6 +102,12 @@ KD_T["sk"]={
    "„Kultúrny diplomat“",
    "Čestný odznak laureáta „Kultúrnej diplomacie“ s Hermesom — symbol posla kultúry medzi národmi."
   ],
+  "eco": [
+   "Rád",
+   "Svetový rád",
+   "EcoArt",
+   "Najvyššia pocta tým, ktorých tvorba znie v súzvuku s rytmami samotnej prírody."
+  ],
   "muses": [
    "Rád",
    "Heraldický rád",

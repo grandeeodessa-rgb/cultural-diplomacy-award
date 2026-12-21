@@ -102,6 +102,12 @@ KD_T["ca"]={
    "«Diplomàtic Cultural»",
    "La insígnia d’honor del guardonat amb la «Diplomàcia Cultural», amb Hermes: emblema del missatger de la cultura entre els pobles."
   ],
+  "eco": [
+   "Orde",
+   "Orde Mundial",
+   "EcoArt",
+   "El més alt homenatge a aquells l’art dels quals sona a l’uníson amb els ritmes de la natura mateixa."
+  ],
   "muses": [
    "Orde",
    "Orde heràldic",

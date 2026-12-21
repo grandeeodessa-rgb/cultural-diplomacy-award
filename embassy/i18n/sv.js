@@ -102,6 +102,12 @@ KD_T["sv"]={
    "”Kulturdiplomat”",
    "Hederstecknet för pristagaren av ”Kulturdiplomati”, med Hermes — symbolen för en kulturens budbärare mellan folk."
   ],
+  "eco": [
+   "Orden",
+   "Världsorden",
+   "EcoArt",
+   "Den högsta hyllningen till dem vars konst klingar i samklang med naturens egna rytmer."
+  ],
   "muses": [
    "Orden",
    "De nio musernas",

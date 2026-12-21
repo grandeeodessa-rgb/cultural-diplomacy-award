@@ -102,6 +102,12 @@ KD_T["tr"]={
    "“Kültür Diplomatı”",
    "“Kültürel Diplomasi” ödül sahibinin Hermes figürlü onur nişanı — halklar arasındaki kültür elçisinin simgesi."
   ],
+  "eco": [
+   "Nişan",
+   "Dünya Nişanı",
+   "EcoArt",
+   "Sanatı doğanın kendi ritimleriyle uyum içinde yankılananlara en yüksek saygı."
+  ],
   "muses": [
    "Nişan",
    "Heraldik Nişan",

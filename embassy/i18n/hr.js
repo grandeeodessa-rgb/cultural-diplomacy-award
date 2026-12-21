@@ -102,6 +102,12 @@ KD_T["hr"]={
    "„Kulturni diplomat”",
    "Počasni znak laureata „Kulturne diplomacije” s Hermesom — simbol glasnika kulture među narodima."
   ],
+  "eco": [
+   "Red",
+   "Svjetski red",
+   "EcoArt",
+   "Najviša počast onima čije stvaralaštvo zvuči u suzvučju s ritmovima same prirode."
+  ],
   "muses": [
    "Red",
    "Heraldički red",

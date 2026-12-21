@@ -102,6 +102,12 @@ KD_T["pt"]={
    "«Diplomata Cultural»",
    "A insígnia de honra do laureado da «Diplomacia Cultural», com Hermes: emblema do mensageiro da cultura entre os povos."
   ],
+  "eco": [
+   "Ordem",
+   "Ordem Mundial",
+   "EcoArt",
+   "A mais alta homenagem àqueles cuja arte soa em uníssono com os ritmos da própria natureza."
+  ],
   "muses": [
    "Ordem",
    "Ordem heráldica",

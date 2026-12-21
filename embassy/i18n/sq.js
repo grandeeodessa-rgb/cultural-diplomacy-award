@@ -102,6 +102,12 @@ KD_T["sq"]={
    "“Diplomat Kulturor”",
    "Shenja e nderit e laureatit të “Diplomacisë Kulturore”, me Hermesin — simbol i lajmëtarit të kulturës mes popujve."
   ],
+  "eco": [
+   "Urdhër",
+   "Urdhri Botëror",
+   "EcoArt",
+   "Nderimi më i lartë për ata, arti i të cilëve tingëllon në harmoni me ritmet e vetë natyrës."
+  ],
   "muses": [
    "Urdhër",
    "Urdhri heraldik",

@@ -102,6 +102,12 @@ KD_T["crh"]={
    "«Medeniy diplomat»",
    "«Medeniy Diplomatiya» laureatınıñ Germes tasvirli şeref nişanı — halqlar arasında medeniyet elçisiniñ timsali."
   ],
+  "eco": [
+   "Orden",
+   "Dünya Ordeni",
+   "EcoArt",
+   "İcadı tabiatnıñ öz ritmlerinen aenkdeş yañğırağanlarğa eñ yüksek hürmet."
+  ],
   "muses": [
    "Orden",
    "Doquz Muza",

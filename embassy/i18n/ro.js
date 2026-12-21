@@ -102,6 +102,12 @@ KD_T["ro"]={
    "„Diplomat Cultural”",
    "Însemnul de onoare al laureatului „Diplomației Culturale”, cu Hermes — emblema solului culturii între popoare."
   ],
+  "eco": [
+   "Ordin",
+   "Ordinul Mondial",
+   "EcoArt",
+   "Cel mai înalt omagiu celor a căror artă răsună la unison cu ritmurile naturii înseși."
+  ],
   "muses": [
    "Ordin",
    "Ordinul heraldic",

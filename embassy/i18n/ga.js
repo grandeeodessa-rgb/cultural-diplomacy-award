@@ -102,6 +102,12 @@ KD_T["ga"]={
    "“Taidhleoir Cultúrtha”",
    "Suaitheantas onóra bhuaiteoir na “Taidhleoireachta Cultúrtha”, le Heirméas — siombail theachtaire an chultúir idir náisiúin."
   ],
+  "eco": [
+   "Ord",
+   "Ord Domhanda",
+   "EcoArt",
+   "An t-ómós is airde dóibh siúd a bhfuil a gcuid ealaíne ar aon ghuth le rithimí an dúlra féin."
+  ],
   "muses": [
    "Ord",
    "Ord Araltach",
