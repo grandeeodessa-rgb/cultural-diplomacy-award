@@ -21,9 +21,11 @@ function renderReg(){
   $("#reg").innerHTML=list.map(r=>`<a class="lc" href="${r.u||`../laureates/${r.s}/`}"><img src="${r.im||`../laureates/${r.s}/${r.img}`}" alt="" loading="lazy"><div><b>${r.n}</b><small>${r.l}${r.nat?` · ${r.nat}`:""} ${r.fl}</small><i class="${r.k}">${L.kinds[r.k]}</i></div></a>`).join("");
   $("#count").textContent=L.found.replace("{n}",list.length);
 }
-function renderLib(c){const L2=LIB_T[c];$("#libEb").textContent=L2.eb;$("#libH").innerHTML=L2.h;$("#libP").textContent=L2.p;$("#libMore").textContent=L2.more;$("#libMore").href="biblioteka/?lang="+c;
-  $("#libShelf").innerHTML=LIB_BOOKS.map(b=>{const t=b[c],u=b.url[c];const inner=`<span class="cv"><img${b.rd?' class="rd"':""} src="${b.img}" alt="" loading="lazy"><span class="k"><span class="ln">${t[0]}</span></span><span class="nm"><span class="ln">${t[1]}</span><span class="ln s">${t[2]}</span></span></span>`;
-  return `<div class="slot${u?"":" soon"}">`+(u?`<a class="book" href="${u}" aria-label="${t[0]} — ${t[1]} ${t[2]}">${inner}</a>`:`<span class="book">${inner}<span class="badge"><span class="ln">${L2.soon}</span></span></span>`)+`<div class="cap"><span class="ln">${L2.cap}</span></div></div>`;}).join("");}
+function renderLib(c){const L2=LIB_T[c];
+  $("#library").innerHTML=LIB_BOOKS.map(b=>{const t=b[c],u=b.url[c],nm=`${t[0]} — ${t[1]} ${t[2]}`;
+    const inner=`<span class="bk"><img class="cv" src="biblioteka/covers/${b.cv}-${c}.webp${b.v||""}" width="460" height="651" alt="${nm}"><i class="gl"></i><i class="rib"></i></span>`;
+    return `<div class="slot${u?"":" soon"}">`+(u?`<a class="book" href="${u}" aria-label="${nm}">${inner}</a>`:`<span class="book">${inner}<span class="badge">${L2.soon}</span></span>`)+`</div>`;}).join("")
+    +`<div class="hint">${L2.cap.split(" · ").map(x=>`<span>${x}</span>`).join("<i> · </i>")}</div>`;}
 let want="uk";
 function setLang(c){
   if(KD_LANGS.indexOf(c)<0) c="uk";
