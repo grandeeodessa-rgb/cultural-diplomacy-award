@@ -83,7 +83,8 @@ var AW=[
  {u:"../grandy-odesy/",d:"../grandy-odesy/3d/",i:"i/cut-go.webp",a:"i/grandy-odesy/order.jpg",uk:["Всесвітній орден","«Гранди Одеси»"],en:["World Order","“Grandees of Odessa”"]},
  {u:"../order-ecoart/",d:"../order-ecoart/3d/",i:"i/cut-eco.webp",uk:["Всесвітній орден","EcoArt"],en:["World Order","of EcoArt"]},
  {u:"../order-nine-muses/",d:"../order-nine-muses/3d/",i:"i/cut-muses.webp",a:"i/order-nine-muses/order-square.jpg",k:.96,uk:["Орден Дев'яти Муз","PRO CULTURA"],en:["Order of the Nine Muses","PRO CULTURA"]},
- {u:"../embassy/biblioteka/",s:1,lang:1,uk:["Сайти-книги","Бібліотека альманахів"],en:["Book-Websites","Library of Almanacs"],ring:{uk:["БІБЛІОТЕКА","АЛЬМАНАХІВ"],en:["LIBRARY","OF ALMANACS"]}}
+ {u:"../embassy/biblioteka/",s:1,lang:1,uk:["Сайти-книги","Бібліотека альманахів"],en:["Book-Websites","Library of Almanacs"],ring:{uk:["БІБЛІОТЕКА","АЛЬМАНАХІВ"],en:["LIBRARY","OF ALMANACS"]}},
+ {u:"../akademiia-arkadiia/",s:2,lang:1,uk:["Тривимірна гра","«Академія Аркадія»"],en:["A game in 3D","“Academy Arcadia”"],ring:{uk:["АКАДЕМІЯ","АРКАДІЯ"],en:["ACADEMY","ARCADIA"]}}
 ];
 var BK=[
  {u:{uk:"../knyha/?lang=uk",en:"../knyha/?lang=en"},uk:["Альманах лауреатів","Міжнародна премія «Культурна дипломатія»"],en:["Almanac of the Laureates","International Award “Cultural Diplomacy”"]},
@@ -121,6 +122,13 @@ var LIBSVG='<svg class="lib" viewBox="0 0 200 200" aria-hidden="true"><defs>'+
  '<g fill="none" stroke="#7a5218" stroke-width=".9" opacity=".75"><path d="M64 96C75 93 86 94 95 99M64 102C75 99 86 100 95 105M64 108C75 105 86 106 95 111M64 114C75 111 86 112 95 117"/><path d="M136 96C125 93 114 94 105 99M136 102C125 99 114 100 105 105M136 108C125 105 114 106 105 111M136 114C125 111 114 112 105 117"/></g>'+
  '<path d="M100 96V125" stroke="#6b4614" stroke-width="1.2"/>'+
  '<g class="gems" fill="#fff"><circle class="gm" cx="100" cy="5.5" r="2.6"/><circle class="gm" cx="194.5" cy="100" r="2.6"/><circle class="gm" cx="100" cy="194.5" r="2.6"/><circle class="gm" cx="5.5" cy="100" r="2.6"/><circle class="gm" cx="167" cy="33" r="2"/><circle class="gm" cx="33" cy="167" r="2"/><circle class="gm" cx="33" cy="33" r="2"/><circle class="gm" cx="167" cy="167" r="2"/></g></svg>';
+/* знак «Академії Аркадія»: та сама золота оправа, усередині — храм */
+var a0=LIBSVG.indexOf('<circle cx="100" cy="100" r="61"'),a1=LIBSVG.indexOf('<g class="gems"');
+var ARKSVG=(LIBSVG.slice(0,a0)+
+ '<clipPath id="lgC"><circle cx="100" cy="100" r="63"/></clipPath>'+
+ '<image href="i/arkadiia.webp" x="37" y="37" width="126" height="126" clip-path="url(#lgC)"/>'+
+ '<circle cx="100" cy="100" r="63" fill="none" stroke="url(#lgG)" stroke-width="3.2"/>'+
+ LIBSVG.slice(a1)).replace(/lg([A-Z])\b/g,"ak$1");
 function q(s){return document.querySelector(s)}
 function set(l){
   if(!T[l])l="uk";
@@ -131,7 +139,7 @@ function set(l){
   var ql=l==="en"?"?lang=en":"";
   q(".emb").href="../embassy/"+ql;
   if(!q("#bar").children.length){
-    q("#bar").innerHTML=AW.map(function(a,k){return '<a class="aw" data-k="'+k+'"><span class="pic">'+(a.s?LIBSVG:'<span class="z" data-jewel3d="'+a.d+'"'+(a.z?' style="transform:scale('+a.z+')"':'')+'><img class="v" src="'+a.i+'" alt=""'+(a.k?' style="transform:scale('+a.k+')"':'')+'>'+(a.a?'<img class="an" src="'+a.a+'" alt="">':'')+'</span>')+'</span><span class="nm"><small></small><b></b></span></a>'}).join("");
+    q("#bar").innerHTML=AW.map(function(a,k){return '<a class="aw" data-k="'+k+'"><span class="pic">'+(a.s===2?ARKSVG:a.s?LIBSVG:'<span class="z" data-jewel3d="'+a.d+'"'+(a.z?' style="transform:scale('+a.z+')"':'')+'><img class="v" src="'+a.i+'" alt=""'+(a.k?' style="transform:scale('+a.k+')"':'')+'>'+(a.a?'<img class="an" src="'+a.a+'" alt="">':'')+'</span>')+'</span><span class="nm"><small></small><b></b></span></a>'}).join("");
   }
   [].forEach.call(document.querySelectorAll(".aw"),function(e){var a=AW[+e.dataset.k];e.href=a.u+(a.lang?(l==="en"?"?lang=en":"?lang=uk"):ql);e.querySelector("small").textContent=a[l][0];e.querySelector("b").textContent=a[l][1];e.setAttribute("aria-label",a[l].join(" "));if(a.ring){e.querySelector(".r1").textContent=a.ring[l][0];e.querySelector(".r2").textContent=a.ring[l][1]}});
   q("#btns").innerHTML='<a class="btn main" href="../embassy/'+ql+'">'+t.site[0]+'<br>'+t.site[1]+'</a>'+BK.map(function(b){return '<a class="btn" href="'+b.u[l]+'"><small>'+TWS+'<span class="al">'+b[l][0]+'</span>'+TWS.replace('tw"','tw r"')+'</small>'+b[l][1]+'</a>'}).join("");

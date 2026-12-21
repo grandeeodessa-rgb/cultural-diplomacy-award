@@ -89,6 +89,7 @@
 - Ордени в кінці шляхів беруть карти з `order-golden-star/3d/`, `order-hippocrates/3d/`, `order-nine-muses/3d/`. Після зміни скриптів оновити `?v=` в `akademiia-arkadiia/index.html`.
 - На полиці бібліотеки (`embassy/lib-books.js` і `embassy/biblioteka/index.html`) стоїть книгою `cv:"arkadiia"`, яка відкриває гру; обкладинку малює `tools/arkadiia_cover/cover.html` (690×977, `#uk` / `#en`).
 - У стрічці «Наші нагороди» — другий запис `SITES` в `assets/sites-nav.js`, картинка `assets/nav/arkadiia.webp`.
+- В «Орденській планці» (`planka/`) — останній запис `AW` (`s:2`): круглий золотий знак `ARKSVG` в оправі знака бібліотеки, храм — `planka/i/arkadiia.webp`.
 - «Аркадія сьогодні» (`now.js`, сцена `n`): після ордена Гермеса герой виходить в одеську Аркадію; також із «Плану храму». П'ять екранів і дзвін показують уривки `now/0–5.mp4` (нарізано з `grandy-odesy/arkadiia-film.mp4` і `assol.mp4`, 360×648), `now/posters.webp` — перші кадри (6 по 256 px у ряд). Тексти — `TX.*.now`; хід — розділ «Аркадія сьогодні» в `game.js`.
 
 ## Відео на сайтах
