@@ -169,7 +169,7 @@ addEventListener("pointermove", function (e) {
 
 function draw(it, t) {
   var X = GL, g = X.g, cfg = it.set.cfg; if (!it.w) { it.place(); if (!it.w) return; }
-  var r = Math.min(2, devicePixelRatio || 1) * (it.small ? 1 : q), w = Math.min(1400, Math.round(it.w * r)), h = Math.round(w * it.h / it.w);
+  var r = Math.min(2, devicePixelRatio || 1) * (it.small ? it.host.__j3dZoom || 1 : q), w = Math.min(1400, Math.round(it.w * r)), h = Math.round(w * it.h / it.w);
   if (it.cv.width !== w || it.cv.height !== h) { it.cv.width = w; it.cv.height = h; }
   if (X.cv.width < w) X.cv.width = w; if (X.cv.height < h) X.cv.height = h;
   var held = act === it && it.moved > 7;

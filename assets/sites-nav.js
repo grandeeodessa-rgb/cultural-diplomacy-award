@@ -89,12 +89,18 @@
     ".snv-strip{position:relative;z-index:2;padding:22px 0;background:linear-gradient(90deg,rgba(7,11,26,.96),rgba(19,30,66,.96),rgba(7,11,26,.96));border-top:1px solid rgba(212,175,95,.45);border-bottom:1px solid rgba(212,175,95,.45);color:#fff}" +
     ".snv-strip .w{width:min(1180px,94%);margin:0 auto}" +
     ".snv-strip .hd{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;font:700 13px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d4af5f;text-align:center}" +
-    ".snv-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin}" +
+    ".snv-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:18px 2px 22px;margin:-14px 0 -12px;scrollbar-width:thin}" +
     ".snv-chip{scroll-snap-align:start;min-width:0;display:flex;align-items:center;gap:10px;padding:9px 12px 9px 9px;border-radius:999px;text-decoration:none;color:#fff;background:rgba(17,27,58,.85);border:1px solid rgba(212,175,95,.4)}" +
     ".snv-chip:hover{border-color:#d4af5f;background:rgba(212,175,95,.12)}" +
     ".snv-chip.cur{border-color:#d4af5f;background:rgba(212,175,95,.18)}" +
     ".snv-chip img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #d4af5f}" +
     ".snv-chip .nm{min-width:0;flex:1}.snv-chip .snv-l{font-size:12.5px}.snv-chip .snv-l.s{font-size:13px;font-weight:700;color:#f0d696}" +
+    /* «вихід»: нагорода у стрічці збільшується, показує себе і стає на місце (властивість scale, бо transform на 3D-знаку вимкнено) */
+    ".snv-chip{position:relative}.snv-chip.pop{z-index:3;animation:snvPop 2.6s cubic-bezier(.45,.05,.3,1) both}" +
+    ".snv-chip.pop>.snv-m,.snv-chip.pop>img,.snv-chip.pop>.ic{animation:snvPopM 2.6s cubic-bezier(.45,.05,.3,1) both}" +
+    "@keyframes snvPop{0%,100%{scale:1}32%,66%{scale:1.24;background:#1b2a5c;border-color:#f0d696;box-shadow:0 10px 22px rgba(0,0,0,.55),0 0 16px rgba(240,214,150,.45)}}" +
+    "@keyframes snvPopM{0%,100%{scale:1}32%,66%{scale:1.18}}" +
+    ".snv-chip.fbc.pop{animation-name:snvPopF}@keyframes snvPopF{0%,100%{scale:1}32%,66%{scale:1.24;box-shadow:0 10px 22px rgba(0,0,0,.55),0 0 16px rgba(94,158,247,.6)}}" +
     ".snv-hint{display:none;text-align:center;margin-top:4px;font:500 11px/1 Montserrat,Arial,sans-serif;color:#97a1ae}" +
     "@media(max-width:700px){.snv-hint{display:block}}" +
     ".snv-fb{display:flex;align-items:center;gap:14px;max-width:760px;margin:0 auto 26px;padding:16px 18px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1877f2,#0b5bd3);box-shadow:0 16px 40px rgba(24,119,242,.35),0 0 0 2px rgba(255,255,255,.18) inset;text-align:left}" +
@@ -177,6 +183,30 @@
       sv.parentNode.replaceChild(a, sv);
     }
   }
+  /* Нагороди стрічки по черзі «виходять» уперед і стають на місце; після гортання — та, що щойно з'явилася. */
+  function showcase(st) {
+    var last = null, seen = false, timer = 0, moving = 0;
+    function next(d) { clearTimeout(timer); if (seen) timer = setTimeout(step, d); }
+    function step() {
+      var row = st.querySelector(".snv-row"); if (!row) return;
+      if (document.hidden || pop.classList.contains("open")) { next(1500); return; }
+      var R = row.getBoundingClientRect(), chips = [].slice.call(row.children);
+      var full = chips.filter(function (c) { var b = c.getBoundingClientRect(); return b.left >= R.left - 6 && b.right <= R.right + 6; });
+      if (!full.length) { next(1500); return; }
+      var c = full[(full.indexOf(last) + 1) % full.length], b = c.getBoundingClientRect(), ex = b.width * 0.24;
+      /* край стрічки не обрізає збільшену нагороду: росте від того боку, де є місце */
+      var o = Math.min(Math.max(0.5, 1 - (R.right - b.right - 2) / ex), Math.max(0, (b.left - R.left - 2) / ex));
+      c.style.transformOrigin = Math.max(0, Math.min(1, o)) * 100 + "% 50%";
+      last = c;
+      var m = c.querySelector(".snv-m"); if (m) m.__j3dZoom = 1.6; /* 3D-знак чіткий і у збільшенні */
+      c.classList.add("pop");
+      setTimeout(function () { c.classList.remove("pop"); if (m) m.__j3dZoom = 1; }, 2650);
+      next(full.length > 1 ? 2900 : 5200);
+    }
+    st.addEventListener("scroll", function () { clearTimeout(timer); clearTimeout(moving); moving = setTimeout(function () { next(60); }, 160); }, true);
+    if (!window.IntersectionObserver) return;
+    new IntersectionObserver(function (es) { var v = es[es.length - 1].isIntersecting; if (v === seen) return; seen = v; clearTimeout(timer); next(350); }, { threshold: 0.6 }).observe(st);
+  }
   function mount() {
     fixOld();
     var f = document.querySelector("footer");
@@ -193,6 +223,7 @@
       var st = document.createElement("section"); st.className = "snv-strip"; x.parentNode.insertBefore(st, x.nextSibling); strips.push(st);
     });
     render();
+    strips.forEach(showcase);
     new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     addEventListener("resize", function () { fit(sec); strips.forEach(fit); });
     if (document.fonts) document.fonts.ready.then(function () { fit(sec); });
