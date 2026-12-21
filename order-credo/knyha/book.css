@@ -41,7 +41,7 @@ a{color:inherit}
 .block .base{position:absolute;inset:0;background:var(--paper);box-shadow:0 30px 60px rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.35)}
 
 /* аркуші */
-.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform;transition:transform var(--dur,.9s) cubic-bezier(.45,.05,.25,1)}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d}
 .leaf.flipped{transform:rotateY(-180deg)}
 .face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper)}
 .face.back{transform:rotateY(180deg)}
@@ -321,3 +321,67 @@ a{color:inherit}
 /* вертикальні зображення: рамка повторює пропорції знімка, нічого не обрізається */
 .dip .pic.vt{container-type:size}
 .dip .pic.vt button{height:auto;width:min(100cqw,calc(100cqh * var(--ar,.7071)));max-height:100%}
+/* ===================== 3D-ГОРТАННЯ ===================== */
+.stage{perspective:2400px;perspective-origin:50% 42%}
+.viewport{transform-style:flat;transition:transform 1.15s cubic-bezier(.45,.05,.25,1)}
+.book{perspective:calc(var(--u)*560);perspective-origin:50% 38%;transition:transform 1s cubic-bezier(.45,.05,.25,1)}
+.single .book{perspective:calc(var(--u)*420);perspective-origin:30% 38%}
+/* закрита книга лежить на столі під кутом, із тінню */
+.tilt .viewport{transform:translateY(calc(var(--u)*2)) rotateX(26deg) rotateZ(-9deg) scale(.86)}
+.single.tilt .viewport{transform:translateY(calc(var(--u)*1)) rotateX(22deg) rotateZ(-6deg) scale(.84)}
+.block .base{transition:box-shadow 1.1s}
+.tilt .block.r .base{box-shadow:calc(var(--u)*6) calc(var(--u)*10) calc(var(--u)*12) rgba(0,0,8,.62),calc(var(--u)*2) calc(var(--u)*3) calc(var(--u)*4) rgba(0,0,8,.45)}
+/* дошки палітурки під блоком сторінок: видно товщину книги й край обкладинки */
+.board{position:absolute;top:0;height:100%;width:50%;transition:opacity .4s;background:linear-gradient(180deg,#16236a,#0c1548);border-radius:calc(var(--u)*1.6);box-shadow:0 calc(var(--u)*2) calc(var(--u)*5) rgba(0,0,0,.5)}
+.board.r{left:50%;transform:translate(calc(var(--tr) + var(--u)*.9),calc(var(--tr)*.55 + var(--u)*.9));border-radius:0 calc(var(--u)*1.6) calc(var(--u)*1.6) 0}
+.board.l{left:0;transform:translate(calc(var(--tl)*-1 - var(--u)*.9),calc(var(--tl)*.55 + var(--u)*.9));border-radius:calc(var(--u)*1.6) 0 0 calc(var(--u)*1.6)}
+.single .board.r,.single .block.r{left:0;width:100%}
+.single .board.l,.single .block.l{display:none}
+.single .viewport{overflow:visible}
+.single .leaf{left:0;width:100%}
+.leaf.measure{visibility:visible!important}
+/* сторінки для однієї сторінки на телефоні */
+.face.sgl.paper::before{left:0;right:auto;background:linear-gradient(90deg,rgba(60,40,10,.28),rgba(60,40,10,.06) 40%,transparent)}
+.face.blank{background:radial-gradient(ellipse at 50% 40%,#fffcf3 0%,var(--paper) 55%,var(--paper2) 100%)}
+.face.cover.inner{background:#16236a}
+/* затінення біля корінця глибше, як у справжньої розкритої книги */
+.paper.front::before,.paper.back::before{width:16%}
+.paper.front::before{background:linear-gradient(90deg,rgba(50,30,8,.42),rgba(60,40,10,.12) 30%,rgba(60,40,10,.03) 60%,transparent)}
+.paper.back::before{background:linear-gradient(270deg,rgba(50,30,8,.42),rgba(60,40,10,.12) 30%,rgba(60,40,10,.03) 60%,transparent)}
+/* аркуш, що гортається */
+.turner{position:absolute;top:0;left:50%;width:50%;height:100%;transform-style:preserve-3d;z-index:1000;pointer-events:none}
+.single .turner{left:0;width:100%}
+.seg{position:absolute;top:0;height:100%;transform-style:preserve-3d;transform-origin:0 50%;will-change:transform}
+.sf{position:absolute;top:0;left:0;height:100%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sf.b{transform:rotateY(180deg)}
+.sf>.face{position:absolute;top:0;height:100%;transform:none!important;backface-visibility:visible;-webkit-backface-visibility:visible}
+.sf>.face::after{display:none}
+.sf .sh{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;
+ background:linear-gradient(90deg,rgba(30,18,6,.55) 0%,rgba(30,18,6,.18) calc(var(--g,50%) - 18%),rgba(255,250,232,.32) var(--g,50%),rgba(30,18,6,.12) calc(var(--g,50%) + 14%),rgba(30,18,6,.38) 100%)}
+.sf.b .sh{transform:scaleX(-1)}
+/* тверда обкладинка: товщина дошки видна під час повороту */
+.turner.hard .sf.f{transform:translateZ(calc(var(--th)/2))}
+.turner.hard .sf.b{transform:rotateY(180deg) translateZ(calc(var(--th)/2))}
+.turner.hard .sf .sh{background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.25) 50%,rgba(255,230,200,.12) 80%,rgba(0,0,0,.3))}
+.edge{position:absolute;top:0;height:100%;width:var(--th);left:calc(100% - var(--th)/2);transform:rotateY(90deg);background:linear-gradient(90deg,#060b2e,#17246a 30%,#c9973f 46%,#f0d38a 50%,#c9973f 54%,#17246a 70%,#060b2e);border-radius:2px}
+.edge.top,.edge.bot{left:0;width:100%;height:var(--th);transform-origin:50% 50%;background:linear-gradient(180deg,#060b2e,#1b2b80 50%,#060b2e)}
+.edge.top{top:calc(var(--th)/-2);transform:rotateX(90deg)}
+.edge.bot{top:auto;bottom:calc(var(--th)/-2);transform:rotateX(90deg)}
+/* тінь, що падає на сторінку під аркушем */
+.uw{position:absolute;top:0;height:100%;width:50%;overflow:hidden;pointer-events:none;z-index:999}
+.uw.l{left:0}.uw.r{left:50%}
+.single .uw.r{left:0;width:100%}
+.uw i{position:absolute;top:0;bottom:0;opacity:0}
+.uw i.r{background:linear-gradient(90deg,rgba(10,6,0,.6),rgba(10,6,0,.28) 30%,rgba(10,6,0,.08) 65%,rgba(10,6,0,0))}
+.uw i.l{background:linear-gradient(270deg,rgba(10,6,0,.6),rgba(10,6,0,.28) 30%,rgba(10,6,0,.08) 65%,rgba(10,6,0,0))}
+/* золота стрічка-закладка з корінця */
+.ribbon{background:linear-gradient(90deg,rgba(60,30,0,.45),transparent 28%,rgba(255,250,225,.35) 46%,transparent 62%,rgba(60,30,0,.45)),linear-gradient(180deg,#f7e3a3 0%,#d8a84b 38%,#a87726 70%,#c9973f 100%);box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 0 0 1px rgba(120,80,20,.35);width:max(12px,1.6%);z-index:-1}
+.single .ribbon{left:calc(var(--u)*16)}
+.viewport.pgin{animation:pgin .3s ease-out}
+@keyframes pgin{from{opacity:.35}to{opacity:1}}
+.stage{touch-action:pan-y pinch-zoom}
+.lau.scroll .body{touch-action:pan-y}
+
+/* прев'ю для месенджерів (?og): книга без нахилу */
+.og.tilt .viewport{transform:none}
+.og.tilt .block.r .base{box-shadow:0 30px 60px rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.35)}
