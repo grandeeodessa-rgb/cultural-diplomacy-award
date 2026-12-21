@@ -157,6 +157,7 @@ W.fly={sky:{...W.h.sky,sun:[-.35,.3,.6],mt:.5},ground:()=>0,center:[0,0,0],block
   else if(o.k=="ring"){E.put(m.torus,T(o.x,o.y,o.z,0,[2.1,2.6,2.1],PI/2),GOLD,5,.15)}
   else if(o.k=="isle"){const s=o.s;E.put(m.rock,T(o.x,-9.5,o.z,s,[s,s*.55,s*.8]),[.68,.56,.43],8);E.put(m.rock,T(o.x+s*.3,-9,o.z-s*.2,s+2,[s*.6,s*.85,s*.6]),[.7,.6,.47],8);for(let i=0;i<5;i++)E.put(m.cyp,T(o.x+Math.sin(i*2+s)*s*.5,-9.8+s*.5,o.z+Math.cos(i*2.6)*s*.35,i,1.1),[.07,.16,.07],4);const y=-9.2+s*.55;for(let i=0;i<4;i++)col(o.x-2.4+i*1.6,y,o.z+s*.25,4,.26);E.put(m.box,T(o.x,y+4.2,o.z+s*.25,0,[6,.45,1.1]),MB,0);E.put(m.ped,T(o.x,y+4.4,o.z+s*.25,0,[3.1,1.1,1.1]),MB,0)}
   else if(o.k=="puff"){for(let i=0;i<4;i++)E.spark(o.x+i*1.6-2.4,o.y+Math.sin(i*2),o.z,5.5,.1,.095,.11)}}}};
+W.ss=ss;W.kit={box,tree,rnd,portal,gate,push,GOLD};
 /* ---------- герой ---------- */
 W.hero=(h,t,fl)=>{const y=h.y+(fl?0:Math.abs(Math.cos(h.ph))*.035*h.v-.02*h.v),lean=fl?.8+h.py*.25:h.v*.07,B=T(h.x,y,h.z,h.a,1.02,lean,fl?h.px*-.5:Math.sin(h.ph)*.02*h.v);
  E.walk=[h.ph,h.v,fl?1:0,0];const she=W.she;E.put(she?m.heroine:m.hero,B,[.035,.085,.36],6,0,0,[fl?0:cl(h.look||0,-.8,.8),fl?-.55:0],she?[...HR.f,2]:[...HR.b,0]);
