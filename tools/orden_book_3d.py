@@ -11,7 +11,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "velich-zh
 SRC = os.path.join(ROOT, "orden-knyha")
 DST_NAME = sys.argv[1] if len(sys.argv) > 1 else "orden-knyha-3d"
 DST = os.path.join(ROOT, DST_NAME)
-V = "202612161500"
+V = "202612211210"
 URL = "https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/velich-zhinky-ukrainy/"
 
 def read(p): return open(p, encoding="utf8").read()

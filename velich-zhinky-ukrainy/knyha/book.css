@@ -120,7 +120,7 @@ a{color:inherit}
 /* зміст */
 .toc h3{font:700 calc(var(--u)*7) "Cormorant Garamond","FreeSerif",serif;color:var(--blue);text-align:center}
 .toc ol{list-style:none;margin-top:calc(var(--u)*2.5);display:flex;flex-direction:column;flex:1;justify-content:space-between}
-.toc li a{display:flex;align-items:baseline;gap:calc(var(--u)*1.5);text-decoration:none;padding:calc(var(--u)*.35*var(--k,1)) 0;font:600 calc(var(--u)*3.9*var(--k,1)) "Cormorant Garamond","FreeSerif",serif;color:var(--ink)}
+.toc li a{display:flex;align-items:baseline;gap:calc(var(--u)*1.5);text-decoration:none;padding:calc(var(--u)*var(--pd,.35)) 0;font:600 calc(var(--u)*3.9*var(--k,1))/var(--lh,normal) "Cormorant Garamond","FreeSerif",serif;color:var(--ink)}
 .toc li a:hover{color:var(--gold3)}
 .toc li .nm{flex:0 1 auto;overflow:visible}
 .toc li .dots{flex:1;border-bottom:1px dotted rgba(156,113,40,.6);transform:translateY(-.25em);min-width:calc(var(--u)*3)}
