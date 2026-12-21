@@ -85,7 +85,7 @@
 
 ## Академія Аркадія (гра)
 
-- `akademiia-arkadiia/` — тривимірна гра-храм (WebGL2, без бібліотек), УКР | ENG, `?lang=uk|en`. `texts.js` — усі тексти (`TX`) і жіночі форми звертань (`FEM`); `engine.js` — рушій; `models.js` — скульптури; `world.js` — світи й герой (героїню `heroine` складає зі скульптур музи й героя); `game.js` — хід гри, вибір «Мандрівниця / Мандрівник» (`setSex`).
+- `akademiia-arkadiia/` — тривимірна гра-храм (WebGL2, без бібліотек), УКР | ENG, `?lang=uk|en`. `texts.js` — усі тексти (`TX`) і жіночі форми звертань (`FEM`); `engine.js` — рушій; `models.js` — мармурові статуї, крило, капітель; `people.js` — живі люди: скелет із 25 кісток, хода, подих, погляд, моргання, мова, волосся прядями; `p-<ім'я>.js` (тіло, одяг, волосся, стиснуто deflate) і `s-<ім'я>.webp` (шкіра обличчя й очі) для `hero`, `heroine`, `plato`, `hippo`, `hermes`, `museA`, `museB`, `museC` — тіла й обличчя з відкритої бібліотеки MakeHuman (CC0), одяг і волосся власні; `world.js` — світи (`W.man` ставить живу людину, `W.hero` — героя чи героїню); `game.js` — хід гри, вибір «Мандрівниця / Мандрівник» (`setSex`).
 - Ордени в кінці шляхів беруть карти з `order-golden-star/3d/`, `order-hippocrates/3d/`, `order-nine-muses/3d/`. Після зміни скриптів оновити `?v=` в `akademiia-arkadiia/index.html`.
 - Знак на фронтоні храму — золота Квітка Життя (`m.flower` у `world.js`), за зразком диплома Ордена Дев’яти Муз (`order-nine-muses/diploma.jpg`); не повертати сонце.
 - На полиці бібліотеки (`embassy/lib-books.js` і `embassy/biblioteka/index.html`) стоїть книгою `cv:"arkadiia"`, яка відкриває гру; обкладинку малює `tools/arkadiia_cover/cover.html` (690×977, `#uk` / `#en`).
