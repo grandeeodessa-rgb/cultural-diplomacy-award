@@ -17,7 +17,7 @@
     { p: "order-golden-star/", img: "assets/nav/gs.webp", n: {
       uk: ["Всесвітній орден Золотої Зірки", "культурної дипломатії"], en: ["World Order of the Golden Star", "of Cultural Diplomacy"],
       de: ["Weltorden des Goldenen Sterns", "der kulturellen Diplomatie"], fr: ["Ordre mondial de l’Étoile d’or", "de la diplomatie culturelle"], ja: ["文化外交", "黄金の星世界勲章"] } },
-    { p: "order-credo/", img: "assets/nav/credo.webp", n: {
+    { p: "order-credo/", img: "assets/nav/credo.webp", d3: "order-credo/3d/", n: {
       uk: ["Всесвітній орден Золотої Зірки", "«Кредо»"], en: ["World Order of the Golden Star", "“Credo”"],
       de: ["Weltorden des Goldenen Sterns", "„Credo“"], fr: ["Ordre mondial de l’Étoile d’or", "« Credo »"], ja: ["黄金の星世界勲章", "「クレド」"] } },
     { p: "velich-zhinky-ukrainy/", img: "assets/nav/velich.webp", n: {
@@ -77,6 +77,7 @@
     ".snv-card:hover{transform:translateY(-4px);border-color:#d4af5f}" +
     ".snv-card.cur{border-color:#d4af5f;background:rgba(212,175,95,.12)}" +
     ".snv-card img{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #d4af5f,0 12px 30px rgba(0,0,0,.5)}" +
+    ".snv-m{position:relative;display:block;width:96px;height:96px;border-radius:50%}.snv-m.j3d-on{background:radial-gradient(circle at 50% 40%,#5a0f1c,#22060d 75%);box-shadow:0 0 0 3px #d4af5f,0 12px 30px rgba(0,0,0,.5)}" +
     ".snv-card .nm{width:100%;min-width:0}" +
     ".snv-card .snv-l{font-size:14px}.snv-card .snv-l.s{font-size:15px;font-weight:700;color:#f0d696}" +
     ".snv-l.h{font:inherit;color:inherit;letter-spacing:inherit}" +
@@ -120,6 +121,18 @@
       if (el.scrollWidth > el.clientWidth + 1) el.style.whiteSpace = "normal"; /* цілі слова, перенос лише між словами */
     });
   }
+  /* 3D-знак у картці (assets/jewel3d.js); на сторінках лауреатів, в альманахах і планці — звичайне фото */
+  var D3 = !/\/(laureates|knyha|orden-knyha|almanakh|biblioteka|planka)\//.test(path);
+  function medal(s) {
+    var im = '<img src="' + ROOT + s.img + '" alt="" loading="lazy">';
+    return D3 && s.d3 ? '<span class="snv-m" data-jewel3d="' + ROOT + s.d3 + '">' + im + "</span>" : im;
+  }
+  function live() {
+    if (!D3) return;
+    if (window.jewel3d) { window.jewel3d.scan(sec); return; }
+    if (document.querySelector('script[src*="assets/jewel3d.js"]')) return; // сторінка підключає його сама
+    var sc = document.createElement("script"); sc.src = ROOT + "assets/jewel3d.js" + (me.src.match(/\?.*$/) || [""])[0]; document.body.appendChild(sc);
+  }
   var btn = document.createElement("button"), pop = document.createElement("div"), sec = document.createElement("section");
   btn.className = "snv-btn"; btn.type = "button"; btn.setAttribute("aria-expanded", "false");
   pop.className = "snv-pop"; pop.setAttribute("role", "dialog");
@@ -139,11 +152,11 @@
         "<small>" + (i === cur ? "✓ " + t.here : t.go) + "</small></span></a>";
     }).join("");
     sec.innerHTML = '<div class="w"><div class="eb">' + t.eb + '</div><h2><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + '</span></h2>' + '<a class="snv-fb" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="t1">📘 ' + FBT[lg][0] + "</span>" + fbNames() + '</span><span class="go">' + FBT[lg][1] + '</span></a><div class="snv-grid">' + SITES.map(function (s, i) {
-      return '<a class="snv-card' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + q(lg) + '"><img src="' + ROOT + s.img + '" alt="" loading="lazy"><span class="nm">' + names(s, lg) +
+      return '<a class="snv-card' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + q(lg) + '">' + medal(s) + '<span class="nm">' + names(s, lg) +
         "</span><em>" + (i === cur ? "✓ " + t.here : t.go) + "</em></a>";
     }).join("") + "</div></div>";
     strips.forEach(function (st) { st.innerHTML = stripHTML(lg, t); fit(st); });
-    fit(sec); if (pop.classList.contains("open")) fit(pop);
+    live(); fit(sec); if (pop.classList.contains("open")) fit(pop);
   }
   btn.addEventListener("click", function (e) {
     e.stopPropagation(); var o = pop.classList.toggle("open"); btn.setAttribute("aria-expanded", o ? "true" : "false"); if (o) fit(pop);

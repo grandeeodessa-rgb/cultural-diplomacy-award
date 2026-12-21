@@ -133,7 +133,7 @@
     function kick() { if (!raf && run && visible) raf = requestAnimationFrame(frame); }
     var api = {
       host: host, stage: stage, img: img,
-      aim: function (x, y) { host.classList.remove("jw-idle"); tx = Math.max(-16, Math.min(16, x)); ty = Math.max(-16, Math.min(16, y)); last = performance.now(); kick(); },
+      aim: function (x, y) { if (stage.classList.contains("j3d-on")) return; /* 3D-орден рухає assets/jewel3d.js */ host.classList.remove("jw-idle"); tx = Math.max(-16, Math.min(16, x)); ty = Math.max(-16, Math.min(16, y)); last = performance.now(); kick(); },
       start: function () { run = !!opts.tilt; if (run) host.classList.add("jw-idle"); },
       setVisible: function (v) { visible = v; host.classList.toggle("jw-off", !v); kick(); }
     };
@@ -166,6 +166,7 @@
   }
   function askGyro() {
     if (gyroOn || !window.DeviceOrientationEvent) return;
+    if (!document.querySelector(".jw-view") && jewels.length && jewels.every(function (j) { return j.stage.classList.contains("j3d-on"); })) return; // лише 3D-ордени — гіроскоп не потрібен
     var D = window.DeviceOrientationEvent;
     if (typeof D.requestPermission === "function") {
       D.requestPermission().then(function (s) { if (s === "granted") { gyroOn = true; window.addEventListener("deviceorientation", onOrient); } }).catch(function () {});
