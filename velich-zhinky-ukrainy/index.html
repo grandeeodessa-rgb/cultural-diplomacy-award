@@ -487,7 +487,7 @@ const word=n=>EN?(n===1?U().one:U().many):n%10===1&&n%100!==11?'номінаці
 function render(){
   const term=q.value.trim().toLowerCase();
   const items=C.filter(c=>cur==="all"||c.id===cur).flatMap(c=>c.n.map(x=>({n:x[0],d:x[1],c:c.t})))
-    .filter(x=>!term||(x.n+' '+x.d+' '+x.c).toLowerCase().includes(term));
+    .filter(x=>!term||(x.n+' '+x.d+' '+x.c+(window.Sky&&Sky.live?' '+[x.n,x.d,x.c].map(Sky.tr).join(' '):'')).toLowerCase().includes(term));
   list.innerHTML=items.length?items.map(x=>`<li><b>${esc(x.n)}</b><span>${esc(x.d)}</span>${cur==="all"?`<div class="tag">${esc(x.c)}</div>`:''}</li>`).join(''):`<li class="empty" style="grid-column:1/-1;padding-left:18px">${esc(U().none)}</li>`;
   if(!items.length)list.firstChild.style.counterIncrement='none';
   count.textContent=`${items.length} ${word(items.length)}`;
@@ -578,6 +578,7 @@ addEventListener("resize",fitAll);
 if(document.fonts)document.fonts.ready.then(fitAll);
 })();
 </script>
+<script src="../assets/star-tap.js?v=202612220930"></script>
 <script src="../assets/hymn.js"></script>
 <script src="../assets/jewel.js?v=202612211900"></script>
 <script src="../assets/stone-sparkle.js?v=202612151900"></script>
@@ -602,10 +603,11 @@ const apply=()=>{document.documentElement.lang=L;document.title=L==='en'&&window
  if(window.__vzuData)__vzuData(L==='en');tr(document.body);
  document.querySelectorAll('.slang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
  try{const u=new URL(location.href);if(L==='en')u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}};
-const set=l=>{L=l;try{localStorage.setItem('vzu-lang',l)}catch(e){}if(l==='en'&&!DICT){load().then(apply)}else apply()};
+const set=l=>{L=l;if(!(window.Sky&&Sky.live))try{localStorage.setItem('vzu-lang',l)}catch(e){}if(l==='en'&&!DICT){load().then(apply)}else apply()};
 document.querySelectorAll('.slang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
 new MutationObserver(ms=>{if(L==='en')ms.forEach(m=>m.addedNodes.forEach(tr))}).observe(document.body,{childList:true,subtree:true});
 if(L==='en')load().then(apply);
+starTap({mark:'#top .medal',key:'vzuSky',file:'ad-astra.js?v=202612220900',langs:'.slang',get:()=>L,set});
 })();
 </script>
 <script src="../assets/autovideo.js?v=202612212350"></script>

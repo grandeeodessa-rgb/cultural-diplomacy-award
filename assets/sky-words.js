@@ -50,7 +50,9 @@
     if (r.nodeType !== 1 || NO.test(r.tagName)) { if (r.nodeType === 1) attrs(r); return; }
     attrs(r); r.childNodes.forEach(walk);
   };
-  const mo = new MutationObserver(ms => ms.forEach(m => m.type === "childList" ? m.addedNodes.forEach(walk) : m.type === "attributes" ? attrs(m.target) : walk(m.target)));
+  /* спільні блоки (snv) перемальовуються самі — після заміни тексту хай знову припасують розмір шрифту */
+  let tm = 0; const refit = () => { clearTimeout(tm); tm = setTimeout(() => dispatchEvent(new Event("resize")), 90); };
+  const mo = new MutationObserver(ms => ms.forEach(m => m.type === "childList" ? (m.addedNodes.length && m.target.closest && m.target.closest("[class*=snv]") && refit(), m.addedNodes.forEach(walk)) : m.type === "attributes" ? attrs(m.target) : walk(m.target)));
   window.Sky = {
     live: false, words: W, tr,
     add(o) { Object.assign(W, o); },

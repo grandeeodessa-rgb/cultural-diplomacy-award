@@ -10,11 +10,11 @@
     var on = false, back = "uk", wait = null, busy = false;
     function save() { try { on ? localStorage.setItem(o.key, back) : localStorage.removeItem(o.key); } catch (e) {} }
     function load() {
-      return wait || (wait = js(me.replace("star-tap", "sky-words")).then(function () { return o.file && js(o.file); }).then(function () {
+      return wait || (wait = js(me.replace("star-tap", "sky-words").replace(/\?.*/, "?v=202612220930")).then(function () { return o.file && js(o.file); }).then(function () {
         if (!window.Sky || (o.ready && o.ready() === false)) { wait = null; throw 0; }
       }));
     }
-    function after() { if (o.fit) o.fit(); dispatchEvent(new Event("resize")); }
+    function after() { if (o.fit) o.fit(); setTimeout(function () { dispatchEvent(new Event("resize")); }, 60); }
     function show() { return load().then(function () { on = true; save(); Sky.live = true; o.set(o.base || "uk"); Sky.on(); after(); }); }
     function hide() { on = false; save(); Sky.off(); }
     function go() {

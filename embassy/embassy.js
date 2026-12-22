@@ -17,7 +17,7 @@ const $ = s => document.querySelector(s);
 function fit(){document.querySelectorAll(".ln").forEach(e=>{e.style.fontSize="";if(!e.offsetParent)return;let f=parseFloat(getComputedStyle(e).fontSize),k=0;while(e.scrollWidth>e.clientWidth+1&&f>6&&k++<80){f-=.5;e.style.fontSize=f+"px";}});}
 function renderReg(){
   const q=($("#q").value||"").toLowerCase().trim();
-  const list=REG.filter(r=>(filter==="all"||r.k===filter)&&(!q||(r.n+" "+r.l+" "+(r.nat||"")).toLowerCase().includes(q)));
+  const list=REG.filter(r=>(filter==="all"||r.k===filter)&&(!q||(r.n+" "+r.l+" "+(r.nat||"")+(window.Sky&&Sky.live?" "+Sky.tr(r.n):"")).toLowerCase().includes(q)));
   $("#reg").innerHTML=list.map(r=>`<a class="lc" href="${r.u||`../laureates/${r.s}/`}"><img src="${r.im||`../laureates/${r.s}/${r.img}`}" alt="" loading="lazy"><div><b>${r.n}</b><small>${r.l}${r.nat?` · ${r.nat}`:""} ${r.fl}</small><i class="${r.k}">${L.kinds[r.k]}</i></div></a>`).join("");
   $("#count").textContent=L.found.replace("{n}",list.length);
 }
@@ -32,7 +32,7 @@ function setLang(c){
   want=c;
   if(!T[c]){kdLoad(c).then(()=>{if(want===c)setLang(c);},()=>{if(want===c)setLang("uk");});return;}
   code=c; L=T[c];
-  try{localStorage.setItem("kd-lang",c)}catch(e){}
+  if(!(window.Sky&&Sky.live))try{localStorage.setItem("kd-lang",c)}catch(e){}
   document.documentElement.lang=c; document.title=L.title;
   document.querySelectorAll("[data-t]").forEach(el=>{if(L[el.dataset.t]!=null) el.innerHTML=L[el.dataset.t];});
   $("#langs").value=c; document.querySelectorAll("#lflags button").forEach(b=>b.classList.toggle("active",b.dataset.l===c)); document.documentElement.dir=["ar","he"].includes(c)?"rtl":"ltr";
@@ -61,3 +61,4 @@ $("#form").addEventListener("submit",async e=>{
 });
 addEventListener("resize",fit); if(document.fonts) document.fonts.ready.then(fit);
 setLang(KD_START);
+starTap({mark:"#top .emb-j",key:"embSky",file:"ad-astra.js?v=202612220900",langs:"#langs,#lflags",get:()=>code,set:setLang,fit:()=>fit()});

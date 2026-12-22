@@ -36,7 +36,7 @@
   if (cta) cta.insertAdjacentHTML("afterbegin", ICO);
 
   function upd() {
-    var l = document.documentElement.lang || "uk", t = T[l] || T[l.slice(0, 2)] || T.en;
+    var l = document.documentElement.lang || "uk", t = T[l] || T[l.slice(0, 2)] || T.en; if (window.Sky && Sky.live) t = Sky.tr(t);
     var href = "../planka/?lang=" + (l === "uk" ? "uk" : "en");
     var m = document.getElementById("nPlk"), c = document.getElementById("ctaPlkT");
     if (m && m.textContent !== t) m.textContent = t;

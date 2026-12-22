@@ -144,6 +144,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.9);backdrop
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
 
 /* form */
+form,form label{grid-template-columns:minmax(0,1fr)}
 form{display:grid;gap:14px}
 form label{display:grid;gap:6px;font-weight:600;font-size:.92rem;color:var(--crimson)}
 input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:15px var(--sans)}
@@ -368,6 +369,7 @@ footer a{color:var(--gold2)}
   </div>
 </footer>
 
+<script src="../assets/star-tap.js?v=202612220930"></script>
 <script>
 const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}</span>`;
 const T = {
@@ -664,8 +666,10 @@ function setLang(code){
   sel.innerHTML = L.roles.map(n => `<option>${n}</option>`).join("");
   if (cur > 0) sel.selectedIndex = cur;
   document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("active", b.dataset.l === code));
-  try { localStorage.setItem("hippoLang", code); } catch (e) {}
-  const u = new URL(location.href); u.searchParams.set("lang", code); history.replaceState(null, "", u);
+  if (!(window.Sky&&Sky.live)) {
+    try { localStorage.setItem("hippoLang", code); } catch (e) {}
+    const u = new URL(location.href); u.searchParams.set("lang", code); history.replaceState(null, "", u);
+  }
   keepWhole();
 }
 
@@ -703,6 +707,7 @@ function pickLang(){
   const n = (navigator.language || "uk").slice(0,2); return T[n] ? n : "uk";
 }
 setLang(pickLang());
+starTap({ mark: "#top .medal", key: "hippoSky", file: "ad-astra.js?v=202612220900", langs: "#langs", get: () => document.documentElement.lang, set: setLang, fit: () => fitAll() });
 
 /* форма */
 const form = $("#form"), err = $("#f-err"), ok = $("#ok"), send = $("#send"), out = $("#out"), ot = $("#out-text"), cp = $("#copied");
