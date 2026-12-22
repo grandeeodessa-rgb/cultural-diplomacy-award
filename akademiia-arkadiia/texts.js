@@ -11,7 +11,7 @@ uk:{
  st:["Випробування духу","Арка мудрості","Вівтар совісті"],
  intro:["Радій, мандрівнику! Ти переступив поріг, за яким думка знаходить крила.","Колись у священному гаю Академа я навчав шукати Істину, Добро і Красу. Там стояли жертовники Музам і Гермесу. Сьогодні вони оживають тут, в Академії Аркадія.","Вісім колон тримають це небо, а дев’ята, Філософія, горить у твоєму серці. Торкнися кожної, і вона розкриє тобі свій напрям.","Попереду три брами й три шляхи. Гермес, Гіппократ і Музи чекають на твій подвиг. У кінці кожного шляху сяє орден. Візьми ліхтар і йди!"],
  again:["Світло твого ліхтаря стало яскравішим. Обирай наступну браму: храм вірить у тебе!"],
- fin:["Ти повернувся іншим, мандрівнику! Гермес дав тобі слово, Гіппократ дав милосердя, Музи дали пісню.","Три світла злилися в одне, і небо Аркадії розкрилося над тобою. Прийми вінець Академії!"],
+ fin:["Ти повернувся іншим, мандрівнику! Гермес дав тобі слово, Гіппократ дав милосердя, Музи дали пісню.","Три світла злилися в одне, і небо Аркадії розкрилося над тобою. А тепер злети над храмом: там, де Аркадія живе й сяє нині, на тебе чекає вінець Академії!"],
  cols:{
   phi:["Філософія","Любов до мудрості, з якої народилася сама Академія. Вона вчить душу ставити запитання й підводитися від тіней до сонця."],
   edu:["Виховання","Плекання юних талантів. Навчати означає не наповнювати посудину, а запалювати вогонь і берегти його від вітру."],
@@ -55,6 +55,7 @@ uk:{
  right:"Істинно так!",wrong:"Поміркуй іще, мандрівнику.",qn:"Запитання",
  seal:"Печать здобуто",awardH:"Шлях пройдено",
  note:"У грі ви здобули печать цього шляху. Сам орден вручають за справжні заслуги рішенням ГО «Посольство культурної дипломатії».",
+ air:{go:"Полетіти в сучасну Аркадію",wait:"Небо Аркадії розступається…",walk:"Ведіть уздовж борту до сходів",up:"Підніміться сходами корабля",met:"Аркадія наших днів вітає вас!",hailH:"Вітаємо в Аркадії!",hail:"Крила Академії пронесли тебе крізь віки: від мармурових колон Платона до квітучого узбережжя Одеси. Тут сяють ордени, тут звучить поклик «Pro Cultura», тут краса, милосердя і слово єднають народи. Аркадія урочисто відчиняє тобі свої брами й увінчує твоє ім’я!"},
  crownH:"Друг Академії Аркадія",crownP:"пройшов шлях Гермеса, Гіппократа й Дев’яти Муз, запалив три світла та увійшов до кола друзів Академії.",crownN:"Впишіть своє ім’я",crownNote:"Пам’ятна грамота гри. Щоб зберегти її, зробіть знімок екрана.",
  p1:"Академія Аркадія єднає філософію, мистецтво, науку й медицину під одним небом, як єднав їх священний гай Платона.",pw:"Три шляхи до нагород",pc:"Дев’ять напрямів",go2:"Вирушити",now:{name:"Аркадія сьогодні",go:"Ступити в наш час",look:"Дивитися",ring:"Ударити в дзвін",goal:"Знайдіть живі екрани Аркадії:",goal2:"Ідіть до дзвона над морем",goal3:"Аркадія відкрита для вас",got:"Спогад Аркадії",all:"Дзвін кличе вас!",stay:"Гуляти Аркадією",site:"Сайт «Гранди Одеси»",
   plan:"Брама Гермеса веде з античної Аркадії на берег Чорного моря, до Аркадії одеської. Там живуть квіткова арка, фонтани, старий фасад і дзвін культури миру.",
@@ -79,7 +80,7 @@ en:{
  st:["Trial of the spirit","Arch of Wisdom","Altar of Conscience"],
  intro:["Rejoice, traveller! You have crossed the threshold where thought finds its wings.","Once, in the sacred grove of Academus, I taught the search for Truth, Goodness and Beauty. Altars to the Muses and to Hermes stood there. Today they live again, here in Academy Arcadia.","Eight columns uphold this sky, and the ninth, Philosophy, burns within your heart. Touch each one and it will reveal its calling.","Before you stand three gates and three paths. Hermes, Hippocrates and the Muses await your deeds. At the end of every path shines an Order. Take the lantern and go!"],
  again:["The light of your lantern has grown brighter. Choose the next gate: the temple believes in you!"],
- fin:["You return transformed, traveller! Hermes gave you the word, Hippocrates gave you mercy, the Muses gave you song.","Three lights have become one, and the sky of Arcadia opens above you. Receive the crown of the Academy!"],
+ fin:["You return transformed, traveller! Hermes gave you the word, Hippocrates gave you mercy, the Muses gave you song.","Three lights have become one, and the sky of Arcadia opens above you. Now soar above the temple: where Arcadia lives and shines today, the crown of the Academy awaits you!"],
  cols:{
   phi:["Philosophy","The love of wisdom from which the Academy itself was born. It teaches the soul to question and to rise from shadows to the sun."],
   edu:["Education","The nurture of young talent. To teach is not to fill a vessel but to kindle a flame and shield it from the wind."],
@@ -123,6 +124,7 @@ en:{
  right:"Truly so!",wrong:"Think again, traveller.",qn:"Question",
  seal:"Seal earned",awardH:"The path is complete",
  note:"In the game you have earned the seal of this path. The Order itself is awarded for genuine merit by decision of the NGO “Embassy of Cultural Diplomacy”.",
+ air:{go:"Fly to present-day Arcadia",wait:"The sky of Arcadia is opening…",walk:"Lead the way along the ship to the stairs",up:"Climb the stairs of the ship",met:"The Arcadia of our days greets you!",hailH:"Welcome to Arcadia!",hail:"The wings of the Academy have carried you across the ages, from the marble columns of Plato to the blossoming shore of Odesa. Here the orders shine, here the call of “Pro Cultura” resounds, here beauty, mercy and the word unite the nations. Arcadia solemnly opens its gates to you and crowns your name!"},
  crownH:"Friend of Academy Arcadia",crownP:"has walked the paths of Hermes, Hippocrates and the Nine Muses, kindled three lights and entered the circle of friends of the Academy.",crownN:"Write your name",crownNote:"A keepsake of the game. Take a screenshot to save it.",
  p1:"Academy Arcadia unites philosophy, art, science and medicine beneath one sky, as Plato’s sacred grove once did.",pw:"Three paths to the awards",pc:"Nine callings",go2:"Set out",now:{name:"Arcadia today",go:"Step into our time",look:"Watch",ring:"Ring the bell",goal:"Find the living screens of Arcadia:",goal2:"Walk to the bell above the sea",goal3:"Arcadia is open to you",got:"A memory of Arcadia",all:"The bell is calling you!",stay:"Stroll through Arcadia",site:"“Grandees of Odessa” site",
   plan:"The Gate of Hermes leads from ancient Arcadia to the shore of the Black Sea, to the Arcadia of Odesa. The flower arch, the fountains, the old façade and the Bell of the Culture of Peace live there.",

@@ -46,7 +46,16 @@ E.anim=(p,o)=>{R.fill(0);const t=o.t,s=o.id*2.37,am=o.amp||0,fl=o.fly||0,tk=o.ta
   for(const[q,f0]of[["L",0],["R",.5]]){const f=(c+f0)%1,hip=.15+.46*Math.cos(W*(f+.02))-.05*Math.cos(2*W*f),kn=.07+.30*gau(f,.14,.10)+1.12*gau(f,.735,.125),an=.40*gau(f,.63,.085)-.20*gau(f,.42,.17)-.20*gau(f,.985,.07)+.12*gau(f,.08,.05);add("ul"+q,-hip*am);add("ll"+q,kn*am);add("ft"+q,an*am)}
   add("shL",0,.05*Math.cos(W*c)*am);add("uaL",(.44*Math.cos(W*(c+.03))-.02)*am,0,.03*am);add("laL",(-.34+.20*Math.cos(W*(c+.03)))*am);add("haL",-.08*am*Math.cos(W*c));add("uaR",(-.12*Math.cos(W*c)+.05)*am);add("laR",(-.05*Math.cos(W*c))*am);add("haR",.10*Math.cos(W*c+.6)*am);
   add("cap",(.34+.05*Math.sin(2*W*c+.8))*am+.02,0,.04*Math.sin(W*c)*am)}
- if(fl){add("ulL",.22+.07*Math.sin(t*2.3));add("ulR",.10+.07*Math.sin(t*2.3+2));add("llL",.30+.10*Math.sin(t*2.3+.8));add("llR",.52+.1*Math.sin(t*2.3+2.8));add("ftL",.75);add("ftR",.75);add("nec",-.30);add("hea",-.42);add("uaL",.55+.08*Math.sin(t*1.9),0,.35);add("laL",-.25);add("uaR",-.95+.05*Math.sin(t*1.7));add("laR",.35);add("cap",.55+.07*Math.sin(t*6),0,.05*Math.sin(t*4.1));add("che",-.12)}
+ if(fl){const f=(b,x,y=0,z=0)=>add(b,x*fl,y*fl,z*fl);f("ulL",.22+.07*Math.sin(t*2.3));f("ulR",.10+.07*Math.sin(t*2.3+2));f("llL",.30+.10*Math.sin(t*2.3+.8));f("llR",.52+.1*Math.sin(t*2.3+2.8));f("ftL",.75);f("ftR",.75);f("nec",-.30);f("hea",-.42);f("uaL",.55+.08*Math.sin(t*1.9),0,.35);f("laL",-.25);f("uaR",-.95+.05*Math.sin(t*1.7));f("laR",.35);f("cap",.55+.07*Math.sin(t*6),0,.05*Math.sin(t*4.1));f("che",-.12)}
+ /* ліхтар перед собою */
+ if(o.tuck){add("uaR",0,0,.10*o.tuck);add("laR",0,1.15*o.tuck,0)}
+ /* уклін: рука до серця */
+ if(o.bow){const q=o.bow,f=(b,x,y=0,z=0)=>add(b,x*q,y*q,z*q);f("spi",.20);f("che",.16);f("nec",.10);f("hea",.12);f("uaL",-.30,0,-.04);f("laL",-1.75,-1.05,0);f("haL",0,0,0)}
+ /* точна постава стоп: кожна стопа стоїть на своєму місці (бруківка, сходинка), коліна згинаються самі */
+ if(o.ik){const K=o.ik;ro=[K.root[0],K.root[1],K.root[2]];for(const b of["pel","ulL","llL","ftL","ulR","llR","ftR"]){const i=B[b]*3;R[i]=R[i+1]=R[i+2]=0}
+  const legs=[["L",18],["R",20+1]].map(([q,n],i)=>{const h=p.j[n],k=p.j[n+1],a=p.j[n+2],l1=Math.hypot(k[1]-h[1],k[2]-h[2]),l2=Math.hypot(a[1]-k[1],a[2]-k[2]);return{q,h,k,a,l1,l2,f:K.f[i],t1:Math.atan2(k[2]-h[2],h[1]-k[1]),t2:Math.atan2(a[2]-k[2],k[1]-a[1])}});
+  for(const g of legs){const dz=g.f.z+g.a[2]*.4-g.h[2]-ro[2],m=(g.l1+g.l2)*.996,top=g.f.y+g.a[1]+Math.sqrt(Math.max(.05,m*m-dz*dz));if(!g.f.up)ro[1]=Math.min(ro[1],top-g.h[1])}
+  for(const g of legs){const ty=g.f.y+g.a[1]-g.h[1]-ro[1],tz=g.f.z+g.a[2]*.4-g.h[2]-ro[2],tx=g.f.x-g.h[0]-ro[0],D=Math.min((g.l1+g.l2)*.998,Math.max(.2,Math.hypot(ty,tz))),th=Math.atan2(tz,-ty),c=(x)=>Math.acos(Math.max(-1,Math.min(1,x))),A=c((g.l1*g.l1+D*D-g.l2*g.l2)/(2*g.l1*D)),C=c((g.l2*g.l2+D*D-g.l1*g.l1)/(2*g.l2*D)),a1=g.t1-(th+A),a2=g.t2-(th-C)-a1,z=Math.atan2(tx,Math.max(.3,-ty));add("ul"+g.q,a1,0,z);add("ll"+g.q,a2);add("ft"+g.q,(g.f.p||0)-a1-a2,0,-z)}}
  return pal(p,ro)};
 /* ---------- малювання ---------- */
 const SK=`uniform vec4 uB[75];uniform mat4 M;uniform float T;uniform vec4 uWv;
