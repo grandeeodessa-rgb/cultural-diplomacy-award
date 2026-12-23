@@ -29,7 +29,7 @@
     "nav.menu a.nlib{display:inline-flex;align-items:center;gap:7px}" +
     "nav.menu a.nlib svg{width:18px;height:18px;flex:none;color:#f0d696}" +
     "nav.menu a.nlib:hover{background:linear-gradient(180deg,#28b088 0%,#127a5d 55%,#0c5a45 100%)}" +
-    "@media(max-width:1640px){nav.menu a.nlib{justify-content:center;margin:4px 0 8px;font-size:1rem;padding:13px 16px}}";
+    "@media(max-width:1800px){nav.menu a.nlib{justify-content:center;margin:4px 0 8px;font-size:1rem;padding:13px 16px}}";
   document.head.appendChild(st);
 
   var menuA = document.getElementById("nLibA"), cta = document.getElementById("ctaLib");

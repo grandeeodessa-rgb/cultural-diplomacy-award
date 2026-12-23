@@ -28,7 +28,7 @@
     "nav.menu a.nplk{display:inline-flex;align-items:center;gap:7px}" +
     "nav.menu a.nplk svg{width:19px;height:19px;flex:none;color:#f0d696}" +
     "nav.menu a.nplk:hover{background:linear-gradient(180deg,#4369dc 0%,#2444ab 55%,#152c75 100%)}" +
-    "@media(max-width:1640px){nav.menu a.nplk{justify-content:center;margin:0 0 8px;font-size:1rem;padding:13px 16px}}";
+    "@media(max-width:1800px){nav.menu a.nplk{justify-content:center;margin:0 0 8px;font-size:1rem;padding:13px 16px}}";
   document.head.appendChild(st);
 
   var menuA = document.getElementById("nPlkA"), cta = document.getElementById("ctaPlk");

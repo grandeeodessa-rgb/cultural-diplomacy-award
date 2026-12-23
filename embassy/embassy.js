@@ -61,4 +61,4 @@ $("#form").addEventListener("submit",async e=>{
 });
 addEventListener("resize",fit); if(document.fonts) document.fonts.ready.then(fit);
 setLang(KD_START);
-starTap({mark:"#top .emb-j",key:"embSky",file:"ad-astra.js?v=202612220900",langs:"#langs,#lflags",get:()=>code,set:setLang,fit:()=>fit()});
+starTap({mark:"#top .emb-j",key:"embSky",file:"ad-astra.js?v=202612230730",langs:"#langs,#lflags",get:()=>code,set:setLang,fit:()=>fit()});
