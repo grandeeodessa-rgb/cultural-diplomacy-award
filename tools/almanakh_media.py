@@ -111,15 +111,7 @@ VCER_UK, VCER_EN = 'Урочисте вручення премії «Велич 
 def main_photo(l, ph):
     l.update(photo=ph['src'], pw=ph['w'], ph=ph['h'])
 VM = {
- 'iryna-balan': dict(photos=[
-    P(W_, 'laureates/iryna-balan/photo.jpg', 'iryna-balan-photo', VCER_UK, VCER_EN),
-    P(W_, 'laureates/iryna-balan/award-set.jpg', 'iryna-balan-set', 'Грамота і Всесвітній орден «Велич Жінки України»', 'The Certificate and the World Order “Greatness of the Woman of Ukraine”')],
-   videos=[V(W_, 'laureates/iryna-balan/ceremony.mp4', 'laureates/iryna-balan/video-poster.jpg', 'iryna-balan', 'Відео урочистого вручення премії', 'Video of the solemn presentation of the Award')]),
- 'vladyslava-melnykova': dict(photos=[
-    P(W_, 'laureates/vladyslava-melnykova/ceremony.jpg', 'vladyslava-melnykova-photo', VCER_UK, VCER_EN),
-    P(W_, 'laureates/vladyslava-melnykova/photo.jpg', 'vladyslava-melnykova-photo2', 'З грамотою та орденом премії', 'With the Certificate and the Order of the Award')]),
- 'iryna-holovatiuk-yuzefpolska': dict(photos=[
-    P(W_, 'laureates/iryna-holovatiuk-yuzefpolska/ceremony.jpg', 'iryna-holovatiuk-yuzefpolska-photo', 'Вручення премії «Велич Жінки України» та Всесвітнього ордена Зірки', 'Presentation of the “Greatness of the Woman of Ukraine” Award and the World Order of the Star')]),
+ # Альманах премії — лише грамоти: світлини й відео з орденом сюди не додавати (вони на сторінках лауреаток)
  'valeriia-shynkarova': dict(photos=[
     P(W_, 'laureates/valeriia-shynkarova/photo.jpg', 'valeriia-shynkarova-photo', 'З грамотою премії «Велич Жінки України»', 'With the Certificate of the “Greatness of the Woman of Ukraine” Award')]),
  'oksana-balaieskul': dict(videos=[

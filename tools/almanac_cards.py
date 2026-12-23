@@ -35,6 +35,9 @@ def doc_gold(l):
     return None if 'order-photo' in l['img'] else 'order-golden-star/knyha/' + l['img']
 def doc_vel(l):
     return ex(f'velich-zhinky-ukrainy/knyha/img/{l["slug"]}.jpg')
+def photo_vel_premium(l):
+    # альманах премії: лише грамоти; світлина — тільки якщо вона є в data.js (без ордена)
+    return ex('velich-zhinky-ukrainy/knyha/' + l['photo']) if l.get('photo') else None
 def photo_vel(l):
     v = VEL[l['slug']]
     if v.get('photo'): return ex('velich-zhinky-ukrainy/knyha/' + v['photo'])
@@ -64,7 +67,7 @@ ALM = [
       title={'uk': 'Альманах кавалерів Всесвітнього Ордена Золотої Зірки культурної дипломатії', 'en': 'Almanac of the Holders of the World Order of the Golden Star of Cultural Diplomacy'},
       desc={'uk': 'Золота книга шани кавалерів Всесвітнього Ордена Золотої Зірки культурної дипломатії — посланців, що несуть світові велич української культури й гідність України. Урочисті розвороти, нагороди та світлини кавалерів.',
             'en': 'The golden book of honour of the holders of the World Order of the Golden Star of Cultural Diplomacy — envoys who carry the greatness of Ukrainian culture and the dignity of Ukraine to the world. Solemn spreads, awards and photographs of the holders.'}),
- dict(d='velich-zhinky-ukrainy/knyha/', photo=photo_vel, doc=doc_vel, medal='velich-zhinky-ukrainy/knyha/img/medal.jpg', fallback='velich-zhinky-ukrainy/knyha/img/medal.jpg',
+ dict(d='velich-zhinky-ukrainy/knyha/', photo=photo_vel_premium, doc=doc_vel, medal='velich-zhinky-ukrainy/knyha/img/medal.jpg', fallback='velich-zhinky-ukrainy/knyha/img/medal.jpg',
       kind={'uk': 'лауреаток', 'en': 'of the Laureates'},
       award={'uk': ['Міжнародної премії', '«Велич Жінки України»'], 'en': ['of the International Award', '“Greatness of the Woman of Ukraine”']},
       spread={'uk': 'Альманах лауреаток · {n}', 'en': 'Almanac of the Laureates · {n}'},
