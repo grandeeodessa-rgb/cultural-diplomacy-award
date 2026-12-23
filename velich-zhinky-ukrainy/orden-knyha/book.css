@@ -359,3 +359,7 @@ html[lang="en"] .cv .award .ln:first-child{font-size:.85em}
 /* прев'ю для месенджерів (?og): книга без нахилу */
 .og.tilt .viewport{transform:none}
 .og.tilt .block.r .base{box-shadow:0 30px 60px rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.35)}
+/* світлини кавалерок з орденом */
+.dip.ph .pic{container-type:size}
+.dip.ph .pic button{height:auto;width:min(100cqw,calc(100cqh * var(--ar,.6667)));max-height:100%}
+.dip.ph .pic img{object-fit:cover;object-position:top}
