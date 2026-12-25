@@ -1,3 +1,5 @@
+> УВАГА: з 25.12.2026 сайти живуть у репозиторії cultural-diplomacy-awards/embassy-of-cultural-diplomacy. Усі зміни робити ТАМ. Тут лишилися тільки переходи на нову адресу та застосунок /planka/. Цей репозиторій не видаляти й не перейменовувати.
+
 # Архітектура: альманахи ГО «Посольство культурної дипломатії»
 
 Сайт: https://grandeeodessa-rgb.github.io/cultural-diplomacy-award/ (GitHub Pages, репозиторій grandeeodessa-rgb/cultural-diplomacy-award, гілка main).
