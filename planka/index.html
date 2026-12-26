@@ -149,6 +149,8 @@ window.addEventListener("resize",mid);
 [].forEach.call(document.querySelectorAll(".lang button"),function(b){b.addEventListener("click",function(){set(b.dataset.l)})});
 var l0="uk";try{l0=new URLSearchParams(location.search).get("lang")||localStorage.getItem("planka-lang")||"uk"}catch(e){}
 set(l0);mid();
+/* застосунок повернули з фону — показати найновішу планку */
+var hid=0;document.addEventListener("visibilitychange",function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>300000&&navigator.onLine!==false)location.reload()});
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 })();
 </script>
