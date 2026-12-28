@@ -54,6 +54,8 @@ h2{text-align:center;font-size:.8rem;letter-spacing:.22em;text-transform:upperca
 .pic .dp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:100%;width:auto;max-width:none;border-radius:2px;box-shadow:0 6px 14px rgba(0,0,0,.6)}
 /* медаль на колодці та посвідчення — завжди поруч, в одному ряду */
 .bar{grid-auto-flow:row dense}
+/* диплом премії та знак «Культурний дипломат» — завжди поруч */
+.duo{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pair{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pair .pic{aspect-ratio:1/1.5;max-width:150px}
 .pair .pic .z{inset:0 auto auto 9.6%;width:80.8%;height:100%}
@@ -84,11 +86,11 @@ h2{text-align:center;font-size:.8rem;letter-spacing:.22em;text-transform:upperca
 (function(){
 var AW=[
  {u:"../order-golden-star/",d:"../order-golden-star/3d/",i:"i/order-golden-star/knyha/img/order-star.webp",uk:["Всесвітній Орден Золотої Зірки","культурної дипломатії"],en:["World Order of the Golden Star","of Cultural Diplomacy"]},
- {u:"../",s:3,uk:["Диплом премії","«Культурна дипломатія»"],en:["Award Diploma","“Cultural Diplomacy”"]},
- {u:"../cultural-diplomat/",d:"../cultural-diplomat/3d/",i:"i/cultural-diplomat/medal.png",uk:["Почесний знак","«Культурний дипломат»"],en:["Badge of Honour","“Cultural Diplomat”"]},
+ {u:"../",pr:1,duo:1,s:3,uk:["Диплом премії","«Культурна дипломатія»"],en:["Award Diploma","“Cultural Diplomacy”"]},
+ {u:"../cultural-diplomat/",pr:2,d:"../cultural-diplomat/3d/",i:"i/cultural-diplomat/medal.png",uk:["Почесний знак","«Культурний дипломат»"],en:["Badge of Honour","“Cultural Diplomat”"]},
  {u:"../zasluzhenyi/",pr:1,d:"../zasluzhenyi/3d/",i:"i/medal-mytets-kolodka.webp",uk:["Почесне Звання","«Заслужений митець України»"],en:["Honorary Title","“Honoured Artist of Ukraine”"]},
  {u:"../zasluzhenyi/#set",pr:2,s:3,p:"i/posvidchennia-mytets.webp",uk:["Посвідчення до медалі","«Заслужений митець України»"],en:["Certificate of the Medal","“Honoured Artist of Ukraine”"]},
- {u:"../velich-zhinky-ukrainy/",d:"../velich-zhinky-ukrainy/3d/",i:"i/cut-velich.webp",a:"i/velich-zhinky-ukrainy/medal.jpg",uk:["Міжнародна премія","«Велич Жінки України»"],en:["International Award","“Greatness of the Woman of Ukraine”"]},
+ {u:"../velich-zhinky-ukrainy/",s:3,p:"i/dyplom-velich.webp",uk:["Диплом премії","«Велич Жінки України»"],en:["Award Diploma","“Greatness of the Woman of Ukraine”"]},
  {u:"../order-velich/",d:"../velich-zhinky-ukrainy/orden-3d/",i:"i/velich-zhinky-ukrainy/orden-knyha/img/order-star.webp",uk:["Всесвітній Орден Зірки","«Велич Жінки України»"],en:["World Order of the Star","“Greatness of the Woman of Ukraine”"]},
  {u:"../order-credo/",d:"../order-credo/3d/",i:"i/order-credo/knyha/img/order-star.webp",uk:["Всесвітній Орден Золотої Зірки","«Кредо»"],en:["World Order of the Golden Star","“Credo”"]},
  {u:"../order-hippocrates/",d:"../order-hippocrates/3d/",i:"i/cut-hip.webp",a:"i/order-hippocrates/order.jpg",uk:["Всесвітній Орден Гіппократа","«Гранд Доктор»"],en:["World Order of Hippocrates","“Grand Doctor”"]},
@@ -152,7 +154,7 @@ function set(l){
   var ql=l==="en"?"?lang=en":"";
   q(".emb").href="../embassy/"+ql;
   if(!q("#bar").children.length){
-    q("#bar").innerHTML=AW.map(function(a,k){return (a.pr===1?'<div class="pair">':'')+'<a class="aw" data-k="'+k+'"><span class="pic">'+(a.s===3?'<img class="dp" src="'+(a.p||"i/dyplom.webp")+'" alt="">':a.s===2?ARKSVG:a.s?LIBSVG:'<span class="z" data-jewel3d="'+a.d+'"'+(a.z?' style="transform:scale('+a.z+')"':'')+'><img class="v" src="'+a.i+'" alt=""'+(a.k?' style="transform:scale('+a.k+')"':'')+'>'+(a.a?'<img class="an" src="'+a.a+'" alt="">':'')+'</span>')+'</span><span class="nm"><small></small><b></b></span></a>'+(a.pr===2?'</div>':'')}).join("");
+    q("#bar").innerHTML=AW.map(function(a,k){return (a.pr===1?'<div class="'+(a.duo?"duo":"pair")+'">':'')+'<a class="aw" data-k="'+k+'"><span class="pic">'+(a.s===3?'<img class="dp" src="'+(a.p||"i/dyplom.webp")+'" alt="">':a.s===2?ARKSVG:a.s?LIBSVG:'<span class="z" data-jewel3d="'+a.d+'"'+(a.z?' style="transform:scale('+a.z+')"':'')+'><img class="v" src="'+a.i+'" alt=""'+(a.k?' style="transform:scale('+a.k+')"':'')+'>'+(a.a?'<img class="an" src="'+a.a+'" alt="">':'')+'</span>')+'</span><span class="nm"><small></small><b></b></span></a>'+(a.pr===2?'</div>':'')}).join("");
   }
   [].forEach.call(document.querySelectorAll(".aw"),function(e){var a=AW[+e.dataset.k];e.href=a.u.split("#")[0]+(a.lang?(l==="en"?"?lang=en":"?lang=uk"):ql)+(a.u.indexOf("#")>0?"#"+a.u.split("#")[1]:"");e.querySelector("small").textContent=a[l][0];e.querySelector("b").textContent=a[l][1];e.setAttribute("aria-label",a[l].join(" "));if(a.ring){e.querySelector(".r1").textContent=a.ring[l][0];e.querySelector(".r2").textContent=a.ring[l][1]}});
   q("#btns").innerHTML='<a class="btn main" href="../embassy/'+ql+'">'+t.site[0]+'<br>'+t.site[1]+'</a>'+BK.map(function(b){return '<a class="btn book" href="'+b.u[l]+'"><span class="bkc"><img src="../embassy/biblioteka/covers/'+b.c+'-'+l+'.webp" alt="" width="460" height="651" loading="lazy"></span><span class="bt"><small>'+b[l][0]+'</small><span class="tp">'+b[l][1]+'</span><b>'+b[l][2]+'</b></span></a>'}).join("");
