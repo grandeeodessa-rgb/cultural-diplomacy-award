@@ -1,9 +1,9 @@
-/* Об'ємний орден для всіх нагородних сайтів: рельєф, товщина металу, живе світло, мерехтіння каменів.
+/* Об'ємний Орден для всіх нагородних сайтів: рельєф, товщина металу, живе світло, мерехтіння каменів.
    Розмітка:  <div data-jewel3d="3d/"><img …></div>   — тека 3d/ з order.json і картами (їх робить tools/3d/).
    Не вдалося (немає WebGL2, немає файлів) — лишається звичайна картинка з усіма її ефектами.
    Усі знаки сторінки малює один спільний WebGL-контекст, тому їх може бути скільки завгодно.
    Дрібні знаки (до 200 px) беруть полегшені карти з 3d/s/. Поза екраном — пауза.
-   Орден сам повертається з боку на бік; пальцем або мишею його можна обертати повністю.
+   Орден сам повертається з боку на бік; пальцем або мишею його можна повернути в межах лиця: зворот не показується ніде.
    jewel3d.scan(root) — підхопити розмітку, додану пізніше. */
 (function () {
 "use strict";
@@ -128,7 +128,7 @@ function make(host) {
   loadSet(dir, small).then(function (set) {
     if (!host.isConnected) { host.__j3d = 0; return; }
     var cv = document.createElement("canvas"); cv.className = "j3d"; cv.setAttribute("aria-hidden", "true");
-    var it = { host: host, box: box, img: img, cv: cv, c: cv.getContext("2d"), set: set, small: small, vis: false, off: 0, vel: 0, mix: 1, moved: 0, ph: small ? items.length * 1.1 : 0, amp: +host.getAttribute("data-jewel3d-amp") || .85, fit: +host.getAttribute("data-jewel3d-fit") || 1 };
+    var it = { host: host, box: box, img: img, cv: cv, c: cv.getContext("2d"), set: set, small: small, vis: false, off: 0, vel: 0, mix: 1, moved: 0, ph: small ? items.length * 1.1 : 0, amp: +host.getAttribute("data-jewel3d-amp") || .85, fit: +host.getAttribute("data-jewel3d-fit") || 1, sp: +host.getAttribute("data-jewel3d-speed") || 1 };
     if (getComputedStyle(box).position === "static") box.style.position = "relative";
     var free = host.getAttribute("data-jewel3d-touch") === "off"; // знак у стрічці, яку гортають пальцем: лише крутиться сам
     if (!free) box.style.touchAction = "pan-y"; img.draggable = false;
@@ -178,7 +178,9 @@ function draw(it, t) {
     if (Math.abs(it.vel) < .004) it.off += (Math.round(it.off / 6.28319) * 6.28319 - it.off) * .025; // повертається лицем
   }
   it.mix += ((held ? 0 : 1) - it.mix) * .05;
-  var T = t + it.ph, a = it.amp * Math.sin(T * .78) * it.mix + it.off, b = .10 * Math.sin(T * .53 + 1) * it.mix;
+  var T = t * it.sp + it.ph, a = it.amp * Math.sin(T * .78) * it.mix + it.off, b = .10 * Math.sin(T * .53 + 1) * it.mix;
+  if (Math.abs(it.off) >= .8 && act !== it) it.vel = 0;
+  it.off = Math.max(-.8, Math.min(.8, it.off)); a = Math.max(-1, Math.min(1, a)); // лише лицем: гладкий зворот не показуємо ніколи, навіть коли крутять пальцем
   if (it.pose) { a = it.pose[0]; b = it.pose[1]; }
   var ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), R = new Float32Array([ca, sb * sa, -cb * sa, 0, cb, sb, sa, -sb * ca, cb * ca]);
   var N = it.small ? 10 : 24, mesh = it.set.mesh, ar = cfg.size[1] / cfg.size[0], ed = cfg.metal || [.86, .58, .18], bk = cfg.back || [.8, .56, .2];
