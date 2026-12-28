@@ -1,6 +1,6 @@
 /* Орденська планка: проста робота без мережі. Сторінка — спершу з мережі, зображення — з кешу. */
-var C = "planka-v13";
-var SHELL = ["./", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "i/znak.webp", "i/znak-premii.webp", "i/arkadiia.webp",
+var C = "planka-v14";
+var SHELL = ["./", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "i/znak.webp", "i/znak-premii.webp", "i/dyplom.webp", "i/arkadiia.webp",
   "../assets/starsky.js", "../assets/stone-sparkle.js"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(C).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));

@@ -51,6 +51,7 @@ h1{font-size:1.3rem;line-height:1.3;color:#f0d68f;margin-top:10px;font-weight:70
 .nm{display:block;margin-top:7px;font-size:.74rem;line-height:1.3;color:#f3ead2}
 .nm small{display:block;font-size:.92em;color:#d4af5f;font-family:system-ui,sans-serif;letter-spacing:.02em}
 h2{text-align:center;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:#d4af5f;font-family:system-ui,sans-serif;margin:26px 0 12px;font-weight:600}
+.pic .dp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:100%;width:auto;max-width:none;border-radius:2px;box-shadow:0 6px 14px rgba(0,0,0,.6)}
 .btns{display:grid;grid-template-columns:1fr;gap:10px}
 .btn{display:block;padding:13px 16px;border:1px solid rgba(212,175,95,.6);border-radius:14px;background:rgba(212,175,95,.09);text-align:center;font-size:.92rem;line-height:1.35}
 .btn.main{background:linear-gradient(180deg,#e7c67a,#b88d3e);color:#0b1433;font-weight:700;border-color:#e7c67a}
@@ -78,6 +79,7 @@ h2{text-align:center;font-size:.8rem;letter-spacing:.22em;text-transform:upperca
 var AW=[
  {u:"../order-golden-star/",d:"../order-golden-star/3d/",i:"i/order-golden-star/knyha/img/order-star.webp",uk:["Всесвітній Орден Золотої Зірки","культурної дипломатії"],en:["World Order of the Golden Star","of Cultural Diplomacy"]},
  {u:"../",d:"../assets/3d-premiia/",i:"i/znak-premii.webp",z:1.12,uk:["Міжнародна премія","«Культурна дипломатія»"],en:["International Award","“Cultural Diplomacy”"]},
+ {u:"../",s:3,uk:["Диплом премії","«Культурна дипломатія»"],en:["Award Diploma","“Cultural Diplomacy”"]},
  {u:"../cultural-diplomat/",d:"../cultural-diplomat/3d/",i:"i/cultural-diplomat/medal.png",uk:["Почесний знак","«Культурний дипломат»"],en:["Badge of Honour","“Cultural Diplomat”"]},
  {u:"../velich-zhinky-ukrainy/",d:"../velich-zhinky-ukrainy/3d/",i:"i/cut-velich.webp",a:"i/velich-zhinky-ukrainy/medal.jpg",uk:["Міжнародна премія","«Велич Жінки України»"],en:["International Award","“Greatness of the Woman of Ukraine”"]},
  {u:"../order-velich/",d:"../velich-zhinky-ukrainy/orden-3d/",i:"i/velich-zhinky-ukrainy/orden-knyha/img/order-star.webp",uk:["Всесвітній Орден Зірки","«Велич Жінки України»"],en:["World Order of the Star","“Greatness of the Woman of Ukraine”"]},
@@ -143,7 +145,7 @@ function set(l){
   var ql=l==="en"?"?lang=en":"";
   q(".emb").href="../embassy/"+ql;
   if(!q("#bar").children.length){
-    q("#bar").innerHTML=AW.map(function(a,k){return '<a class="aw" data-k="'+k+'"><span class="pic">'+(a.s===2?ARKSVG:a.s?LIBSVG:'<span class="z" data-jewel3d="'+a.d+'"'+(a.z?' style="transform:scale('+a.z+')"':'')+'><img class="v" src="'+a.i+'" alt=""'+(a.k?' style="transform:scale('+a.k+')"':'')+'>'+(a.a?'<img class="an" src="'+a.a+'" alt="">':'')+'</span>')+'</span><span class="nm"><small></small><b></b></span></a>'}).join("");
+    q("#bar").innerHTML=AW.map(function(a,k){return '<a class="aw" data-k="'+k+'"><span class="pic">'+(a.s===3?'<img class="dp" src="i/dyplom.webp" alt="" width="300" height="427">':a.s===2?ARKSVG:a.s?LIBSVG:'<span class="z" data-jewel3d="'+a.d+'"'+(a.z?' style="transform:scale('+a.z+')"':'')+'><img class="v" src="'+a.i+'" alt=""'+(a.k?' style="transform:scale('+a.k+')"':'')+'>'+(a.a?'<img class="an" src="'+a.a+'" alt="">':'')+'</span>')+'</span><span class="nm"><small></small><b></b></span></a>'}).join("");
   }
   [].forEach.call(document.querySelectorAll(".aw"),function(e){var a=AW[+e.dataset.k];e.href=a.u+(a.lang?(l==="en"?"?lang=en":"?lang=uk"):ql);e.querySelector("small").textContent=a[l][0];e.querySelector("b").textContent=a[l][1];e.setAttribute("aria-label",a[l].join(" "));if(a.ring){e.querySelector(".r1").textContent=a.ring[l][0];e.querySelector(".r2").textContent=a.ring[l][1]}});
   q("#btns").innerHTML='<a class="btn main" href="../embassy/'+ql+'">'+t.site[0]+'<br>'+t.site[1]+'</a>'+BK.map(function(b){return '<a class="btn book" href="'+b.u[l]+'"><span class="bkc"><img src="../embassy/biblioteka/covers/'+b.c+'-'+l+'.webp" alt="" width="460" height="651" loading="lazy"></span><span class="bt"><small>'+b[l][0]+'</small><span class="tp">'+b[l][1]+'</span><b>'+b[l][2]+'</b></span></a>'}).join("");
